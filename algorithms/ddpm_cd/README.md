@@ -50,8 +50,10 @@ tests/
 减少大权重在 CPU 内存中的重复副本。权重在加载期间保持不可变。
 CUDA 不可用时不会静默换设备，可明确指定 `--device cpu`。
 
-实际模型较大，8GB 显存是否足够需要真实权重 batch=1 测量；结构测试不能证明。
-首次加载、权重哈希和稳态推理成本在记录中区分。
+2026-11-19已用真实权重在RTX 4060 Laptop 8GB验证FP32、batch=1、256×256可运行：
+正式推理峰值PyTorch已分配显存约2.63GiB，演示预热后3次平均约1.175秒/对。
+这不是全设备显存或完整速度基准，不含LLM调用，也未验证多模型同时驻留。
+首次加载、权重哈希和稳态推理成本在记录中区分，详见 [VALIDATION.md](VALIDATION.md)。
 
 ## 独立推理
 
@@ -121,5 +123,7 @@ python -m unittest discover -s tests -p "test_ddpm_cd*.py" -v
 
 12项离线测试已通过，包括小型真实网络特征与检测头、full/pruned特征结果一致、
 完整默认网络的meta结构、随机数恢复、双权重接口、输入校验和ReAct反馈。
-假检测器、小型随机网络与meta测试均不代表预训练模型精度、真实8GB显存或DeepSeek调用已通过。
-真实权重与 API 验收状态以 [VALIDATION.md](VALIDATION.md) 为准。
+离线测试之外，真实双权重加载、4组样例推理、3次固定种子重复、真实ActionExecutor调用、
+独立/工具Mask一致性以及完整/保留特征logits一致性已通过，8GB部署成本已有实测。
+样例不代表完整数据集精度；真实DeepSeek调用与多算法调度仍未验收。
+详细状态及实验边界以 [VALIDATION.md](VALIDATION.md) 为准。
