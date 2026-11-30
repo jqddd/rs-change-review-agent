@@ -1,0 +1,167 @@
+"""Behavioral tests of the new bridge and the original Lagent ReAct loop."""
+from copy import deepcopy
+import json
+import os
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch, Mock
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from agent_framework.mcp_bridge import MCPBridge, load_services, merge_services, server_parameters
+from agent_framework.lagent_agent import DeepSeekChat, MCPActionExecutor, run_agent
+from lagent.schema import ActionStatusCode
+
+TOOL = "rs_test_quality"
+ENTRY = {"name": TOOL, "server": "quality", "description": "Check quality, not change.",
+    "input_schema": {"type": "object", "properties": {"image": {"type": "string"},
+        "output_dir": {"type": "string"}}, "required": ["image", "output_dir"]}}
+
+
+class FakeBridge:
+    def __init__(self, directory):
+        self.run_dir = Path(directory)
+        self.tools = {TOOL: deepcopy(ENTRY)}
+        self.invocations = []
+
+    def invoke(self, name, arguments):
+        record = {"tool": name, "arguments": arguments, "ok": True,
+                  "result": {"quality": "unknown", "reason": "test fixture only"}}
+        self.invocations.append(record)
+        return record
+
+
+class SequenceLLM:
+    def __init__(self, responses):
+        self.responses = iter(responses)
+        self.prompts = []
+
+    def chat(self, prompt):
+        self.prompts.append(deepcopy(prompt))
+        return next(self.responses)
+
+
+class AgentTests(unittest.TestCase):
+    def setUp(self):
+        temp_root = ROOT / "work/mcp-temp"
+        temp_root.mkdir(parents=True, exist_ok=True)
+        self.tmp = tempfile.TemporaryDirectory(dir=temp_root, prefix="agent-test-")
+        self.addCleanup(self.tmp.cleanup)
+        self.bridge = FakeBridge(self.tmp.name)
+        self.executor = MCPActionExecutor(self.bridge, Path(self.tmp.name) / "artifacts", max_calls=2)
+
+    def test_strict_json_type_missing_and_extra_rejected(self):
+        for command in ('[1]', '{"image":123}', '{"image":"x","evil":1}', 'not JSON'):
+            result = self.executor.actions[TOOL](command)
+            self.assertEqual(result.state, ActionStatusCode.ARGS_ERROR)
+        self.assertFalse(self.bridge.invocations)
+
+    def test_output_directory_fixed_by_executor(self):
+        result = self.executor(TOOL, '{"image":"x","output_dir":"C:/outside"}')
+        self.assertEqual(result.state, ActionStatusCode.SUCCESS)
+        self.assertEqual(self.bridge.invocations[0]["arguments"]["output_dir"],
+                         str((Path(self.tmp.name) / "artifacts").resolve()))
+
+    def test_unknown_and_dotted_names_consume_budget(self):
+        self.executor("PythonInterpreter", "anything")
+        self.executor(TOOL + ".run", '{}')
+        result = self.executor(TOOL, '{"image":"x"}')
+        self.assertIn("budget exhausted", result.errmsg)
+        self.assertFalse(self.bridge.invocations)
+
+    def test_react_observes_result_before_finishing(self):
+        llm = SequenceLLM([f'Action: {TOOL}\nAction Input: {{"image":"x"}}',
+                           'Final Answer: 质量状态未知。'])
+        result = run_agent("检查质量", llm, self.bridge, require_tool=True)
+        self.assertEqual(result["status"], "completed")
+        self.assertEqual(result["successful_tool_calls"], 1)
+        observations = [item["content"] for item in llm.prompts[1] if item["role"] == "system"
+                        and item["content"].startswith("Response:")]
+        self.assertEqual(json.loads(observations[0].removeprefix("Response:"))["quality"], "unknown")
+
+    def test_no_tool_answer_cannot_pass_required_verification(self):
+        result = run_agent("实际检测", SequenceLLM(['Final Answer: 完成']),
+                           self.bridge, require_tool=True)
+        self.assertEqual(result["status"], "unverified_no_successful_tool")
+
+    def test_tool_errors_are_observations_not_success(self):
+        def failed(name, arguments):
+            record = {"tool": name, "arguments": arguments, "ok": False, "error": "wrong sensor"}
+            self.bridge.invocations.append(record)
+            return record
+        self.bridge.invoke = failed
+        llm = SequenceLLM([f'Action: {TOOL}\nAction Input: {{"image":"x"}}',
+                           'Final Answer: 输入传感器不匹配，未完成。'])
+        result = run_agent("检测", llm, self.bridge, require_tool=True)
+        self.assertEqual(result["successful_tool_calls"], 0)
+        self.assertIn('wrong sensor', json.dumps(llm.prompts[1]))
+
+    def test_turn_limit_and_history_preserved(self):
+        llm = SequenceLLM(['Unparseable', 'Unparseable'])
+        history = [{"role": "user", "content": "previous question"},
+                   {"role": "assistant", "content": "previous answer"}]
+        result = run_agent("继续", llm, self.bridge, history=history, max_turns=2)
+        self.assertEqual(result["status"], "turn_limit")
+        self.assertEqual(llm.prompts[0][1:3], history)
+
+    def test_nested_context_does_not_break_protocol_format(self):
+        result = run_agent("问答", SequenceLLM(['Final Answer: 请提供影像。']), self.bridge,
+                           context=json.dumps({"inputs": {"image": "x"}}))
+        self.assertEqual(result["status"], "completed")
+
+    def test_deepseek_http_timeout_and_no_key_in_error(self):
+        llm = DeepSeekChat("test-only-key")
+        response = Mock(status_code=401)
+        with patch("agent_framework.lagent_agent.requests.post", return_value=response) as post:
+            with self.assertRaisesRegex(RuntimeError, "HTTP 401") as caught:
+                llm.chat([{"role": "user", "content": "hi"}])
+        self.assertNotIn("test-only-key", str(caught.exception))
+        self.assertEqual(post.call_args.kwargs["timeout"], (15, 120))
+        self.assertEqual(post.call_args.kwargs["json"]["thinking"], {"type": "disabled"})
+
+    def test_empty_or_truncated_llm_response_rejected(self):
+        for content, finish in (("", "stop"), ("Action: partial", "length")):
+            response = Mock(status_code=200)
+            response.json.return_value = {"choices": [{"message": {"content": content}, "finish_reason": finish}]}
+            with patch("agent_framework.lagent_agent.requests.post", return_value=response):
+                with self.assertRaises(RuntimeError):
+                    DeepSeekChat("test-only-key").chat([])
+
+    def test_native_mcp_config_for_teammate(self):
+        path = Path(self.tmp.name) / "services.json"
+        spec = {"command": sys.executable, "args": ["${PROJECT_ROOT}/tests/agent/fixture_server.py"]}
+        path.write_text(json.dumps({"mcpServers": {"teammate-quality": spec}}), encoding="utf-8")
+        selected = load_services(path)
+        params = server_parameters("teammate-quality", selected["teammate-quality"], "auto")
+        self.assertEqual(params.command, sys.executable)
+        self.assertIn(ROOT.as_posix(), params.args[0])
+        self.assertNotIn("DEEPSEEK_API_KEY", params.env)
+
+    def test_config_rejects_unknown_and_path_traversal(self):
+        path = Path(self.tmp.name) / "services.json"
+        path.write_text(json.dumps({"schema_version": "0.1", "services": {"../escape": {}}}))
+        with self.assertRaises(ValueError):
+            load_services(path)
+        with self.assertRaises(ValueError):
+            load_services(ROOT / "configs/agent/services.json", "nonexistent")
+
+    def test_separate_team_configs_merge_without_overwriting(self):
+        path = Path(self.tmp.name) / "teammate.json"
+        path.write_text(json.dumps({"mcpServers": {"teammate-quality": {
+            "command": sys.executable, "args": []}}}), encoding="utf-8")
+        base = ROOT / "configs/agent/services.json"
+        selected = merge_services([base, path], "tinycd,teammate-quality")
+        self.assertEqual(set(selected), {"tinycd", "teammate-quality"})
+        with self.assertRaisesRegex(ValueError, "Duplicate"):
+            merge_services([base, base])
+
+    def test_real_service_env_does_not_inherit_llm_key(self):
+        with patch.dict(os.environ, {"DEEPSEEK_API_KEY": "test-only-key"}):
+            params = server_parameters("tinycd", {}, "cpu")
+        self.assertNotIn("DEEPSEEK_API_KEY", params.env)
+
+
+if __name__ == "__main__":
+    unittest.main()

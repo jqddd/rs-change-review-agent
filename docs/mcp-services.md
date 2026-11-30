@@ -2,7 +2,7 @@
 
 目前共有十八个stdio MCP服务、二十个工具：T07有初始化/更新两个工具，T18有自动/单点两个工具。T01–T05为图像模型，T06–T09为产品/时序/SAR/光谱规则，T10为滑坡，T11–T14为损毁/SAR一般变化/MATLAB异构变化/多光谱城市变化，T15–T18补充高光谱CVA、历史COLD、三维M3C2及AnyChange首版。每个服务各有uv项目、锁文件和 `.venv`，共享下载缓存和结果契约，不共享 `site-packages`。各批次说明见 `docs/mcp-t03-t05.md`、`docs/mcp-t06-t09.md`、`docs/mcp-t10.md`、`docs/mcp-t11-t14.md`、`docs/mcp-t15-t18.md`。
 
-这一步完成算法服务化。原 `chat_deepseek.py` 的 Lagent 入口仍是原调用方式；它不会因增加 MCP 文件就自动改用 MCP。后续可由支持 MCP 的客户端，或接了 MCP 客户端的调度 Agent 调用这些服务。工具选择策略、预算限制、场景复核闭环和固定流程对比实验属于下一步。
+算法服务化之上现增加了统一 Lagent ReAct + MCP 客户端入口，见 [Agent 使用说明](mcp-agent.md)。它能动态发现工具、校验参数、执行独立算法进程、回传结果并记录调用预算与证据。原 `chat_deepseek.py` 的调用方式不会被自动更改。完整场景复核策略、真实 LLM 选路效果与固定流程对比实验仍需独立验收。
 
 ## 已提供的入口
 

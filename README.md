@@ -20,6 +20,7 @@ Official PyTorch implementation of the paper: "**Change-Agent: Toward Interactiv
 - 🔥 Our survey "**Remote Sensing Temporal Vision-Language Models: A Comprehensive Survey": [Arxiv](https://arxiv.org/abs/2412.02573) || [Github](https://github.com/Chen-Yang-Liu/Awesome-RS-Temporal-VLM)** 🔥 
 
 ## Table of Contents
+- [本项目扩展：Lagent + MCP Agent 使用说明](docs/mcp-agent.md)
 - [LEVIR-MCI dataset](#LEVIR-MCI-dataset)
 - [Training of MCI model](#Training-of-the-multi-level-change-interpretation-model)
 - [Construction of Change-Agent](#Construction-of-Change-Agent)

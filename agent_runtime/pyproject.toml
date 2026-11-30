@@ -1,0 +1,23 @@
+[project]
+name = "rs-change-review-agent-runtime"
+version = "0.1.0"
+description = "Lagent ReAct client for the isolated remote sensing MCP services"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+  "setuptools==69.5.1", # bundled Lagent class_registry imports pkg_resources
+  "mcp==1.30.0",
+  "griffe==0.38.1",
+  "phx-class-registry==4.0.6",
+  "filelock==3.20.0",
+  "timeout-decorator==0.5.0",
+  "requests==2.32.5",
+  "jsonschema==4.25.1",
+]
+
+[tool.uv]
+package = false
+
+[[tool.uv.index]]
+name = "tuna"
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+default = true

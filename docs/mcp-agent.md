@@ -1,0 +1,129 @@
+# Lagent + MCP 统一 Agent 入口
+
+这次复用仓库 `lagent-main` 中的 `ReAct`、`ReActProtocol`、`ActionExecutor` 和 `ActionReturn`，为已有 MCP 算法库增加客户端适配层。没有替换原网络实现，也不需要把各算法依赖安装到 Agent 环境中。
+
+执行链路为：用户指令 → Lagent 将工具说明交给 DeepSeek → 模型输出工具名和 JSON 参数 → MCP 适配器校验参数 → 独立算法进程执行 → 结构化结果或错误返回 Lagent → 模型决定下一步或给出中文回答。
+
+## 本机启动
+
+当前机器的独立 Agent 环境位于 `agent_runtime/.venv`。在项目根目录的 PowerShell 执行：
+
+```powershell
+$env:PYTHONIOENCODING = 'utf-8'
+& .\agent_runtime\.venv\Scripts\python.exe .\scripts\run_mcp_agent.py --services tinycd,mci_road
+```
+
+程序会先通过真实 MCP 协议发现工具，再让你隐藏输入 DeepSeek API Key；Key 只在内存中使用。也可以读取当前进程已有的 `DEEPSEEK_API_KEY`。不要把 Key 发到聊天、代码或配置文件中。
+
+然后输入包含输入路径的任务，例如：
+
+```text
+请实际检测建筑变化。变化前为 D:/AIProjects/Change-Agent/Multi_change/demo_images/A.png，变化后为 D:/AIProjects/Change-Agent/Multi_change/demo_images/B.png。请返回变化像素数、Mask 路径和结果限制，用中文回答。
+```
+
+也可以一次性运行并要求存在成功的真实工具调用（PowerShell 续行符为反引号）：
+
+```powershell
+& .\agent_runtime\.venv\Scripts\python.exe .\scripts\run_mcp_agent.py `
+  --services tinycd,mci_road `
+  --image-before .\Multi_change\demo_images\A.png `
+  --image-after .\Multi_change\demo_images\B.png `
+  --require-tool `
+  --question '请实际检测建筑变化，使用提供的影像路径，返回变化像素数、Mask路径及限制，用中文回答。'
+```
+
+`--services all`（默认）会提供全部已发现的工具；用逗号分隔可只暴露当前任务需要的服务。`--model` 默认采用当前项目使用的 `deepseek-flash`，可改为账号支持的其他文本模型。这里使用原 Lagent 的文本 ReAct 协议，不是 DeepSeek 原生 `tool_calls` 协议，也不声称复现论文原 LLM 的实验成绩。
+
+对 T06–T18 使用相应任务的数据清单，例如：
+
+```powershell
+& .\agent_runtime\.venv\Scripts\python.exe .\scripts\run_mcp_agent.py `
+  --services burn_change `
+  --analysis-manifest .\RS-Dataset\mcp-smoke\t09\analysis_manifest.json `
+  --require-tool `
+  --question '请使用提供的数据清单实际计算dNBR变化候选，返回输出路径，并说明该样例及阈值的限制。'
+```
+
+命令行路径会被解析为绝对路径，再交给模型；程序不会把 RGB 自动变成多光谱、SAR、时序或点云。合成样例用于链路验证，不作为真实精度依据。
+
+## 日志和成功的含义
+
+每次启动在 `outputs/mcp-agent/<时间-随机标识>/` 下创建记录：
+
+- `catalog.json`：真实发现的工具 Schema、能力资源和无法连接的服务。
+- `agent_result.json`：最近一轮的回答、执行状态、工具事件、累计上下文及本轮调用证据。
+- `invocations.json`：累计实际 MCP 调用、结构化结果或错误。
+- `<服务名>.stderr.log`：服务诊断信息。
+- `artifacts/`：算法实际生成的结果文件。
+
+成功算法调用会校验输出 Schema、文件存在且非空，并记录 SHA256。只有框架已经实际取得结果的调用才计入 `successful_tool_calls`；模型在文字中声称“成功”不会增加这个数字。`completed` 表示模型结束了该轮，单独不代表检测成功；使用 `--require-tool` 后，没有真实成功调用会标记为 `unverified_no_successful_tool` 并以非零状态退出。
+
+每轮默认最多 6 次工具尝试、10 轮 ReAct；错误输入和未注册工具也消耗尝试预算。工具只接受已发现的精确名字，不注册任意 Python 或 shell 执行工具。输出目录由执行器固定，模型不能更改。日志保留本机数据路径与分析结果，不保留 API 请求头或 Key，分享日志前按自己的数据保密要求处理。
+
+为避免多个模型驻留显存，每次 MCP 调用独立启动并关闭服务，顺序执行；代价是多次推理要重复加载模型。默认 `--device auto`，可选 `cpu` 或 `cuda`；算法自身不支持的设备仍由原服务契约决定。发现工具时默认读取超时为 180 秒（部分服务需要先导入原生库），可用 `--startup-timeout` 修改；每次算法调用默认读取超时为 600 秒，可用 `--tool-timeout` 修改。
+
+## 搭档如何分别接入
+
+各人独立维护工具/MCP 服务，共用本 Agent 的客户端适配层。不要各自复制一份 Agent 主循环。工具参数可以不同，但要提供准确的 `inputSchema`、说明、错误语义和能力边界；跨模块要约定路径、坐标、有效区域与结果含义。
+
+本项目布局内的服务在 `configs/agent/services.json` 增加服务目录名即可。MCP 工具名、参数、能力资源会动态发现，不需要改 Python 调度代码。
+
+搭档的独立服务可以用标准的本地 stdio MCP 配置，例如新建 `configs/agent/teammate.local.json`：
+
+```json
+{
+  "mcpServers": {
+    "teammate-quality": {
+      "command": "D:/TeammateTools/quality/.venv/Scripts/python.exe",
+      "args": ["D:/TeammateTools/quality/server.py"],
+      "cwd": "D:/TeammateTools/quality"
+    }
+  }
+}
+```
+
+只使用搭档工具时用 `--config <该文件绝对路径>`；同时使用本项目算法时用 `--extra-config <该文件绝对路径>` 叠加配置，该参数可重复使用。服务名或工具名冲突会报错，不悄悄覆盖。这样各人可以分别维护配置文件，再由同一 Agent 加载。
+
+一个配置中可登记多个服务；现有 `configs/mcp/servers.example.json` 也是可接受的标准结构，但其绝对路径要先按实际机器修改。`${PROJECT_ROOT}` 可用于相对本项目的配置模板。配置属于可信本机设置，不能由模型输出替换。
+
+项目内算法默认遵循严格的 `rs_inference` 结果契约；标准外部配置默认接受 MCP 通用结构化或文本结果，不强求质量检查等工具生成 Mask。若外部工具也遵循本项目推理契约，可在其配置项添加 `"result_contract": "rs_inference"`，启用结果文件校验。通用 MCP 成功表示服务完成调用，不额外保证结果精度或文件证据。
+
+`env` 中只填写服务确实需要的运行时设置，不复制 Agent 的 API Key。T13 的 MATLAB/图割路径需在服务配置或进程的 `RS_MATLAB_BIN`、`RS_IRG_GRAPHCUT_DIR` 中设置。当前客户端支持本机 stdio；远程 HTTP 服务不在本次接入范围。
+
+最后共同验证“质量检查 → 配准 → 使用校正影像检测”这样的跨模块链路。仅把工具登记到配置中，不等同于已验证链路中数据传递、坐标对齐或调度策略。
+
+## 在其他电脑安装
+
+先按 `docs/github-delivery.md` 准备需要的算法环境、权重与原生程序，再安装独立 Agent 环境：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\setup_mcp_agent.ps1
+```
+
+使用 `agent_runtime/uv.lock` 固定依赖，不更新原 Conda 环境。Lagent 从仓库 `lagent-main` 加载；Agent 不依赖 PyTorch。算法仍在各自的 `mcp_services/<服务>/.venv` 执行。
+
+## 验证和边界
+
+发现全部工具，无需 Key：
+
+```powershell
+& .\agent_runtime\.venv\Scripts\python.exe .\scripts\run_mcp_agent.py --list-tools
+```
+
+行为测试：
+
+```powershell
+& .\agent_runtime\.venv\Scripts\python.exe -m unittest discover -s tests/agent -p 'test_*.py' -v
+```
+
+完整本机执行链路（预设模型决策，真实 Lagent、真实 MCP、真实算法）：
+
+```powershell
+& .\agent_runtime\.venv\Scripts\python.exe .\scripts\validate_mcp_agent.py
+```
+
+脚本发现全部 18 个服务/20 个工具；通过 TinyCD 验证错误输入返回及修正后实际推理，通过 dNBR 验证清单式算法；另用明确标注的测试服务检查搭档类工具不输出 Mask 时的兼容性。该测试不请求 DeepSeek，不证明大模型自主选择正确，也不代表全部 18 个算法在本次重新推理。各算法原有验证记录仍适用。
+
+真实 DeepSeek 自主选择与多步任务需使用你本机的 Key 另行验收。本次不包含完整质量闭环的调度策略、场景精度、模型择优收益和固定流程对照结论。
+
+协议与模型调用参考：[MCP Python SDK v1 客户端](https://github.com/modelcontextprotocol/python-sdk/blob/v1.30.0/README.md)、[DeepSeek 工具调用说明](https://api-docs.deepseek.com/guides/tool_calls/)。本入口沿用原 Lagent 文本协议，未使用该页面的原生函数调用示例。
