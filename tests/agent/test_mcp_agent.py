@@ -131,6 +131,19 @@ class AgentTests(unittest.TestCase):
         self.assertFalse(report["completed"])
         self.assertIsNone(report["verified_report"])
 
+    def test_required_step_missing_from_discovery_stops_on_first_attempt(self):
+        for name in ("detect_building_change", "review_candidates", "stats_report"):
+            self.bridge.tools[name] = {**ENTRY, "name": name}
+        policy = json.dumps(dict(repair="inspect", mask_policy="retain", alignment_quote="", policy_quote="", size=16))
+        model = SequenceLLM([policy, "grid_inspect", "FINISH"])
+        result = run_agent("复核建筑变化", model, self.bridge, require_building_review=True,
+                           context=json.dumps(dict(image_before="a", image_after="b")))
+        self.assertEqual(result["status"], "completed")
+        self.assertEqual(result["review"]["outcome"], "needs_review")
+        self.assertEqual(result["tool_attempts"], 1)
+        self.assertIn("grid_inspect", result["response"])
+        self.assertFalse(self.bridge.invocations)
+
     def test_nested_context_does_not_break_protocol_format(self):
         result = run_agent("问答", SequenceLLM(['Final Answer: 请提供影像。']), self.bridge,
                            context=json.dumps({"inputs": {"image": "x"}}))

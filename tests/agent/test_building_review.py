@@ -55,6 +55,15 @@ class BuildingContractTests(unittest.TestCase):
         flow.observe(dict(heuristic_flags=["pair.after_has_lower_gradient_metrics"]))
         self.assertIsNone(flow.next)
         self.assertEqual(flow.outcome, "needs_review")
+        self.assertIn("pair.after_has_lower_gradient_metrics", flow.summary)
+
+    def test_large_pair_handoff_identifies_input_sizes_and_tile_requirement(self):
+        flow = BuildingReview(self.parse("建筑复核"), dict(before="a", after="b"), Path("."))
+        native = dict(width=1024, height=1024, bands=3)
+        flow.observe(dict(same_grid_metadata=True, before=native, after=native))
+        self.assertIsNone(flow.next)
+        self.assertIn("1024×1024", flow.summary)
+        self.assertIn("256×256", flow.summary)
 
     def test_missing_review_service_cannot_fall_back_to_unreviewed_delivery(self):
         llm = Mock()

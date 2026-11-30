@@ -72,6 +72,10 @@ def stats_report(request_file: AbsolutePath | None = None, request: dict[str, An
     for scene, decision in decisions.items():
         if scene in results:
             results[scene]["review_decision"] = decision
+            if (scene == "building" and results[scene].get("scheme") == "tinycd"
+                    and results[scene].get("pixels", {}).get("changed") == 0):
+                results[scene]["interpretation"] = (
+                    "本次所选的建筑变化预测掩膜在有效区内为零。判断是否漏检，需要核对双期原图或独立标注。")
             if decision["disposition"] == "pending" and results[scene]["status"] == "ok":
                 results[scene]["status"] = "needs_review"
     template=Environment(undefined=StrictUndefined).from_string((MODULE/"report.md.j2").read_text(encoding="utf-8"))

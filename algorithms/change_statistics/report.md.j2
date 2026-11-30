@@ -9,6 +9,8 @@
 {% endif %}{% endif %}
 {% if r.status in ("ok", "needs_review") %}
 统计来源为 {{ r.scheme }} 的 `{{ r.mask }}`。
+{% if "interpretation" in r %}{{ r.interpretation }}
+{% endif %}
 {% if "pixels" in r %}变化像素 {{ r.pixels.changed }}，有效像素 {{ r.pixels.valid }}，占比 {{ "%.2f%%"|format(100*r.pixels.share) }}。
 {% endif %}{% if "regions" in r %}按八邻域统计，保留至少 {{ r.regions.min_pixels }} 个像素的区域，共 {{ r.regions.count }} 片。各片像素数为 {{ r.regions.sizes }}。
 {% endif %}{% if "area_m2" in r %}{% if r.area_m2.status == "ok" %}变化面积为 {{ r.area_m2.value }} 平方米，每像素 {{ r.area_m2.pixel_area }} 平方米（{{ r.area_m2.source }}）。{% else %}缺少可靠的像素面积，平方米未知。{% endif %}

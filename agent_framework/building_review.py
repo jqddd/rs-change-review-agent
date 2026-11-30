@@ -117,20 +117,23 @@ class BuildingReview:
             (grid[i]["width"], grid[i]["height"], grid[i]["bands"]) != (256,256,3)
             for i in ("before","after")
         ):
-            self.stop("双期网格或图块尺寸不满足本批要求。")
+            sizes = [f"{grid[k]['width']}×{grid[k]['height']}，{grid[k]['bands']} 波段" for k in ("before", "after")]
+            self.stop(f"T1 为 {sizes[0]}，T2 为 {sizes[1]}。本入口要求同网格、整块有效的 256×256 RGB。"
+                      "请用模块一核对网格并准备带位置记录的图块。")
             return
         quality = yield "quality_inspect", pair
         if quality["heuristic_flags"]:
             exposure_flag = any(flag in ("after.low_mean_brightness", "after.high_mean_brightness")
                                 for flag in quality["heuristic_flags"])
             if self.contract["repair"] != "match" or not (exposure_flag or self.contract["exposure_reported"]):
-                self.stop("存在质量告警，未确定适用的修复方式。")
+                self.stop("影像质量筛查触发 " + "、".join(quality["heuristic_flags"]) +
+                          "。请核对对应时相的原图，再决定是否需要修复。")
                 return
             fixed = yield "repair_match", dict(reference=pair["before"], source=pair["after"])
             pair = dict(before=pair["before"], after=fixed["image"])
             quality = yield "quality_inspect", pair
             if quality["heuristic_flags"]:
-                self.stop("派生影像重检仍有质量告警。")
+                self.stop("派生影像重检仍有质量告警：" + "、".join(quality["heuristic_flags"]) + "。")
                 return
         aligned = yield "alignment_inspect", pair
         self.facts["alignment"] = {"observed": aligned["status"],
@@ -187,7 +190,9 @@ class BuildingReview:
             self.stop("已记录可疑区域，统计文件标记为待人工复核。")
         else:
             self.outcome = "delivered"
-            self.summary = (f"建筑变化 {row['pixels']['changed']} / {row['pixels']['valid']} 像素，"
+            self.summary = (f"复核后的预测掩膜中，建筑变化 {row['pixels']['changed']} / {row['pixels']['valid']} 像素，"
                             f"占 {row['pixels']['share']:.2%}，共 {row['regions']['count']} 片。")
+        if row.get("interpretation"):
+            self.summary += "\n" + row["interpretation"]
         self.summary += f"\n对齐检查：{aligned['status']}。独立依据：{self.contract['alignment_quote'] or '无'}。"
         self.summary += f"\nMarkdown: {files['markdown']}\nJSON: {files['json']}"

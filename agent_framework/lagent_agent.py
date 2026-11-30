@@ -140,8 +140,13 @@ class MCPActionExecutor(ActionExecutor):
                 result = ActionReturn(type=name, state=ActionStatusCode.ARGS_ERROR,
                     errmsg="Unrecognized ReAct format. To finish, resend the answer starting exactly with 'Final Answer: '. To call a tool, emit one Action and one Action Input JSON object.")
             elif name not in self.actions or "." in name:
-                result = ActionReturn(type=name, state=ActionStatusCode.ARGS_ERROR,
-                    errmsg="Unknown action. Use an exact registered MCP tool name.")
+                if review:
+                    message = f"当前步骤所需的 MCP 工具 {name} 未注册或发现失败。请检查相应服务。"
+                    review.stop(message)
+                    result = ActionReturn(type=name, state=ActionStatusCode.API_ERROR, errmsg=message)
+                else:
+                    result = ActionReturn(type=name, state=ActionStatusCode.ARGS_ERROR,
+                        errmsg="Unknown action. Use an exact registered MCP tool name.")
             else:
                 if review:
                     self.format_errors = 0
