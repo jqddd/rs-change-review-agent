@@ -17,6 +17,8 @@ AbsolutePath = Annotated[Path, AfterValidator(absolute)]
 
 MODULE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(MODULE))
+sys.path.insert(0, str(MODULE.parent))
+from registered_coverage import require_full_registration_coverage
 
 from typing import Literal
 from uuid import uuid4
@@ -30,8 +32,7 @@ mcp = FastMCP("preprocess")
 def rgb(path):
     with Image.open(path) as image:
         image.load()
-        if "scene_c_nodata_mask" in image.info:
-            raise ValueError("Partially valid registration output requires its validity mask")
+        require_full_registration_coverage(path, image)
         if image.mode != "RGB" or image.format not in {"PNG","JPEG"} or "transparency" in image.info:
             raise ValueError("Provide a fully valid 8-bit RGB PNG or JPEG")
         return np.array(image)

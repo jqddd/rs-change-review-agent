@@ -113,6 +113,17 @@ class AgentTests(unittest.TestCase):
         self.assertIn("Final Answer:", llm.prompts[1][-1]["content"])
         self.assertEqual(result["tool_attempts"], 1)
 
+    def test_guarded_flow_stops_after_repeated_unknown_actions(self):
+        for name in ("detect_building_change", "review_candidates", "stats_report"):
+            self.bridge.tools[name] = {**ENTRY, "name": name}
+        policy = json.dumps(dict(repair="inspect", mask_policy="retain", alignment_quote="", policy_quote="", size=16))
+        llm = SequenceLLM([policy, "early_finish", "invented_action", "FINISH"])
+        report = run_agent("建筑复核", llm, self.bridge, require_building_review=True,
+                           context=json.dumps(dict(image_before="a.png", image_after="b.png")))
+        self.assertEqual(report["status"], "routing_error")
+        self.assertEqual(report["tool_attempts"], 2)
+        self.assertFalse(self.bridge.invocations)
+
     def test_unexecuted_report_cannot_finish(self):
         llm = SequenceLLM(["Final Answer: reports ready"] * 2)
         report = run_agent("Deliver a report", llm, self.bridge, max_turns=2, require_report=True)

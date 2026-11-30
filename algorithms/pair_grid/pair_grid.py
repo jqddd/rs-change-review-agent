@@ -2,6 +2,7 @@
 import argparse
 from contextlib import ExitStack, contextmanager
 import json
+import sys
 from uuid import uuid4
 from handoff import write_tile, verify_tile
 from pathlib import Path
@@ -14,6 +15,8 @@ from rasterio.enums import Resampling
 from rasterio.transform import Affine
 from rasterio.vrt import WarpedVRT
 from rasterio.windows import Window
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from registered_coverage import require_full_registration_coverage
 
 
 def metadata(ds):
@@ -35,9 +38,7 @@ def prepare_pair_grid(before, after, pixel_aligned=False):
         for ds in (a,b):
             if ds.driver == "PNG":
                 with Image.open(ds.name) as png:
-                    png.load()
-                    if "scene_c_nodata_mask" in png.info:
-                        raise ValueError("Partially valid registration output; retain valid.png and request review")
+                    require_full_registration_coverage(ds.name, png)
             if ds.count != 3 or set(ds.dtypes) != {"uint8"}:
                 raise ValueError("RGB backend requires three uint8 bands in R,G,B order")
         b_valid = None

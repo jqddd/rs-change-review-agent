@@ -9,6 +9,8 @@ from pydantic import BaseModel, Field
 
 ALGORITHM = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ALGORITHM))
+sys.path.insert(0, str(ALGORITHM.parent))
+from registered_coverage import require_full_registration_coverage
 from inference import TinyCD
 
 mcp = FastMCP("tinycd")
@@ -37,6 +39,7 @@ def detect_building_change(image_before: str, image_after: str) -> DetectionResu
             raise ValueError(f"Image file not found: {path}. Check the path on the server computer.")
         with Image.open(path) as image:
             image.load()
+            require_full_registration_coverage(path, image)
             if image.format not in ("PNG", "JPEG") or image.mode != "RGB" or image.size != (256, 256):
                 raise ValueError("Expected RGB 256x256 PNG/JPEG")
             if any("nodata" in key.lower().replace("_", "") for key in image.info) or "transparency" in image.info:

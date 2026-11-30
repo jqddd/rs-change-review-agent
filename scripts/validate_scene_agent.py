@@ -3,6 +3,7 @@ import argparse
 from datetime import datetime
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 from uuid import uuid4
@@ -159,7 +160,23 @@ def registration(folder):
     assert issue["status"] == "misaligned"
     fixed = yield "alignment_register", inputs
     assert fixed["status"] == "registered" and Path(fixed["valid_mask"]).is_file()
-    # Registration produces a partial-valid tile. Fully-valid-only RGB tools cannot consume it.
+    assert 0 < fixed["coverage"]["valid_pixels"] < fixed["coverage"]["total_pixels"]
+    aligned = fixed["aligned_image"]
+    rejected = yield "detect_building_change", dict(image_before=A, image_after=aligned)
+    assert isinstance(rejected, str) and "Partially valid registration" in rejected
+    rejected = yield "grid_tile", dict(**pair(aligned), out=str(folder/"tiles"), pixel_aligned=True)
+    assert isinstance(rejected, str) and "Partially valid registration" in rejected
+    # A byte-for-byte copy keeps the marker even without its sidecar.
+    copy = str(folder/"renamed.png")
+    shutil.copyfile(aligned, copy)
+    rejected = yield "repair_match", dict(reference=A, source=copy)
+    assert isinstance(rejected, str) and "Partially valid registration" in rejected
+    # Historical output had only the sibling valid.png, no embedded marker.
+    legacy = str(folder/"aligned.png")
+    shutil.copyfile(A, legacy)
+    shutil.copyfile(fixed["valid_mask"], folder/"valid.png")
+    rejected = yield "detect_building_change", dict(image_before=A, image_after=legacy)
+    assert isinstance(rejected, str) and "does not establish full tile coverage" in rejected
     return dict(outcome="partial_valid_requires_retile_or_review", valid=fixed["valid_mask"])
 
 

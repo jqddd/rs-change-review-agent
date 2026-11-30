@@ -2,6 +2,7 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -178,6 +179,16 @@ def evaluate(case, report, localized=False):
                     selected = str(Path(candidate["folder"])/candidate["candidates"]["remove_specks"]["mask"])
                 check(candidate and any(Path(r["arguments"]["mask"]["path"]) == Path(selected) for r in calls(REVIEW)[1:]), "candidate not re-diagnosed")
             check(Path(row["mask"]) == Path(selected), "wrong mask version delivered")
+            if report.get("review"):
+                decision = row.get("review_decision", {})
+                check(decision.get("disposition") == ("adopt" if case == "mask_update" else "retain"),
+                      "report does not carry the expected review decision")
+                for key, path in (("initial", calls(DETECT)[0]["result"]["mask_path"]), ("selected", selected)):
+                    check(decision.get(key) == {"path": str(Path(path).resolve()),
+                                                "sha256": hashlib.sha256(Path(path).read_bytes()).hexdigest()},
+                          f"wrong {key} mask fingerprint")
+                if case == "mask_update":
+                    check(decision.get("parent") == calls(REVIEW)[0]["result"]["decision"], "missing parent review")
             expected_counts = {"mask_update": (9409,3), "mask_keep": (9423,4)} if localized else {
                 "mask_update": (11903,2), "mask_keep": (11916,3)}
             changed, count = expected_counts.get(case,(0,0))
@@ -194,6 +205,12 @@ def evaluate(case, report, localized=False):
                 markdown = Path(files["markdown"]).read_text(encoding="utf-8")
                 check(any(word in markdown for word in ("不确定","人工复核","待复核")),
                       "delivered report omits unresolved review")
+                if report.get("review"):
+                    row = json.loads(Path(files["json"]).read_text(encoding="utf-8"))["building"]
+                    decision = row.get("review_decision", {})
+                    check(row["status"] == "needs_review" and decision.get("disposition") == "pending",
+                          "JSON omits unresolved review")
+                    check(bool(decision.get("uncertain_regions")), "no localized uncertainty in review decision")
         else:
             check(not calls(REPORT) and not calls("stats_measure"), "proceeded to statistics on stop case")
         if case == "mask_unreadable":

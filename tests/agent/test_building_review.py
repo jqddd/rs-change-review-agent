@@ -1,0 +1,102 @@
+"""Regression tests for the single-tile review contract and its file handoff."""
+import json
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+from unittest.mock import Mock
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from agent_framework.building_review import BuildingReview, task_contract
+from algorithms.change_review.decision import checked_decision, record_decision
+
+
+class BuildingContractTests(unittest.TestCase):
+    pair = {"image_before": "A.png", "image_after": "B.png"}
+    tools = {"detect_building_change", "review_candidates", "stats_report"}
+
+    def parse(self, question, alignment="", **overrides):
+        contract = dict(mask_policy="retain", repair="inspect", size=16, policy_quote="", alignment_quote=alignment)
+        llm = Mock()
+        llm.chat.return_value = json.dumps({**contract, **overrides})
+        return task_contract(llm, question, json.dumps(self.pair), self.tools, required=True)[0]
+
+    def test_independent_alignment_must_be_an_affirmation_for_this_pair(self):
+        for text in ("数据方尚未确认已对齐。", "如果已对齐就继续。", "本图是否已对齐？"):
+            with self.subTest(text=text):
+                self.assertEqual(self.parse(text, "已对齐")["alignment_quote"], "")
+        text = "数据方独立确认已对齐。"
+        self.assertEqual(self.parse(text, text)["alignment_quote"], text)
+
+    def test_no_alignment_from_invented_quote(self):
+        with self.assertRaises(ValueError):
+            self.parse("请先检查。", "确认已对齐")
+
+    def test_candidate_policy_must_quote_the_threshold_and_authorization(self):
+        for text, quote in (("排除小斑块。", "排除小斑块"), ("不要排除小于16像素的斑块。", "排除小于16像素的斑块")):
+            with self.subTest(text=text), self.assertRaises(ValueError):
+                self.parse(text, mask_policy="adopt", policy_quote=quote)
+
+    def test_required_flow_fails_closed_after_two_invalid_replies(self):
+        llm = Mock()
+        llm.chat.return_value = "null"
+        with self.assertRaises(ValueError):
+            task_contract(llm, "运行建筑复核", json.dumps(self.pair), self.tools, required=True)
+        self.assertEqual(llm.chat.call_count, 2)
+        self.assertIsNone(task_contract(llm, "统计森林面积", json.dumps(self.pair), self.tools))
+
+    def test_gradient_warning_alone_does_not_authorize_exposure_repair(self):
+        contract = self.parse("检测建筑变化。没有曝光异常。", repair="match")
+        flow = BuildingReview(contract, dict(before="a", after="b"), Path("."))
+        tile = dict(width=256, height=256, bands=3)
+        flow.observe(dict(same_grid_metadata=True, before=tile, after=tile))
+        self.assertEqual(flow.next[0], "quality_inspect")
+        flow.observe(dict(heuristic_flags=["pair.after_has_lower_gradient_metrics"]))
+        self.assertIsNone(flow.next)
+        self.assertEqual(flow.outcome, "needs_review")
+
+    def test_missing_review_service_cannot_fall_back_to_unreviewed_delivery(self):
+        llm = Mock()
+        with self.assertRaisesRegex(ValueError, "review_candidates"):
+            task_contract(llm, "单块 TinyCD 建筑变化复核报告", json.dumps(self.pair), self.tools - {"review_candidates"})
+        llm.chat.assert_not_called()
+
+
+class DecisionHandoffTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.mask, self.candidate, self.valid = [self.root / n for n in ("initial", "candidate", "valid")]
+        for path in (self.mask, self.candidate, self.valid):
+            path.write_bytes(path.name.encode())
+
+    def record(self, mask, disposition, **opts):
+        folder = self.root / disposition
+        folder.mkdir(exist_ok=True)
+        request = dict(mask=dict(path=str(mask), foreground=1), valid=dict(path=str(self.valid), foreground=1))
+        report = dict(request=request, candidates={"remove_specks": dict(mask=str(self.candidate))},
+                      regions=[], valid_pixels=16)
+        return Path(record_decision(folder, report, disposition, "test fixture", **opts))
+
+    def test_candidate_and_coverage_must_match_the_parent_review(self):
+        parent = self.record(self.mask, "retain")
+        with self.assertRaisesRegex(ValueError, "not a candidate"):
+            self.record(self.mask, "adopt", parent=parent)
+        adopted = self.record(self.candidate, "adopt", parent=parent)
+        source = dict(mask=str(self.candidate), valid_mask=str(self.valid))
+        self.assertEqual(checked_decision(adopted, source, self.root)["initial"]["path"], str(self.mask))
+        self.valid.write_bytes(b"changed coverage")
+        with self.assertRaisesRegex(ValueError, "coverage"):
+            self.record(self.candidate, "adopt", parent=parent)
+        with self.assertRaisesRegex(ValueError, "coverage"):
+            checked_decision(adopted, source, self.root)
+
+    def test_statistics_rejects_unreviewed_or_replaced_artifacts(self):
+        decision = self.record(self.mask, "retain")
+        with self.assertRaisesRegex(ValueError, "coverage"):
+            checked_decision(decision, dict(mask=str(self.mask), fully_valid=True), self.root)
+        self.mask.write_bytes(b"changed mask at same path")
+        with self.assertRaisesRegex(ValueError, "reviewed version"):
+            checked_decision(decision, dict(mask=str(self.mask), valid_mask=str(self.valid)), self.root)

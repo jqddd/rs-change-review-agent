@@ -10,6 +10,7 @@ from PIL import Image, PngImagePlugin
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from image_quality.inference import ImageQualityInspector
+from registered_coverage import require_full_registration_coverage
 from registration.inference import AlignmentInspector, PairRegistrar
 
 mcp = FastMCP("quality_registration")
@@ -21,23 +22,30 @@ def absolute(path: Path) -> Path:
     return path
 
 
+def full_input(path):
+    path = absolute(path)
+    with Image.open(path) as image:
+        require_full_registration_coverage(path, image)
+    return path
+
+
 @mcp.tool()
 def quality_inspect(before: Path, after: Path) -> dict[str, Any]:
     """Measure brightness and sharpness clues on fully valid 256x256 RGB PNG/JPEG tiles."""
-    return ImageQualityInspector().inspect(str(absolute(before)), str(absolute(after)))
+    return ImageQualityInspector().inspect(str(full_input(before)), str(full_input(after)))
 
 
 @mcp.tool()
 def alignment_inspect(before: Path, after: Path) -> dict[str, Any]:
     """Inspect relative translation on fully valid 256x256 RGB tiles. May return unknown/refused."""
-    return AlignmentInspector().inspect(absolute(before), absolute(after))
+    return AlignmentInspector().inspect(full_input(before), full_input(after))
 
 
 @mcp.tool()
 def alignment_register(before: Path, after: Path, output_dir: Path) -> dict[str, Any]:
     """Align T2 to T1 by translation. On noop/registered, write derived RGB and 0/1 validity PNGs."""
     absolute(output_dir)
-    result = PairRegistrar().register(absolute(before), absolute(after))
+    result = PairRegistrar().register(full_input(before), full_input(after))
     image = result.pop("aligned_image")
     valid = result.pop("valid_mask")
     result.update(aligned_image=None, valid_mask=None)
