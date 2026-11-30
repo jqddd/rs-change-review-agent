@@ -16,6 +16,15 @@ class BuildingContractTests(unittest.TestCase):
     pair = {"image_before": "A.png", "image_after": "B.png"}
     tools = {"detect_building_change", "review_candidates", "stats_report", "grid_inspect", "quality_inspect"}
 
+    def test_grid_quotes_and_negative_authorization(self):
+        from agent_framework import grid_review
+        grid = dict(supported=True, tile="按256像素切块", inspect="逐块检查质量与对齐",
+                    detect="通过才做建筑变化检测", restore="按原位置拼接")
+        question = "，".join(grid[key] for key in ("tile", "inspect", "detect", "restore"))
+        self.assertTrue(grid_review.supported(question, {"grid": grid}))
+        self.assertFalse(grid_review.supported(question + "，不要检测。", {"grid": grid}))
+        self.assertFalse(grid_review.supported(question, {"grid": dict(grid, restore="未出现的授权")}))
+
     def test_manual_preparation_ends_after_input_checks(self):
         for text in ("仅人工判读，请检查质量。", "请检查输入。我没有授权自动检测。", "只检查建筑影像质量，然后交给人工，别运行检测。",
                      "两个时相都留给判读员，变化分析先别跑。"):
@@ -37,6 +46,10 @@ class BuildingContractTests(unittest.TestCase):
             self.assertNotIn("provided_area", self.parse(text))
         self.assertEqual(self.parse("像元是2米乘3米。更正，实际像元是1米乘2米。")["provided_area"], 2)
         self.assertEqual(self.parse("已确认像元东西向和南北向都是半米。")["provided_area"], 0.25)
+        self.assertNotIn("provided_area", self.parse("像元是2米乘3米，但我不确定，请不要用这个尺寸换算。"))
+        self.assertEqual(self.parse("像元是2米乘3米，没有其他疑问。")["provided_area"], 6)
+        with self.assertRaisesRegex(ValueError, "一致"):
+            self.parse("像元是2米乘3米，像元是5米乘6米。")
 
     def test_compare_preserves_requested_order_and_explicit_absences(self):
         contract = self.parse("BIT 和 TinyCD 的预测各跑一遍，把两个面积占比并列给我。")
@@ -45,6 +58,9 @@ class BuildingContractTests(unittest.TestCase):
         exclusive = self.parse("不要分别用 TinyCD 和 BIT 检测建筑变化，只用 TinyCD。")
         self.assertEqual(exclusive["backend"], "tinycd")
         self.assertFalse(exclusive["compare"])
+        only = self.parse("只准用 TinyCD，不要拿 BIT 来比较建筑变化。")
+        self.assertEqual(only["backend"], "tinycd")
+        self.assertFalse(only["compare"])
 
     def test_second_unreadable_prediction_keeps_the_measured_first_row(self):
         import numpy as np

@@ -240,6 +240,7 @@ def run_agent(question: str, llm, bridge, *, context: str = "", max_calls=12,
         if require_building_review and contract is None:
             raise ValueError("本任务需要明确单块建筑复核请求、双期输入和模块五、六、七的工具。")
         if contract:
+            contract[0]["grid_budget"] = min(max_calls, max_turns - 1)
             executor.review = BuildingReview(*contract, output_dir)
             agent = ReAct(llm=llm, action_executor=executor, protocol=ReviewProtocol(), max_turn=max_turns)
         result = agent.chat([*(history or []), {"role": "user", "content": question}])

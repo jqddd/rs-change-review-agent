@@ -5,6 +5,7 @@ import math
 from pathlib import Path
 import re
 from uuid import uuid4
+from agent_framework import grid_review
 
 
 SCOPE = """仅当用户要求两期建筑影像的检测、复核和统计报告，并适用于单块建筑检测时启用。
@@ -25,12 +26,18 @@ BACKENDS = {"tinycd": "detect_building_change", "bit": "bit_detect_building_chan
 
 def task_contract(llm, question, context, tools, required=False, backend=None):
     model_question = question
-    exclusive = list(re.finditer(r"(?:改为只|改为仅|只|仅)(?:使?用|选用|运行|跑)\s*(tinycd|bit|snunet)(?![a-z0-9])", question, re.I))
+    exclusive = list(re.finditer(r"(?:只|仅)(?:准|允许|授权)?(?:使?用|选用|运行|跑)\s*(tinycd|bit|snunet)(?![a-z0-9])", question, re.I))
     if exclusive:
         last = exclusive[-1]
         clause_prefix = re.split(r"[，,。；;！？\n]", question[:last.start()])[-1]
         if not re.search(r"不|禁|勿|如果|是否", clause_prefix) and not re.search(r"吗|是否|[?？]", question[last.end():].split("。")[0]):
-            model_question = question[last.start():]
+            tail = question[last.end():]
+            if re.search(r"(?:改用|改为|更正为)\s*(tinycd|bit|snunet)", tail, re.I):
+                model_question = tail
+            elif re.search(r"(?:不要|禁止|不用|不得)(?:再|使?用|拿|运行|跑|拿来)*\s*" + last[1], tail, re.I):
+                raise ValueError("独占后端授权与后文禁用要求冲突。")
+            else:
+                model_question = "使用 " + last[1]
     named = re.findall(r"(?<![a-z0-9])(tinycd|bit|snunet)(?![a-z0-9])", model_question, re.I)
     models = list(dict.fromkeys(name.lower() for name in named))
     clauses = re.split(r"[，,。；;！？\n]", question)
@@ -61,13 +68,17 @@ def task_contract(llm, question, context, tools, required=False, backend=None):
         if backend and backend != selected:
             raise ValueError("请求与命令行指定的检测后端不一致。")
         backend = selected
-    required = required or backend is not None or bool(compare) or manual
+    multi = grid_review.requested(question)
+    required = required or multi or backend is not None or bool(compare) or manual
     backend = backend or "tinycd"
     requested_review = all(word in question for word in ("单块", "建筑", "复核", "报告"))
     required = required or (requested_review and "tinycd" in question.lower()
                             and not any(word in question for word in ("森林", "多算法", "多模型", "拼接")))
     missing = ({"grid_inspect", "quality_inspect"} if manual or compare else
                {BACKENDS[backend], "review_candidates", "stats_report"}).difference(tools)
+    if multi and not (manual or compare):
+        missing = {"grid_inspect", "grid_tile", "quality_inspect", "alignment_inspect",
+                   "grid_predict_tiles", "grid_restore", "review_candidates", "stats_report"}.difference(tools)
     if required and missing:
         raise ValueError("建筑复核缺少工具：" + ", ".join(sorted(missing)))
     if not context or missing:
@@ -84,6 +95,8 @@ def task_contract(llm, question, context, tools, required=False, backend=None):
             raise ValueError("建筑复核需要双期影像路径")
         return None
     instructions = ("已指定单块建筑复核流程。" if required else SCOPE) + INTENT
+    if multi:
+        instructions = INTENT + grid_review.GRID_INTENT
     messages = [dict(role="system", content=instructions), dict(role="user", content=question)]
     for _ in range(2):
         reply = llm.chat(messages).strip()
@@ -127,6 +140,8 @@ def task_contract(llm, question, context, tools, required=False, backend=None):
                 for clause in re.split(r"[，,。；;！？\n]", question)
             )
             data["backend"] = backend
+            data["grid_requested"] = multi
+            data["grid_supported"] = multi and not compare and grid_review.supported(question, data)
             quote_manual = data.get("manual_quote")
             data["manual_only"] = manual or bool(isinstance(quote_manual, str) and quote_manual and quote_manual in question
                                                   and not re.search(r"如果|若|失败|异常时|才转", quote_manual))
@@ -134,10 +149,17 @@ def task_contract(llm, question, context, tools, required=False, backend=None):
             data["available_backends"] = [name for name in compare if BACKENDS[name] in tools]
             data["area_requested"] = bool(re.search(r"平方米|面积|m[²2]", question, re.I))
             data.pop("provided_area", None)
+            recent_scale = False
             for clause in re.findall(r"[^，,。；;！？?\n]+[？?]?", question):
-                if re.search(r"撤回.{0,10}(?:尺度|尺寸|分辨率)|(?:尺度|尺寸|分辨率).{0,8}(?:作废|有误|不确定)", clause):
+                scale_reference = re.search(r"像元|像素|尺度|尺寸|分辨率|比例尺|这个数|上述值", clause)
+                retract = re.search(r"撤回|作废|有误|不确定|不可信|未核实|不要用|不要采(?:用|信)|不(?:应|能|要)按|不可靠|不能确认", clause)
+                implicit_retraction = recent_scale and re.fullmatch(r"(?:但|不过|可是)?(?:我|我们)?(?:还|也)?(?:不确定|不能确认|未核实|不敢肯定)", clause.strip())
+                if (retract and scale_reference) or implicit_retraction:
                     data.pop("provided_area", None)
+                    recent_scale = False
+                    continue
                 if not re.search(r"像元|像素|分辨率", clause):
+                    recent_scale = False
                     continue
                 if re.search(r"不|未|无|否|假设|如果|若|也许|或许|可能|大概|估计|似乎|难以|吗|么|[？?]", clause):
                     data.pop("provided_area", None)
@@ -151,6 +173,7 @@ def task_contract(llm, question, context, tools, required=False, backend=None):
                     if not math.isfinite(area) or area <= 0 or (data.get("provided_area", area) != area and not correction):
                         raise ValueError("请确认一致、有效的像元尺寸。")
                     data["provided_area"] = area
+                    recent_scale = True
             return data, dict(before=paths["image_before"], after=paths["image_after"])
         except (KeyError, TypeError, ValueError) as exc:
             last_error = str(exc)
@@ -172,6 +195,8 @@ class BuildingReview:
         self.next = None
         self.outcome = "needs_review"
         self.summary = "停止自动处理，需人工确认。" + reason
+        if "grid_pixels" in self.facts:
+            self.summary += f" 已核实检测覆盖 {self.facts['inferred_pixels']}/{self.facts['grid_pixels']} 像素。"
         if self.facts.get("initial_mask"):
             self.summary += "\n初始变化掩膜：" + self.facts["initial_mask"]
         if self.facts.get("review_decision"):
@@ -192,9 +217,19 @@ class BuildingReview:
     def route(self, pair):
         grid = yield "grid_inspect", pair
         if self.contract.get("manual_only"):
+            if self.contract.get("grid_requested") and any(
+                (grid[k]["width"], grid[k]["height"]) != (256, 256) for k in ("before", "after")
+            ):
+                self.facts.update(inputs=pair, grid_pixels=grid["before"]["width"] * grid["before"]["height"],
+                                  inferred_pixels=0)
+                self.stop("已记录整景网格。客户未授权自动检测，整景未进入逐块处理，请人工复核。")
+                return
             quality = yield "quality_inspect", pair
             self.facts.update(inputs=pair, quality=quality)
             self.stop("已完成质量检查。告警：" + str(quality["heuristic_flags"]) + "。两期输入已记录，供人工判读。")
+            return
+        if self.contract.get("grid_requested"):
+            yield from grid_review.run(self, grid, pair)
             return
         if not grid["same_grid_metadata"] or any(
             (grid[i]["width"], grid[i]["height"], grid[i]["bands"]) != (256,256,3)
@@ -308,6 +343,9 @@ class BuildingReview:
         self.facts["backend"] = backend
         result = yield BACKENDS[backend], dict(image_before=pair["before"], image_after=pair["after"])
         selected = result["mask_path"]
+        yield from self.finish_prediction(selected, backend, pair, grid, pixel_area, reference, aligned, scale_source)
+
+    def finish_prediction(self, selected, backend, pair, grid, pixel_area, reference, aligned, scale_source="projected_grid"):
         self.facts["initial_mask"] = selected
         policy = self.contract["mask_policy"]
         args = dict(mask={"path":selected, "foreground":1}, fully_valid=True,
