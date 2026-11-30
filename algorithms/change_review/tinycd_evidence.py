@@ -11,6 +11,9 @@ import torch
 def export(repo, before, after, out):
     for path in (before, after):
         with Image.open(path) as image:
+            image.load()
+            if "scene_c_nodata_mask" in image.info:
+                raise ValueError("Flip inference requires full valid coverage")
             if image.size != (256, 256) or image.mode != "RGB":
                 raise ValueError("Expected aligned 256x256 RGB tiles")
     sys.path.insert(0, str(repo.resolve()))

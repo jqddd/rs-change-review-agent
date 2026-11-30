@@ -29,6 +29,9 @@ mcp = FastMCP("preprocess")
 
 def rgb(path):
     with Image.open(path) as image:
+        image.load()
+        if "scene_c_nodata_mask" in image.info:
+            raise ValueError("Partially valid registration output requires its validity mask")
         if image.mode != "RGB" or image.format not in {"PNG","JPEG"} or "transparency" in image.info:
             raise ValueError("Provide a fully valid 8-bit RGB PNG or JPEG")
         return np.array(image)

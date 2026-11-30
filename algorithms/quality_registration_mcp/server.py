@@ -6,7 +6,7 @@ from typing import Any
 from uuid import uuid4
 
 from mcp.server.fastmcp import FastMCP
-from PIL import Image
+from PIL import Image, PngImagePlugin
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from image_quality.inference import ImageQualityInspector
@@ -47,7 +47,13 @@ def alignment_register(before: Path, after: Path, output_dir: Path) -> dict[str,
         with TemporaryDirectory(dir=output_dir) as tmp:
             stage = Path(tmp) / "result"
             stage.mkdir()
-            Image.fromarray(image).save(stage / "aligned.png")
+            metadata = PngImagePlugin.PngInfo()
+            covered = int(valid.sum())
+            result["coverage"] = {"valid_pixels": covered, "total_pixels": int(valid.size),
+                                  "fully_valid": covered == valid.size}
+            if covered != valid.size:
+                metadata.add_text("scene_c_nodata_mask", "valid.png")
+            Image.fromarray(image).save(stage / "aligned.png", pnginfo=metadata)
             Image.fromarray(valid).save(stage / "valid.png")
             stage.rename(final)
         result.update(aligned_image=str(final / "aligned.png"), valid_mask=str(final / "valid.png"))

@@ -33,6 +33,11 @@ def prepare_pair_grid(before, after, pixel_aligned=False):
     with ExitStack() as stack:
         a,b = [stack.enter_context(rasterio.open(p)) for p in (before, after)]
         for ds in (a,b):
+            if ds.driver == "PNG":
+                with Image.open(ds.name) as png:
+                    png.load()
+                    if "scene_c_nodata_mask" in png.info:
+                        raise ValueError("Partially valid registration output; retain valid.png and request review")
             if ds.count != 3 or set(ds.dtypes) != {"uint8"}:
                 raise ValueError("RGB backend requires three uint8 bands in R,G,B order")
         b_valid = None
