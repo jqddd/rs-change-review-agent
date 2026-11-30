@@ -1,0 +1,19 @@
+name: Module 1 quality
+on:
+  push:
+    branches: [feat/module1-pair-grid]
+    paths: ['algorithms/pair_grid/**', '.github/workflows/module1-quality.yml']
+  pull_request:
+    paths: ['algorithms/pair_grid/**', '.github/workflows/module1-quality.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r algorithms/pair_grid/requirements.txt
+      - run: python algorithms/pair_grid/test_pair_grid.py -v
