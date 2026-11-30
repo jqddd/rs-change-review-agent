@@ -1,0 +1,66 @@
+{
+  "repository": "https://github.com/links-ads/igarss-landslide-delineation",
+  "commit": "ce34d3ac02b80d4db7e542203b7e534649a46352",
+  "checked_at": "2026-11-28",
+  "license": "MIT",
+  "copyright": "2024 AI, Data & Space",
+  "license_file": "LICENSE.upstream",
+  "paper": "https://arxiv.org/abs/2405.20161",
+  "vendored_model": {
+    "source": "src/models/bbunet.py",
+    "source_url": "https://raw.githubusercontent.com/links-ads/igarss-landslide-delineation/ce34d3ac02b80d4db7e542203b7e534649a46352/src/models/bbunet.py",
+    "upstream_sha256": "25dae9300bdc9d9f2a1268cc419e7e32c713a740bcedbe494885d319cfe88ccb",
+    "local_file": "vendor/bbunet.py",
+    "local_sha256": "c3cc1cd81617390c0eaa67fd3c64ae2b1d2b7b073b946acb1b5be39f78070f48",
+    "changes": [
+      "Two-line source/license/offline initialization header added.",
+      "Both get_encoder calls use the actual SMP keyword weights=None instead of upstream encoder_weights=None. SMP0.3.3 already defaults weights=None and ignores encoder_weights for this ResNet branch, so the change is an explicit API clarification, not a behavior change. Complete task checkpoint must be loaded strictly by the caller."
+    ]
+  },
+  "architecture": {
+    "model": "BBUnet",
+    "optical_encoder": "shared ResNet18 at both dates",
+    "terrain_encoder": "ResNet18 with four input channels",
+    "fusion": "post feature minus pre feature concatenated with terrain features, two convolutions with residual difference",
+    "decoder_channels": [256, 128, 64, 32, 16],
+    "attention": "scse",
+    "forward": "model(before, after, terrain)",
+    "output": "raw logits, no sigmoid in forward",
+    "bootstrap_pretrained_weights": false,
+    "full_task_checkpoint_required": true
+  },
+  "preprocessing": {
+    "source": "src/datasets.py::_postprocess; src/data_utils.py::predict_scores; processing/processing_haiti.ipynb",
+    "image_size_default": 256,
+    "grid_metre_default": 10,
+    "bands_default_not_checkpoint_override": ["B01", "B02", "B03", "B04", "B05", "B06", "B07", "B08", "B8A", "B09", "B11", "B12"],
+    "optical": "clip(Sentinel-2 L2A DN / 10000, 0, 1), no per-band mean/std",
+    "terrain_order": ["elevation_m/3000", "slope_deg/90", "(sin(aspect_deg*pi/360)+1)/2", "(cos(aspect_deg*pi/360)+1)/2"],
+    "aspect_compatibility_note": "The author uses pi/360 half-angle encoding, not conventional pi/180. Preserve it for task-checkpoint compatibility. Dataset evaluation first applies modulo360, while predict_scores does not; equivalent for input [0,360).",
+    "terrain_source": "RichDEM TerrainAttribute slope_degrees and aspect; aspect clockwise from north0, flat=-1 in upstream RichDEM",
+    "terrain_clipping": false,
+    "cloud_training_rule": "Author maps cloud classes via checkpoint CLOUD_COVER_TO_MASK; this is a loss/GT mask rule, not a model input band or an inference claim. Explicit validity masks are required by the deployment wrapper."
+  },
+  "references_sha256": {
+    "src/datasets.py": "d8f225be52aabe0e2ec5cd05ff943529409348f8593ae883f453fd737bb3c294",
+    "src/model_utils.py": "9fabbf748f8698dad58bf9e4dc6c6a9ddd0640f34132f34711bc6fd292952d6d",
+    "src/arg_parser.py": "6b308e10fad6e393693b03c0b81721f5dab390d2a8c10b6ca6cb52a4740b5d3d",
+    "src/data_utils.py": "94ce08d54a67c0900e2b24f57fd301d8040bc5247c2db643c7f2d58f38c1620d",
+    "src/io_utils.py": "473fb871614042388980b982eb20a2c09af105d633548421d7e52a12a62d4f05",
+    "configs/bbunet.yaml": "8d585ffd93de357a10b27bc6269f95598a06f30ae5fb7ae9146761abaa581ac0"
+  },
+  "dependency_choice": "segmentation-models-pytorch==0.3.3 retains the author UnetDecoder API; official requirements do not specify a version. This is an engineering pin, not a claimed original author environment. six==1.17.0 is explicitly required by pretrainedmodels import despite its incomplete dependency metadata.",
+  "factory_adaptation": "model.py constructs BBUnet directly using checkpoint MODEL/ENCODER/BANDS/N_CLASSES. It omits make_model's training-bootstrap SSL4EO checkpoint read; the caller must load the complete task state_dict with strict=True before inference.",
+  "architecture_equivalence": {
+    "checked_at": "2026-11-28",
+    "reference": "Untouched author BBUnet source at the pinned git blob, SMP0.3.3, torch2.1.2+cu121, CPU",
+    "network_forbidden": true,
+    "same_seed_state_dict_keys": 432,
+    "all_state_tensors_identical": true,
+    "parameters": 35167128,
+    "logit_maximum_absolute_difference": 0.0,
+    "input": "random synthetic 1x12x64x64 pre/post, 1x4x64x64 terrain",
+    "scope": "Architecture equivalence with random initialization, not learned-weight scene effectiveness; separate strict checkpoint and scene tests required",
+    "evidence": "work/t10-implementation/model_equivalence.json"
+  }
+}

@@ -1,0 +1,269 @@
+{
+  "initialize": {
+    "schema_version": "0.1",
+    "run_id": "sccd_562b7a82fb2a42ca9f6517ed393df40f",
+    "summary": "Official S-CCD processed 361 observations; native mode=1, monitoring_ready=True.",
+    "artifacts": [
+      {
+        "kind": "monitor_state",
+        "path": "D:\\AIProjects\\Change-Agent\\reports\\mcp-t06-t09-20261128\\t07\\native_runs\\sccd_562b7a82fb2a42ca9f6517ed393df40f\\monitor_state.json"
+      },
+      {
+        "kind": "monitor_arrays",
+        "path": "D:\\AIProjects\\Change-Agent\\reports\\mcp-t06-t09-20261128\\t07\\native_runs\\sccd_562b7a82fb2a42ca9f6517ed393df40f\\monitor_arrays.npz",
+        "format": "NPZ; no pickle"
+      },
+      {
+        "kind": "seasonal_states",
+        "path": "D:\\AIProjects\\Change-Agent\\reports\\mcp-t06-t09-20261128\\t07\\native_runs\\sccd_562b7a82fb2a42ca9f6517ed393df40f\\seasonal_states.csv",
+        "columns": [
+          "dates",
+          "blue_trend",
+          "green_trend",
+          "red_trend",
+          "nir_trend",
+          "swir1_trend",
+          "swir2_trend",
+          "blue_annual",
+          "green_annual",
+          "red_annual",
+          "nir_annual",
+          "swir1_annual",
+          "swir2_annual",
+          "blue_semiannual",
+          "green_semiannual",
+          "red_semiannual",
+          "nir_semiannual",
+          "swir1_semiannual",
+          "swir2_semiannual"
+        ],
+        "scope": "historical initialization states, may be retrospective within history; not causal labels or previously-issued online alerts"
+      },
+      {
+        "kind": "current_model",
+        "path": "D:\\AIProjects\\Change-Agent\\reports\\mcp-t06-t09-20261128\\t07\\native_runs\\sccd_562b7a82fb2a42ca9f6517ed393df40f\\current_model.json"
+      },
+      {
+        "kind": "run_record",
+        "path": "D:\\AIProjects\\Change-Agent\\reports\\mcp-t06-t09-20261128\\t07\\native_runs\\sccd_562b7a82fb2a42ca9f6517ed393df40f\\result.json"
+      }
+    ],
+    "diagnostics": {
+      "nrt_mode": 1,
+      "nrt_mode_name": "monitor_standard",
+      "model_initialized": true,
+      "monitoring_ready": true,
+      "completed_spectral_breaks": [],
+      "queue_observations": 0,
+      "cause_identified": false,
+      "crop_type_identified": false,
+      "consecutive_anomaly_observations": 0,
+      "native_scaled_change_magnitude": null,
+      "native_scaled_change_angle": null,
+      "operation": "initialize",
+      "new_observations": 361,
+      "new_clear_observations": 166,
+      "last_observation": "2023-12-03",
+      "policy_calibrated": false,
+      "analysis_as_of": "2023-12-03"
+    },
+    "warnings": [
+      "Single-pixel/representative-point standard six-band monitoring, not automatic whole-field classification.",
+      "Algorithm defaults/history gates are uncalibrated for agriculture; spectral anomalies do not identify drought, pests, crop type or permanent land-use conversion.",
+      "Historical initialization is retrospective through as_of; only subsequent strictly-new observations count as online updates.",
+      "Reported break onset can precede processing/as_of; operational alert issue dates and detection delay have not been evaluated."
+    ],
+    "elapsed_seconds": 0.02241869999852497,
+    "provenance": {
+      "algorithm": "S-CCD",
+      "implementation": "official pyxccd native Windows wheel",
+      "pyxccd_version": "1.1.1",
+      "numpy_version": "2.0.2",
+      "python_executable": "D:\\AIProjects\\Change-Agent\\mcp_services\\sccd_monitor\\.venv\\Scripts\\python.exe",
+      "device": "cpu",
+      "weights": "not applicable",
+      "identity": {
+        "pixel_id": "author-crop-sentinel2-point",
+        "sensor": "Sentinel-2 tutorial CSV",
+        "processing_level": "unverified_author_tutorial_reflectance",
+        "bands": [
+          "blue",
+          "green",
+          "red",
+          "nir",
+          "swir1",
+          "swir2"
+        ],
+        "units": "reflectance_scaled_10000",
+        "spatial_reference": {
+          "type": "unreferenced_point",
+          "source_id": "https://raw.githubusercontent.com/Remote-Sensing-of-Land-Resource-Lab/pyxccd/80881ce265ef4f2cff7c58217223ea6ca2caac04/tutorials/datasets/3_crop_sentinel2.csv"
+        }
+      },
+      "policy": {
+        "profile_id": "sccd-standard6-author-defaults-provisional-v1",
+        "calibrated": false,
+        "minimum_clear_observations": 24,
+        "minimum_history_days": 730,
+        "p_cg": 0.99,
+        "conse": 6,
+        "anomaly_pcg": 0.9,
+        "predictability_pcg": 0.9,
+        "state_intervaldays": 30,
+        "lam": 20
+      },
+      "policy_sha256": "e1ab29ea6a508991d02a1620958e513ae5fcbc1e408fb33d26fcfc2d4f9e1d93",
+      "inputs": {
+        "analysis_manifest": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t07\\manifest.json",
+        "series_path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t07\\initialize_series.npz",
+        "series_sha256": "d9422dc2e39675c9967a4749c135f9b6f9cf0f6b5a62d6bb51ee9eba33673f82",
+        "previous_state": null
+      },
+      "sensor_preparation": {
+        "source_url": "https://raw.githubusercontent.com/Remote-Sensing-of-Land-Resource-Lab/pyxccd/80881ce265ef4f2cff7c58217223ea6ca2caac04/tutorials/datasets/3_crop_sentinel2.csv",
+        "source_commit": "80881ce265ef4f2cff7c58217223ea6ca2caac04",
+        "source_sha256": "cc8b14ff72b7438b60dad27896284c7fa33c2d875b14e33f99ed79d8a0bea276",
+        "source_rows": 502,
+        "prepared_dates": 502,
+        "duplicate_date_rows": 0,
+        "canonical_band_mapping": {
+          "blue": "B2",
+          "green": "B3",
+          "red": "B4",
+          "nir": "B8",
+          "swir1": "B11",
+          "swir2": "B12"
+        },
+        "qa_mapping": "QA60>0 -> cfmask4, QA60=0 ->0; no inferred cloud-shadow mask",
+        "invalid_clear_reflectance_rows_to_fill255": 3,
+        "same_day_preparation": "sort dates; median clear observations on duplicate days; otherwise first available flagged observation",
+        "scope": "real author agricultural point, adapted standard6 profile; no GT and not exact flexible5+EVI tutorial replication"
+      },
+      "elapsed_includes_native_processing_and_artifact_writes": true,
+      "elapsed_excludes_final_record_write": true
+    }
+  },
+  "update": {
+    "schema_version": "0.1",
+    "run_id": "sccd_587d8f11df4f4539a8d75d41be2643f4",
+    "summary": "Official S-CCD processed 141 observations; native mode=1, monitoring_ready=True.",
+    "artifacts": [
+      {
+        "kind": "monitor_state",
+        "path": "D:\\AIProjects\\Change-Agent\\reports\\mcp-t06-t09-20261128\\t07\\native_runs\\sccd_587d8f11df4f4539a8d75d41be2643f4\\monitor_state.json"
+      },
+      {
+        "kind": "monitor_arrays",
+        "path": "D:\\AIProjects\\Change-Agent\\reports\\mcp-t06-t09-20261128\\t07\\native_runs\\sccd_587d8f11df4f4539a8d75d41be2643f4\\monitor_arrays.npz",
+        "format": "NPZ; no pickle"
+      },
+      {
+        "kind": "current_model",
+        "path": "D:\\AIProjects\\Change-Agent\\reports\\mcp-t06-t09-20261128\\t07\\native_runs\\sccd_587d8f11df4f4539a8d75d41be2643f4\\current_model.json"
+      },
+      {
+        "kind": "run_record",
+        "path": "D:\\AIProjects\\Change-Agent\\reports\\mcp-t06-t09-20261128\\t07\\native_runs\\sccd_587d8f11df4f4539a8d75d41be2643f4\\result.json"
+      }
+    ],
+    "diagnostics": {
+      "nrt_mode": 1,
+      "nrt_mode_name": "monitor_standard",
+      "model_initialized": true,
+      "monitoring_ready": true,
+      "completed_spectral_breaks": [],
+      "queue_observations": 0,
+      "cause_identified": false,
+      "crop_type_identified": false,
+      "consecutive_anomaly_observations": 0,
+      "native_scaled_change_magnitude": null,
+      "native_scaled_change_angle": null,
+      "operation": "update",
+      "new_observations": 141,
+      "new_clear_observations": 65,
+      "last_observation": "2025-09-23",
+      "policy_calibrated": false,
+      "analysis_as_of": "2025-09-23"
+    },
+    "warnings": [
+      "Single-pixel/representative-point standard six-band monitoring, not automatic whole-field classification.",
+      "Algorithm defaults/history gates are uncalibrated for agriculture; spectral anomalies do not identify drought, pests, crop type or permanent land-use conversion.",
+      "Historical initialization is retrospective through as_of; only subsequent strictly-new observations count as online updates.",
+      "Reported break onset can precede processing/as_of; operational alert issue dates and detection delay have not been evaluated."
+    ],
+    "elapsed_seconds": 0.026278400007868186,
+    "provenance": {
+      "algorithm": "S-CCD",
+      "implementation": "official pyxccd native Windows wheel",
+      "pyxccd_version": "1.1.1",
+      "numpy_version": "2.0.2",
+      "python_executable": "D:\\AIProjects\\Change-Agent\\mcp_services\\sccd_monitor\\.venv\\Scripts\\python.exe",
+      "device": "cpu",
+      "weights": "not applicable",
+      "identity": {
+        "pixel_id": "author-crop-sentinel2-point",
+        "sensor": "Sentinel-2 tutorial CSV",
+        "processing_level": "unverified_author_tutorial_reflectance",
+        "bands": [
+          "blue",
+          "green",
+          "red",
+          "nir",
+          "swir1",
+          "swir2"
+        ],
+        "units": "reflectance_scaled_10000",
+        "spatial_reference": {
+          "type": "unreferenced_point",
+          "source_id": "https://raw.githubusercontent.com/Remote-Sensing-of-Land-Resource-Lab/pyxccd/80881ce265ef4f2cff7c58217223ea6ca2caac04/tutorials/datasets/3_crop_sentinel2.csv"
+        }
+      },
+      "policy": {
+        "profile_id": "sccd-standard6-author-defaults-provisional-v1",
+        "calibrated": false,
+        "minimum_clear_observations": 24,
+        "minimum_history_days": 730,
+        "p_cg": 0.99,
+        "conse": 6,
+        "anomaly_pcg": 0.9,
+        "predictability_pcg": 0.9,
+        "state_intervaldays": 30,
+        "lam": 20
+      },
+      "policy_sha256": "e1ab29ea6a508991d02a1620958e513ae5fcbc1e408fb33d26fcfc2d4f9e1d93",
+      "inputs": {
+        "analysis_manifest": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t07\\update_manifest.json",
+        "series_path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t07\\update_series.npz",
+        "series_sha256": "e75f3316ae41b121156c580830686ffb6bd6fca684bccdf02a34348c903f7ea7",
+        "previous_state": "D:\\AIProjects\\Change-Agent\\reports\\mcp-t06-t09-20261128\\t07\\native_runs\\sccd_562b7a82fb2a42ca9f6517ed393df40f\\monitor_state.json"
+      },
+      "sensor_preparation": {
+        "source_url": "https://raw.githubusercontent.com/Remote-Sensing-of-Land-Resource-Lab/pyxccd/80881ce265ef4f2cff7c58217223ea6ca2caac04/tutorials/datasets/3_crop_sentinel2.csv",
+        "source_commit": "80881ce265ef4f2cff7c58217223ea6ca2caac04",
+        "source_sha256": "cc8b14ff72b7438b60dad27896284c7fa33c2d875b14e33f99ed79d8a0bea276",
+        "source_rows": 502,
+        "prepared_dates": 502,
+        "duplicate_date_rows": 0,
+        "canonical_band_mapping": {
+          "blue": "B2",
+          "green": "B3",
+          "red": "B4",
+          "nir": "B8",
+          "swir1": "B11",
+          "swir2": "B12"
+        },
+        "qa_mapping": "QA60>0 -> cfmask4, QA60=0 ->0; no inferred cloud-shadow mask",
+        "invalid_clear_reflectance_rows_to_fill255": 3,
+        "same_day_preparation": "sort dates; median clear observations on duplicate days; otherwise first available flagged observation",
+        "scope": "real author agricultural point, adapted standard6 profile; no GT and not exact flexible5+EVI tutorial replication"
+      },
+      "elapsed_includes_native_processing_and_artifact_writes": true,
+      "elapsed_excludes_final_record_write": true
+    }
+  },
+  "expected_rejections": {
+    "wrong_identity_manifest.json": "State pixel/sensor/grid/band/unit identity differs from new observations",
+    "replay_manifest.json": "Update observations must be strictly later than saved state; duplicate/replayed/backward observations forbidden"
+  },
+  "scope": "official agricultural CSV adapted standard6; no event GT or independent accuracy"
+}

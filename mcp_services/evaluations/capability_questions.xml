@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Read-only discovery questions. Ground truth is the fixed capability resources;
+     this file is a proposed LLM evaluation, not a claim that one has been run. -->
+<evaluation>
+  <qa_pair><question>读取两个服务的能力资源和工具说明。对已对齐的256×256光学RGB图像只检测建筑变化，输出二值标签文件，应选择哪个完整工具名？只返回工具名。</question><answer>rs_tinycd_detect_buildings</answer></qa_pair>
+  <qa_pair><question>读取两个服务的能力资源。希望从原始三类分割中取道路变化，且无需描述文本，应选哪个完整工具名？只返回工具名。</question><answer>rs_mci_detect_roads</answer></qa_pair>
+  <qa_pair><question>核对两个服务支持的模态与输入格式。现有SAR单通道GeoTIFF，要求不改变原始数据含义，两个服务中有几个可直接使用？只返回整数。</question><answer>0</answer></qa_pair>
+  <qa_pair><question>核对输入尺寸约束、自动缩放策略和两者工具模式。对512×512 RGB图像不做预处理，可以直接调用几个检测工具？只返回整数。</question><answer>0</answer></qa_pair>
+  <qa_pair><question>核对MCI道路工具的原始类别选择与输出标签。该工具输出的前景值1对应原始MCI的哪一个类别编号？只返回整数。</question><answer>1</answer></qa_pair>
+  <qa_pair><question>对两个服务分别核对训练数据来源与目标类型。建筑专用TinyCD服务采用哪个训练数据集的权重？只返回数据集名称。</question><answer>LEVIR-CD</answer></qa_pair>
+  <qa_pair><question>核对两者的面积单位与输出制品。没有空间参考和像元大小时，两个服务给出的变化区域面积采用什么单位？只返回能力资源中的英文值。</question><answer>pixel</answer></qa_pair>
+  <qa_pair><question>核对两个服务的输出含义和能力边界。要明确区分新增与拆除，目前有几个检测工具直接报告这一区分？只返回整数。</question><answer>0</answer></qa_pair>
+  <qa_pair><question>核对两个服务的模型输出与置信度声明。要依据经过校准的置信度自动决定是否复核，目前有几个工具提供该置信度？只返回整数。</question><answer>0</answer></qa_pair>
+  <qa_pair><question>核对两者支持的运行设备和选择位置。希望仅使用CPU，模型文件路径和设备都不交由LLM参数控制，应该设置哪个服务环境变量？只返回变量名。</question><answer>RS_DEVICE</answer></qa_pair>
+</evaluation>

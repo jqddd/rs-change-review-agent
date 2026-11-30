@@ -1,0 +1,21 @@
+* text=auto eol=lf
+# Hash-pinned algorithm files must keep the exact audited bytes across platforms.
+algorithms/anychange/** -text whitespace=cr-at-eol
+algorithms/bbunet/** -text whitespace=cr-at-eol
+algorithms/burn_change/** -text whitespace=cr-at-eol
+algorithms/changeos/** -text whitespace=cr-at-eol
+algorithms/cold_monitor/** -text whitespace=cr-at-eol
+algorithms/dynamicworld_transition/** -text whitespace=cr-at-eol
+algorithms/fc_siam_diff/** -text whitespace=cr-at-eol
+algorithms/forest_change/** -text whitespace=cr-at-eol
+algorithms/hyperspectral_cva/** -text whitespace=cr-at-eol
+algorithms/irg_mcs/** -text whitespace=cr-at-eol
+algorithms/m3c2/** -text whitespace=cr-at-eol
+algorithms/mambascd/** -text whitespace=cr-at-eol
+algorithms/sar_change/** -text whitespace=cr-at-eol
+algorithms/sar_flood/** -text whitespace=cr-at-eol
+algorithms/sccd_monitor/** -text whitespace=cr-at-eol
+# Preserve upstream formatting, including original trailing whitespace.
+algorithms/**/vendor/** whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
+algorithms/**/upstream/** whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
+algorithms/**/reference/** whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol

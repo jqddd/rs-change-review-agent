@@ -1,0 +1,54 @@
+{
+  "task_id": "T16",
+  "algorithm": "Official pyxccd.cold_detect_flex",
+  "pyxccd_version": "1.1.1",
+  "sources": [
+    "https://github.com/Remote-Sensing-of-Land-Resource-Lab/pyxccd",
+    "https://pypi.org/project/pyxccd/1.1.1/",
+    "https://pyxccd.readthedocs.io/en/stable/api/pyxccd.ccd.html"
+  ],
+  "package_wheel": {
+    "url": "https://pypi.tuna.tsinghua.edu.cn/packages/ed/99/2d24159e691fb07b4cf4603f49d08082dcd89e50f93e91638844cb43be75/pyxccd-1.1.1-cp311-cp311-win_amd64.whl",
+    "hash": "sha256:de9090cd977b63a805eaafdc746361b2369aaaaf4e0fc3ff50ab5c7b82c9e102",
+    "size": 1148566,
+    "upload-time": "2026-11-05T14:08:17.713Z"
+  },
+  "installed_source_sha256": {
+    "ccd.py": "e3e95c0372e89281e57a0fd8f2c00bf85b92c9d3f7134f2e45c464ef0a1e145c",
+    "utils.py": "653349e1cf931d9b3741831592bcd9c0e6dd76e3c84919eea80f60b919df2ad3",
+    "common.py": "34b3f1c0f67b4d89ff2a9faaf1e930a41081f9ddb645a96f2e19c36075c469f1",
+    "_ccd_cython.cp311-win_amd64.pyd": "dc0184a81795c652c53d2008b51763f5b72fbc5bce01c5a82388a0eb19614010"
+  },
+  "license": "Apache-2.0 from installed official wheel, copied unchanged to LICENSE.upstream",
+  "api_choice": "Official flexible COLD accepts exactly six optical bands without fabricating thermal. One-based TMask2 green and5 SWIR1. It uses all six bands and is not claimed identical to standard seven-channel COLD.",
+  "helper_functions": [
+    "pyxccd.utils.getcategory_cold_flex",
+    "pyxccd.utils.predict_ref"
+  ],
+  "empirical_rule_note": "Applied only to native100 support break with a next segment. Source describes empirical categories. No semantic forest or causal verification.",
+  "source_example": {
+    "kind": "author_public_real_point",
+    "ground_truth": null,
+    "source_preparation": {
+      "source_url": "https://raw.githubusercontent.com/Remote-Sensing-of-Land-Resource-Lab/pyxccd/80881ce265ef4f2cff7c58217223ea6ca2caac04/tutorials/datasets/3_crop_sentinel2.csv",
+      "source_commit": "80881ce265ef4f2cff7c58217223ea6ca2caac04",
+      "source_sha256": "cc8b14ff72b7438b60dad27896284c7fa33c2d875b14e33f99ed79d8a0bea276",
+      "source_rows": 502,
+      "prepared_dates": 502,
+      "duplicate_date_rows": 0,
+      "canonical_band_mapping": {
+        "blue": "B2",
+        "green": "B3",
+        "red": "B4",
+        "nir": "B8",
+        "swir1": "B11",
+        "swir2": "B12"
+      },
+      "qa_mapping": "QA60>0 -> cfmask4, QA60=0 ->0; no inferred cloud-shadow mask",
+      "invalid_clear_reflectance_rows_to_fill255": 3,
+      "same_day_preparation": "sort dates; median clear observations on duplicate days; otherwise first available flagged observation",
+      "scope": "real author agricultural point, adapted standard6 profile; no GT and not exact flexible5+EVI tutorial replication"
+    },
+    "description": "502 original author agricultural observations adapted to six-band COLD. Processing level unverified; not a forest-event benchmark or exact original tutorial protocol."
+  }
+}

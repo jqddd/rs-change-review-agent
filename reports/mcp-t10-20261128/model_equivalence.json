@@ -1,0 +1,34 @@
+{
+  "status": "passed",
+  "scope": "Architecture equivalence only, random initialized weights; NOT pretrained scene-effectiveness evidence",
+  "source_commit": "ce34d3ac02b80d4db7e542203b7e534649a46352",
+  "upstream_initialization_patched": false,
+  "network_initialization_forbidden": true,
+  "vendor_change": "explicit get_encoder(weights=None) keyword",
+  "state_dict_keys": 432,
+  "all_state_tensors_identical": true,
+  "parameters": 35167128,
+  "input_shape_before_after": [
+    1,
+    12,
+    64,
+    64
+  ],
+  "input_shape_terrain": [
+    1,
+    4,
+    64,
+    64
+  ],
+  "output_shape": [
+    1,
+    1,
+    64,
+    64
+  ],
+  "maximum_logit_difference": 0.0,
+  "device": "cpu",
+  "torch": "2.1.2+cu121",
+  "segmentation_models_pytorch": "0.3.3",
+  "elapsed_seconds": 0.5344142999965698
+}

@@ -1,0 +1,57 @@
+{
+  "status": "passed",
+  "task": "T16",
+  "unit_contract_checks": 23,
+  "scope": "Native official COLD, point-series contracts and controlled numerical checks. Not independent scene accuracy.",
+  "independent_environment": {
+    "executable": "D:\\AIProjects\\Change-Agent\\mcp_services\\cold_monitor\\.venv\\Scripts\\python.exe",
+    "numpy": "2.0.2",
+    "pyxccd": "1.1.1",
+    "mcp": "1.30.0",
+    "user_site_enabled": false,
+    "system_site_packages": false
+  },
+  "native": {
+    "stable": {
+      "observations": 480,
+      "segments": 1,
+      "breaks": 0,
+      "dates": [],
+      "elapsed_seconds": 0.07654329999058973,
+      "ground_truth": "controlled step construction only"
+    },
+    "disturbance": {
+      "observations": 480,
+      "segments": 2,
+      "breaks": 1,
+      "dates": [
+        "2010-01-12"
+      ],
+      "elapsed_seconds": 0.050550800006021746,
+      "ground_truth": "controlled step construction only"
+    },
+    "recovery": {
+      "observations": 480,
+      "segments": 3,
+      "breaks": 2,
+      "dates": [
+        "2010-01-12",
+        "2015-01-10"
+      ],
+      "elapsed_seconds": 0.07008269999641925,
+      "ground_truth": "controlled step construction only"
+    },
+    "author_public": {
+      "observations": 502,
+      "segments": 1,
+      "breaks": 0,
+      "dates": [],
+      "elapsed_seconds": 0.06423439999343827,
+      "ground_truth": null
+    }
+  },
+  "wrapper_equals_direct_official_call": true,
+  "mcp_validation": "performed by parent task in the shared protocol report",
+  "landtrendr_implemented": false,
+  "online_update_route": "Existing T07 S-CCD, not this tool"
+}

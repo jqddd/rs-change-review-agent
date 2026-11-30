@@ -1,0 +1,44 @@
+{
+  "repository": "https://github.com/yulisun/IRG-McS",
+  "commit": "eec2afce73d9da749034354b7522c69c82c0404a",
+  "license": "Apache-2.0",
+  "source_files_sha256": {
+    "auxi_funcs/adaptiveKmat.m": "54b88ea952d90fea48a1cd1779965a6aa27cb56d67d39e2f39260bd2b6af662c",
+    "auxi_funcs/AUC_Diagdistance.m": "252a08c4810f63a4ac4797602495d8ac60e6f952a03c3cd45f5f468a6518df58",
+    "auxi_funcs/Boundary_neighborhood.m": "c2cc7d435a15f438cd2921843518c7bf4b345fbc4be564b4cc7191facd32e678",
+    "auxi_funcs/CalculateChangeLevel.m": "70dca70fa7b0fd8a7aa23407c4944fb69075dd7d7fc830f1cf6f4281cf43eac3",
+    "auxi_funcs/image_normlized.m": "59a6893d84dd6e1e22e315ba84fa34354ecdf0dae21f6a1fde2a14a95906e688",
+    "auxi_funcs/Load_dataset.m": "72af888bd60c56b4bb8bcf55c99311820a3c3721e760011bf3b5d86e933f553f",
+    "auxi_funcs/MRF_CoSegmentation.m": "3d872736f563472731ad7f0d136356c02ad4b32a70df1b891ec7ff197832b0f2",
+    "auxi_funcs/MSMfeature_extraction.m": "bac74673f393f30ebbb02a63611a4eb6e574d129c1d78f10a3573ffb37fbf4b3",
+    "auxi_funcs/performance.m": "fe772fd6767e6e92e455db0942ac96dc081fcbc5f395571c64f7130380050d88",
+    "auxi_funcs/remove_outlier.m": "b55d403ad75adaddeafd2eb48e0c98ded57338c95d39f6e51d2a06dea2471d89",
+    "auxi_funcs/Roc_plot.m": "3d24ee2d244ab1eee469d16049ffa5f92ae9fc21af817678d2b947a04d667d18",
+    "auxi_funcs/SLIC_Cosegmentation_v2.p": "91742453ce66a5eccb3bdd1251d1edb3519db5a86249ce3ba87fa33ee475579e",
+    "auxi_funcs/SLIC_multispectral.m": "afe1d17b8a84b2c99b3ba028f32e0874320d1e8379d8ea8d76d08931e788e25f",
+    "auxi_funcs/suplabel2DI.m": "1c67b043383a5e837974bce8d177f416984ef4d748b93966519362d035933405",
+    "IRGMcS_demo.m": "eaf7357b28790265e26363ff3529acca9ab6a988b49ecbec662eece5c9fc0cf9",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "README.md": "b3b6ea36de7cbcb1c2264f215190aa016790da3b56887a7d890870888c04eb81"
+  },
+  "algorithm_sources_modified": false,
+  "bridge": "run_irg_mcs.m copies the mathematical workflow from IRGMcS_demo.m core, invokes the unmodified official functions and p-code; removes dataset/GT/plotting code, adds explicit finite/graph guards and fixed RNG. No Python algorithm reimplementation.",
+  "normalization": "official image_normlized: global optical min-max, SAR log1p then global min-max; scale/offset transforms storage values before MATLAB",
+  "graphcut": {
+    "source_zip": "https://raw.githubusercontent.com/yulisun/IRG-McS/eec2afce73d9da749034354b7522c69c82c0404a/GC.zip",
+    "zip_sha256": "00c55cf8db8b3abcd3c8fc5b62f2609e7457733f597c969e7b81d35502f99664",
+    "mex_sha256": "691b1a21cf1ebf5ff9c6175674dc8965d4cfae8ec0a376b95ae24eba22984d01",
+    "distribution": "Not vendored into repository; full unmodified archive/source/licenses prepared locally in ignored work/t13-implementation/GC",
+    "licenses": [
+      "wrapper MIT",
+      "maxflow-v3.03 GPL; original GPL.TXT/README.TXT retained"
+    ]
+  },
+  "native_runtime": "MATLAB R2024a, Image Processing + Statistics/Machine Learning toolboxes; native MEX, CPU only",
+  "limitations": [
+    "requires fully valid registered crops",
+    "opaque original SLIC p-code preserved",
+    "local service Ns400..2000 vs author recommended5000..10000; experimental parameters, no paper accuracy claim",
+    "No class labels or calibrated probability"
+  ]
+}

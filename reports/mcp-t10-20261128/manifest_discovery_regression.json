@@ -1,0 +1,1126 @@
+{
+  "started_at": "2026-11-28T16:42:46.284972+00:00",
+  "mcp_sdk": "1.30.0",
+  "scope": "Real stdio execution and file/metadata contract only; fixture source declarations do not establish real-scene accuracy or autonomous dispatch",
+  "services": [
+    {
+      "service": "dynamicworld_transition",
+      "task_id": "T06",
+      "status": "passed",
+      "calls": [
+        {
+          "case": "missing_manifest",
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_dynamicworld_detect_crop_conversions: T06 analysis failed (ValueError): analysis_manifest: absolute local file does not exist: D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\not_existing_manifest.json"
+          ]
+        },
+        {
+          "case": "missing_required_argument",
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_dynamicworld_detect_crop_conversions: 1 validation error for detectArguments\nanalysis_manifest\n  Field required [type=missing, input_value={'output_dir': 'D:\\\\AIPro...ld_transition\\\\outputs'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+          ]
+        }
+      ],
+      "command": [
+        "D:\\AIProjects\\Change-Agent\\work\\mcp-tooling\\bin\\uv.exe",
+        "--directory",
+        "D:\\AIProjects\\Change-Agent\\mcp_services\\dynamicworld_transition",
+        "run",
+        "--frozen",
+        "--no-sync",
+        "python",
+        "server.py"
+      ],
+      "stderr_log": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T164246Z-6fe4a434\\dynamicworld_transition\\server_stderr.log",
+      "initialize": {
+        "_meta": null,
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "experimental": {},
+          "logging": null,
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "subscribe": false,
+            "listChanged": false
+          },
+          "tools": {
+            "listChanged": false
+          },
+          "completions": null,
+          "tasks": null
+        },
+        "serverInfo": {
+          "name": "rs_dynamicworld_transition_mcp",
+          "title": null,
+          "version": "1.30.0",
+          "websiteUrl": null,
+          "icons": null
+        },
+        "instructions": "Local CPU analysis of exported Dynamic World V1 products. Requires dated nine-band probability GeoTIFFs on an aligned projected 10m grid, explicit quality masks and a hash-frozen experimental policy. Outputs candidates, never confirmed permanent/legal land use. No training, tests, or online authentication tools."
+      },
+      "tools": [
+        {
+          "name": "rs_dynamicworld_detect_crop_conversions",
+          "title": null,
+          "description": "Find persistent crop-to-built candidates from multi-date Dynamic World exports.\n\n    Inputs are probability products, not RGB images, label-only maps or arbitrary Sentinel screenshots.\n    Retains CRS/grid, valid area, class maps and observation/persistence evidence. The thresholds are\n    explicitly experimental; output does not establish permanent conversion, legal cropland or accuracy.\n    This service neither fetches Earth Engine data nor performs Dynamic World neural inference.\n    ",
+          "inputSchema": {
+            "properties": {
+              "analysis_manifest": {
+                "description": "Absolute path to local JSON manifest: dated before/after Dynamic World nine-probability-band GeoTIFFs, valid masks, matched seasonal windows, and policy_path/policy_sha256.",
+                "title": "Analysis Manifest",
+                "type": "string"
+              },
+              "output_dir": {
+                "description": "Absolute local output directory; a unique run subdirectory is created without changing inputs.",
+                "title": "Output Dir",
+                "type": "string"
+              }
+            },
+            "required": [
+              "analysis_manifest",
+              "output_dir"
+            ],
+            "title": "detectArguments",
+            "type": "object"
+          },
+          "outputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "schema_version": {
+                "default": "0.1",
+                "title": "Schema Version",
+                "type": "string"
+              },
+              "run_id": {
+                "title": "Run Id",
+                "type": "string"
+              },
+              "summary": {
+                "title": "Summary",
+                "type": "string"
+              },
+              "artifacts": {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "title": "Artifacts",
+                "type": "array"
+              },
+              "diagnostics": {
+                "additionalProperties": true,
+                "title": "Diagnostics",
+                "type": "object"
+              },
+              "warnings": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Warnings",
+                "type": "array"
+              },
+              "elapsed_seconds": {
+                "title": "Elapsed Seconds",
+                "type": "number"
+              },
+              "provenance": {
+                "additionalProperties": true,
+                "title": "Provenance",
+                "type": "object"
+              }
+            },
+            "required": [
+              "run_id",
+              "summary",
+              "artifacts",
+              "diagnostics",
+              "warnings",
+              "elapsed_seconds",
+              "provenance"
+            ],
+            "title": "InferenceResult",
+            "type": "object"
+          },
+          "icons": null,
+          "annotations": {
+            "title": "Find experimental crop-to-built transition candidates",
+            "readOnlyHint": false,
+            "destructiveHint": false,
+            "idempotentHint": false,
+            "openWorldHint": false
+          },
+          "_meta": null,
+          "execution": null
+        }
+      ],
+      "capability_profile": {
+        "schema_version": "0.1",
+        "task_id": "T06",
+        "algorithm": "DynamicWorldTemporalCropToBuiltPolicy",
+        "tool_name": "rs_dynamicworld_detect_crop_conversions",
+        "input_kind": "analysis_manifest",
+        "dataset": "GOOGLE/DYNAMICWORLD/V1",
+        "probability_band_order": [
+          "water",
+          "trees",
+          "grass",
+          "flooded_vegetation",
+          "crops",
+          "shrub_and_scrub",
+          "built",
+          "bare",
+          "snow_and_ice"
+        ],
+        "input_formats": [
+          "GeoTIFF probability products",
+          "JSON manifest"
+        ],
+        "input_modality": "exported Sentinel-2-derived Dynamic World probabilities",
+        "grid_requirements": "same north-up projected CRS/transform/shape; nominal10m pixel dimensions; explicit valid masks",
+        "supported_devices": [
+          "cpu"
+        ],
+        "gpu_applicable": false,
+        "network_required": false,
+        "earth_engine_connected": false,
+        "dynamic_world_local_neural_model_executed": false,
+        "training_tool_exposed": false,
+        "output_semantics": "experimental crop-to-built candidate; finite-window persistence evidence only",
+        "outputs": [
+          "candidate_mask",
+          "landcover_before",
+          "landcover_after",
+          "valid_mask",
+          "observation counts",
+          "target support counts/spans/fractions"
+        ],
+        "candidate_nodata": 255,
+        "calibration_status": "experimental_unvalidated",
+        "independent_domain_accuracy_validated": false,
+        "permanent_conversion_confirmed": false,
+        "legal_cropland_identification": false,
+        "profile_controls": "manifest policy_path and matching policy_sha256; named policy and all thresholds returned in provenance"
+      },
+      "inputs_unchanged": true
+    },
+    {
+      "service": "sccd_monitor",
+      "task_id": "T07",
+      "status": "passed",
+      "calls": [
+        {
+          "case": "missing_manifest",
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_sccd_initialize_monitor: S-CCD ValueError: analysis_manifest file does not exist: D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t07\\not_existing_manifest.json"
+          ]
+        },
+        {
+          "case": "missing_required_argument",
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_sccd_initialize_monitor: 1 validation error for initializeArguments\nanalysis_manifest\n  Field required [type=missing, input_value={'output_dir': 'D:\\\\AIPro...\\sccd_monitor\\\\outputs'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+          ]
+        }
+      ],
+      "command": [
+        "D:\\AIProjects\\Change-Agent\\work\\mcp-tooling\\bin\\uv.exe",
+        "--directory",
+        "D:\\AIProjects\\Change-Agent\\mcp_services\\sccd_monitor",
+        "run",
+        "--frozen",
+        "--no-sync",
+        "python",
+        "server.py"
+      ],
+      "stderr_log": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T164246Z-6fe4a434\\sccd_monitor\\server_stderr.log",
+      "initialize": {
+        "_meta": null,
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "experimental": {},
+          "logging": null,
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "subscribe": false,
+            "listChanged": false
+          },
+          "tools": {
+            "listChanged": false
+          },
+          "completions": null,
+          "tasks": null
+        },
+        "serverInfo": {
+          "name": "rs_sccd_monitor_mcp",
+          "title": null,
+          "version": "1.30.0",
+          "websiteUrl": null,
+          "icons": null
+        },
+        "instructions": "Official CPU S-CCD point time-series monitoring. Requires dated scaled six-band reflectance and canonical quality flags. No neural checkpoint, training, crop classification or automatic causal diagnosis."
+      },
+      "tools": [
+        {
+          "name": "rs_sccd_initialize_monitor",
+          "title": null,
+          "description": "Fit official S-CCD historical states for one pixel using sufficient dated observations. Returns native monitor/queue mode and safe state files; no crop type or anomaly cause is inferred.",
+          "inputSchema": {
+            "properties": {
+              "analysis_manifest": {
+                "description": "Absolute local JSON manifest referencing dated six-band integer reflectance NPZ, pixel/sensor/grid identity, as_of, and uncalibrated frozen policy.",
+                "title": "Analysis Manifest",
+                "type": "string"
+              },
+              "output_dir": {
+                "description": "Absolute output directory; creates unique state NPZ/JSON, historical seasonal states CSV and result files.",
+                "title": "Output Dir",
+                "type": "string"
+              }
+            },
+            "required": [
+              "analysis_manifest",
+              "output_dir"
+            ],
+            "title": "initializeArguments",
+            "type": "object"
+          },
+          "outputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "schema_version": {
+                "default": "0.1",
+                "title": "Schema Version",
+                "type": "string"
+              },
+              "run_id": {
+                "title": "Run Id",
+                "type": "string"
+              },
+              "summary": {
+                "title": "Summary",
+                "type": "string"
+              },
+              "artifacts": {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "title": "Artifacts",
+                "type": "array"
+              },
+              "diagnostics": {
+                "additionalProperties": true,
+                "title": "Diagnostics",
+                "type": "object"
+              },
+              "warnings": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Warnings",
+                "type": "array"
+              },
+              "elapsed_seconds": {
+                "title": "Elapsed Seconds",
+                "type": "number"
+              },
+              "provenance": {
+                "additionalProperties": true,
+                "title": "Provenance",
+                "type": "object"
+              }
+            },
+            "required": [
+              "run_id",
+              "summary",
+              "artifacts",
+              "diagnostics",
+              "warnings",
+              "elapsed_seconds",
+              "provenance"
+            ],
+            "title": "InferenceResult",
+            "type": "object"
+          },
+          "icons": null,
+          "annotations": {
+            "title": null,
+            "readOnlyHint": false,
+            "destructiveHint": false,
+            "idempotentHint": false,
+            "openWorldHint": false
+          },
+          "_meta": null,
+          "execution": null
+        },
+        {
+          "name": "rs_sccd_update_monitor",
+          "title": null,
+          "description": "Update official S-CCD recursively with new observations. Rejects state mismatches, duplicate/replayed dates and future leakage. Returns spectral monitoring state, not agricultural causation.",
+          "inputSchema": {
+            "properties": {
+              "analysis_manifest": {
+                "description": "Absolute JSON manifest containing strictly newer observations with the same identity, units, bands and frozen policy as saved state.",
+                "title": "Analysis Manifest",
+                "type": "string"
+              },
+              "state_path": {
+                "description": "Absolute monitor_state JSON returned by initialization or the previous update; its paired NPZ is checked and loaded without pickle.",
+                "title": "State Path",
+                "type": "string"
+              },
+              "output_dir": {
+                "description": "Absolute output directory for a new immutable state version and result record.",
+                "title": "Output Dir",
+                "type": "string"
+              }
+            },
+            "required": [
+              "analysis_manifest",
+              "state_path",
+              "output_dir"
+            ],
+            "title": "updateArguments",
+            "type": "object"
+          },
+          "outputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "schema_version": {
+                "default": "0.1",
+                "title": "Schema Version",
+                "type": "string"
+              },
+              "run_id": {
+                "title": "Run Id",
+                "type": "string"
+              },
+              "summary": {
+                "title": "Summary",
+                "type": "string"
+              },
+              "artifacts": {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "title": "Artifacts",
+                "type": "array"
+              },
+              "diagnostics": {
+                "additionalProperties": true,
+                "title": "Diagnostics",
+                "type": "object"
+              },
+              "warnings": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Warnings",
+                "type": "array"
+              },
+              "elapsed_seconds": {
+                "title": "Elapsed Seconds",
+                "type": "number"
+              },
+              "provenance": {
+                "additionalProperties": true,
+                "title": "Provenance",
+                "type": "object"
+              }
+            },
+            "required": [
+              "run_id",
+              "summary",
+              "artifacts",
+              "diagnostics",
+              "warnings",
+              "elapsed_seconds",
+              "provenance"
+            ],
+            "title": "InferenceResult",
+            "type": "object"
+          },
+          "icons": null,
+          "annotations": {
+            "title": null,
+            "readOnlyHint": false,
+            "destructiveHint": false,
+            "idempotentHint": false,
+            "openWorldHint": false
+          },
+          "_meta": null,
+          "execution": null
+        }
+      ],
+      "capability_profile": {
+        "schema_version": "0.1",
+        "task_id": "T07",
+        "algorithm": "S-CCD",
+        "package": "pyxccd==1.1.1",
+        "tools": [
+          "rs_sccd_initialize_monitor",
+          "rs_sccd_update_monitor"
+        ],
+        "device": "cpu",
+        "input": "Single-point dated six-band blue/green/red/nir/swir1/swir2 reflectance scaled10000, QA, identity and as_of",
+        "state_format": "identity-bound JSON + SHA256 checked NPZ; allow_pickle=False",
+        "outputs": [
+          "monitor_state",
+          "monitor_arrays",
+          "seasonal_states",
+          "current_model",
+          "run_record"
+        ],
+        "supported_devices": [
+          "cpu"
+        ],
+        "gpu_applicable": false,
+        "input_kind": "point_time_series_manifest",
+        "training_tool_exposed": false,
+        "policy_calibrated": false,
+        "independent_agricultural_accuracy_validated": false,
+        "limitations": [
+          "not RGB-pair change detection",
+          "not full-field raster inference",
+          "no crop type or anomaly cause",
+          "historical states do not prove past online warning"
+        ]
+      },
+      "inputs_unchanged": true
+    },
+    {
+      "service": "sar_flood",
+      "task_id": "T08",
+      "status": "passed",
+      "calls": [
+        {
+          "case": "missing_manifest",
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_sentinel1_detect_new_flood: T08 analysis failed (ValueError): analysis_manifest file missing: D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\not_existing_manifest.json"
+          ]
+        },
+        {
+          "case": "missing_required_argument",
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_sentinel1_detect_new_flood: 1 validation error for detectArguments\nanalysis_manifest\n  Field required [type=missing, input_value={'output_dir': 'D:\\\\AIPro...34\\\\sar_flood\\\\outputs'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+          ]
+        }
+      ],
+      "command": [
+        "D:\\AIProjects\\Change-Agent\\work\\mcp-tooling\\bin\\uv.exe",
+        "--directory",
+        "D:\\AIProjects\\Change-Agent\\mcp_services\\sar_flood",
+        "run",
+        "--frozen",
+        "--no-sync",
+        "python",
+        "server.py"
+      ],
+      "stderr_log": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T164246Z-6fe4a434\\sar_flood\\server_stderr.log",
+      "initialize": {
+        "_meta": null,
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "experimental": {},
+          "logging": null,
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "subscribe": false,
+            "listChanged": false
+          },
+          "tools": {
+            "listChanged": false
+          },
+          "completions": null,
+          "tasks": null
+        },
+        "serverInfo": {
+          "name": "rs_sentinel1_flood_mcp",
+          "title": null,
+          "version": "1.30.0",
+          "websiteUrl": null,
+          "icons": null
+        },
+        "instructions": "Local CPU inference on prepared georeferenced Sentinel-1 sigma0 data. Requires matching grids and water/terrain auxiliary rasters. Experimental flood candidates only; no raw calibration, training, online GEE access or confirmed flood claims."
+      },
+      "tools": [
+        {
+          "name": "rs_sentinel1_detect_new_flood",
+          "title": null,
+          "description": "Compute after/before LINEAR power-ratio flood candidates and explicit water/terrain/component filters. Outputs continuous ratio/dB change, candidate GeoTIFFs, validity mask and provenance. Not a dB-value ratio, raw SAR processor or confirmed/vegetation-covered/urban flood detector.",
+          "inputSchema": {
+            "properties": {
+              "analysis_manifest": {
+                "description": "Absolute path of T08 JSON manifest with calibrated before/after Sentinel-1 GeoTIFFs, compatible dates/orbit/polarization, pre-event water, permanent water, slope and an unvalidated named policy profile.",
+                "title": "Analysis Manifest",
+                "type": "string"
+              },
+              "output_dir": {
+                "description": "Absolute local output directory; a new unique child directory is created.",
+                "title": "Output Dir",
+                "type": "string"
+              }
+            },
+            "required": [
+              "analysis_manifest",
+              "output_dir"
+            ],
+            "title": "detectArguments",
+            "type": "object"
+          },
+          "outputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "schema_version": {
+                "default": "0.1",
+                "title": "Schema Version",
+                "type": "string"
+              },
+              "run_id": {
+                "title": "Run Id",
+                "type": "string"
+              },
+              "summary": {
+                "title": "Summary",
+                "type": "string"
+              },
+              "artifacts": {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "title": "Artifacts",
+                "type": "array"
+              },
+              "diagnostics": {
+                "additionalProperties": true,
+                "title": "Diagnostics",
+                "type": "object"
+              },
+              "warnings": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Warnings",
+                "type": "array"
+              },
+              "elapsed_seconds": {
+                "title": "Elapsed Seconds",
+                "type": "number"
+              },
+              "provenance": {
+                "additionalProperties": true,
+                "title": "Provenance",
+                "type": "object"
+              }
+            },
+            "required": [
+              "run_id",
+              "summary",
+              "artifacts",
+              "diagnostics",
+              "warnings",
+              "elapsed_seconds",
+              "provenance"
+            ],
+            "title": "InferenceResult",
+            "type": "object"
+          },
+          "icons": null,
+          "annotations": {
+            "title": "Detect open-water flood-change candidates",
+            "readOnlyHint": false,
+            "destructiveHint": false,
+            "idempotentHint": false,
+            "openWorldHint": false
+          },
+          "_meta": null,
+          "execution": null
+        }
+      ],
+      "capability_profile": {
+        "schema_version": "0.1",
+        "task_id": "T08",
+        "algorithm": "UN-SPIDER-inspired local linear-power ratio baseline",
+        "input_kind": "sar_geotiff_manifest",
+        "training_tool_exposed": false,
+        "gpu_applicable": false,
+        "tool_name": "rs_sentinel1_detect_new_flood",
+        "input_modality": "calibrated terrain-corrected Sentinel-1 IW sigma0 GeoTIFF",
+        "supported_devices": [
+          "cpu"
+        ],
+        "requires_model_weights": false,
+        "automatic_resampling": false,
+        "max_raster_pixels": 4194304,
+        "required_auxiliaries": [
+          "pre_event_water",
+          "permanent_water",
+          "slope_degrees"
+        ],
+        "outputs": [
+          "power_ratio_after_before",
+          "backscatter_change_db",
+          "raw_flood_candidate",
+          "new_flood_candidate",
+          "valid_mask",
+          "run_record"
+        ],
+        "area_unit": "pixel",
+        "policy_calibrated": false,
+        "scope": "open-water backscatter decrease; not urban/vegetation flood validation",
+        "online_data_access": false,
+        "independent_event_accuracy_validated": false,
+        "original_gee_script_equivalence": false
+      },
+      "inputs_unchanged": true
+    },
+    {
+      "service": "burn_change",
+      "task_id": "T09",
+      "status": "passed",
+      "calls": [
+        {
+          "case": "missing_manifest",
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_dnbr_detect_burn_changes: dNBR: ValueError: Analysis manifest does not exist: D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\not_existing_manifest.json"
+          ]
+        },
+        {
+          "case": "missing_required_argument",
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_dnbr_detect_burn_changes: 1 validation error for detectArguments\nanalysis_manifest\n  Field required [type=missing, input_value={'output_dir': 'D:\\\\AIPro...\\\\burn_change\\\\outputs'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+          ]
+        }
+      ],
+      "command": [
+        "D:\\AIProjects\\Change-Agent\\work\\mcp-tooling\\bin\\uv.exe",
+        "--directory",
+        "D:\\AIProjects\\Change-Agent\\mcp_services\\burn_change",
+        "run",
+        "--frozen",
+        "--no-sync",
+        "python",
+        "server.py"
+      ],
+      "stderr_log": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T164246Z-6fe4a434\\burn_change\\server_stderr.log",
+      "initialize": {
+        "_meta": null,
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "experimental": {},
+          "logging": null,
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "subscribe": false,
+            "listChanged": false
+          },
+          "tools": {
+            "listChanged": false
+          },
+          "completions": null,
+          "tasks": null
+        },
+        "serverInfo": {
+          "name": "rs_burn_change_mcp",
+          "title": null,
+          "version": "1.30.0",
+          "websiteUrl": null,
+          "icons": null
+        },
+        "instructions": "Local CPU spectral-change baseline. Requires aligned calibrated NIR/SWIR2 GeoTIFFs, observation dates and explicit quality masks. Ordinary RGB images are unsupported. Outputs are unvalidated candidates, not severity or causal diagnoses."
+      },
+      "tools": [
+        {
+          "name": "rs_dnbr_detect_burn_changes",
+          "title": null,
+          "description": "Compute pre/post NBR, unscaled dNBR and a provisional threshold Mask, preserving GeoTIFF grid/NoData. Requires supported optical spectral bands; rejects RGB, mixed grids/units/dates. No learned weights, severity classes or independent accuracy guarantee.",
+          "inputSchema": {
+            "properties": {
+              "analysis_manifest": {
+                "description": "Absolute local JSON manifest: task=burn_change_dnbr, sensor, before/after dates, NIR/SWIR2 band paths/names/scales/offsets and 0/1 quality masks, named policy path.",
+                "title": "Analysis Manifest",
+                "type": "string"
+              },
+              "output_dir": {
+                "description": "Absolute local output directory; a unique child directory is created.",
+                "title": "Output Dir",
+                "type": "string"
+              }
+            },
+            "required": [
+              "analysis_manifest",
+              "output_dir"
+            ],
+            "title": "detectArguments",
+            "type": "object"
+          },
+          "outputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "schema_version": {
+                "default": "0.1",
+                "title": "Schema Version",
+                "type": "string"
+              },
+              "run_id": {
+                "title": "Run Id",
+                "type": "string"
+              },
+              "summary": {
+                "title": "Summary",
+                "type": "string"
+              },
+              "artifacts": {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "title": "Artifacts",
+                "type": "array"
+              },
+              "diagnostics": {
+                "additionalProperties": true,
+                "title": "Diagnostics",
+                "type": "object"
+              },
+              "warnings": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Warnings",
+                "type": "array"
+              },
+              "elapsed_seconds": {
+                "title": "Elapsed Seconds",
+                "type": "number"
+              },
+              "provenance": {
+                "additionalProperties": true,
+                "title": "Provenance",
+                "type": "object"
+              }
+            },
+            "required": [
+              "run_id",
+              "summary",
+              "artifacts",
+              "diagnostics",
+              "warnings",
+              "elapsed_seconds",
+              "provenance"
+            ],
+            "title": "InferenceResult",
+            "type": "object"
+          },
+          "icons": null,
+          "annotations": {
+            "title": "Compute dNBR burn-change candidates",
+            "readOnlyHint": false,
+            "destructiveHint": false,
+            "idempotentHint": false,
+            "openWorldHint": false
+          },
+          "_meta": null,
+          "execution": null
+        }
+      ],
+      "capability_profile": {
+        "schema_version": "0.1",
+        "task_id": "T09",
+        "algorithm": "dNBR",
+        "tool_name": "rs_dnbr_detect_burn_changes",
+        "supported_devices": [
+          "cpu"
+        ],
+        "gpu_required": false,
+        "input_kind": "georeferenced_spectral_manifest",
+        "input_modalities": [
+          "optical_NIR_SWIR2"
+        ],
+        "sensors": [
+          "Sentinel-2",
+          "Landsat-8",
+          "Landsat-9"
+        ],
+        "required_inputs": [
+          "before/after NIR and SWIR2",
+          "date",
+          "scale/offset",
+          "quality masks",
+          "same CRS/grid",
+          "named experimental policy"
+        ],
+        "output_artifacts": [
+          "nbr_before",
+          "nbr_after",
+          "dnbr",
+          "mask_label",
+          "valid_mask",
+          "run_record"
+        ],
+        "mask_labels": {
+          "0": "below_threshold",
+          "1": "burn_change_candidate",
+          "255": "invalid"
+        },
+        "quantity_units": "unscaled dNBR, dimensionless",
+        "area_unit": "pixel",
+        "threshold_calibrated": false,
+        "independent_domain_accuracy_validated": false,
+        "reports_burn_severity": false,
+        "reports_building_damage": false,
+        "training_tool_exposed": false,
+        "automatic_registration_or_resampling": false,
+        "maximum_pixels": 16777216,
+        "online_data_access": false,
+        "weights": "not_applicable"
+      },
+      "inputs_unchanged": true
+    },
+    {
+      "service": "bbunet",
+      "task_id": "T10",
+      "status": "passed",
+      "calls": [
+        {
+          "case": "missing_manifest",
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_bbunet_detect_new_landslides: BBUnet T10: ValueError: analysis_manifest file does not exist: D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t10\\not_existing_manifest.json"
+          ]
+        },
+        {
+          "case": "missing_required_argument",
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_bbunet_detect_new_landslides: 1 validation error for detectArguments\nanalysis_manifest\n  Field required [type=missing, input_value={'output_dir': 'D:\\\\AIPro...4a434\\\\bbunet\\\\outputs'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+          ]
+        }
+      ],
+      "command": [
+        "D:\\AIProjects\\Change-Agent\\work\\mcp-tooling\\bin\\uv.exe",
+        "--directory",
+        "D:\\AIProjects\\Change-Agent\\mcp_services\\bbunet",
+        "run",
+        "--frozen",
+        "--no-sync",
+        "python",
+        "server.py"
+      ],
+      "stderr_log": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T164246Z-6fe4a434\\bbunet\\server_stderr.log",
+      "initialize": {
+        "_meta": null,
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "experimental": {},
+          "logging": null,
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "subscribe": false,
+            "listChanged": false
+          },
+          "tools": {
+            "listChanged": false
+          },
+          "completions": null,
+          "tasks": null
+        },
+        "serverInfo": {
+          "name": "rs_bbunet_mcp",
+          "title": null,
+          "version": "1.30.0",
+          "websiteUrl": null,
+          "icons": null
+        },
+        "instructions": "Offline new-landslide inference using an official task checkpoint. Requires aligned Sentinel-2 L2A spectral bands plus elevation/slope/aspect, encoded into four model channels, dates and explicit valid masks. Ordinary RGB pairs, missing terrain, susceptibility prediction and building damage are unsupported."
+      },
+      "tools": [
+        {
+          "name": "rs_bbunet_detect_new_landslides",
+          "title": null,
+          "description": "Run the pinned BBUnet landslide checkpoint, preserve GeoTIFF grid and NoData, and return probability and threshold Mask. No RGB fallback, training, download, resampling or guaranteed real-scene accuracy.",
+          "inputSchema": {
+            "properties": {
+              "analysis_manifest": {
+                "description": "Absolute path to a local T10 JSON manifest with before/after Sentinel-2 L2A bands, dates, scale/offset, prepared elevation/slope/aspect layers, valid masks and experimental policy.",
+                "title": "Analysis Manifest",
+                "type": "string"
+              },
+              "output_dir": {
+                "description": "Absolute local output directory; each call creates a unique child directory.",
+                "title": "Output Dir",
+                "type": "string"
+              }
+            },
+            "required": [
+              "analysis_manifest",
+              "output_dir"
+            ],
+            "title": "detectArguments",
+            "type": "object"
+          },
+          "outputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "schema_version": {
+                "default": "0.1",
+                "title": "Schema Version",
+                "type": "string"
+              },
+              "run_id": {
+                "title": "Run Id",
+                "type": "string"
+              },
+              "summary": {
+                "title": "Summary",
+                "type": "string"
+              },
+              "artifacts": {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "title": "Artifacts",
+                "type": "array"
+              },
+              "diagnostics": {
+                "additionalProperties": true,
+                "title": "Diagnostics",
+                "type": "object"
+              },
+              "warnings": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Warnings",
+                "type": "array"
+              },
+              "elapsed_seconds": {
+                "title": "Elapsed Seconds",
+                "type": "number"
+              },
+              "provenance": {
+                "additionalProperties": true,
+                "title": "Provenance",
+                "type": "object"
+              }
+            },
+            "required": [
+              "run_id",
+              "summary",
+              "artifacts",
+              "diagnostics",
+              "warnings",
+              "elapsed_seconds",
+              "provenance"
+            ],
+            "title": "InferenceResult",
+            "type": "object"
+          },
+          "icons": null,
+          "annotations": {
+            "title": "Detect new landslide candidates with BBUnet",
+            "readOnlyHint": false,
+            "destructiveHint": false,
+            "idempotentHint": false,
+            "openWorldHint": false
+          },
+          "_meta": null,
+          "execution": null
+        }
+      ],
+      "capability_profile": {
+        "schema_version": "0.1",
+        "task_id": "T10",
+        "algorithm": "BBUnet",
+        "tool_name": "rs_bbunet_detect_new_landslides",
+        "input_kind": "georeferenced_multispectral_terrain_manifest",
+        "sensor": "Sentinel-2 L2A",
+        "supported_devices": [
+          "cpu",
+          "cuda"
+        ],
+        "input_bands": [
+          "B01",
+          "B02",
+          "B03",
+          "B04",
+          "B05",
+          "B06",
+          "B07",
+          "B08",
+          "B8A",
+          "B09",
+          "B11",
+          "B12"
+        ],
+        "input_size": [
+          256,
+          256
+        ],
+        "terrain_inputs": [
+          "elevation_metre",
+          "slope_degree",
+          "aspect_degree_clockwise_from_north"
+        ],
+        "terrain_model_channels": [
+          "elevation/3000",
+          "slope/90",
+          "(sin(aspect*pi/360)+1)/2",
+          "(cos(aspect*pi/360)+1)/2"
+        ],
+        "required_inputs": [
+          "pre/post event dates",
+          "same projected 10m grid",
+          "explicit quality masks",
+          "per-band scale/offset",
+          "all terrain layers",
+          "named experimental policy"
+        ],
+        "output_artifacts": [
+          "landslide_probability",
+          "mask_label",
+          "valid_mask",
+          "run_record"
+        ],
+        "mask_labels": {
+          "0": "below_threshold",
+          "1": "new_landslide_candidate",
+          "255": "invalid"
+        },
+        "checkpoint_available": true,
+        "checkpoint_sha256": "c59a3902b021ba66470fc046868790fa9a377201fa7222767fd5bd65415911a6",
+        "threshold_calibrated": false,
+        "independent_domain_accuracy_validated": false,
+        "automatic_registration_or_resampling": false,
+        "automatic_dem_derivation": false,
+        "training_tool_exposed": false,
+        "online_data_access": false,
+        "reports_landslide_susceptibility": false,
+        "reports_building_damage": false,
+        "reports_landslide_cause": false
+      },
+      "inputs_unchanged": true
+    }
+  ],
+  "status": "passed"
+}

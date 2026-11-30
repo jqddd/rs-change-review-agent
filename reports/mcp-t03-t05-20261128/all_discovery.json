@@ -1,0 +1,1207 @@
+{
+  "started_at": "2026-11-28T07:03:23.588892+00:00",
+  "client_python": "3.11.18 (main, Nov 24 2026, 16:57:14) [MSC v.1944 64 bit (AMD64)]",
+  "mcp_sdk_version": "1.30.0",
+  "scope": "stdio interface and inference artifact contract; not model accuracy or autonomous routing",
+  "services": [
+    {
+      "server": "tinycd",
+      "command": [
+        "D:\\AIProjects\\Change-Agent\\work\\mcp-tooling\\bin\\uv.exe",
+        "--directory",
+        "D:\\AIProjects\\Change-Agent\\mcp_services\\tinycd",
+        "run",
+        "--frozen",
+        "--no-sync",
+        "python",
+        "server.py"
+      ],
+      "requested_device": "auto",
+      "inference_requested": false,
+      "stderr_log": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T070323Z-539853b7\\tinycd\\server_stderr.log",
+      "calls": [
+        {
+          "case": "missing_before",
+          "wall_seconds": 0.0017597999976715073,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_tinycd_detect_buildings: image_before: image file does not exist: D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T070323Z-539853b7\\tinycd\\fixtures\\missing_image.png"
+          ]
+        },
+        {
+          "case": "missing_after",
+          "wall_seconds": 0.032963800003926735,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_tinycd_detect_buildings: image_after: image file does not exist: D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T070323Z-539853b7\\tinycd\\fixtures\\missing_image.png"
+          ]
+        },
+        {
+          "case": "grayscale_before",
+          "wall_seconds": 0.0031061000045156106,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_tinycd_detect_buildings: image_before: expected RGB PNG/JPEG, exactly 256x256; no automatic resizing or channel conversion"
+          ]
+        },
+        {
+          "case": "grayscale_after",
+          "wall_seconds": 0.0034042000042973086,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_tinycd_detect_buildings: image_after: expected RGB PNG/JPEG, exactly 256x256; no automatic resizing or channel conversion"
+          ]
+        },
+        {
+          "case": "wrong_size",
+          "wall_seconds": 0.0027121999955852516,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_tinycd_detect_buildings: image_before: expected RGB PNG/JPEG, exactly 256x256; no automatic resizing or channel conversion"
+          ]
+        },
+        {
+          "case": "corrupt_image",
+          "wall_seconds": 0.2451567000025534,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_tinycd_detect_buildings: image_after: cannot decode image: D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T070323Z-539853b7\\tinycd\\fixtures\\invalid_bytes.png"
+          ]
+        },
+        {
+          "case": "missing_required_argument",
+          "wall_seconds": 0.001047999998263549,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_tinycd_detect_buildings: 1 validation error for detectArguments\nimage_after\n  Field required [type=missing, input_value={'image_before': 'D:\\\\AIP...\\\\invalid_call_outputs'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+          ]
+        }
+      ],
+      "status": "passed",
+      "initialize": {
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "experimental": {},
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "subscribe": false,
+            "listChanged": false
+          },
+          "tools": {
+            "listChanged": false
+          }
+        },
+        "serverInfo": {
+          "name": "rs_tinycd_mcp",
+          "version": "1.30.0"
+        },
+        "instructions": "Local inference only. Inputs must be aligned RGB 256x256 PNG/JPEG files. No training or testing tools are exposed."
+      },
+      "tool": {
+        "name": "rs_tinycd_detect_buildings",
+        "description": "Detect binary building changes between two aligned RGB optical images using TinyCD (LEVIR-CD weights). Requires native 256x256 PNG/JPEG; no resizing. Returns a 0/1 label mask, separate colour preview, pixel statistics and provenance. Creates new local output files. Does not classify roads, vegetation, construction/demolition direction, or validate result quality.",
+        "inputSchema": {
+          "properties": {
+            "image_before": {
+              "description": "Absolute local path of T1, before-change RGB PNG/JPEG, exactly 256x256.",
+              "title": "Image Before",
+              "type": "string"
+            },
+            "image_after": {
+              "description": "Absolute local path of T2, after-change RGB PNG/JPEG, exactly 256x256, aligned with T1.",
+              "title": "Image After",
+              "type": "string"
+            },
+            "output_dir": {
+              "description": "Absolute local output directory; a unique child directory is created, without modifying inputs.",
+              "title": "Output Dir",
+              "type": "string"
+            }
+          },
+          "required": [
+            "image_before",
+            "image_after",
+            "output_dir"
+          ],
+          "title": "detectArguments",
+          "type": "object"
+        },
+        "outputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "schema_version": {
+              "default": "0.1",
+              "title": "Schema Version",
+              "type": "string"
+            },
+            "run_id": {
+              "title": "Run Id",
+              "type": "string"
+            },
+            "summary": {
+              "title": "Summary",
+              "type": "string"
+            },
+            "artifacts": {
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "title": "Artifacts",
+              "type": "array"
+            },
+            "diagnostics": {
+              "additionalProperties": true,
+              "title": "Diagnostics",
+              "type": "object"
+            },
+            "warnings": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Warnings",
+              "type": "array"
+            },
+            "elapsed_seconds": {
+              "title": "Elapsed Seconds",
+              "type": "number"
+            },
+            "provenance": {
+              "additionalProperties": true,
+              "title": "Provenance",
+              "type": "object"
+            }
+          },
+          "required": [
+            "run_id",
+            "summary",
+            "artifacts",
+            "diagnostics",
+            "warnings",
+            "elapsed_seconds",
+            "provenance"
+          ],
+          "title": "InferenceResult",
+          "type": "object"
+        },
+        "annotations": {
+          "title": "Detect binary building changes between two aligned RGB optical images using TinyCD (LEVIR-CD weights)",
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "idempotentHint": false,
+          "openWorldHint": false
+        }
+      },
+      "capability_profile": {
+        "schema_version": "0.1",
+        "algorithm": "TinyCD",
+        "tool_name": "rs_tinycd_detect_buildings",
+        "task": "building_change",
+        "input_modality": "RGB optical",
+        "input_formats": [
+          "PNG",
+          "JPEG"
+        ],
+        "input_size": [
+          256,
+          256
+        ],
+        "input_paths": "absolute paths on the MCP server computer",
+        "alignment": "inputs must already be aligned; not checked or corrected here",
+        "automatic_resize": false,
+        "supported_devices": [
+          "cpu",
+          "cuda:0"
+        ],
+        "device_selection": "server environment RS_DEVICE; auto prefers CUDA when available",
+        "training_dataset": "LEVIR-CD",
+        "output_labels": {
+          "0": "unchanged_or_other",
+          "1": "building_change"
+        },
+        "original_target_class": null,
+        "output_artifacts": [
+          "mask_label",
+          "mask_viz",
+          "run_record"
+        ],
+        "area_unit": "pixel",
+        "reports_construction_or_demolition": false,
+        "reports_calibrated_confidence": false,
+        "training_tool_exposed": false,
+        "model_loading": "lazy, cached within this service process",
+        "integration_validation_scope": "protocol and sample numerical compatibility; not autonomous scheduling or cross-dataset accuracy"
+      },
+      "input_files_unchanged": "inference skipped",
+      "wall_seconds": 2.3589978000018164
+    },
+    {
+      "server": "mci_road",
+      "command": [
+        "D:\\AIProjects\\Change-Agent\\work\\mcp-tooling\\bin\\uv.exe",
+        "--directory",
+        "D:\\AIProjects\\Change-Agent\\mcp_services\\mci_road",
+        "run",
+        "--frozen",
+        "--no-sync",
+        "python",
+        "server.py"
+      ],
+      "requested_device": "auto",
+      "inference_requested": false,
+      "stderr_log": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T070323Z-539853b7\\mci_road\\server_stderr.log",
+      "calls": [
+        {
+          "case": "missing_before",
+          "wall_seconds": 0.0018092999962391332,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_mci_detect_roads: image_before: image file does not exist: D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T070323Z-539853b7\\mci_road\\fixtures\\missing_image.png"
+          ]
+        },
+        {
+          "case": "missing_after",
+          "wall_seconds": 0.037771499999507796,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_mci_detect_roads: image_after: image file does not exist: D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T070323Z-539853b7\\mci_road\\fixtures\\missing_image.png"
+          ]
+        },
+        {
+          "case": "grayscale_before",
+          "wall_seconds": 0.003291100001661107,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_mci_detect_roads: image_before: expected RGB PNG/JPEG, exactly 256x256; no automatic resizing or channel conversion"
+          ]
+        },
+        {
+          "case": "grayscale_after",
+          "wall_seconds": 0.0034803999951691367,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_mci_detect_roads: image_after: expected RGB PNG/JPEG, exactly 256x256; no automatic resizing or channel conversion"
+          ]
+        },
+        {
+          "case": "wrong_size",
+          "wall_seconds": 0.0027636000013444573,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_mci_detect_roads: image_before: expected RGB PNG/JPEG, exactly 256x256; no automatic resizing or channel conversion"
+          ]
+        },
+        {
+          "case": "corrupt_image",
+          "wall_seconds": 0.24719680000271183,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_mci_detect_roads: image_after: cannot decode image: D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T070323Z-539853b7\\mci_road\\fixtures\\invalid_bytes.png"
+          ]
+        },
+        {
+          "case": "missing_required_argument",
+          "wall_seconds": 0.0011343000005581416,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_mci_detect_roads: 1 validation error for detectArguments\nimage_after\n  Field required [type=missing, input_value={'image_before': 'D:\\\\AIP...\\\\invalid_call_outputs'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+          ]
+        }
+      ],
+      "status": "passed",
+      "initialize": {
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "experimental": {},
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "subscribe": false,
+            "listChanged": false
+          },
+          "tools": {
+            "listChanged": false
+          }
+        },
+        "serverInfo": {
+          "name": "rs_mci_road_mcp",
+          "version": "1.30.0"
+        },
+        "instructions": "Local inference only. Inputs must be aligned RGB 256x256 PNG/JPEG files. No training or testing tools are exposed."
+      },
+      "tool": {
+        "name": "rs_mci_detect_roads",
+        "description": "Detect binary road changes between two aligned RGB optical images using MCI (LEVIR-MCI weights). Requires native 256x256 PNG/JPEG; no resizing. Uses the original three-class argmax then selects road class 1, returning a 0/1 label mask, separate preview, pixel statistics and provenance. Creates new files. No captioning, road topology, change direction or road-quality guarantee.",
+        "inputSchema": {
+          "properties": {
+            "image_before": {
+              "description": "Absolute local path of T1, before-change RGB PNG/JPEG, exactly 256x256.",
+              "title": "Image Before",
+              "type": "string"
+            },
+            "image_after": {
+              "description": "Absolute local path of T2, after-change RGB PNG/JPEG, exactly 256x256, aligned with T1.",
+              "title": "Image After",
+              "type": "string"
+            },
+            "output_dir": {
+              "description": "Absolute local output directory; a unique child directory is created, without modifying inputs.",
+              "title": "Output Dir",
+              "type": "string"
+            }
+          },
+          "required": [
+            "image_before",
+            "image_after",
+            "output_dir"
+          ],
+          "title": "detectArguments",
+          "type": "object"
+        },
+        "outputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "schema_version": {
+              "default": "0.1",
+              "title": "Schema Version",
+              "type": "string"
+            },
+            "run_id": {
+              "title": "Run Id",
+              "type": "string"
+            },
+            "summary": {
+              "title": "Summary",
+              "type": "string"
+            },
+            "artifacts": {
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "title": "Artifacts",
+              "type": "array"
+            },
+            "diagnostics": {
+              "additionalProperties": true,
+              "title": "Diagnostics",
+              "type": "object"
+            },
+            "warnings": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Warnings",
+              "type": "array"
+            },
+            "elapsed_seconds": {
+              "title": "Elapsed Seconds",
+              "type": "number"
+            },
+            "provenance": {
+              "additionalProperties": true,
+              "title": "Provenance",
+              "type": "object"
+            }
+          },
+          "required": [
+            "run_id",
+            "summary",
+            "artifacts",
+            "diagnostics",
+            "warnings",
+            "elapsed_seconds",
+            "provenance"
+          ],
+          "title": "InferenceResult",
+          "type": "object"
+        },
+        "annotations": {
+          "title": "Detect binary road changes between two aligned RGB optical images using MCI (LEVIR-MCI weights)",
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "idempotentHint": false,
+          "openWorldHint": false
+        }
+      },
+      "capability_profile": {
+        "schema_version": "0.1",
+        "algorithm": "MCI",
+        "tool_name": "rs_mci_detect_roads",
+        "task": "road_change",
+        "input_modality": "RGB optical",
+        "input_formats": [
+          "PNG",
+          "JPEG"
+        ],
+        "input_size": [
+          256,
+          256
+        ],
+        "input_paths": "absolute paths on the MCP server computer",
+        "alignment": "inputs must already be aligned; not checked or corrected here",
+        "automatic_resize": false,
+        "supported_devices": [
+          "cpu",
+          "cuda:0"
+        ],
+        "device_selection": "server environment RS_DEVICE; auto prefers CUDA when available",
+        "training_dataset": "LEVIR-MCI",
+        "output_labels": {
+          "0": "unchanged_or_other",
+          "1": "road_change"
+        },
+        "original_target_class": 1,
+        "output_artifacts": [
+          "mask_label",
+          "mask_viz",
+          "run_record"
+        ],
+        "area_unit": "pixel",
+        "reports_construction_or_demolition": false,
+        "reports_calibrated_confidence": false,
+        "training_tool_exposed": false,
+        "model_loading": "lazy, cached within this service process",
+        "integration_validation_scope": "protocol and sample numerical compatibility; not autonomous scheduling or cross-dataset accuracy"
+      },
+      "input_files_unchanged": "inference skipped",
+      "wall_seconds": 2.334456399999908
+    },
+    {
+      "server": "changeformer_dsifn",
+      "command": [
+        "D:\\AIProjects\\Change-Agent\\work\\mcp-tooling\\bin\\uv.exe",
+        "--directory",
+        "D:\\AIProjects\\Change-Agent\\mcp_services\\changeformer_dsifn",
+        "run",
+        "--frozen",
+        "--no-sync",
+        "python",
+        "server.py"
+      ],
+      "requested_device": "auto",
+      "inference_requested": false,
+      "stderr_log": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T070323Z-539853b7\\changeformer_dsifn\\server_stderr.log",
+      "calls": [
+        {
+          "case": "missing_before",
+          "wall_seconds": 0.0015980000025592744,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_changeformer_detect_mixed_changes: image_before: image file does not exist: D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T070323Z-539853b7\\changeformer_dsifn\\fixtures\\missing_image.png"
+          ]
+        },
+        {
+          "case": "missing_after",
+          "wall_seconds": 0.03307659999700263,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_changeformer_detect_mixed_changes: image_after: image file does not exist: D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T070323Z-539853b7\\changeformer_dsifn\\fixtures\\missing_image.png"
+          ]
+        },
+        {
+          "case": "grayscale_before",
+          "wall_seconds": 0.002991900000779424,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_changeformer_detect_mixed_changes: image_before: expected RGB PNG/JPEG, exactly 256x256; no automatic resizing or channel conversion"
+          ]
+        },
+        {
+          "case": "grayscale_after",
+          "wall_seconds": 0.003233900002669543,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_changeformer_detect_mixed_changes: image_after: expected RGB PNG/JPEG, exactly 256x256; no automatic resizing or channel conversion"
+          ]
+        },
+        {
+          "case": "wrong_size",
+          "wall_seconds": 0.0027237999966018833,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_changeformer_detect_mixed_changes: image_before: expected RGB PNG/JPEG, exactly 256x256; no automatic resizing or channel conversion"
+          ]
+        },
+        {
+          "case": "corrupt_image",
+          "wall_seconds": 0.2561124000058044,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_changeformer_detect_mixed_changes: image_after: cannot decode image: D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T070323Z-539853b7\\changeformer_dsifn\\fixtures\\invalid_bytes.png"
+          ]
+        },
+        {
+          "case": "missing_required_argument",
+          "wall_seconds": 0.0011440000016591512,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_changeformer_detect_mixed_changes: 1 validation error for detectArguments\nimage_after\n  Field required [type=missing, input_value={'image_before': 'D:\\\\AIP...\\\\invalid_call_outputs'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+          ]
+        }
+      ],
+      "status": "passed",
+      "initialize": {
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "experimental": {},
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "subscribe": false,
+            "listChanged": false
+          },
+          "tools": {
+            "listChanged": false
+          }
+        },
+        "serverInfo": {
+          "name": "rs_changeformer_dsifn_mcp",
+          "version": "1.30.0"
+        },
+        "instructions": "Local inference only. Inputs must be aligned RGB 256x256 PNG/JPEG files. No training or testing tools are exposed."
+      },
+      "tool": {
+        "name": "rs_changeformer_detect_mixed_changes",
+        "description": "Detect mixed land-cover binary changes using ChangeFormerV6 with verified official DSIFN-CD task weights. Inputs must be aligned RGB optical PNG/JPEG, native 256x256. Returns a 0/1 label mask, separate preview and provenance. Class 1 means DSIFN-defined change, not a named land-cover class. No semantic transitions, cause, calibrated confidence or automatic resizing. Creates new local files.",
+        "inputSchema": {
+          "properties": {
+            "image_before": {
+              "description": "Absolute local path of T1, before-change RGB PNG/JPEG, exactly 256x256.",
+              "title": "Image Before",
+              "type": "string"
+            },
+            "image_after": {
+              "description": "Absolute local path of T2, after-change RGB PNG/JPEG, exactly 256x256, aligned with T1.",
+              "title": "Image After",
+              "type": "string"
+            },
+            "output_dir": {
+              "description": "Absolute local output directory; a unique child directory is created, without modifying inputs.",
+              "title": "Output Dir",
+              "type": "string"
+            }
+          },
+          "required": [
+            "image_before",
+            "image_after",
+            "output_dir"
+          ],
+          "title": "detectArguments",
+          "type": "object"
+        },
+        "outputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "schema_version": {
+              "default": "0.1",
+              "title": "Schema Version",
+              "type": "string"
+            },
+            "run_id": {
+              "title": "Run Id",
+              "type": "string"
+            },
+            "summary": {
+              "title": "Summary",
+              "type": "string"
+            },
+            "artifacts": {
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "title": "Artifacts",
+              "type": "array"
+            },
+            "diagnostics": {
+              "additionalProperties": true,
+              "title": "Diagnostics",
+              "type": "object"
+            },
+            "warnings": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Warnings",
+              "type": "array"
+            },
+            "elapsed_seconds": {
+              "title": "Elapsed Seconds",
+              "type": "number"
+            },
+            "provenance": {
+              "additionalProperties": true,
+              "title": "Provenance",
+              "type": "object"
+            }
+          },
+          "required": [
+            "run_id",
+            "summary",
+            "artifacts",
+            "diagnostics",
+            "warnings",
+            "elapsed_seconds",
+            "provenance"
+          ],
+          "title": "InferenceResult",
+          "type": "object"
+        },
+        "annotations": {
+          "title": "Detect mixed land-cover binary changes using ChangeFormerV6 with verified official DSIFN-CD task weights",
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "idempotentHint": false,
+          "openWorldHint": false
+        }
+      },
+      "capability_profile": {
+        "schema_version": "0.1",
+        "algorithm": "ChangeFormer-DSIFN",
+        "tool_name": "rs_changeformer_detect_mixed_changes",
+        "task": "mixed_landcover_change",
+        "input_modality": "RGB optical",
+        "input_formats": [
+          "PNG",
+          "JPEG"
+        ],
+        "input_size": [
+          256,
+          256
+        ],
+        "input_paths": "absolute paths on the MCP server computer",
+        "alignment": "inputs must already be aligned; not checked or corrected here",
+        "automatic_resize": false,
+        "supported_devices": [
+          "cpu",
+          "cuda:0"
+        ],
+        "device_selection": "server environment RS_DEVICE; auto prefers CUDA when available",
+        "training_dataset": "DSIFN",
+        "output_labels": {
+          "0": "unchanged_or_other",
+          "1": "mixed_landcover_change"
+        },
+        "original_target_class": null,
+        "output_artifacts": [
+          "mask_label",
+          "mask_viz",
+          "run_record"
+        ],
+        "area_unit": "pixel",
+        "reports_construction_or_demolition": false,
+        "reports_calibrated_confidence": false,
+        "training_tool_exposed": false,
+        "model_loading": "lazy, cached within this service process",
+        "integration_validation_scope": "protocol and sample numerical compatibility; not autonomous scheduling or cross-dataset accuracy",
+        "task_id": "T03",
+        "scope": "Binary change following DSIFN annotations; no semantic land-cover transitions",
+        "reports_semantic_transitions": false,
+        "independent_domain_accuracy_validated": false
+      },
+      "input_files_unchanged": "inference skipped",
+      "wall_seconds": 2.491719599995122
+    },
+    {
+      "server": "mambascd_second",
+      "command": [
+        "D:\\AIProjects\\Change-Agent\\work\\mcp-tooling\\bin\\uv.exe",
+        "--directory",
+        "D:\\AIProjects\\Change-Agent\\mcp_services\\mambascd_second",
+        "run",
+        "--frozen",
+        "--no-sync",
+        "python",
+        "server.py"
+      ],
+      "requested_device": "auto",
+      "inference_requested": false,
+      "stderr_log": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T070323Z-539853b7\\mambascd_second\\server_stderr.log",
+      "calls": [
+        {
+          "case": "missing_before",
+          "wall_seconds": 0.001752299998770468,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_mambascd_detect_semantic_changes: image_before: image file does not exist: D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T070323Z-539853b7\\mambascd_second\\fixtures\\missing_image.png"
+          ]
+        },
+        {
+          "case": "missing_after",
+          "wall_seconds": 0.033634200000960846,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_mambascd_detect_semantic_changes: image_after: image file does not exist: D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T070323Z-539853b7\\mambascd_second\\fixtures\\missing_image.png"
+          ]
+        },
+        {
+          "case": "grayscale_before",
+          "wall_seconds": 0.0028630000015255064,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_mambascd_detect_semantic_changes: image_before: expected RGB PNG/JPEG, exactly 512x512; no automatic resizing or channel conversion"
+          ]
+        },
+        {
+          "case": "grayscale_after",
+          "wall_seconds": 0.003845500003080815,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_mambascd_detect_semantic_changes: image_after: expected RGB PNG/JPEG, exactly 512x512; no automatic resizing or channel conversion"
+          ]
+        },
+        {
+          "case": "wrong_size",
+          "wall_seconds": 0.005683899995347019,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_mambascd_detect_semantic_changes: image_before: expected RGB PNG/JPEG, exactly 512x512; no automatic resizing or channel conversion"
+          ]
+        },
+        {
+          "case": "corrupt_image",
+          "wall_seconds": 0.24873389999993378,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_mambascd_detect_semantic_changes: image_after: cannot decode image: D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T070323Z-539853b7\\mambascd_second\\fixtures\\invalid_bytes.png"
+          ]
+        },
+        {
+          "case": "missing_required_argument",
+          "wall_seconds": 0.0010522000011405908,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_mambascd_detect_semantic_changes: 1 validation error for detectArguments\nimage_after\n  Field required [type=missing, input_value={'image_before': 'D:\\\\AIP...\\\\invalid_call_outputs'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+          ]
+        }
+      ],
+      "status": "passed",
+      "initialize": {
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "experimental": {},
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "subscribe": false,
+            "listChanged": false
+          },
+          "tools": {
+            "listChanged": false
+          }
+        },
+        "serverInfo": {
+          "name": "rs_mambascd_second_mcp",
+          "version": "1.30.0"
+        },
+        "instructions": "Local inference only. Inputs must be aligned RGB 512x512 PNG/JPEG files. No training or testing tools are exposed."
+      },
+      "tool": {
+        "name": "rs_mambascd_detect_semantic_changes",
+        "description": "Detect semantic land-cover changes with MambaSCD-Tiny SECOND weights. Requires aligned native RGB 512x512 PNG/JPEG. Returns binary change mask, T1/T2 change-gated 0..6 semantics and transition statistics. Class0 is background/unassigned; do not invent classes outside SECOND taxonomy. Uses portable PyTorch scan; creates new local files, no training.",
+        "inputSchema": {
+          "properties": {
+            "image_before": {
+              "description": "Absolute local path of T1, before-change RGB PNG/JPEG, exactly 512x512.",
+              "title": "Image Before",
+              "type": "string"
+            },
+            "image_after": {
+              "description": "Absolute local path of T2, after-change RGB PNG/JPEG, exactly 512x512, aligned with T1.",
+              "title": "Image After",
+              "type": "string"
+            },
+            "output_dir": {
+              "description": "Absolute local output directory; a unique child directory is created, without modifying inputs.",
+              "title": "Output Dir",
+              "type": "string"
+            }
+          },
+          "required": [
+            "image_before",
+            "image_after",
+            "output_dir"
+          ],
+          "title": "detectArguments",
+          "type": "object"
+        },
+        "outputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "schema_version": {
+              "default": "0.1",
+              "title": "Schema Version",
+              "type": "string"
+            },
+            "run_id": {
+              "title": "Run Id",
+              "type": "string"
+            },
+            "summary": {
+              "title": "Summary",
+              "type": "string"
+            },
+            "artifacts": {
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "title": "Artifacts",
+              "type": "array"
+            },
+            "diagnostics": {
+              "additionalProperties": true,
+              "title": "Diagnostics",
+              "type": "object"
+            },
+            "warnings": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Warnings",
+              "type": "array"
+            },
+            "elapsed_seconds": {
+              "title": "Elapsed Seconds",
+              "type": "number"
+            },
+            "provenance": {
+              "additionalProperties": true,
+              "title": "Provenance",
+              "type": "object"
+            }
+          },
+          "required": [
+            "run_id",
+            "summary",
+            "artifacts",
+            "diagnostics",
+            "warnings",
+            "elapsed_seconds",
+            "provenance"
+          ],
+          "title": "InferenceResult",
+          "type": "object"
+        },
+        "annotations": {
+          "title": "Detect semantic land-cover changes with MambaSCD-Tiny SECOND weights",
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "idempotentHint": false,
+          "openWorldHint": false
+        }
+      },
+      "capability_profile": {
+        "schema_version": "0.1",
+        "algorithm": "MambaSCD",
+        "tool_name": "rs_mambascd_detect_semantic_changes",
+        "task": "semantic_land_cover_change",
+        "input_modality": "RGB optical",
+        "input_formats": [
+          "PNG",
+          "JPEG"
+        ],
+        "input_size": [
+          512,
+          512
+        ],
+        "input_paths": "absolute paths on the MCP server computer",
+        "alignment": "inputs must already be aligned; not checked or corrected here",
+        "automatic_resize": false,
+        "supported_devices": [
+          "cpu",
+          "cuda:0"
+        ],
+        "device_selection": "server environment RS_DEVICE; auto prefers CUDA when available",
+        "training_dataset": "SECOND",
+        "output_labels": {
+          "0": "unchanged_or_other",
+          "1": "semantic_land_cover_change"
+        },
+        "original_target_class": null,
+        "output_artifacts": [
+          "mask_label",
+          "mask_viz",
+          "run_record",
+          "semantic_before",
+          "semantic_after",
+          "transition_label"
+        ],
+        "area_unit": "pixel",
+        "reports_construction_or_demolition": false,
+        "reports_calibrated_confidence": false,
+        "training_tool_exposed": false,
+        "model_loading": "lazy, cached within this service process",
+        "integration_validation_scope": "protocol and sample numerical compatibility; not autonomous scheduling or cross-dataset accuracy",
+        "semantic_labels": {
+          "0": "background_or_unassigned",
+          "1": "low_vegetation",
+          "2": "non_vegetated_surface",
+          "3": "tree",
+          "4": "water",
+          "5": "building",
+          "6": "playground"
+        },
+        "semantic_scope": "predicted_changed_pixels_only",
+        "task_id": "T04",
+        "independent_domain_accuracy_validated": false,
+        "semantic_output_scope": "change-gated predictions; unchanged pixels unassigned, not full-scene land-cover truth",
+        "original_semantic_head_channels": 7,
+        "training_semantic_ignore": "official semantic label0 maps to255 ignore in CE/Lovasz",
+        "native_cuda_kernel": false,
+        "portable_scan_backend": "pure PyTorch affine prefix, reference-checked",
+        "label_limitations": "SECOND taxonomy only; no crop species, damage level, or causation"
+      },
+      "input_files_unchanged": "inference skipped",
+      "wall_seconds": 2.14846679999755
+    },
+    {
+      "server": "forest_change",
+      "command": [
+        "D:\\AIProjects\\Change-Agent\\work\\mcp-tooling\\bin\\uv.exe",
+        "--directory",
+        "D:\\AIProjects\\Change-Agent\\mcp_services\\forest_change",
+        "run",
+        "--frozen",
+        "--no-sync",
+        "python",
+        "server.py"
+      ],
+      "requested_device": "auto",
+      "inference_requested": false,
+      "stderr_log": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T070323Z-539853b7\\forest_change\\server_stderr.log",
+      "calls": [
+        {
+          "case": "missing_before",
+          "wall_seconds": 0.0019651999973575585,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_forestchat_detect_forest_changes: image_before: image file does not exist: D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T070323Z-539853b7\\forest_change\\fixtures\\missing_image.png"
+          ]
+        },
+        {
+          "case": "missing_after",
+          "wall_seconds": 0.033815200004028156,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_forestchat_detect_forest_changes: image_after: image file does not exist: D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T070323Z-539853b7\\forest_change\\fixtures\\missing_image.png"
+          ]
+        },
+        {
+          "case": "grayscale_before",
+          "wall_seconds": 0.0030008000030647963,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_forestchat_detect_forest_changes: image_before: expected RGB PNG/JPEG, exactly 256x256; no automatic resizing or channel conversion"
+          ]
+        },
+        {
+          "case": "grayscale_after",
+          "wall_seconds": 0.0032452000014018267,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_forestchat_detect_forest_changes: image_after: expected RGB PNG/JPEG, exactly 256x256; no automatic resizing or channel conversion"
+          ]
+        },
+        {
+          "case": "wrong_size",
+          "wall_seconds": 0.002575400001660455,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_forestchat_detect_forest_changes: image_before: expected RGB PNG/JPEG, exactly 256x256; no automatic resizing or channel conversion"
+          ]
+        },
+        {
+          "case": "corrupt_image",
+          "wall_seconds": 0.24994059999880847,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_forestchat_detect_forest_changes: image_after: cannot decode image: D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T070323Z-539853b7\\forest_change\\fixtures\\invalid_bytes.png"
+          ]
+        },
+        {
+          "case": "missing_required_argument",
+          "wall_seconds": 0.0009148000026470982,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_forestchat_detect_forest_changes: 1 validation error for detectArguments\nimage_after\n  Field required [type=missing, input_value={'image_before': 'D:\\\\AIP...\\\\invalid_call_outputs'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+          ]
+        }
+      ],
+      "status": "passed",
+      "initialize": {
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "experimental": {},
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "subscribe": false,
+            "listChanged": false
+          },
+          "tools": {
+            "listChanged": false
+          }
+        },
+        "serverInfo": {
+          "name": "rs_forestchat_mcp",
+          "version": "1.30.0"
+        },
+        "instructions": "Local inference only. Inputs must be aligned RGB 256x256 PNG/JPEG files. No training or testing tools are exposed."
+      },
+      "tool": {
+        "name": "rs_forestchat_detect_forest_changes",
+        "description": "Detect binary forest-cover changes using Forest-Chat FC-Supervised Forest-Change weights. Requires aligned native RGB 256x256 PNG/JPEG files; no automatic resizing. Returns a 0/1 label mask, separate preview, pixel statistics and provenance. Source data primarily covers tropical/subtropical forest loss at medium resolution. Does not infer single-tree counts, causes, species, recovery or arbitrary land-cover transitions; no square-metre area without georeferencing.",
+        "inputSchema": {
+          "properties": {
+            "image_before": {
+              "description": "Absolute local path of T1, before-change RGB PNG/JPEG, exactly 256x256.",
+              "title": "Image Before",
+              "type": "string"
+            },
+            "image_after": {
+              "description": "Absolute local path of T2, after-change RGB PNG/JPEG, exactly 256x256, aligned with T1.",
+              "title": "Image After",
+              "type": "string"
+            },
+            "output_dir": {
+              "description": "Absolute local output directory; a unique child directory is created, without modifying inputs.",
+              "title": "Output Dir",
+              "type": "string"
+            }
+          },
+          "required": [
+            "image_before",
+            "image_after",
+            "output_dir"
+          ],
+          "title": "detectArguments",
+          "type": "object"
+        },
+        "outputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "schema_version": {
+              "default": "0.1",
+              "title": "Schema Version",
+              "type": "string"
+            },
+            "run_id": {
+              "title": "Run Id",
+              "type": "string"
+            },
+            "summary": {
+              "title": "Summary",
+              "type": "string"
+            },
+            "artifacts": {
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "title": "Artifacts",
+              "type": "array"
+            },
+            "diagnostics": {
+              "additionalProperties": true,
+              "title": "Diagnostics",
+              "type": "object"
+            },
+            "warnings": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Warnings",
+              "type": "array"
+            },
+            "elapsed_seconds": {
+              "title": "Elapsed Seconds",
+              "type": "number"
+            },
+            "provenance": {
+              "additionalProperties": true,
+              "title": "Provenance",
+              "type": "object"
+            }
+          },
+          "required": [
+            "run_id",
+            "summary",
+            "artifacts",
+            "diagnostics",
+            "warnings",
+            "elapsed_seconds",
+            "provenance"
+          ],
+          "title": "InferenceResult",
+          "type": "object"
+        },
+        "annotations": {
+          "title": "Detect binary forest-cover changes using Forest-Chat FC-Supervised Forest-Change weights",
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "idempotentHint": false,
+          "openWorldHint": false
+        }
+      },
+      "capability_profile": {
+        "schema_version": "0.1",
+        "algorithm": "ForestChat",
+        "tool_name": "rs_forestchat_detect_forest_changes",
+        "task": "forest_change",
+        "input_modality": "RGB optical",
+        "input_formats": [
+          "PNG",
+          "JPEG"
+        ],
+        "input_size": [
+          256,
+          256
+        ],
+        "input_paths": "absolute paths on the MCP server computer",
+        "alignment": "inputs must already be aligned; not checked or corrected here",
+        "automatic_resize": false,
+        "supported_devices": [
+          "cpu",
+          "cuda:0"
+        ],
+        "device_selection": "server environment RS_DEVICE; auto prefers CUDA when available",
+        "training_dataset": "Forest-Change",
+        "output_labels": {
+          "0": "unchanged_or_other",
+          "1": "forest_change"
+        },
+        "original_target_class": null,
+        "output_artifacts": [
+          "mask_label",
+          "mask_viz",
+          "run_record"
+        ],
+        "area_unit": "pixel",
+        "reports_construction_or_demolition": false,
+        "reports_calibrated_confidence": false,
+        "training_tool_exposed": false,
+        "model_loading": "lazy, cached within this service process",
+        "integration_validation_scope": "protocol and sample numerical compatibility; not autonomous scheduling or cross-dataset accuracy",
+        "task_id": "T05",
+        "independent_domain_accuracy_validated": false,
+        "target_definition": "Primarily tropical/subtropical forest-cover loss in the Forest-Change label domain",
+        "spatial_scope": "Source around 30 m/pixel, publisher's 480 crops resized to 256; no single-tree guarantee",
+        "recovery_validation": "not established",
+        "caption_inference": false,
+        "semantic_land_cover_transition": false,
+        "requires_independent_domain_validation": true
+      },
+      "input_files_unchanged": "inference skipped",
+      "wall_seconds": 2.1572274999998626
+    }
+  ],
+  "status": "passed"
+}

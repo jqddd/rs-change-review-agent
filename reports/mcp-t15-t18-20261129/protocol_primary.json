@@ -1,0 +1,3398 @@
+{
+  "started_at": "2026-11-29T03:51:04.542204+00:00",
+  "mcp_sdk": "1.30.0",
+  "scope": "Real stdio execution and file/metadata contract only; fixture source declarations do not establish real-scene accuracy or autonomous dispatch",
+  "services": [
+    {
+      "service": "hyperspectral_cva",
+      "task_id": "T15",
+      "status": "passed",
+      "calls": [
+        {
+          "case": "missing_manifest",
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_cva_detect_hyperspectral_changes: T15 hyperspectral CVA: ValueError: analysis_manifest does not exist: D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t15\\not_existing_manifest.json"
+          ]
+        },
+        {
+          "case": "missing_required_argument",
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_cva_detect_hyperspectral_changes: 1 validation error for detectArguments\nanalysis_manifest\n  Field required [type=missing, input_value={'output_dir': 'D:\\\\AIPro...rspectral_cva\\\\outputs'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+          ]
+        },
+        {
+          "case": "valid_analysis_1",
+          "isError": false,
+          "result": {
+            "schema_version": "0.1",
+            "run_id": "hyperspectral_cva_3b2828cf84bb47589e3041ae9a62cf18",
+            "summary": "170 unvalidated class-agnostic hyperspectral change candidate pixels.",
+            "artifacts": [
+              {
+                "kind": "cva_magnitude",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\hyperspectral_cva\\outputs\\hyperspectral_cva_3b2828cf84bb47589e3041ae9a62cf18\\cva_magnitude.tif",
+                "encoding": "float32",
+                "nodata": -9999.0,
+                "shape": [
+                  48,
+                  64
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  30.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -30.0,
+                  3200000.0
+                ]
+              },
+              {
+                "kind": "spectral_difference",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\hyperspectral_cva\\outputs\\hyperspectral_cva_3b2828cf84bb47589e3041ae9a62cf18\\spectral_difference.tif",
+                "encoding": "float32",
+                "nodata": -9999.0,
+                "shape": [
+                  48,
+                  64
+                ],
+                "bands": 13,
+                "crs": "EPSG:32650",
+                "transform": [
+                  30.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -30.0,
+                  3200000.0
+                ]
+              },
+              {
+                "kind": "mask_label",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\hyperspectral_cva\\outputs\\hyperspectral_cva_3b2828cf84bb47589e3041ae9a62cf18\\mask_label.tif",
+                "encoding": "uint8",
+                "nodata": 255,
+                "shape": [
+                  48,
+                  64
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  30.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -30.0,
+                  3200000.0
+                ],
+                "labels": {
+                  "0": "below_threshold",
+                  "1": "spectral_change_candidate",
+                  "255": "invalid"
+                }
+              },
+              {
+                "kind": "valid_mask",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\hyperspectral_cva\\outputs\\hyperspectral_cva_3b2828cf84bb47589e3041ae9a62cf18\\valid_mask.tif",
+                "encoding": "uint8",
+                "nodata": null,
+                "shape": [
+                  48,
+                  64
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  30.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -30.0,
+                  3200000.0
+                ],
+                "labels": {
+                  "0": "invalid",
+                  "1": "valid"
+                }
+              },
+              {
+                "kind": "run_record",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\hyperspectral_cva\\outputs\\hyperspectral_cva_3b2828cf84bb47589e3041ae9a62cf18\\result.json"
+              }
+            ],
+            "diagnostics": {
+              "candidate_pixels": 170,
+              "valid_pixels": 3036,
+              "invalid_pixels": 36,
+              "retained_bands": [
+                {
+                  "band_id": "B001",
+                  "wavelength_nm": 450,
+                  "fwhm_nm": 10
+                },
+                {
+                  "band_id": "B002",
+                  "wavelength_nm": 460,
+                  "fwhm_nm": 10
+                },
+                {
+                  "band_id": "B004",
+                  "wavelength_nm": 480,
+                  "fwhm_nm": 10
+                },
+                {
+                  "band_id": "B005",
+                  "wavelength_nm": 490,
+                  "fwhm_nm": 10
+                },
+                {
+                  "band_id": "B006",
+                  "wavelength_nm": 500,
+                  "fwhm_nm": 10
+                },
+                {
+                  "band_id": "B007",
+                  "wavelength_nm": 510,
+                  "fwhm_nm": 10
+                },
+                {
+                  "band_id": "B008",
+                  "wavelength_nm": 520,
+                  "fwhm_nm": 10
+                },
+                {
+                  "band_id": "B009",
+                  "wavelength_nm": 530,
+                  "fwhm_nm": 10
+                },
+                {
+                  "band_id": "B011",
+                  "wavelength_nm": 550,
+                  "fwhm_nm": 10
+                },
+                {
+                  "band_id": "B013",
+                  "wavelength_nm": 570,
+                  "fwhm_nm": 10
+                },
+                {
+                  "band_id": "B014",
+                  "wavelength_nm": 580,
+                  "fwhm_nm": 10
+                },
+                {
+                  "band_id": "B015",
+                  "wavelength_nm": 590,
+                  "fwhm_nm": 10
+                },
+                {
+                  "band_id": "B016",
+                  "wavelength_nm": 600,
+                  "fwhm_nm": 10
+                }
+              ],
+              "retained_band_count": 13,
+              "excluded_band_ids": [
+                "B003",
+                "B010",
+                "B012"
+              ],
+              "threshold": {
+                "strategy": "otsu",
+                "raw_otsu_threshold": 0.0005633673822709569,
+                "minimum_magnitude": 0.06,
+                "actual_threshold": 0.06,
+                "comparison": "strict_greater_than",
+                "degenerate_fallback_reason": null,
+                "valid_magnitude_range": [
+                  0.0,
+                  0.28844409972272994
+                ]
+              },
+              "policy": {
+                "schema_version": "0.1",
+                "profile_id": "hyperspectral-cva-l2-research-v1",
+                "method": "hyperspectral_cva_l2_reflectance",
+                "magnitude_unit": "reflectance_l2",
+                "calibration_status": "experimental",
+                "threshold_strategy": "otsu",
+                "minimum_magnitude": 0.06,
+                "otsu_bins": 256,
+                "otsu_min_valid_pixels": 32,
+                "otsu_min_dynamic_range": 0.005,
+                "degenerate_otsu_behavior": "use_minimum_magnitude"
+              },
+              "policy_sha256": "8ad577617749dadacf4c3342c278b424371aa35b82d16f0983ab218b2557d81e",
+              "magnitude_definition": "sqrt(sum((reflectance_after-reflectance_before)^2)) over retained bands",
+              "magnitude_unit": "reflectance_l2",
+              "automatic_coregistration": false,
+              "area_unit": "pixel"
+            },
+            "warnings": [
+              "CVA magnitude is class-agnostic spectral change, not semantic class/cause or calibrated probability.",
+              "Input sensor identity, wavelength/FWHM and harmonization are explicit metadata contracts, not automatic physical verification.",
+              "The magnitude depends on the number and selection of retained bands; the threshold is an uncalibrated experimental policy, not universally transferable.",
+              "Otsu is distribution-dependent; constant/weak/insufficient samples use a recorded magnitude floor. No real scene accuracy has been established."
+            ],
+            "elapsed_seconds": 0.14246849999472033,
+            "provenance": {
+              "algorithm": "independent CVA L2 + Otsu/fixed experimental policy",
+              "device": "cpu",
+              "weights": "not_applicable",
+              "reference": "https://github.com/ashnair1/changedet/blob/master/changedet/algos/cva.py",
+              "source": {
+                "kind": "synthetic",
+                "real_scene": false,
+                "ground_truth": null,
+                "description": "48x64,16 constructed spectral bands and known numerical perturbations. Not real HSI observations or semantic change GT."
+              },
+              "normalization": {
+                "method": "physical_reflectance"
+              },
+              "inputs": [
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t15\\after.tif",
+                  "sha256": "1794bbfa5324347051e2c87a02b104fa86cdf7fb6531c21d1690470e0a8eb1c6"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t15\\after_valid.tif",
+                  "sha256": "18d6597db01adf570f65fba90c669e3989591ba410cafd4e76c8d60b92fbbaec"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t15\\analysis_manifest.json",
+                  "sha256": "a5693b52c2616acc19801b3008dfa0a35251b8cd38d5d783d73c24a6256201f2"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t15\\before.tif",
+                  "sha256": "484d7b4a18f460fa37af9e98432cdb57f8b2a0ff038923f04e9e39c83f4a46c0"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t15\\before_valid.tif",
+                  "sha256": "91054594a672b548853b0cd2baceb0a3b1a7813212770393ed2d411080151018"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t15\\policy.json",
+                  "sha256": "8ad577617749dadacf4c3342c278b424371aa35b82d16f0983ab218b2557d81e"
+                }
+              ]
+            }
+          },
+          "artifacts_verified": [
+            {
+              "kind": "cva_magnitude",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\hyperspectral_cva\\outputs\\hyperspectral_cva_3b2828cf84bb47589e3041ae9a62cf18\\cva_magnitude.tif",
+              "size_bytes": 562,
+              "sha256": "7a96417babacacea49199e089359bf9d951a81308676339180462c8b7a001643",
+              "raster": {
+                "shape": [
+                  48,
+                  64
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  30.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -30.0,
+                  3200000.0
+                ],
+                "dtype": [
+                  "float32"
+                ],
+                "nodata": -9999.0,
+                "valid_value_min": 0.0,
+                "valid_value_max": 0.2884441018104553
+              }
+            },
+            {
+              "kind": "spectral_difference",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\hyperspectral_cva\\outputs\\hyperspectral_cva_3b2828cf84bb47589e3041ae9a62cf18\\spectral_difference.tif",
+              "size_bytes": 3727,
+              "sha256": "000750ff501aa1c6ac05be4582dd28756361b021dbe59c377bac572c19b926d5",
+              "raster": {
+                "shape": [
+                  48,
+                  64
+                ],
+                "bands": 13,
+                "crs": "EPSG:32650",
+                "transform": [
+                  30.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -30.0,
+                  3200000.0
+                ],
+                "dtype": [
+                  "float32",
+                  "float32",
+                  "float32",
+                  "float32",
+                  "float32",
+                  "float32",
+                  "float32",
+                  "float32",
+                  "float32",
+                  "float32",
+                  "float32",
+                  "float32",
+                  "float32"
+                ],
+                "nodata": -9999.0,
+                "valid_value_min": -0.08000001311302185,
+                "valid_value_max": 0.050000011920928955
+              }
+            },
+            {
+              "kind": "mask_label",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\hyperspectral_cva\\outputs\\hyperspectral_cva_3b2828cf84bb47589e3041ae9a62cf18\\mask_label.tif",
+              "size_bytes": 444,
+              "sha256": "47ab9953cd79cce8d07dea27ef1e63928ac188e5e89a8e5bff125fc906a05e85",
+              "raster": {
+                "shape": [
+                  48,
+                  64
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  30.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -30.0,
+                  3200000.0
+                ],
+                "dtype": [
+                  "uint8"
+                ],
+                "nodata": 255.0,
+                "valid_value_min": 0.0,
+                "valid_value_max": 1.0
+              }
+            },
+            {
+              "kind": "valid_mask",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\hyperspectral_cva\\outputs\\hyperspectral_cva_3b2828cf84bb47589e3041ae9a62cf18\\valid_mask.tif",
+              "size_bytes": 416,
+              "sha256": "dc044df38e87fae2b67716980f4fd24b895319961a5fa9d818eee0f80d7fba41",
+              "raster": {
+                "shape": [
+                  48,
+                  64
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  30.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -30.0,
+                  3200000.0
+                ],
+                "dtype": [
+                  "uint8"
+                ],
+                "nodata": null,
+                "valid_value_min": 0.0,
+                "valid_value_max": 1.0
+              }
+            },
+            {
+              "kind": "run_record",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\hyperspectral_cva\\outputs\\hyperspectral_cva_3b2828cf84bb47589e3041ae9a62cf18\\result.json",
+              "size_bytes": 7850,
+              "sha256": "9eeeaf2996eea5e3c92e1a68a8fb6120ae41bd0bf1ded3b142bf734eea451374"
+            }
+          ]
+        },
+        {
+          "case": "valid_analysis_2",
+          "isError": false,
+          "result": {
+            "schema_version": "0.1",
+            "run_id": "hyperspectral_cva_48c2433981d94309977fce2d70e4fee7",
+            "summary": "170 unvalidated class-agnostic hyperspectral change candidate pixels.",
+            "artifacts": [
+              {
+                "kind": "cva_magnitude",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\hyperspectral_cva\\outputs\\hyperspectral_cva_48c2433981d94309977fce2d70e4fee7\\cva_magnitude.tif",
+                "encoding": "float32",
+                "nodata": -9999.0,
+                "shape": [
+                  48,
+                  64
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  30.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -30.0,
+                  3200000.0
+                ]
+              },
+              {
+                "kind": "spectral_difference",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\hyperspectral_cva\\outputs\\hyperspectral_cva_48c2433981d94309977fce2d70e4fee7\\spectral_difference.tif",
+                "encoding": "float32",
+                "nodata": -9999.0,
+                "shape": [
+                  48,
+                  64
+                ],
+                "bands": 13,
+                "crs": "EPSG:32650",
+                "transform": [
+                  30.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -30.0,
+                  3200000.0
+                ]
+              },
+              {
+                "kind": "mask_label",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\hyperspectral_cva\\outputs\\hyperspectral_cva_48c2433981d94309977fce2d70e4fee7\\mask_label.tif",
+                "encoding": "uint8",
+                "nodata": 255,
+                "shape": [
+                  48,
+                  64
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  30.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -30.0,
+                  3200000.0
+                ],
+                "labels": {
+                  "0": "below_threshold",
+                  "1": "spectral_change_candidate",
+                  "255": "invalid"
+                }
+              },
+              {
+                "kind": "valid_mask",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\hyperspectral_cva\\outputs\\hyperspectral_cva_48c2433981d94309977fce2d70e4fee7\\valid_mask.tif",
+                "encoding": "uint8",
+                "nodata": null,
+                "shape": [
+                  48,
+                  64
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  30.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -30.0,
+                  3200000.0
+                ],
+                "labels": {
+                  "0": "invalid",
+                  "1": "valid"
+                }
+              },
+              {
+                "kind": "run_record",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\hyperspectral_cva\\outputs\\hyperspectral_cva_48c2433981d94309977fce2d70e4fee7\\result.json"
+              }
+            ],
+            "diagnostics": {
+              "candidate_pixels": 170,
+              "valid_pixels": 3036,
+              "invalid_pixels": 36,
+              "retained_bands": [
+                {
+                  "band_id": "B001",
+                  "wavelength_nm": 450,
+                  "fwhm_nm": 10
+                },
+                {
+                  "band_id": "B002",
+                  "wavelength_nm": 460,
+                  "fwhm_nm": 10
+                },
+                {
+                  "band_id": "B004",
+                  "wavelength_nm": 480,
+                  "fwhm_nm": 10
+                },
+                {
+                  "band_id": "B005",
+                  "wavelength_nm": 490,
+                  "fwhm_nm": 10
+                },
+                {
+                  "band_id": "B006",
+                  "wavelength_nm": 500,
+                  "fwhm_nm": 10
+                },
+                {
+                  "band_id": "B007",
+                  "wavelength_nm": 510,
+                  "fwhm_nm": 10
+                },
+                {
+                  "band_id": "B008",
+                  "wavelength_nm": 520,
+                  "fwhm_nm": 10
+                },
+                {
+                  "band_id": "B009",
+                  "wavelength_nm": 530,
+                  "fwhm_nm": 10
+                },
+                {
+                  "band_id": "B011",
+                  "wavelength_nm": 550,
+                  "fwhm_nm": 10
+                },
+                {
+                  "band_id": "B013",
+                  "wavelength_nm": 570,
+                  "fwhm_nm": 10
+                },
+                {
+                  "band_id": "B014",
+                  "wavelength_nm": 580,
+                  "fwhm_nm": 10
+                },
+                {
+                  "band_id": "B015",
+                  "wavelength_nm": 590,
+                  "fwhm_nm": 10
+                },
+                {
+                  "band_id": "B016",
+                  "wavelength_nm": 600,
+                  "fwhm_nm": 10
+                }
+              ],
+              "retained_band_count": 13,
+              "excluded_band_ids": [
+                "B003",
+                "B010",
+                "B012"
+              ],
+              "threshold": {
+                "strategy": "otsu",
+                "raw_otsu_threshold": 0.0005633673822709569,
+                "minimum_magnitude": 0.06,
+                "actual_threshold": 0.06,
+                "comparison": "strict_greater_than",
+                "degenerate_fallback_reason": null,
+                "valid_magnitude_range": [
+                  0.0,
+                  0.28844409972272994
+                ]
+              },
+              "policy": {
+                "schema_version": "0.1",
+                "profile_id": "hyperspectral-cva-l2-research-v1",
+                "method": "hyperspectral_cva_l2_reflectance",
+                "magnitude_unit": "reflectance_l2",
+                "calibration_status": "experimental",
+                "threshold_strategy": "otsu",
+                "minimum_magnitude": 0.06,
+                "otsu_bins": 256,
+                "otsu_min_valid_pixels": 32,
+                "otsu_min_dynamic_range": 0.005,
+                "degenerate_otsu_behavior": "use_minimum_magnitude"
+              },
+              "policy_sha256": "8ad577617749dadacf4c3342c278b424371aa35b82d16f0983ab218b2557d81e",
+              "magnitude_definition": "sqrt(sum((reflectance_after-reflectance_before)^2)) over retained bands",
+              "magnitude_unit": "reflectance_l2",
+              "automatic_coregistration": false,
+              "area_unit": "pixel"
+            },
+            "warnings": [
+              "CVA magnitude is class-agnostic spectral change, not semantic class/cause or calibrated probability.",
+              "Input sensor identity, wavelength/FWHM and harmonization are explicit metadata contracts, not automatic physical verification.",
+              "The magnitude depends on the number and selection of retained bands; the threshold is an uncalibrated experimental policy, not universally transferable.",
+              "Otsu is distribution-dependent; constant/weak/insufficient samples use a recorded magnitude floor. No real scene accuracy has been established."
+            ],
+            "elapsed_seconds": 0.1533562999975402,
+            "provenance": {
+              "algorithm": "independent CVA L2 + Otsu/fixed experimental policy",
+              "device": "cpu",
+              "weights": "not_applicable",
+              "reference": "https://github.com/ashnair1/changedet/blob/master/changedet/algos/cva.py",
+              "source": {
+                "kind": "synthetic",
+                "real_scene": false,
+                "ground_truth": null,
+                "description": "48x64,16 constructed spectral bands and known numerical perturbations. Not real HSI observations or semantic change GT."
+              },
+              "normalization": {
+                "method": "physical_reflectance"
+              },
+              "inputs": [
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t15\\after.tif",
+                  "sha256": "1794bbfa5324347051e2c87a02b104fa86cdf7fb6531c21d1690470e0a8eb1c6"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t15\\after_valid.tif",
+                  "sha256": "18d6597db01adf570f65fba90c669e3989591ba410cafd4e76c8d60b92fbbaec"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t15\\analysis_manifest.json",
+                  "sha256": "a5693b52c2616acc19801b3008dfa0a35251b8cd38d5d783d73c24a6256201f2"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t15\\before.tif",
+                  "sha256": "484d7b4a18f460fa37af9e98432cdb57f8b2a0ff038923f04e9e39c83f4a46c0"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t15\\before_valid.tif",
+                  "sha256": "91054594a672b548853b0cd2baceb0a3b1a7813212770393ed2d411080151018"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t15\\policy.json",
+                  "sha256": "8ad577617749dadacf4c3342c278b424371aa35b82d16f0983ab218b2557d81e"
+                }
+              ]
+            }
+          },
+          "artifacts_verified": [
+            {
+              "kind": "cva_magnitude",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\hyperspectral_cva\\outputs\\hyperspectral_cva_48c2433981d94309977fce2d70e4fee7\\cva_magnitude.tif",
+              "size_bytes": 562,
+              "sha256": "7a96417babacacea49199e089359bf9d951a81308676339180462c8b7a001643",
+              "raster": {
+                "shape": [
+                  48,
+                  64
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  30.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -30.0,
+                  3200000.0
+                ],
+                "dtype": [
+                  "float32"
+                ],
+                "nodata": -9999.0,
+                "valid_value_min": 0.0,
+                "valid_value_max": 0.2884441018104553
+              }
+            },
+            {
+              "kind": "spectral_difference",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\hyperspectral_cva\\outputs\\hyperspectral_cva_48c2433981d94309977fce2d70e4fee7\\spectral_difference.tif",
+              "size_bytes": 3727,
+              "sha256": "000750ff501aa1c6ac05be4582dd28756361b021dbe59c377bac572c19b926d5",
+              "raster": {
+                "shape": [
+                  48,
+                  64
+                ],
+                "bands": 13,
+                "crs": "EPSG:32650",
+                "transform": [
+                  30.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -30.0,
+                  3200000.0
+                ],
+                "dtype": [
+                  "float32",
+                  "float32",
+                  "float32",
+                  "float32",
+                  "float32",
+                  "float32",
+                  "float32",
+                  "float32",
+                  "float32",
+                  "float32",
+                  "float32",
+                  "float32",
+                  "float32"
+                ],
+                "nodata": -9999.0,
+                "valid_value_min": -0.08000001311302185,
+                "valid_value_max": 0.050000011920928955
+              }
+            },
+            {
+              "kind": "mask_label",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\hyperspectral_cva\\outputs\\hyperspectral_cva_48c2433981d94309977fce2d70e4fee7\\mask_label.tif",
+              "size_bytes": 444,
+              "sha256": "47ab9953cd79cce8d07dea27ef1e63928ac188e5e89a8e5bff125fc906a05e85",
+              "raster": {
+                "shape": [
+                  48,
+                  64
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  30.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -30.0,
+                  3200000.0
+                ],
+                "dtype": [
+                  "uint8"
+                ],
+                "nodata": 255.0,
+                "valid_value_min": 0.0,
+                "valid_value_max": 1.0
+              }
+            },
+            {
+              "kind": "valid_mask",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\hyperspectral_cva\\outputs\\hyperspectral_cva_48c2433981d94309977fce2d70e4fee7\\valid_mask.tif",
+              "size_bytes": 416,
+              "sha256": "dc044df38e87fae2b67716980f4fd24b895319961a5fa9d818eee0f80d7fba41",
+              "raster": {
+                "shape": [
+                  48,
+                  64
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  30.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -30.0,
+                  3200000.0
+                ],
+                "dtype": [
+                  "uint8"
+                ],
+                "nodata": null,
+                "valid_value_min": 0.0,
+                "valid_value_max": 1.0
+              }
+            },
+            {
+              "kind": "run_record",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\hyperspectral_cva\\outputs\\hyperspectral_cva_48c2433981d94309977fce2d70e4fee7\\result.json",
+              "size_bytes": 7849,
+              "sha256": "79f5a8ca19c3d79f0b2613aee8c07ae82250aaf5b1fe953c0dd5035b8e809562"
+            }
+          ]
+        }
+      ],
+      "command": [
+        "D:\\AIProjects\\Change-Agent\\work\\mcp-tooling\\bin\\uv.exe",
+        "--directory",
+        "D:\\AIProjects\\Change-Agent\\mcp_services\\hyperspectral_cva",
+        "run",
+        "--frozen",
+        "--no-sync",
+        "python",
+        "server.py"
+      ],
+      "stderr_log": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\hyperspectral_cva\\server_stderr.log",
+      "initialize": {
+        "_meta": null,
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "experimental": {},
+          "logging": null,
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "subscribe": false,
+            "listChanged": false
+          },
+          "tools": {
+            "listChanged": false
+          },
+          "completions": null,
+          "tasks": null
+        },
+        "serverInfo": {
+          "name": "rs_hyperspectral_cva_mcp",
+          "title": null,
+          "version": "1.30.0",
+          "websiteUrl": null,
+          "icons": null
+        },
+        "instructions": "Local untrained hyperspectral reflectance CVA baseline. Requires matched wavelengths/FWHM/order and radiometric harmonization, shared good-band intersection, aligned GeoTIFFs and explicit QA. Produces class-agnostic spectral candidates, not semantic labels or calibrated confidence."
+      },
+      "tools": [
+        {
+          "name": "rs_cva_detect_hyperspectral_changes",
+          "title": null,
+          "description": "Compute retained-band Euclidean spectral-change magnitude, signed band differences, Otsu-or-fixed candidate Mask and validity, preserving GeoTIFF coordinates/NoData. No learned weights, automatic spectral resampling or semantics.",
+          "inputSchema": {
+            "properties": {
+              "analysis_manifest": {
+                "description": "Absolute local T15 JSON: task=hyperspectral_cva, before/after dated hyperspectral reflectance bands with wavelength_nm/fwhm_nm/good_band/scale/offset, matching sensor/harmonization, QA, intersection band_policy, physical_reflectance normalization and named experimental policy.",
+                "title": "Analysis Manifest",
+                "type": "string"
+              },
+              "output_dir": {
+                "description": "Absolute local output directory; each call creates a unique child directory.",
+                "title": "Output Dir",
+                "type": "string"
+              }
+            },
+            "required": [
+              "analysis_manifest",
+              "output_dir"
+            ],
+            "title": "detectArguments",
+            "type": "object"
+          },
+          "outputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "schema_version": {
+                "default": "0.1",
+                "title": "Schema Version",
+                "type": "string"
+              },
+              "run_id": {
+                "title": "Run Id",
+                "type": "string"
+              },
+              "summary": {
+                "title": "Summary",
+                "type": "string"
+              },
+              "artifacts": {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "title": "Artifacts",
+                "type": "array"
+              },
+              "diagnostics": {
+                "additionalProperties": true,
+                "title": "Diagnostics",
+                "type": "object"
+              },
+              "warnings": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Warnings",
+                "type": "array"
+              },
+              "elapsed_seconds": {
+                "title": "Elapsed Seconds",
+                "type": "number"
+              },
+              "provenance": {
+                "additionalProperties": true,
+                "title": "Provenance",
+                "type": "object"
+              }
+            },
+            "required": [
+              "run_id",
+              "summary",
+              "artifacts",
+              "diagnostics",
+              "warnings",
+              "elapsed_seconds",
+              "provenance"
+            ],
+            "title": "InferenceResult",
+            "type": "object"
+          },
+          "icons": null,
+          "annotations": {
+            "title": "Detect hyperspectral CVA change candidates",
+            "readOnlyHint": false,
+            "destructiveHint": false,
+            "idempotentHint": false,
+            "openWorldHint": false
+          },
+          "_meta": null,
+          "execution": null
+        }
+      ],
+      "capability_profile": {
+        "schema_version": "0.1",
+        "task_id": "T15",
+        "algorithm": "CVA L2 + experimental Otsu/fixed threshold",
+        "tool_name": "rs_cva_detect_hyperspectral_changes",
+        "input_kind": "matched_wavelength_hyperspectral_geotiff_manifest",
+        "supported_devices": [
+          "cpu"
+        ],
+        "gpu_applicable": false,
+        "requires_model_weights": false,
+        "input_band_count": [
+          8,
+          512
+        ],
+        "minimum_retained_bands": 8,
+        "wavelength_unit": "nm",
+        "wavelength_range_nm": [
+          300,
+          2600
+        ],
+        "bandwidth_unit": "nm",
+        "input_unit": "surface_reflectance",
+        "normalization": "physical_reflectance only; no per-date image standardization",
+        "good_band_strategy": "intersection plus explicit exclusions",
+        "outputs": [
+          "cva_magnitude",
+          "spectral_difference",
+          "mask_label",
+          "valid_mask",
+          "run_record"
+        ],
+        "mask_labels": {
+          "0": "below_threshold",
+          "1": "spectral_change_candidate",
+          "255": "invalid"
+        },
+        "threshold_calibrated": false,
+        "independent_domain_accuracy_validated": false,
+        "difference_is_probability": false,
+        "automatic_registration_or_resampling": false,
+        "spectral_resampling_or_harmonization": false,
+        "reports_semantic_classes": false,
+        "training_tool_exposed": false,
+        "online_data_access": false,
+        "maximum_pixels": 1048576,
+        "maximum_retained_values": 16777216,
+        "hypersigma_finetuned_backend": false
+      },
+      "inputs_unchanged": true
+    },
+    {
+      "service": "cold_monitor",
+      "task_id": "T16",
+      "status": "passed",
+      "calls": [
+        {
+          "case": "missing_manifest",
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_cold_detect_historical_breaks: T16 COLD: ValueError: analysis_manifest file does not exist: D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t16\\not_existing_manifest.json"
+          ]
+        },
+        {
+          "case": "missing_required_argument",
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_cold_detect_historical_breaks: 1 validation error for detectArguments\nanalysis_manifest\n  Field required [type=missing, input_value={'output_dir': 'D:\\\\AIPro...\\cold_monitor\\\\outputs'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+          ]
+        },
+        {
+          "case": "valid_analysis_1",
+          "isError": false,
+          "result": {
+            "schema_version": "0.1",
+            "run_id": "cold_54e40a7f59a24c0aa8089b395c982a2e",
+            "summary": "Official retrospective COLD fitted 2 segments and 1 confirmed spectral break(s) for one point; causes unconfirmed.",
+            "artifacts": [
+              {
+                "kind": "native_segments",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\cold_monitor\\outputs\\cold_54e40a7f59a24c0aa8089b395c982a2e\\native_segments.npz",
+                "encoding": "safe NPZ structured dtype, allow_pickle=False"
+              },
+              {
+                "kind": "segments",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\cold_monitor\\outputs\\cold_54e40a7f59a24c0aa8089b395c982a2e\\segments.json"
+              },
+              {
+                "kind": "trajectory",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\cold_monitor\\outputs\\cold_54e40a7f59a24c0aa8089b395c982a2e\\trajectory.csv",
+                "coordinate_system": "point time series"
+              },
+              {
+                "kind": "breakpoints",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\cold_monitor\\outputs\\cold_54e40a7f59a24c0aa8089b395c982a2e\\breakpoints.csv"
+              },
+              {
+                "kind": "run_record",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\cold_monitor\\outputs\\cold_54e40a7f59a24c0aa8089b395c982a2e\\result.json"
+              }
+            ],
+            "diagnostics": {
+              "segment_count": 2,
+              "break_count": 1,
+              "confirmed_break_count": 1,
+              "breakpoints": [
+                {
+                  "segment_index": 0,
+                  "ordinal": 733784,
+                  "date": "2010-01-12",
+                  "confirmed_by_native_consecutive_rule": true,
+                  "native_change_support_percent": 100,
+                  "native_support_is_calibrated_probability": false,
+                  "magnitude": [
+                    319.58203125,
+                    265.06353759765625,
+                    517.3517456054688,
+                    -2181.0185546875,
+                    717.9666748046875,
+                    913.6712646484375
+                  ],
+                  "empirical_spectral_rule": {
+                    "code": 1,
+                    "name": "land_disturbance_empirical_hypothesis",
+                    "source": "official pyxccd.utils.getcategory_cold_flex",
+                    "is_semantic_ground_truth": false,
+                    "independent_validation": false
+                  },
+                  "cause_identified": false
+                }
+              ],
+              "observations": 480,
+              "usable_clear_or_water_observations": 463,
+              "first_observation": "2000-01-01",
+              "last_observation": "2020-12-25",
+              "as_of": "2020-12-25",
+              "analysis_type": "retrospective",
+              "online_detection_delay_reported": false,
+              "policy": {
+                "profile_id": "cold-flex-six-band-retrospective-research-v1",
+                "calibration_status": "experimental",
+                "minimum_clear_observations": 48,
+                "minimum_history_days": 730,
+                "p_cg": 0.99,
+                "conse": 6,
+                "gap_days": 365.25,
+                "lam": 20,
+                "tmask_b1_index": 2,
+                "tmask_b2_index": 5,
+                "trajectory_interval_days": 30,
+                "empirical_category_threshold": -200
+              },
+              "policy_sha256": "ca332876dc5de4f1f6d31960a21dd9fe63014b8c8ebb311e98cabce0355dfdcb",
+              "calibrated": false
+            },
+            "warnings": [
+              "Dense-history single-point retrospective COLD, not whole-raster processing, online S-CCD or annual LandTrendr.",
+              "Native change_prob is algorithm support in 0..100, not an independently calibrated probability.",
+              "Official empirical disturbance/regrowth/afforestation categories are spectral hypotheses using later fitted segments; no forest extent, causal diagnosis or restoration success is established.",
+              "Trajectory only within native fitted segment support; gaps and times outside support remain empty, with no extrapolation.",
+              "No thermal band is fabricated: six optical bands use the official COLD flexible-band API."
+            ],
+            "elapsed_seconds": 0.03902110000490211,
+            "provenance": {
+              "algorithm": "official pyxccd.cold_detect_flex",
+              "pyxccd_version": "1.1.1",
+              "numpy_version": "2.0.2",
+              "device": "cpu",
+              "identity": {
+                "pixel_id": "synthetic-point-disturbance",
+                "sensor": "constructed optical six-band sequence",
+                "processing_level": "synthetic_scaled_reflectance",
+                "bands": [
+                  "blue",
+                  "green",
+                  "red",
+                  "nir",
+                  "swir1",
+                  "swir2"
+                ],
+                "units": "reflectance_scaled_10000",
+                "spatial_reference": {
+                  "type": "unreferenced_point",
+                  "source_id": "synthetic-cold-controlled-disturbance"
+                }
+              },
+              "source": {
+                "kind": "synthetic",
+                "real_event": false,
+                "scenario": "disturbance",
+                "description": "Constructed seasonal optical point sequence. Large sustained step(s) check native sensitivity, not real-event precision or calibrated recovery."
+              },
+              "bands": [
+                "blue",
+                "green",
+                "red",
+                "nir",
+                "swir1",
+                "swir2"
+              ],
+              "tmask_indices_one_based": [
+                2,
+                5
+              ],
+              "thermal_band_used": false,
+              "inputs": [
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t16\\analysis_manifest.json",
+                  "sha256": "e258cf95dedf58058101cb050e07c1434afad59874e4fce408f097f9c2529324"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t16\\series.npz",
+                  "sha256": "712fce9c339d8944ebdfc8bed0c5b9245a1686d9d8b39b58a3236b32d99c6c11"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t16\\policy.json",
+                  "sha256": "ca332876dc5de4f1f6d31960a21dd9fe63014b8c8ebb311e98cabce0355dfdcb"
+                }
+              ]
+            }
+          },
+          "artifacts_verified": [
+            {
+              "kind": "native_segments",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\cold_monitor\\outputs\\cold_54e40a7f59a24c0aa8089b395c982a2e\\native_segments.npz",
+              "size_bytes": 778,
+              "sha256": "11ab2e01f2435c02ce3f08d1353238adf69691fa0e8dc1d3ade8c423b978073a",
+              "npz_arrays": [
+                "segments",
+                "bands"
+              ]
+            },
+            {
+              "kind": "segments",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\cold_monitor\\outputs\\cold_54e40a7f59a24c0aa8089b395c982a2e\\segments.json",
+              "size_bytes": 5034,
+              "sha256": "199be22c469b503fbbb7325f66eae01118563a1bdc400f2bbb88a5a9bc9387b4"
+            },
+            {
+              "kind": "trajectory",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\cold_monitor\\outputs\\cold_54e40a7f59a24c0aa8089b395c982a2e\\trajectory.csv",
+              "size_bytes": 34300,
+              "sha256": "807c7346756db721e34f3152be98e0d02bce10fa859c18d4103871e2b159073f",
+              "csv_columns": [
+                "date",
+                "ordinal",
+                "segment_index",
+                "model_supported",
+                "blue",
+                "green",
+                "red",
+                "nir",
+                "swir1",
+                "swir2"
+              ],
+              "csv_rows": 256
+            },
+            {
+              "kind": "breakpoints",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\cold_monitor\\outputs\\cold_54e40a7f59a24c0aa8089b395c982a2e\\breakpoints.csv",
+              "size_bytes": 341,
+              "sha256": "7363078394daf345acc138ab9b33ffe13e625e22e632e52217be9aeb1dff5e0f",
+              "csv_columns": [
+                "segment_index",
+                "date",
+                "ordinal",
+                "native_change_support_percent",
+                "confirmed_by_native_consecutive_rule",
+                "empirical_rule_code",
+                "blue_magnitude",
+                "green_magnitude",
+                "red_magnitude",
+                "nir_magnitude",
+                "swir1_magnitude",
+                "swir2_magnitude"
+              ],
+              "csv_rows": 1
+            },
+            {
+              "kind": "run_record",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\cold_monitor\\outputs\\cold_54e40a7f59a24c0aa8089b395c982a2e\\result.json",
+              "size_bytes": 5708,
+              "sha256": "089a614f51e693b462385004b9ac32fe7292b91cf0d25d21106b48122655d2e7"
+            }
+          ]
+        },
+        {
+          "case": "valid_analysis_2",
+          "isError": false,
+          "result": {
+            "schema_version": "0.1",
+            "run_id": "cold_42af52c26adc452c842885577a145c8c",
+            "summary": "Official retrospective COLD fitted 2 segments and 1 confirmed spectral break(s) for one point; causes unconfirmed.",
+            "artifacts": [
+              {
+                "kind": "native_segments",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\cold_monitor\\outputs\\cold_42af52c26adc452c842885577a145c8c\\native_segments.npz",
+                "encoding": "safe NPZ structured dtype, allow_pickle=False"
+              },
+              {
+                "kind": "segments",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\cold_monitor\\outputs\\cold_42af52c26adc452c842885577a145c8c\\segments.json"
+              },
+              {
+                "kind": "trajectory",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\cold_monitor\\outputs\\cold_42af52c26adc452c842885577a145c8c\\trajectory.csv",
+                "coordinate_system": "point time series"
+              },
+              {
+                "kind": "breakpoints",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\cold_monitor\\outputs\\cold_42af52c26adc452c842885577a145c8c\\breakpoints.csv"
+              },
+              {
+                "kind": "run_record",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\cold_monitor\\outputs\\cold_42af52c26adc452c842885577a145c8c\\result.json"
+              }
+            ],
+            "diagnostics": {
+              "segment_count": 2,
+              "break_count": 1,
+              "confirmed_break_count": 1,
+              "breakpoints": [
+                {
+                  "segment_index": 0,
+                  "ordinal": 733784,
+                  "date": "2010-01-12",
+                  "confirmed_by_native_consecutive_rule": true,
+                  "native_change_support_percent": 100,
+                  "native_support_is_calibrated_probability": false,
+                  "magnitude": [
+                    319.58203125,
+                    265.06353759765625,
+                    517.3517456054688,
+                    -2181.0185546875,
+                    717.9666748046875,
+                    913.6712646484375
+                  ],
+                  "empirical_spectral_rule": {
+                    "code": 1,
+                    "name": "land_disturbance_empirical_hypothesis",
+                    "source": "official pyxccd.utils.getcategory_cold_flex",
+                    "is_semantic_ground_truth": false,
+                    "independent_validation": false
+                  },
+                  "cause_identified": false
+                }
+              ],
+              "observations": 480,
+              "usable_clear_or_water_observations": 463,
+              "first_observation": "2000-01-01",
+              "last_observation": "2020-12-25",
+              "as_of": "2020-12-25",
+              "analysis_type": "retrospective",
+              "online_detection_delay_reported": false,
+              "policy": {
+                "profile_id": "cold-flex-six-band-retrospective-research-v1",
+                "calibration_status": "experimental",
+                "minimum_clear_observations": 48,
+                "minimum_history_days": 730,
+                "p_cg": 0.99,
+                "conse": 6,
+                "gap_days": 365.25,
+                "lam": 20,
+                "tmask_b1_index": 2,
+                "tmask_b2_index": 5,
+                "trajectory_interval_days": 30,
+                "empirical_category_threshold": -200
+              },
+              "policy_sha256": "ca332876dc5de4f1f6d31960a21dd9fe63014b8c8ebb311e98cabce0355dfdcb",
+              "calibrated": false
+            },
+            "warnings": [
+              "Dense-history single-point retrospective COLD, not whole-raster processing, online S-CCD or annual LandTrendr.",
+              "Native change_prob is algorithm support in 0..100, not an independently calibrated probability.",
+              "Official empirical disturbance/regrowth/afforestation categories are spectral hypotheses using later fitted segments; no forest extent, causal diagnosis or restoration success is established.",
+              "Trajectory only within native fitted segment support; gaps and times outside support remain empty, with no extrapolation.",
+              "No thermal band is fabricated: six optical bands use the official COLD flexible-band API."
+            ],
+            "elapsed_seconds": 0.028860999998869374,
+            "provenance": {
+              "algorithm": "official pyxccd.cold_detect_flex",
+              "pyxccd_version": "1.1.1",
+              "numpy_version": "2.0.2",
+              "device": "cpu",
+              "identity": {
+                "pixel_id": "synthetic-point-disturbance",
+                "sensor": "constructed optical six-band sequence",
+                "processing_level": "synthetic_scaled_reflectance",
+                "bands": [
+                  "blue",
+                  "green",
+                  "red",
+                  "nir",
+                  "swir1",
+                  "swir2"
+                ],
+                "units": "reflectance_scaled_10000",
+                "spatial_reference": {
+                  "type": "unreferenced_point",
+                  "source_id": "synthetic-cold-controlled-disturbance"
+                }
+              },
+              "source": {
+                "kind": "synthetic",
+                "real_event": false,
+                "scenario": "disturbance",
+                "description": "Constructed seasonal optical point sequence. Large sustained step(s) check native sensitivity, not real-event precision or calibrated recovery."
+              },
+              "bands": [
+                "blue",
+                "green",
+                "red",
+                "nir",
+                "swir1",
+                "swir2"
+              ],
+              "tmask_indices_one_based": [
+                2,
+                5
+              ],
+              "thermal_band_used": false,
+              "inputs": [
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t16\\analysis_manifest.json",
+                  "sha256": "e258cf95dedf58058101cb050e07c1434afad59874e4fce408f097f9c2529324"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t16\\series.npz",
+                  "sha256": "712fce9c339d8944ebdfc8bed0c5b9245a1686d9d8b39b58a3236b32d99c6c11"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t16\\policy.json",
+                  "sha256": "ca332876dc5de4f1f6d31960a21dd9fe63014b8c8ebb311e98cabce0355dfdcb"
+                }
+              ]
+            }
+          },
+          "artifacts_verified": [
+            {
+              "kind": "native_segments",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\cold_monitor\\outputs\\cold_42af52c26adc452c842885577a145c8c\\native_segments.npz",
+              "size_bytes": 778,
+              "sha256": "11ab2e01f2435c02ce3f08d1353238adf69691fa0e8dc1d3ade8c423b978073a",
+              "npz_arrays": [
+                "segments",
+                "bands"
+              ]
+            },
+            {
+              "kind": "segments",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\cold_monitor\\outputs\\cold_42af52c26adc452c842885577a145c8c\\segments.json",
+              "size_bytes": 5034,
+              "sha256": "199be22c469b503fbbb7325f66eae01118563a1bdc400f2bbb88a5a9bc9387b4"
+            },
+            {
+              "kind": "trajectory",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\cold_monitor\\outputs\\cold_42af52c26adc452c842885577a145c8c\\trajectory.csv",
+              "size_bytes": 34300,
+              "sha256": "807c7346756db721e34f3152be98e0d02bce10fa859c18d4103871e2b159073f",
+              "csv_columns": [
+                "date",
+                "ordinal",
+                "segment_index",
+                "model_supported",
+                "blue",
+                "green",
+                "red",
+                "nir",
+                "swir1",
+                "swir2"
+              ],
+              "csv_rows": 256
+            },
+            {
+              "kind": "breakpoints",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\cold_monitor\\outputs\\cold_42af52c26adc452c842885577a145c8c\\breakpoints.csv",
+              "size_bytes": 341,
+              "sha256": "7363078394daf345acc138ab9b33ffe13e625e22e632e52217be9aeb1dff5e0f",
+              "csv_columns": [
+                "segment_index",
+                "date",
+                "ordinal",
+                "native_change_support_percent",
+                "confirmed_by_native_consecutive_rule",
+                "empirical_rule_code",
+                "blue_magnitude",
+                "green_magnitude",
+                "red_magnitude",
+                "nir_magnitude",
+                "swir1_magnitude",
+                "swir2_magnitude"
+              ],
+              "csv_rows": 1
+            },
+            {
+              "kind": "run_record",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\cold_monitor\\outputs\\cold_42af52c26adc452c842885577a145c8c\\result.json",
+              "size_bytes": 5709,
+              "sha256": "480469c0183202531b42c55ed470dc013f356742e499585dac630b6c0ef54b3f"
+            }
+          ]
+        }
+      ],
+      "command": [
+        "D:\\AIProjects\\Change-Agent\\work\\mcp-tooling\\bin\\uv.exe",
+        "--directory",
+        "D:\\AIProjects\\Change-Agent\\mcp_services\\cold_monitor",
+        "run",
+        "--frozen",
+        "--no-sync",
+        "python",
+        "server.py"
+      ],
+      "stderr_log": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\cold_monitor\\server_stderr.log",
+      "initialize": {
+        "_meta": null,
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "experimental": {},
+          "logging": null,
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "subscribe": false,
+            "listChanged": false
+          },
+          "tools": {
+            "listChanged": false
+          },
+          "completions": null,
+          "tasks": null
+        },
+        "serverInfo": {
+          "name": "rs_cold_monitor_mcp",
+          "title": null,
+          "version": "1.30.0",
+          "websiteUrl": null,
+          "icons": null
+        },
+        "instructions": "Official native COLD six-band flexible API for dense optical point-history retrospective segmentation. Requires dated scaled reflectance, QA, as_of and frozen policy. Not online S-CCD, annual LandTrendr, full-raster classification or causal diagnosis."
+      },
+      "tools": [
+        {
+          "name": "rs_cold_detect_historical_breaks",
+          "title": null,
+          "description": "Run official pyxccd COLD on dense six-band optical history and return native segments, break evidence and supported fitted trajectories. No thermal zero padding, neural weights, online state update, annual segmentation or confirmed disturbance cause.",
+          "inputSchema": {
+            "properties": {
+              "analysis_manifest": {
+                "description": "Absolute local T16 manifest: schema0.1/task historical_cold, point/sensor/grid/band/unit identity, safe NPZ dates/values[N,6]/cfmask QA, ISO as_of and named experimental policy with SHA256.",
+                "title": "Analysis Manifest",
+                "type": "string"
+              },
+              "output_dir": {
+                "description": "Absolute local output directory; each run creates a unique child directory.",
+                "title": "Output Dir",
+                "type": "string"
+              }
+            },
+            "required": [
+              "analysis_manifest",
+              "output_dir"
+            ],
+            "title": "detectArguments",
+            "type": "object"
+          },
+          "outputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "schema_version": {
+                "default": "0.1",
+                "title": "Schema Version",
+                "type": "string"
+              },
+              "run_id": {
+                "title": "Run Id",
+                "type": "string"
+              },
+              "summary": {
+                "title": "Summary",
+                "type": "string"
+              },
+              "artifacts": {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "title": "Artifacts",
+                "type": "array"
+              },
+              "diagnostics": {
+                "additionalProperties": true,
+                "title": "Diagnostics",
+                "type": "object"
+              },
+              "warnings": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Warnings",
+                "type": "array"
+              },
+              "elapsed_seconds": {
+                "title": "Elapsed Seconds",
+                "type": "number"
+              },
+              "provenance": {
+                "additionalProperties": true,
+                "title": "Provenance",
+                "type": "object"
+              }
+            },
+            "required": [
+              "run_id",
+              "summary",
+              "artifacts",
+              "diagnostics",
+              "warnings",
+              "elapsed_seconds",
+              "provenance"
+            ],
+            "title": "InferenceResult",
+            "type": "object"
+          },
+          "icons": null,
+          "annotations": {
+            "title": "Detect retrospective optical time-series breakpoints",
+            "readOnlyHint": false,
+            "destructiveHint": false,
+            "idempotentHint": false,
+            "openWorldHint": false
+          },
+          "_meta": null,
+          "execution": null
+        }
+      ],
+      "capability_profile": {
+        "schema_version": "0.1",
+        "task_id": "T16",
+        "algorithm": "official pyxccd COLD flexible six-band",
+        "tool_name": "rs_cold_detect_historical_breaks",
+        "supported_devices": [
+          "cpu"
+        ],
+        "gpu_applicable": false,
+        "input_kind": "dense_optical_point_time_series_manifest",
+        "bands": [
+          "blue",
+          "green",
+          "red",
+          "nir",
+          "swir1",
+          "swir2"
+        ],
+        "units": "reflectance_scaled_10000",
+        "requires_qa": true,
+        "thermal_band_used": false,
+        "minimum_clear_observations": 48,
+        "minimum_history_days": 730,
+        "output_artifacts": [
+          "native_segments",
+          "segments",
+          "trajectory",
+          "breakpoints",
+          "run_record"
+        ],
+        "analysis_type": "retrospective",
+        "native_change_prob_is_calibrated": false,
+        "reports_causal_forest_loss": false,
+        "reports_validated_recovery": false,
+        "empirical_categories": "uncalibrated spectral hypotheses only",
+        "whole_raster_implemented": false,
+        "online_update_implemented": false,
+        "online_route": "T07 S-CCD",
+        "annual_landtrendr_implemented": false,
+        "gee_connected": false,
+        "training_tool_exposed": false,
+        "online_data_access": false,
+        "independent_domain_accuracy_validated": false
+      },
+      "inputs_unchanged": true
+    },
+    {
+      "service": "m3c2",
+      "task_id": "T17",
+      "status": "passed",
+      "calls": [
+        {
+          "case": "missing_manifest",
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_m3c2_detect_geometric_changes: T17 M3C2: ValueError: analysis_manifest does not exist: D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t17\\not_existing_manifest.json"
+          ]
+        },
+        {
+          "case": "missing_required_argument",
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_m3c2_detect_geometric_changes: 1 validation error for detectArguments\nanalysis_manifest\n  Field required [type=missing, input_value={'output_dir': 'D:\\\\AIPro...5f37ecf\\\\m3c2\\\\outputs'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+          ]
+        },
+        {
+          "case": "valid_analysis_1",
+          "isError": false,
+          "result": {
+            "schema_version": "0.1",
+            "run_id": "m3c2_348d65892e6c41d0a4e4de78e05c9435",
+            "summary": "194 statistically significant geometric-change candidates, 51 points without reliable support; no semantic classes.",
+            "artifacts": [
+              {
+                "kind": "point_changes",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\m3c2\\outputs\\m3c2_348d65892e6c41d0a4e4de78e05c9435\\point_changes.csv",
+                "format": "CSV",
+                "coordinate_system": {
+                  "type": "projected",
+                  "id": "EPSG:32650",
+                  "unit": "metre",
+                  "vertical_reference": "synthetic common datum, not surveyed"
+                },
+                "point_index_reference": "zero-based row index in before CSV",
+                "labels": {
+                  "0": "not_significant",
+                  "1": "significant_geometry_change",
+                  "255": "invalid_or_insufficient_support"
+                }
+              },
+              {
+                "kind": "native_output",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\m3c2\\outputs\\m3c2_348d65892e6c41d0a4e4de78e05c9435\\before_M3C2.asc",
+                "format": "original CloudCompare ASCII"
+              },
+              {
+                "kind": "native_parameters",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\m3c2\\outputs\\m3c2_348d65892e6c41d0a4e4de78e05c9435\\m3c2_parameters.ini"
+              },
+              {
+                "kind": "native_log",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\m3c2\\outputs\\m3c2_348d65892e6c41d0a4e4de78e05c9435\\cloudcompare.log"
+              },
+              {
+                "kind": "run_record",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\m3c2\\outputs\\m3c2_348d65892e6c41d0a4e4de78e05c9435\\result.json"
+              }
+            ],
+            "diagnostics": {
+              "reference_points": 1681,
+              "valid_points": 1630,
+              "invalid_points": 51,
+              "significant_points": 194,
+              "stable_points": 1436,
+              "policy": {
+                "profile_id": "m3c2-geometric-research-v1",
+                "method": "native_cloudcompare_m3c2",
+                "calibration_status": "experimental",
+                "normal_mode": "vertical_positive_z",
+                "normal_diameter_m": 1.0,
+                "projection_diameter_m": 0.6,
+                "search_half_length_m": 1.0,
+                "min_points": 5,
+                "max_threads": 2
+              },
+              "policy_sha256": "a3c8e82241250a74f03f70053bef70ed6170dcc3dcc2484544f9bfe8a878686e",
+              "normal_convention": "vertical_positive_z",
+              "positive_distance": "cloud2 minus cloud1 along oriented normal",
+              "registration_error_m": 0.01,
+              "native_coordinate_tolerance_m": 2e-06,
+              "native_origin_shift": [
+                500001.0,
+                4200002.0,
+                100.0
+              ]
+            },
+            "warnings": [
+              "Original M3C2 geometric evidence only; no object/semantic change class, cause or reliable volume measurement.",
+              "NaN/unsupported native distances are retained and labeled255, never treated as unchanged or changed.",
+              "Registration, CRS and metre units are declared input prerequisites; no registration or transformation is performed.",
+              "Local coordinate shift bounds native single-precision coordinate error. Original before XYZ is restored exactly in output CSV.",
+              "Experimental parameters have not been calibrated on independent real point clouds."
+            ],
+            "elapsed_seconds": 1.9599993000010727,
+            "provenance": {
+              "algorithm": "original CloudCompare M3C2",
+              "device": "cpu",
+              "native_runtime": {
+                "available": true,
+                "executable": "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\CloudCompare\\CloudCompare_v2.13.2.preview_bin_x64\\CloudCompare.exe",
+                "m3c2_plugin": "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\CloudCompare\\CloudCompare_v2.13.2.preview_bin_x64\\plugins\\QM3C2_PLUGIN.dll",
+                "historically_verified_binary": true,
+                "requires_native_runtime": true,
+                "native_smoke_passed": true,
+                "verification": {
+                  "version": "2.13.2",
+                  "source": "https://www.cloudcompare.org/release/CloudCompare_v2.13.2_bin_x64.7z",
+                  "official_md5": "55f90e46bd9565907e50b49a2f5f9490",
+                  "archive_sha256": "b5c534443eb58a80b54cef23c525d1c92534400e76fe068bb45ad13cb0a1ff29",
+                  "executable_relative": "work/t17-implementation/CloudCompare/CloudCompare_v2.13.2.preview_bin_x64/CloudCompare.exe",
+                  "executable_sha256": "4695abc490711abd824714157d5258d3c16646ab107a86422bfd6cda17d7caf1",
+                  "plugin_relative": "work/t17-implementation/CloudCompare/CloudCompare_v2.13.2.preview_bin_x64/plugins/QM3C2_PLUGIN.dll",
+                  "plugin_sha256": "3f8d4b8e1556253471cfd82152a3815a5bb1dc6cba2b013907ff8513a19ce77d",
+                  "license": "GPL-2.0-or-later; original archive and bundled licenses retained in local work directory",
+                  "system_install": false,
+                  "automatic_license_acceptance": false,
+                  "verified_client_date": "2026-11-29",
+                  "native_smoke_passed": true,
+                  "native_command": [
+                    "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\CloudCompare\\CloudCompare_v2.13.2.preview_bin_x64\\CloudCompare.exe",
+                    "-SILENT",
+                    "-C_EXPORT_FMT",
+                    "ASC",
+                    "-EXT",
+                    "asc",
+                    "-PREC",
+                    "12",
+                    "-SEP",
+                    "COMMA",
+                    "-ADD_HEADER",
+                    "-NO_TIMESTAMP",
+                    "-AUTO_SAVE",
+                    "ON",
+                    "-O",
+                    "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\bootstrap-e01594bfc6d2453aa3096d081b38baf6\\output\\before.xyz",
+                    "-O",
+                    "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\bootstrap-e01594bfc6d2453aa3096d081b38baf6\\output\\after.xyz",
+                    "-M3C2",
+                    "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\bootstrap-e01594bfc6d2453aa3096d081b38baf6\\output\\m3c2_parameters.ini"
+                  ],
+                  "bootstrap_native_output": "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\bootstrap-e01594bfc6d2453aa3096d081b38baf6\\output\\before_M3C2.asc",
+                  "coordinate_tolerance_m": 2e-06,
+                  "synthetic": {
+                    "reference_points": 1681,
+                    "valid_points": 1630,
+                    "invalid_points": 51,
+                    "significant_points": 194,
+                    "positive_distance_median_m": 0.299999982119,
+                    "negative_distance_median_m": -0.189532019198
+                  },
+                  "scope": "Known package plus actual original CLI/M3C2 on constructed surfaces; no real-scene accuracy or semantic/volume claim"
+                }
+              },
+              "command": [
+                "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\CloudCompare\\CloudCompare_v2.13.2.preview_bin_x64\\CloudCompare.exe",
+                "-SILENT",
+                "-C_EXPORT_FMT",
+                "ASC",
+                "-EXT",
+                "asc",
+                "-PREC",
+                "12",
+                "-SEP",
+                "COMMA",
+                "-ADD_HEADER",
+                "-NO_TIMESTAMP",
+                "-AUTO_SAVE",
+                "ON",
+                "-O",
+                "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\m3c2\\outputs\\m3c2_348d65892e6c41d0a4e4de78e05c9435\\before.xyz",
+                "-O",
+                "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\m3c2\\outputs\\m3c2_348d65892e6c41d0a4e4de78e05c9435\\after.xyz",
+                "-M3C2",
+                "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\m3c2\\outputs\\m3c2_348d65892e6c41d0a4e4de78e05c9435\\m3c2_parameters.ini"
+              ],
+              "source": {
+                "kind": "synthetic",
+                "real_scene": false,
+                "ground_truth": null,
+                "description": "41x41 plane with constructed local up0.3m/down0.2m and missing-after patch; no real structure labels or scene accuracy."
+              },
+              "coordinate_system": {
+                "type": "projected",
+                "id": "EPSG:32650",
+                "unit": "metre",
+                "vertical_reference": "synthetic common datum, not surveyed"
+              },
+              "inputs": [
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t17\\after.csv",
+                  "sha256": "1878853bf4c472e5d66848678cd3f0469a6ef487bf64948e753a8c30ca4f068a"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t17\\analysis_manifest.json",
+                  "sha256": "5e0c350becfb02c8ccb64c69f7282affd59d10f296f00f5554b71f65f9734ce9"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t17\\before.csv",
+                  "sha256": "81a0d9695545819c5b74b1196884e9506ff5990d82a611cec220b99c182a5b50"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t17\\policy.json",
+                  "sha256": "a3c8e82241250a74f03f70053bef70ed6170dcc3dcc2484544f9bfe8a878686e"
+                }
+              ]
+            }
+          },
+          "artifacts_verified": [
+            {
+              "kind": "point_changes",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\m3c2\\outputs\\m3c2_348d65892e6c41d0a4e4de78e05c9435\\point_changes.csv",
+              "size_bytes": 131986,
+              "sha256": "2163014c2cecfcacc395845a55674933b87f0c0cfa2503b4bc97aa94fd8aa40d",
+              "csv_columns": [
+                "point_index",
+                "x",
+                "y",
+                "z",
+                "m3c2_distance_m",
+                "lod95_m",
+                "native_significant_change",
+                "valid",
+                "change_label",
+                "npoints_before",
+                "npoints_after"
+              ],
+              "csv_rows": 1681
+            },
+            {
+              "kind": "native_output",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\m3c2\\outputs\\m3c2_348d65892e6c41d0a4e4de78e05c9435\\before_M3C2.asc",
+              "size_bytes": 256380,
+              "sha256": "5ab9212a6b64016ae066893011f379bd60ce307d0b171d3e0daaf01af0462ab3"
+            },
+            {
+              "kind": "native_parameters",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\m3c2\\outputs\\m3c2_348d65892e6c41d0a4e4de78e05c9435\\m3c2_parameters.ini",
+              "size_bytes": 562,
+              "sha256": "03130c0c48c2b1d1b213d696021f59fea4c50917fc9203bc73d6e0f4d8ed4bb9"
+            },
+            {
+              "kind": "native_log",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\m3c2\\outputs\\m3c2_348d65892e6c41d0a4e4de78e05c9435\\cloudcompare.log",
+              "size_bytes": 6257,
+              "sha256": "89277448caf0ac70c78faee8eb1535ee72f231b429e5f1c6414e2cf1ae2be5a5"
+            },
+            {
+              "kind": "run_record",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\m3c2\\outputs\\m3c2_348d65892e6c41d0a4e4de78e05c9435\\result.json",
+              "size_bytes": 8671,
+              "sha256": "72a1979d1b2917b9d7a96368910334b8a51bc494f7be2d9914fd66cf0745b575"
+            }
+          ]
+        },
+        {
+          "case": "valid_analysis_2",
+          "isError": false,
+          "result": {
+            "schema_version": "0.1",
+            "run_id": "m3c2_7c4c35bad05d42f2bc58167b5f9ebb2c",
+            "summary": "194 statistically significant geometric-change candidates, 51 points without reliable support; no semantic classes.",
+            "artifacts": [
+              {
+                "kind": "point_changes",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\m3c2\\outputs\\m3c2_7c4c35bad05d42f2bc58167b5f9ebb2c\\point_changes.csv",
+                "format": "CSV",
+                "coordinate_system": {
+                  "type": "projected",
+                  "id": "EPSG:32650",
+                  "unit": "metre",
+                  "vertical_reference": "synthetic common datum, not surveyed"
+                },
+                "point_index_reference": "zero-based row index in before CSV",
+                "labels": {
+                  "0": "not_significant",
+                  "1": "significant_geometry_change",
+                  "255": "invalid_or_insufficient_support"
+                }
+              },
+              {
+                "kind": "native_output",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\m3c2\\outputs\\m3c2_7c4c35bad05d42f2bc58167b5f9ebb2c\\before_M3C2.asc",
+                "format": "original CloudCompare ASCII"
+              },
+              {
+                "kind": "native_parameters",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\m3c2\\outputs\\m3c2_7c4c35bad05d42f2bc58167b5f9ebb2c\\m3c2_parameters.ini"
+              },
+              {
+                "kind": "native_log",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\m3c2\\outputs\\m3c2_7c4c35bad05d42f2bc58167b5f9ebb2c\\cloudcompare.log"
+              },
+              {
+                "kind": "run_record",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\m3c2\\outputs\\m3c2_7c4c35bad05d42f2bc58167b5f9ebb2c\\result.json"
+              }
+            ],
+            "diagnostics": {
+              "reference_points": 1681,
+              "valid_points": 1630,
+              "invalid_points": 51,
+              "significant_points": 194,
+              "stable_points": 1436,
+              "policy": {
+                "profile_id": "m3c2-geometric-research-v1",
+                "method": "native_cloudcompare_m3c2",
+                "calibration_status": "experimental",
+                "normal_mode": "vertical_positive_z",
+                "normal_diameter_m": 1.0,
+                "projection_diameter_m": 0.6,
+                "search_half_length_m": 1.0,
+                "min_points": 5,
+                "max_threads": 2
+              },
+              "policy_sha256": "a3c8e82241250a74f03f70053bef70ed6170dcc3dcc2484544f9bfe8a878686e",
+              "normal_convention": "vertical_positive_z",
+              "positive_distance": "cloud2 minus cloud1 along oriented normal",
+              "registration_error_m": 0.01,
+              "native_coordinate_tolerance_m": 2e-06,
+              "native_origin_shift": [
+                500001.0,
+                4200002.0,
+                100.0
+              ]
+            },
+            "warnings": [
+              "Original M3C2 geometric evidence only; no object/semantic change class, cause or reliable volume measurement.",
+              "NaN/unsupported native distances are retained and labeled255, never treated as unchanged or changed.",
+              "Registration, CRS and metre units are declared input prerequisites; no registration or transformation is performed.",
+              "Local coordinate shift bounds native single-precision coordinate error. Original before XYZ is restored exactly in output CSV.",
+              "Experimental parameters have not been calibrated on independent real point clouds."
+            ],
+            "elapsed_seconds": 1.7007432999962475,
+            "provenance": {
+              "algorithm": "original CloudCompare M3C2",
+              "device": "cpu",
+              "native_runtime": {
+                "available": true,
+                "executable": "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\CloudCompare\\CloudCompare_v2.13.2.preview_bin_x64\\CloudCompare.exe",
+                "m3c2_plugin": "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\CloudCompare\\CloudCompare_v2.13.2.preview_bin_x64\\plugins\\QM3C2_PLUGIN.dll",
+                "historically_verified_binary": true,
+                "requires_native_runtime": true,
+                "native_smoke_passed": true,
+                "verification": {
+                  "version": "2.13.2",
+                  "source": "https://www.cloudcompare.org/release/CloudCompare_v2.13.2_bin_x64.7z",
+                  "official_md5": "55f90e46bd9565907e50b49a2f5f9490",
+                  "archive_sha256": "b5c534443eb58a80b54cef23c525d1c92534400e76fe068bb45ad13cb0a1ff29",
+                  "executable_relative": "work/t17-implementation/CloudCompare/CloudCompare_v2.13.2.preview_bin_x64/CloudCompare.exe",
+                  "executable_sha256": "4695abc490711abd824714157d5258d3c16646ab107a86422bfd6cda17d7caf1",
+                  "plugin_relative": "work/t17-implementation/CloudCompare/CloudCompare_v2.13.2.preview_bin_x64/plugins/QM3C2_PLUGIN.dll",
+                  "plugin_sha256": "3f8d4b8e1556253471cfd82152a3815a5bb1dc6cba2b013907ff8513a19ce77d",
+                  "license": "GPL-2.0-or-later; original archive and bundled licenses retained in local work directory",
+                  "system_install": false,
+                  "automatic_license_acceptance": false,
+                  "verified_client_date": "2026-11-29",
+                  "native_smoke_passed": true,
+                  "native_command": [
+                    "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\CloudCompare\\CloudCompare_v2.13.2.preview_bin_x64\\CloudCompare.exe",
+                    "-SILENT",
+                    "-C_EXPORT_FMT",
+                    "ASC",
+                    "-EXT",
+                    "asc",
+                    "-PREC",
+                    "12",
+                    "-SEP",
+                    "COMMA",
+                    "-ADD_HEADER",
+                    "-NO_TIMESTAMP",
+                    "-AUTO_SAVE",
+                    "ON",
+                    "-O",
+                    "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\bootstrap-e01594bfc6d2453aa3096d081b38baf6\\output\\before.xyz",
+                    "-O",
+                    "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\bootstrap-e01594bfc6d2453aa3096d081b38baf6\\output\\after.xyz",
+                    "-M3C2",
+                    "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\bootstrap-e01594bfc6d2453aa3096d081b38baf6\\output\\m3c2_parameters.ini"
+                  ],
+                  "bootstrap_native_output": "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\bootstrap-e01594bfc6d2453aa3096d081b38baf6\\output\\before_M3C2.asc",
+                  "coordinate_tolerance_m": 2e-06,
+                  "synthetic": {
+                    "reference_points": 1681,
+                    "valid_points": 1630,
+                    "invalid_points": 51,
+                    "significant_points": 194,
+                    "positive_distance_median_m": 0.299999982119,
+                    "negative_distance_median_m": -0.189532019198
+                  },
+                  "scope": "Known package plus actual original CLI/M3C2 on constructed surfaces; no real-scene accuracy or semantic/volume claim"
+                }
+              },
+              "command": [
+                "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\CloudCompare\\CloudCompare_v2.13.2.preview_bin_x64\\CloudCompare.exe",
+                "-SILENT",
+                "-C_EXPORT_FMT",
+                "ASC",
+                "-EXT",
+                "asc",
+                "-PREC",
+                "12",
+                "-SEP",
+                "COMMA",
+                "-ADD_HEADER",
+                "-NO_TIMESTAMP",
+                "-AUTO_SAVE",
+                "ON",
+                "-O",
+                "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\m3c2\\outputs\\m3c2_7c4c35bad05d42f2bc58167b5f9ebb2c\\before.xyz",
+                "-O",
+                "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\m3c2\\outputs\\m3c2_7c4c35bad05d42f2bc58167b5f9ebb2c\\after.xyz",
+                "-M3C2",
+                "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\m3c2\\outputs\\m3c2_7c4c35bad05d42f2bc58167b5f9ebb2c\\m3c2_parameters.ini"
+              ],
+              "source": {
+                "kind": "synthetic",
+                "real_scene": false,
+                "ground_truth": null,
+                "description": "41x41 plane with constructed local up0.3m/down0.2m and missing-after patch; no real structure labels or scene accuracy."
+              },
+              "coordinate_system": {
+                "type": "projected",
+                "id": "EPSG:32650",
+                "unit": "metre",
+                "vertical_reference": "synthetic common datum, not surveyed"
+              },
+              "inputs": [
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t17\\after.csv",
+                  "sha256": "1878853bf4c472e5d66848678cd3f0469a6ef487bf64948e753a8c30ca4f068a"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t17\\analysis_manifest.json",
+                  "sha256": "5e0c350becfb02c8ccb64c69f7282affd59d10f296f00f5554b71f65f9734ce9"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t17\\before.csv",
+                  "sha256": "81a0d9695545819c5b74b1196884e9506ff5990d82a611cec220b99c182a5b50"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t17\\policy.json",
+                  "sha256": "a3c8e82241250a74f03f70053bef70ed6170dcc3dcc2484544f9bfe8a878686e"
+                }
+              ]
+            }
+          },
+          "artifacts_verified": [
+            {
+              "kind": "point_changes",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\m3c2\\outputs\\m3c2_7c4c35bad05d42f2bc58167b5f9ebb2c\\point_changes.csv",
+              "size_bytes": 131986,
+              "sha256": "2163014c2cecfcacc395845a55674933b87f0c0cfa2503b4bc97aa94fd8aa40d",
+              "csv_columns": [
+                "point_index",
+                "x",
+                "y",
+                "z",
+                "m3c2_distance_m",
+                "lod95_m",
+                "native_significant_change",
+                "valid",
+                "change_label",
+                "npoints_before",
+                "npoints_after"
+              ],
+              "csv_rows": 1681
+            },
+            {
+              "kind": "native_output",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\m3c2\\outputs\\m3c2_7c4c35bad05d42f2bc58167b5f9ebb2c\\before_M3C2.asc",
+              "size_bytes": 256380,
+              "sha256": "5ab9212a6b64016ae066893011f379bd60ce307d0b171d3e0daaf01af0462ab3"
+            },
+            {
+              "kind": "native_parameters",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\m3c2\\outputs\\m3c2_7c4c35bad05d42f2bc58167b5f9ebb2c\\m3c2_parameters.ini",
+              "size_bytes": 562,
+              "sha256": "03130c0c48c2b1d1b213d696021f59fea4c50917fc9203bc73d6e0f4d8ed4bb9"
+            },
+            {
+              "kind": "native_log",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\m3c2\\outputs\\m3c2_7c4c35bad05d42f2bc58167b5f9ebb2c\\cloudcompare.log",
+              "size_bytes": 6257,
+              "sha256": "1e3b1eb17de99fa0de05d82a3290fa7a2c33f1ac39d87552b3164b0cf84b3a28"
+            },
+            {
+              "kind": "run_record",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\m3c2\\outputs\\m3c2_7c4c35bad05d42f2bc58167b5f9ebb2c\\result.json",
+              "size_bytes": 8671,
+              "sha256": "35cfbbbd5061cb5f96eb23b365774eb63c156b65fe5f0bcd35b8bf7367146c50"
+            }
+          ]
+        }
+      ],
+      "command": [
+        "D:\\AIProjects\\Change-Agent\\work\\mcp-tooling\\bin\\uv.exe",
+        "--directory",
+        "D:\\AIProjects\\Change-Agent\\mcp_services\\m3c2",
+        "run",
+        "--frozen",
+        "--no-sync",
+        "python",
+        "server.py"
+      ],
+      "stderr_log": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\m3c2\\server_stderr.log",
+      "initialize": {
+        "_meta": null,
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "experimental": {},
+          "logging": null,
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "subscribe": false,
+            "listChanged": false
+          },
+          "tools": {
+            "listChanged": false
+          },
+          "completions": null,
+          "tasks": null
+        },
+        "serverInfo": {
+          "name": "rs_m3c2_mcp",
+          "title": null,
+          "version": "1.30.0",
+          "websiteUrl": null,
+          "icons": null
+        },
+        "instructions": "Original native CloudCompare M3C2 on aligned same-frame metre point clouds. Returns point coordinates, signed distance, native uncertainty/significance and support validity. No semantic classes, automatic registration, neural model, reliable volume or 2D Mask."
+      },
+      "tools": [
+        {
+          "name": "rs_m3c2_detect_geometric_changes",
+          "title": null,
+          "description": "Run the verified original M3C2 CLI, preserving before-cloud point index and XYZ, native signed distance/LOD95/significance and invalid support. Requires CloudCompare M3C2; no substitute algorithm or semantic/volume claim.",
+          "inputSchema": {
+            "properties": {
+              "analysis_manifest": {
+                "description": "Absolute local JSON manifest task=pointcloud_m3c2, dated before/after XYZ CSVs, identical explicit coordinate frame/metre units, registration error/source and named experimental M3C2 scales/search/normal policy.",
+                "title": "Analysis Manifest",
+                "type": "string"
+              },
+              "output_dir": {
+                "description": "Absolute local output directory; each call creates a unique child directory.",
+                "title": "Output Dir",
+                "type": "string"
+              }
+            },
+            "required": [
+              "analysis_manifest",
+              "output_dir"
+            ],
+            "title": "detectArguments",
+            "type": "object"
+          },
+          "outputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "schema_version": {
+                "default": "0.1",
+                "title": "Schema Version",
+                "type": "string"
+              },
+              "run_id": {
+                "title": "Run Id",
+                "type": "string"
+              },
+              "summary": {
+                "title": "Summary",
+                "type": "string"
+              },
+              "artifacts": {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "title": "Artifacts",
+                "type": "array"
+              },
+              "diagnostics": {
+                "additionalProperties": true,
+                "title": "Diagnostics",
+                "type": "object"
+              },
+              "warnings": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Warnings",
+                "type": "array"
+              },
+              "elapsed_seconds": {
+                "title": "Elapsed Seconds",
+                "type": "number"
+              },
+              "provenance": {
+                "additionalProperties": true,
+                "title": "Provenance",
+                "type": "object"
+              }
+            },
+            "required": [
+              "run_id",
+              "summary",
+              "artifacts",
+              "diagnostics",
+              "warnings",
+              "elapsed_seconds",
+              "provenance"
+            ],
+            "title": "InferenceResult",
+            "type": "object"
+          },
+          "icons": null,
+          "annotations": {
+            "title": "Detect significant point-cloud geometry changes",
+            "readOnlyHint": false,
+            "destructiveHint": false,
+            "idempotentHint": false,
+            "openWorldHint": false
+          },
+          "_meta": null,
+          "execution": null
+        }
+      ],
+      "capability_profile": {
+        "schema_version": "0.1",
+        "task_id": "T17",
+        "algorithm": "original CloudCompare M3C2",
+        "tool_name": "rs_m3c2_detect_geometric_changes",
+        "runtime": {
+          "available": true,
+          "executable": "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\CloudCompare\\CloudCompare_v2.13.2.preview_bin_x64\\CloudCompare.exe",
+          "m3c2_plugin": "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\CloudCompare\\CloudCompare_v2.13.2.preview_bin_x64\\plugins\\QM3C2_PLUGIN.dll",
+          "historically_verified_binary": true,
+          "requires_native_runtime": true,
+          "native_smoke_passed": true,
+          "verification": {
+            "version": "2.13.2",
+            "source": "https://www.cloudcompare.org/release/CloudCompare_v2.13.2_bin_x64.7z",
+            "official_md5": "55f90e46bd9565907e50b49a2f5f9490",
+            "archive_sha256": "b5c534443eb58a80b54cef23c525d1c92534400e76fe068bb45ad13cb0a1ff29",
+            "executable_relative": "work/t17-implementation/CloudCompare/CloudCompare_v2.13.2.preview_bin_x64/CloudCompare.exe",
+            "executable_sha256": "4695abc490711abd824714157d5258d3c16646ab107a86422bfd6cda17d7caf1",
+            "plugin_relative": "work/t17-implementation/CloudCompare/CloudCompare_v2.13.2.preview_bin_x64/plugins/QM3C2_PLUGIN.dll",
+            "plugin_sha256": "3f8d4b8e1556253471cfd82152a3815a5bb1dc6cba2b013907ff8513a19ce77d",
+            "license": "GPL-2.0-or-later; original archive and bundled licenses retained in local work directory",
+            "system_install": false,
+            "automatic_license_acceptance": false,
+            "verified_client_date": "2026-11-29",
+            "native_smoke_passed": true,
+            "native_command": [
+              "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\CloudCompare\\CloudCompare_v2.13.2.preview_bin_x64\\CloudCompare.exe",
+              "-SILENT",
+              "-C_EXPORT_FMT",
+              "ASC",
+              "-EXT",
+              "asc",
+              "-PREC",
+              "12",
+              "-SEP",
+              "COMMA",
+              "-ADD_HEADER",
+              "-NO_TIMESTAMP",
+              "-AUTO_SAVE",
+              "ON",
+              "-O",
+              "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\bootstrap-e01594bfc6d2453aa3096d081b38baf6\\output\\before.xyz",
+              "-O",
+              "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\bootstrap-e01594bfc6d2453aa3096d081b38baf6\\output\\after.xyz",
+              "-M3C2",
+              "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\bootstrap-e01594bfc6d2453aa3096d081b38baf6\\output\\m3c2_parameters.ini"
+            ],
+            "bootstrap_native_output": "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\bootstrap-e01594bfc6d2453aa3096d081b38baf6\\output\\before_M3C2.asc",
+            "coordinate_tolerance_m": 2e-06,
+            "synthetic": {
+              "reference_points": 1681,
+              "valid_points": 1630,
+              "invalid_points": 51,
+              "significant_points": 194,
+              "positive_distance_median_m": 0.299999982119,
+              "negative_distance_median_m": -0.189532019198
+            },
+            "scope": "Known package plus actual original CLI/M3C2 on constructed surfaces; no real-scene accuracy or semantic/volume claim"
+          }
+        },
+        "supported_devices": [
+          "cpu"
+        ],
+        "gpu_applicable": false,
+        "input_kind": "aligned_xyz_csv_manifest",
+        "units": "metre",
+        "maximum_points_per_cloud": 200000,
+        "normal_modes": [
+          "vertical_positive_z",
+          "estimated_preferred_positive_z"
+        ],
+        "output_artifacts": [
+          "point_changes",
+          "native_output",
+          "native_parameters",
+          "native_log",
+          "run_record"
+        ],
+        "labels": {
+          "0": "not_significant",
+          "1": "significant_geometry_change",
+          "255": "invalid_or_insufficient_support"
+        },
+        "distance_uncertainty": "original M3C2 LOD95, not calibrated classification confidence",
+        "semantic_classes": false,
+        "object_classes": false,
+        "reliable_volume": false,
+        "automatic_registration": false,
+        "training_tool_exposed": false,
+        "online_data_access": false,
+        "independent_scene_accuracy_validated": false
+      },
+      "inputs_unchanged": true
+    },
+    {
+      "service": "anychange",
+      "task_id": "T18",
+      "status": "passed",
+      "calls": [
+        {
+          "case": "missing_manifest",
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_anychange_detect_candidates: AnyChange T18: ValueError: analysis_manifest does not exist: D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t18\\not_existing_manifest.json"
+          ]
+        },
+        {
+          "case": "missing_required_argument",
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_anychange_detect_candidates: 1 validation error for detectArguments\nanalysis_manifest\n  Field required [type=missing, input_value={'output_dir': 'D:\\\\AIPro...cf\\\\anychange\\\\outputs'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+          ]
+        },
+        {
+          "case": "valid_analysis_1",
+          "isError": false,
+          "result": {
+            "schema_version": "0.1",
+            "run_id": "anychange_3d07b2cad25440078def48f859890be6",
+            "summary": "3 class-agnostic candidate masks in automatic mode; no semantic class or correctness-probability claim.",
+            "artifacts": [
+              {
+                "kind": "mask_label",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\anychange\\outputs\\anychange_3d07b2cad25440078def48f859890be6\\mask_label.tif",
+                "encoding": "uint8",
+                "nodata": 255,
+                "labels": {
+                  "0": "no_selected_candidate",
+                  "1": "class_agnostic_change_candidate",
+                  "255": "invalid"
+                },
+                "shape": [
+                  256,
+                  256
+                ],
+                "crs": "EPSG:32650",
+                "transform": [
+                  1.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -1.0,
+                  3200000.0
+                ]
+              },
+              {
+                "kind": "valid_mask",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\anychange\\outputs\\anychange_3d07b2cad25440078def48f859890be6\\valid_mask.tif",
+                "encoding": "uint8",
+                "nodata": null,
+                "labels": {
+                  "0": "invalid",
+                  "1": "valid"
+                },
+                "shape": [
+                  256,
+                  256
+                ],
+                "crs": "EPSG:32650",
+                "transform": [
+                  1.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -1.0,
+                  3200000.0
+                ]
+              },
+              {
+                "kind": "candidate_masks",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\anychange\\outputs\\anychange_3d07b2cad25440078def48f859890be6\\candidate_masks.npz",
+                "format": "NPZ boolean NxHxW; allow_pickle=False",
+                "candidate_count": 3,
+                "overlap_allowed": true
+              },
+              {
+                "kind": "candidate_metadata",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\anychange\\outputs\\anychange_3d07b2cad25440078def48f859890be6\\candidates.json"
+              },
+              {
+                "kind": "run_record",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\anychange\\outputs\\anychange_3d07b2cad25440078def48f859890be6\\result.json"
+              }
+            ],
+            "diagnostics": {
+              "mode": "automatic",
+              "candidate_count": 3,
+              "candidate_pixels": 4221,
+              "valid_pixels": 65536,
+              "invalid_pixels": 0,
+              "point": null,
+              "point_original_coordinates_preserved": true,
+              "matching_score_kind": "negative_cosine_similarity",
+              "calibrated_confidence": false,
+              "policy": {
+                "profile_id": "anychange-v1-vit-b-research-v1",
+                "method": "official_anychange_v1_bitemporal_latent_matching",
+                "calibration_status": "experimental",
+                "points_per_side": 8,
+                "points_per_batch": 8,
+                "pred_iou_thresh": 0.5,
+                "stability_score_thresh": 0.95,
+                "box_nms_thresh": 0.7,
+                "area_thresh": 0.8,
+                "change_confidence_threshold_degrees": 145,
+                "object_similarity_threshold_degrees": 60,
+                "description": "Resource-limited research configuration, not a reproduction of the paper evaluation grid or a calibrated scene policy. Scores are negative cosine similarity, not correctness probability."
+              },
+              "policy_sha256": "6d4af5d8cbab2f2e5a74c26f9cc9d356e666b74922262fb774046bfb1418d818",
+              "internal_sam_encoder_size": [
+                1024,
+                1024
+              ],
+              "original_input_size": [
+                256,
+                256
+              ],
+              "semantic_classification": false
+            },
+            "warnings": [
+              "Candidate masks can overlap; candidate_count is not a count of real-world objects.",
+              "Matching scores are not calibrated probabilities; outputs do not confirm building, forest, cause or damage semantics.",
+              "Only aligned fully valid optical RGB crops are supported. No automatic georegistration, resampling or missing-data repair.",
+              "The resource-limited prompt grid and thresholds are experimental, not the paper evaluation protocol. Empty output is not proof of no real change."
+            ],
+            "elapsed_seconds": 2.2496020999969915,
+            "provenance": {
+              "algorithm": "official AnyChange v1",
+              "model_type": "SAM ViT-B",
+              "device": "cuda:0",
+              "parameters": 93735472,
+              "checkpoint_sha256": "ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912",
+              "checkpoint_path": "D:\\AIProjects\\Change-Agent\\RS-Weight\\anychange\\sam_vit_b_01ec64.pth",
+              "runtime_weights_only": true,
+              "state_dict_strict": true,
+              "random_weight_fallback": false,
+              "upstream_repo": "https://github.com/Z-Zheng/pytorch-change-models",
+              "upstream_commit": "190b07a2eb4c389a5dc3f72802c67f428cdfd6b7",
+              "source_adaptations": [
+                "Lightweight torchange package namespaces bypass unrelated training registries.",
+                "segment_any_change package __init__ exposes only AnyChange, omitting visualization imports.",
+                "Optional explicit device added to both constructors, retaining original default selection and all numerical computations.",
+                "SAM checkpoint loader uses map_location=cpu and weights_only=True; complete state_dict still loaded strictly."
+              ],
+              "fine_tuning_performed": false,
+              "source": {
+                "kind": "synthetic",
+                "real_scene": false,
+                "ground_truth": null,
+                "description": "Constructed color/shape scene with a rectangle perturbation. No real optical observation, object semantic labels or change GT."
+              },
+              "inputs": [
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t18\\after.tif",
+                  "sha256": "e0a7fa7c211e5809239f8dcd5e28cff7e981cc8ce98092520465b4ee33f9a7a7"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t18\\after_valid.tif",
+                  "sha256": "cf1f7ed611e3bfe1d209d842f5c2091be3908eec7bc5cd1cbbbe1421541ee0c5"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t18\\analysis_manifest.json",
+                  "sha256": "5840d1dfe0fddd430a29dbc662297cac684c5da7120b1399f71e06862c1c3076"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t18\\before.tif",
+                  "sha256": "a6b1c26330c65913e8d203b97831712332c963d6d22e98f06e68f7976a863af6"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t18\\before_valid.tif",
+                  "sha256": "cf1f7ed611e3bfe1d209d842f5c2091be3908eec7bc5cd1cbbbe1421541ee0c5"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t18\\policy.json",
+                  "sha256": "6d4af5d8cbab2f2e5a74c26f9cc9d356e666b74922262fb774046bfb1418d818"
+                }
+              ]
+            }
+          },
+          "artifacts_verified": [
+            {
+              "kind": "mask_label",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\anychange\\outputs\\anychange_3d07b2cad25440078def48f859890be6\\mask_label.tif",
+              "size_bytes": 781,
+              "sha256": "60edd9da8c75137b3d538261fe9d344947a16de5fcadadda90d3851d05927b4b",
+              "raster": {
+                "shape": [
+                  256,
+                  256
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  1.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -1.0,
+                  3200000.0
+                ],
+                "dtype": [
+                  "uint8"
+                ],
+                "nodata": 255.0,
+                "valid_value_min": 0.0,
+                "valid_value_max": 1.0
+              }
+            },
+            {
+              "kind": "valid_mask",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\anychange\\outputs\\anychange_3d07b2cad25440078def48f859890be6\\valid_mask.tif",
+              "size_bytes": 684,
+              "sha256": "cf1f7ed611e3bfe1d209d842f5c2091be3908eec7bc5cd1cbbbe1421541ee0c5",
+              "raster": {
+                "shape": [
+                  256,
+                  256
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  1.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -1.0,
+                  3200000.0
+                ],
+                "dtype": [
+                  "uint8"
+                ],
+                "nodata": null,
+                "valid_value_min": 1.0,
+                "valid_value_max": 1.0
+              }
+            },
+            {
+              "kind": "candidate_masks",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\anychange\\outputs\\anychange_3d07b2cad25440078def48f859890be6\\candidate_masks.npz",
+              "size_bytes": 595,
+              "sha256": "0291198c5587e9a0804b035e4df07c8da414bcdff078b25cddfe7b0a5e949681",
+              "npz_arrays": [
+                "masks"
+              ]
+            },
+            {
+              "kind": "candidate_metadata",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\anychange\\outputs\\anychange_3d07b2cad25440078def48f859890be6\\candidates.json",
+              "size_bytes": 977,
+              "sha256": "13377119a5110fe802c942da2193c4788fa76a7d9c11a4259dc256e4de3ec2ee"
+            },
+            {
+              "kind": "run_record",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\anychange\\outputs\\anychange_3d07b2cad25440078def48f859890be6\\result.json",
+              "size_bytes": 6634,
+              "sha256": "95eea64fb5b28c97c7c7e55f2ab5c17e3ed5481b185ea13451ca9984f0ef64f2"
+            }
+          ]
+        },
+        {
+          "case": "valid_analysis_2",
+          "isError": false,
+          "result": {
+            "schema_version": "0.1",
+            "run_id": "anychange_32f2f2954efb46d892c6528c8d5cf383",
+            "summary": "3 class-agnostic candidate masks in automatic mode; no semantic class or correctness-probability claim.",
+            "artifacts": [
+              {
+                "kind": "mask_label",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\anychange\\outputs\\anychange_32f2f2954efb46d892c6528c8d5cf383\\mask_label.tif",
+                "encoding": "uint8",
+                "nodata": 255,
+                "labels": {
+                  "0": "no_selected_candidate",
+                  "1": "class_agnostic_change_candidate",
+                  "255": "invalid"
+                },
+                "shape": [
+                  256,
+                  256
+                ],
+                "crs": "EPSG:32650",
+                "transform": [
+                  1.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -1.0,
+                  3200000.0
+                ]
+              },
+              {
+                "kind": "valid_mask",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\anychange\\outputs\\anychange_32f2f2954efb46d892c6528c8d5cf383\\valid_mask.tif",
+                "encoding": "uint8",
+                "nodata": null,
+                "labels": {
+                  "0": "invalid",
+                  "1": "valid"
+                },
+                "shape": [
+                  256,
+                  256
+                ],
+                "crs": "EPSG:32650",
+                "transform": [
+                  1.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -1.0,
+                  3200000.0
+                ]
+              },
+              {
+                "kind": "candidate_masks",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\anychange\\outputs\\anychange_32f2f2954efb46d892c6528c8d5cf383\\candidate_masks.npz",
+                "format": "NPZ boolean NxHxW; allow_pickle=False",
+                "candidate_count": 3,
+                "overlap_allowed": true
+              },
+              {
+                "kind": "candidate_metadata",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\anychange\\outputs\\anychange_32f2f2954efb46d892c6528c8d5cf383\\candidates.json"
+              },
+              {
+                "kind": "run_record",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\anychange\\outputs\\anychange_32f2f2954efb46d892c6528c8d5cf383\\result.json"
+              }
+            ],
+            "diagnostics": {
+              "mode": "automatic",
+              "candidate_count": 3,
+              "candidate_pixels": 4221,
+              "valid_pixels": 65536,
+              "invalid_pixels": 0,
+              "point": null,
+              "point_original_coordinates_preserved": true,
+              "matching_score_kind": "negative_cosine_similarity",
+              "calibrated_confidence": false,
+              "policy": {
+                "profile_id": "anychange-v1-vit-b-research-v1",
+                "method": "official_anychange_v1_bitemporal_latent_matching",
+                "calibration_status": "experimental",
+                "points_per_side": 8,
+                "points_per_batch": 8,
+                "pred_iou_thresh": 0.5,
+                "stability_score_thresh": 0.95,
+                "box_nms_thresh": 0.7,
+                "area_thresh": 0.8,
+                "change_confidence_threshold_degrees": 145,
+                "object_similarity_threshold_degrees": 60,
+                "description": "Resource-limited research configuration, not a reproduction of the paper evaluation grid or a calibrated scene policy. Scores are negative cosine similarity, not correctness probability."
+              },
+              "policy_sha256": "6d4af5d8cbab2f2e5a74c26f9cc9d356e666b74922262fb774046bfb1418d818",
+              "internal_sam_encoder_size": [
+                1024,
+                1024
+              ],
+              "original_input_size": [
+                256,
+                256
+              ],
+              "semantic_classification": false
+            },
+            "warnings": [
+              "Candidate masks can overlap; candidate_count is not a count of real-world objects.",
+              "Matching scores are not calibrated probabilities; outputs do not confirm building, forest, cause or damage semantics.",
+              "Only aligned fully valid optical RGB crops are supported. No automatic georegistration, resampling or missing-data repair.",
+              "The resource-limited prompt grid and thresholds are experimental, not the paper evaluation protocol. Empty output is not proof of no real change."
+            ],
+            "elapsed_seconds": 1.0982533999922452,
+            "provenance": {
+              "algorithm": "official AnyChange v1",
+              "model_type": "SAM ViT-B",
+              "device": "cuda:0",
+              "parameters": 93735472,
+              "checkpoint_sha256": "ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912",
+              "checkpoint_path": "D:\\AIProjects\\Change-Agent\\RS-Weight\\anychange\\sam_vit_b_01ec64.pth",
+              "runtime_weights_only": true,
+              "state_dict_strict": true,
+              "random_weight_fallback": false,
+              "upstream_repo": "https://github.com/Z-Zheng/pytorch-change-models",
+              "upstream_commit": "190b07a2eb4c389a5dc3f72802c67f428cdfd6b7",
+              "source_adaptations": [
+                "Lightweight torchange package namespaces bypass unrelated training registries.",
+                "segment_any_change package __init__ exposes only AnyChange, omitting visualization imports.",
+                "Optional explicit device added to both constructors, retaining original default selection and all numerical computations.",
+                "SAM checkpoint loader uses map_location=cpu and weights_only=True; complete state_dict still loaded strictly."
+              ],
+              "fine_tuning_performed": false,
+              "source": {
+                "kind": "synthetic",
+                "real_scene": false,
+                "ground_truth": null,
+                "description": "Constructed color/shape scene with a rectangle perturbation. No real optical observation, object semantic labels or change GT."
+              },
+              "inputs": [
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t18\\after.tif",
+                  "sha256": "e0a7fa7c211e5809239f8dcd5e28cff7e981cc8ce98092520465b4ee33f9a7a7"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t18\\after_valid.tif",
+                  "sha256": "cf1f7ed611e3bfe1d209d842f5c2091be3908eec7bc5cd1cbbbe1421541ee0c5"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t18\\analysis_manifest.json",
+                  "sha256": "5840d1dfe0fddd430a29dbc662297cac684c5da7120b1399f71e06862c1c3076"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t18\\before.tif",
+                  "sha256": "a6b1c26330c65913e8d203b97831712332c963d6d22e98f06e68f7976a863af6"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t18\\before_valid.tif",
+                  "sha256": "cf1f7ed611e3bfe1d209d842f5c2091be3908eec7bc5cd1cbbbe1421541ee0c5"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t18\\policy.json",
+                  "sha256": "6d4af5d8cbab2f2e5a74c26f9cc9d356e666b74922262fb774046bfb1418d818"
+                }
+              ]
+            }
+          },
+          "artifacts_verified": [
+            {
+              "kind": "mask_label",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\anychange\\outputs\\anychange_32f2f2954efb46d892c6528c8d5cf383\\mask_label.tif",
+              "size_bytes": 781,
+              "sha256": "60edd9da8c75137b3d538261fe9d344947a16de5fcadadda90d3851d05927b4b",
+              "raster": {
+                "shape": [
+                  256,
+                  256
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  1.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -1.0,
+                  3200000.0
+                ],
+                "dtype": [
+                  "uint8"
+                ],
+                "nodata": 255.0,
+                "valid_value_min": 0.0,
+                "valid_value_max": 1.0
+              }
+            },
+            {
+              "kind": "valid_mask",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\anychange\\outputs\\anychange_32f2f2954efb46d892c6528c8d5cf383\\valid_mask.tif",
+              "size_bytes": 684,
+              "sha256": "cf1f7ed611e3bfe1d209d842f5c2091be3908eec7bc5cd1cbbbe1421541ee0c5",
+              "raster": {
+                "shape": [
+                  256,
+                  256
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  1.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -1.0,
+                  3200000.0
+                ],
+                "dtype": [
+                  "uint8"
+                ],
+                "nodata": null,
+                "valid_value_min": 1.0,
+                "valid_value_max": 1.0
+              }
+            },
+            {
+              "kind": "candidate_masks",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\anychange\\outputs\\anychange_32f2f2954efb46d892c6528c8d5cf383\\candidate_masks.npz",
+              "size_bytes": 595,
+              "sha256": "0291198c5587e9a0804b035e4df07c8da414bcdff078b25cddfe7b0a5e949681",
+              "npz_arrays": [
+                "masks"
+              ]
+            },
+            {
+              "kind": "candidate_metadata",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\anychange\\outputs\\anychange_32f2f2954efb46d892c6528c8d5cf383\\candidates.json",
+              "size_bytes": 977,
+              "sha256": "13377119a5110fe802c942da2193c4788fa76a7d9c11a4259dc256e4de3ec2ee"
+            },
+            {
+              "kind": "run_record",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\anychange\\outputs\\anychange_32f2f2954efb46d892c6528c8d5cf383\\result.json",
+              "size_bytes": 6634,
+              "sha256": "b95f79e43aef3aa64e1d72be9c5d8d8bbf3712940de480b1fc90284716b8fd4b"
+            }
+          ]
+        },
+        {
+          "case": "valid_single_point_query",
+          "isError": false,
+          "result": {
+            "schema_version": "0.1",
+            "run_id": "anychange_d0431e15a54a41f69d8536ea42d10b4a",
+            "summary": "0 class-agnostic candidate masks in single-point mode; no semantic class or correctness-probability claim.",
+            "artifacts": [
+              {
+                "kind": "mask_label",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\anychange\\outputs\\anychange_d0431e15a54a41f69d8536ea42d10b4a\\mask_label.tif",
+                "encoding": "uint8",
+                "nodata": 255,
+                "labels": {
+                  "0": "no_selected_candidate",
+                  "1": "class_agnostic_change_candidate",
+                  "255": "invalid"
+                },
+                "shape": [
+                  256,
+                  256
+                ],
+                "crs": "EPSG:32650",
+                "transform": [
+                  1.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -1.0,
+                  3200000.0
+                ]
+              },
+              {
+                "kind": "valid_mask",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\anychange\\outputs\\anychange_d0431e15a54a41f69d8536ea42d10b4a\\valid_mask.tif",
+                "encoding": "uint8",
+                "nodata": null,
+                "labels": {
+                  "0": "invalid",
+                  "1": "valid"
+                },
+                "shape": [
+                  256,
+                  256
+                ],
+                "crs": "EPSG:32650",
+                "transform": [
+                  1.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -1.0,
+                  3200000.0
+                ]
+              },
+              {
+                "kind": "candidate_masks",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\anychange\\outputs\\anychange_d0431e15a54a41f69d8536ea42d10b4a\\candidate_masks.npz",
+                "format": "NPZ boolean NxHxW; allow_pickle=False",
+                "candidate_count": 0,
+                "overlap_allowed": true
+              },
+              {
+                "kind": "candidate_metadata",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\anychange\\outputs\\anychange_d0431e15a54a41f69d8536ea42d10b4a\\candidates.json"
+              },
+              {
+                "kind": "run_record",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\anychange\\outputs\\anychange_d0431e15a54a41f69d8536ea42d10b4a\\result.json"
+              }
+            ],
+            "diagnostics": {
+              "mode": "single_point",
+              "candidate_count": 0,
+              "candidate_pixels": 0,
+              "valid_pixels": 65536,
+              "invalid_pixels": 0,
+              "point": {
+                "x": 172,
+                "y": 132,
+                "temporal": "after",
+                "coordinate_system": "pixel_xy_zero_based"
+              },
+              "point_original_coordinates_preserved": true,
+              "matching_score_kind": "negative_cosine_similarity",
+              "calibrated_confidence": false,
+              "policy": {
+                "profile_id": "anychange-v1-vit-b-research-v1",
+                "method": "official_anychange_v1_bitemporal_latent_matching",
+                "calibration_status": "experimental",
+                "points_per_side": 8,
+                "points_per_batch": 8,
+                "pred_iou_thresh": 0.5,
+                "stability_score_thresh": 0.95,
+                "box_nms_thresh": 0.7,
+                "area_thresh": 0.8,
+                "change_confidence_threshold_degrees": 145,
+                "object_similarity_threshold_degrees": 60,
+                "description": "Resource-limited research configuration, not a reproduction of the paper evaluation grid or a calibrated scene policy. Scores are negative cosine similarity, not correctness probability."
+              },
+              "policy_sha256": "6d4af5d8cbab2f2e5a74c26f9cc9d356e666b74922262fb774046bfb1418d818",
+              "internal_sam_encoder_size": [
+                1024,
+                1024
+              ],
+              "original_input_size": [
+                256,
+                256
+              ],
+              "semantic_classification": false
+            },
+            "warnings": [
+              "Candidate masks can overlap; candidate_count is not a count of real-world objects.",
+              "Matching scores are not calibrated probabilities; outputs do not confirm building, forest, cause or damage semantics.",
+              "Only aligned fully valid optical RGB crops are supported. No automatic georegistration, resampling or missing-data repair.",
+              "The resource-limited prompt grid and thresholds are experimental, not the paper evaluation protocol. Empty output is not proof of no real change."
+            ],
+            "elapsed_seconds": 1.4536122999998042,
+            "provenance": {
+              "algorithm": "official AnyChange v1",
+              "model_type": "SAM ViT-B",
+              "device": "cuda:0",
+              "parameters": 93735472,
+              "checkpoint_sha256": "ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912",
+              "checkpoint_path": "D:\\AIProjects\\Change-Agent\\RS-Weight\\anychange\\sam_vit_b_01ec64.pth",
+              "runtime_weights_only": true,
+              "state_dict_strict": true,
+              "random_weight_fallback": false,
+              "upstream_repo": "https://github.com/Z-Zheng/pytorch-change-models",
+              "upstream_commit": "190b07a2eb4c389a5dc3f72802c67f428cdfd6b7",
+              "source_adaptations": [
+                "Lightweight torchange package namespaces bypass unrelated training registries.",
+                "segment_any_change package __init__ exposes only AnyChange, omitting visualization imports.",
+                "Optional explicit device added to both constructors, retaining original default selection and all numerical computations.",
+                "SAM checkpoint loader uses map_location=cpu and weights_only=True; complete state_dict still loaded strictly."
+              ],
+              "fine_tuning_performed": false,
+              "source": {
+                "kind": "synthetic",
+                "real_scene": false,
+                "ground_truth": null,
+                "description": "Constructed color/shape scene with a rectangle perturbation. No real optical observation, object semantic labels or change GT."
+              },
+              "inputs": [
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t18\\after.tif",
+                  "sha256": "e0a7fa7c211e5809239f8dcd5e28cff7e981cc8ce98092520465b4ee33f9a7a7"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t18\\after_valid.tif",
+                  "sha256": "cf1f7ed611e3bfe1d209d842f5c2091be3908eec7bc5cd1cbbbe1421541ee0c5"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t18\\before.tif",
+                  "sha256": "a6b1c26330c65913e8d203b97831712332c963d6d22e98f06e68f7976a863af6"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t18\\before_valid.tif",
+                  "sha256": "cf1f7ed611e3bfe1d209d842f5c2091be3908eec7bc5cd1cbbbe1421541ee0c5"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t18\\point_manifest.json",
+                  "sha256": "04a02137b9030d09bb8aae6b591b0c54e91f165b3dbbc38da70695c11c051e6b"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t18\\policy.json",
+                  "sha256": "6d4af5d8cbab2f2e5a74c26f9cc9d356e666b74922262fb774046bfb1418d818"
+                }
+              ]
+            }
+          },
+          "artifacts_verified": [
+            {
+              "kind": "mask_label",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\anychange\\outputs\\anychange_d0431e15a54a41f69d8536ea42d10b4a\\mask_label.tif",
+              "size_bytes": 696,
+              "sha256": "31fa789cff5ca58133b6d58b3ad188600779b2309fea5717733a3776e16acdc7",
+              "raster": {
+                "shape": [
+                  256,
+                  256
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  1.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -1.0,
+                  3200000.0
+                ],
+                "dtype": [
+                  "uint8"
+                ],
+                "nodata": 255.0,
+                "valid_value_min": 0.0,
+                "valid_value_max": 0.0
+              }
+            },
+            {
+              "kind": "valid_mask",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\anychange\\outputs\\anychange_d0431e15a54a41f69d8536ea42d10b4a\\valid_mask.tif",
+              "size_bytes": 684,
+              "sha256": "cf1f7ed611e3bfe1d209d842f5c2091be3908eec7bc5cd1cbbbe1421541ee0c5",
+              "raster": {
+                "shape": [
+                  256,
+                  256
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  1.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -1.0,
+                  3200000.0
+                ],
+                "dtype": [
+                  "uint8"
+                ],
+                "nodata": null,
+                "valid_value_min": 1.0,
+                "valid_value_max": 1.0
+              }
+            },
+            {
+              "kind": "candidate_masks",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\anychange\\outputs\\anychange_d0431e15a54a41f69d8536ea42d10b4a\\candidate_masks.npz",
+              "size_bytes": 210,
+              "sha256": "1707cc6130a3411ce35af97189b20a9de5320737234801df0564f60b59682c6c",
+              "npz_arrays": [
+                "masks"
+              ]
+            },
+            {
+              "kind": "candidate_metadata",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\anychange\\outputs\\anychange_d0431e15a54a41f69d8536ea42d10b4a\\candidates.json",
+              "size_bytes": 385,
+              "sha256": "bfc0a21ac730d430d7a81595cf5b911d999448aec5d48246dcfa53d3685eb25f"
+            },
+            {
+              "kind": "run_record",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\anychange\\outputs\\anychange_d0431e15a54a41f69d8536ea42d10b4a\\result.json",
+              "size_bytes": 6750,
+              "sha256": "4b2d9a8099782531ca0f9be0a6b01bbadd4cc8ce7889af86a7461989d5c0d608"
+            }
+          ]
+        },
+        {
+          "case": "point_outside_original_image",
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_anychange_query_point: AnyChange T18: ValueError: Point coordinate must be finite and inside original 256x256 image, zero-based x=column,y=row"
+          ]
+        }
+      ],
+      "command": [
+        "D:\\AIProjects\\Change-Agent\\work\\mcp-tooling\\bin\\uv.exe",
+        "--directory",
+        "D:\\AIProjects\\Change-Agent\\mcp_services\\anychange",
+        "run",
+        "--frozen",
+        "--no-sync",
+        "python",
+        "server.py"
+      ],
+      "stderr_log": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261129T035104Z-45f37ecf\\anychange\\server_stderr.log",
+      "initialize": {
+        "_meta": null,
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "experimental": {},
+          "logging": null,
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "subscribe": false,
+            "listChanged": false
+          },
+          "tools": {
+            "listChanged": false
+          },
+          "completions": null,
+          "tasks": null
+        },
+        "serverInfo": {
+          "name": "rs_anychange_mcp",
+          "title": null,
+          "version": "1.30.0",
+          "websiteUrl": null,
+          "icons": null
+        },
+        "instructions": "Official AnyChange v1+SAM ViT-B class-agnostic optical change proposals. Requires aligned fully valid 256x256 RGB GeoTIFFs. Supports automatic mode or one original-image xy point with before/after identity. No semantic class, calibrated probability, registration, training or online downloads."
+      },
+      "tools": [
+        {
+          "name": "rs_anychange_detect_candidates",
+          "title": null,
+          "description": "Run official automatic AnyChange latent matching. Return overlapping candidate Mask set, union GeoTIFF and raw matching scores; no building/forest labels or calibrated probability.",
+          "inputSchema": {
+            "properties": {
+              "analysis_manifest": {
+                "description": "Absolute local task=anychange_optical manifest with dated aligned fully valid RGB GeoTIFFs, 0/1 QA and named experimental policy; omit point for automatic mode.",
+                "title": "Analysis Manifest",
+                "type": "string"
+              },
+              "output_dir": {
+                "description": "Absolute local output directory; a unique child directory is created.",
+                "title": "Output Dir",
+                "type": "string"
+              }
+            },
+            "required": [
+              "analysis_manifest",
+              "output_dir"
+            ],
+            "title": "detectArguments",
+            "type": "object"
+          },
+          "outputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "schema_version": {
+                "default": "0.1",
+                "title": "Schema Version",
+                "type": "string"
+              },
+              "run_id": {
+                "title": "Run Id",
+                "type": "string"
+              },
+              "summary": {
+                "title": "Summary",
+                "type": "string"
+              },
+              "artifacts": {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "title": "Artifacts",
+                "type": "array"
+              },
+              "diagnostics": {
+                "additionalProperties": true,
+                "title": "Diagnostics",
+                "type": "object"
+              },
+              "warnings": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Warnings",
+                "type": "array"
+              },
+              "elapsed_seconds": {
+                "title": "Elapsed Seconds",
+                "type": "number"
+              },
+              "provenance": {
+                "additionalProperties": true,
+                "title": "Provenance",
+                "type": "object"
+              }
+            },
+            "required": [
+              "run_id",
+              "summary",
+              "artifacts",
+              "diagnostics",
+              "warnings",
+              "elapsed_seconds",
+              "provenance"
+            ],
+            "title": "InferenceResult",
+            "type": "object"
+          },
+          "icons": null,
+          "annotations": {
+            "title": "Generate class-agnostic optical change candidates",
+            "readOnlyHint": false,
+            "destructiveHint": false,
+            "idempotentHint": false,
+            "openWorldHint": false
+          },
+          "_meta": null,
+          "execution": null
+        },
+        {
+          "name": "rs_anychange_query_point",
+          "title": null,
+          "description": "Run official single-point AnyChange object-centric latent matching. Point time identity and bounds are mandatory; absent usable SAM query proposal is an actionable error, not a no-change result.",
+          "inputSchema": {
+            "properties": {
+              "analysis_manifest": {
+                "description": "Absolute local T18 manifest including point={x,y,temporal:before|after,coordinate_system:pixel_xy_zero_based}; coordinates are in the original 256x256 image, x=column,y=row.",
+                "title": "Analysis Manifest",
+                "type": "string"
+              },
+              "output_dir": {
+                "description": "Absolute local output directory; a unique child directory is created.",
+                "title": "Output Dir",
+                "type": "string"
+              }
+            },
+            "required": [
+              "analysis_manifest",
+              "output_dir"
+            ],
+            "title": "queryArguments",
+            "type": "object"
+          },
+          "outputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "schema_version": {
+                "default": "0.1",
+                "title": "Schema Version",
+                "type": "string"
+              },
+              "run_id": {
+                "title": "Run Id",
+                "type": "string"
+              },
+              "summary": {
+                "title": "Summary",
+                "type": "string"
+              },
+              "artifacts": {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "title": "Artifacts",
+                "type": "array"
+              },
+              "diagnostics": {
+                "additionalProperties": true,
+                "title": "Diagnostics",
+                "type": "object"
+              },
+              "warnings": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Warnings",
+                "type": "array"
+              },
+              "elapsed_seconds": {
+                "title": "Elapsed Seconds",
+                "type": "number"
+              },
+              "provenance": {
+                "additionalProperties": true,
+                "title": "Provenance",
+                "type": "object"
+              }
+            },
+            "required": [
+              "run_id",
+              "summary",
+              "artifacts",
+              "diagnostics",
+              "warnings",
+              "elapsed_seconds",
+              "provenance"
+            ],
+            "title": "InferenceResult",
+            "type": "object"
+          },
+          "icons": null,
+          "annotations": {
+            "title": "Query optical change candidates from one temporal point",
+            "readOnlyHint": false,
+            "destructiveHint": false,
+            "idempotentHint": false,
+            "openWorldHint": false
+          },
+          "_meta": null,
+          "execution": null
+        }
+      ],
+      "capability_profile": {
+        "schema_version": "0.1",
+        "task_id": "T18",
+        "algorithm": "official AnyChange v1 + SAM ViT-B",
+        "tools": [
+          "rs_anychange_detect_candidates",
+          "rs_anychange_query_point"
+        ],
+        "supported_devices": [
+          "cpu",
+          "cuda"
+        ],
+        "input_kind": "aligned_optical_rgb_manifest",
+        "input_size": [
+          256,
+          256
+        ],
+        "requires_fully_valid_crop": true,
+        "point_coordinates": "original pixel xy zero-based, x=column,y=row; explicit before/after temporal identity",
+        "output_artifacts": [
+          "mask_label",
+          "valid_mask",
+          "candidate_masks",
+          "candidate_metadata",
+          "run_record"
+        ],
+        "candidate_masks_may_overlap": true,
+        "score_kind": "negative_cosine_similarity",
+        "calibrated_confidence": false,
+        "semantic_classes": false,
+        "candidate_count_is_object_count": false,
+        "checkpoint_available": true,
+        "checkpoint_sha256": "ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912",
+        "sam_encoder_internal_size": [
+          1024,
+          1024
+        ],
+        "automatic_registration_or_resampling": false,
+        "training_tool_exposed": false,
+        "online_data_access": false,
+        "vit_h_implemented": false,
+        "independent_domain_accuracy_validated": false
+      },
+      "inputs_unchanged": true
+    }
+  ],
+  "status": "passed"
+}

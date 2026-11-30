@@ -1,0 +1,40 @@
+{
+  "reference": "state-spaces/mamba selective_scan_ref extracted from retained unmodified source",
+  "reference_file_sha256": "a570f4f15a2eebabf62024a9ffb0d1dde04280300405e1632f43809f448bfb1a",
+  "cases": [
+    {
+      "length": 79,
+      "d_state": 3,
+      "near_unit_decay": false,
+      "chunk_size": 23,
+      "max_absolute_difference": 7.450580596923828e-09,
+      "mean_absolute_difference": 1.7187147538511027e-10,
+      "rtol": 0.0001,
+      "atol": 1e-05,
+      "status": "passed"
+    },
+    {
+      "length": 4099,
+      "d_state": 1,
+      "near_unit_decay": true,
+      "chunk_size": 256,
+      "max_absolute_difference": 1.9669532775878906e-06,
+      "mean_absolute_difference": 3.4945742299896665e-08,
+      "rtol": 0.0001,
+      "atol": 1e-05,
+      "status": "passed"
+    },
+    {
+      "length": 1027,
+      "d_state": 4,
+      "near_unit_decay": false,
+      "chunk_size": 256,
+      "max_absolute_difference": 2.9802322387695312e-08,
+      "mean_absolute_difference": 1.4883257126729887e-10,
+      "rtol": 0.0001,
+      "atol": 1e-05,
+      "status": "passed"
+    }
+  ],
+  "whole_model_native_cuda_equivalence_checked": false
+}

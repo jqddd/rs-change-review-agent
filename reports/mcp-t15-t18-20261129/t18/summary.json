@@ -1,0 +1,47 @@
+{
+  "status": "passed",
+  "unit_contract_checks": 25,
+  "real_gpu_mcp_calls": 3,
+  "real_cpu_mcp_calls": 3,
+  "cuda_cpu_comparison": {
+    "automatic": {
+      "mask_differing_pixels": 0,
+      "cuda_candidate_count": 3,
+      "cpu_candidate_count": 3,
+      "scope": "This synthetic fixture only; not scene accuracy or universal device equivalence"
+    },
+    "single_point": {
+      "mask_differing_pixels": 0,
+      "cuda_candidate_count": 0,
+      "cpu_candidate_count": 0,
+      "scope": "This synthetic fixture only; not scene accuracy or universal device equivalence"
+    }
+  },
+  "cpu_elapsed_seconds": [
+    53.397710699995514,
+    53.12698519999685,
+    64.56637020000198
+  ],
+  "cuda_elapsed_seconds": [
+    2.2496020999969915,
+    1.0982533999922452,
+    1.4536122999998042
+  ],
+  "scope": "Synthetic optical shapes only; point empty-set is not proof of no real change; no accuracy or semantic GT",
+  "sam_weight": {
+    "model_type": "vit_b",
+    "filename": "sam_vit_b_01ec64.pth",
+    "sha256": "ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912",
+    "bytes": 375042383,
+    "tensor_count": 314,
+    "source": "https://dl.fbaipublicfiles.com/segment_anything/sam_vit_b_01ec64.pth",
+    "source_kind": "official Meta SAM pretrained image segmentation foundation weights; no change task fine-tuning",
+    "publisher_checksum": null,
+    "checksum_scope": "Locally computed SHA256 after download from the official SAM README link and ZIP CRC check",
+    "input_size": [
+      256,
+      256
+    ],
+    "runtime_weights_only": true
+  }
+}

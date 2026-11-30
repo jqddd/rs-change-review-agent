@@ -1,0 +1,259 @@
+{
+  "date": "2026-11-28",
+  "status": "passed",
+  "scope": "Local implementation, native algorithms, independent environments and actual MCP stdio contracts; not independent real-scene accuracy or autonomous Agent dispatch.",
+  "new_services": 4,
+  "new_tools": 5,
+  "registered_services": [
+    "rs_burn_change",
+    "rs_changeformer_dsifn",
+    "rs_dynamicworld_transition",
+    "rs_forest_change",
+    "rs_mambascd_second",
+    "rs_mci_road",
+    "rs_sar_flood",
+    "rs_sccd_monitor",
+    "rs_tinycd"
+  ],
+  "registered_tool_count": 10,
+  "checks": {
+    "total": 84,
+    "existing": 35,
+    "new": 49,
+    "logs": [
+      {
+        "pattern": "test_changeformer_dsifn.py",
+        "tests": 4,
+        "status": "passed",
+        "scope": "existing"
+      },
+      {
+        "pattern": "test_dnbr.py",
+        "tests": 14,
+        "status": "passed",
+        "scope": "new"
+      },
+      {
+        "pattern": "test_dynamicworld_transition.py",
+        "tests": 13,
+        "status": "passed",
+        "scope": "new"
+      },
+      {
+        "pattern": "test_forest_change.py",
+        "tests": 6,
+        "status": "passed",
+        "scope": "existing"
+      },
+      {
+        "pattern": "test_mambascd_second.py",
+        "tests": 7,
+        "status": "passed",
+        "scope": "existing"
+      },
+      {
+        "pattern": "test_mci_backend.py",
+        "tests": 4,
+        "status": "passed",
+        "scope": "existing"
+      },
+      {
+        "pattern": "test_sar_flood.py",
+        "tests": 12,
+        "status": "passed",
+        "scope": "new"
+      },
+      {
+        "pattern": "test_sccd_monitor.py",
+        "tests": 10,
+        "status": "passed",
+        "scope": "new"
+      },
+      {
+        "pattern": "test_semantic_contract.py",
+        "tests": 5,
+        "status": "passed",
+        "scope": "existing"
+      },
+      {
+        "pattern": "test_service_contract.py",
+        "tests": 6,
+        "status": "passed",
+        "scope": "existing"
+      },
+      {
+        "pattern": "test_stdio_protocol.py",
+        "tests": 2,
+        "status": "passed",
+        "scope": "existing"
+      },
+      {
+        "pattern": "test_validation_semantic.py",
+        "tests": 1,
+        "status": "passed",
+        "scope": "existing"
+      }
+    ]
+  },
+  "protocol": {
+    "source": "all_protocol.json",
+    "services": [
+      {
+        "service": "dynamicworld_transition",
+        "status": "passed"
+      },
+      {
+        "service": "sccd_monitor",
+        "status": "passed"
+      },
+      {
+        "service": "sar_flood",
+        "status": "passed"
+      },
+      {
+        "service": "burn_change",
+        "status": "passed"
+      }
+    ],
+    "successful_calls": 9,
+    "expected_error_calls": 10
+  },
+  "inspector": [
+    {
+      "file": "inspector_rs-burn-change.json",
+      "tools": [
+        "rs_dnbr_detect_burn_changes"
+      ]
+    },
+    {
+      "file": "inspector_rs-dynamicworld-transition.json",
+      "tools": [
+        "rs_dynamicworld_detect_crop_conversions"
+      ]
+    },
+    {
+      "file": "inspector_rs-sar-flood.json",
+      "tools": [
+        "rs_sentinel1_detect_new_flood"
+      ]
+    },
+    {
+      "file": "inspector_rs-sccd-monitor.json",
+      "tools": [
+        "rs_sccd_initialize_monitor",
+        "rs_sccd_update_monitor"
+      ]
+    }
+  ],
+  "environments": [
+    {
+      "executable": "D:\\AIProjects\\Change-Agent\\mcp_services\\dynamicworld_transition\\.venv\\Scripts\\python.exe",
+      "prefix": "D:\\AIProjects\\Change-Agent\\mcp_services\\dynamicworld_transition\\.venv",
+      "base_prefix": "D:\\AIProjects\\Change-Agent\\work\\uv-python\\cpython-3.11-windows-x86_64-none",
+      "user_site_enabled": false,
+      "packages": {
+        "mcp": "1.30.0",
+        "numpy": "1.26.4",
+        "rasterio": "1.4.4",
+        "pyxccd": null,
+        "Pillow": "10.0.1",
+        "scipy": null
+      },
+      "service": "dynamicworld_transition",
+      "status": "isolated",
+      "device": "cpu"
+    },
+    {
+      "executable": "D:\\AIProjects\\Change-Agent\\mcp_services\\sccd_monitor\\.venv\\Scripts\\python.exe",
+      "prefix": "D:\\AIProjects\\Change-Agent\\mcp_services\\sccd_monitor\\.venv",
+      "base_prefix": "D:\\AIProjects\\Change-Agent\\work\\uv-python\\cpython-3.11-windows-x86_64-none",
+      "user_site_enabled": false,
+      "packages": {
+        "mcp": "1.30.0",
+        "numpy": "2.0.2",
+        "rasterio": "1.4.4",
+        "pyxccd": "1.1.1",
+        "Pillow": "10.0.1",
+        "scipy": "1.17.1"
+      },
+      "service": "sccd_monitor",
+      "status": "isolated",
+      "device": "cpu"
+    },
+    {
+      "executable": "D:\\AIProjects\\Change-Agent\\mcp_services\\sar_flood\\.venv\\Scripts\\python.exe",
+      "prefix": "D:\\AIProjects\\Change-Agent\\mcp_services\\sar_flood\\.venv",
+      "base_prefix": "D:\\AIProjects\\Change-Agent\\work\\uv-python\\cpython-3.11-windows-x86_64-none",
+      "user_site_enabled": false,
+      "packages": {
+        "mcp": "1.30.0",
+        "numpy": "1.26.4",
+        "rasterio": "1.4.4",
+        "pyxccd": null,
+        "Pillow": "10.0.1",
+        "scipy": "1.11.4"
+      },
+      "service": "sar_flood",
+      "status": "isolated",
+      "device": "cpu"
+    },
+    {
+      "executable": "D:\\AIProjects\\Change-Agent\\mcp_services\\burn_change\\.venv\\Scripts\\python.exe",
+      "prefix": "D:\\AIProjects\\Change-Agent\\mcp_services\\burn_change\\.venv",
+      "base_prefix": "D:\\AIProjects\\Change-Agent\\work\\uv-python\\cpython-3.11-windows-x86_64-none",
+      "user_site_enabled": false,
+      "packages": {
+        "mcp": "1.30.0",
+        "numpy": "1.26.4",
+        "rasterio": "1.4.4",
+        "pyxccd": null,
+        "Pillow": "10.0.1",
+        "scipy": null
+      },
+      "service": "burn_change",
+      "status": "isolated",
+      "device": "cpu"
+    }
+  ],
+  "original_conda_environment_changed": false,
+  "python_files_syntax_checked": 17,
+  "readonly_evaluation_questions": 10,
+  "llm_routing_evaluation_executed": false,
+  "fixtures": {
+    "T06": {
+      "kind": "synthetic Dynamic World probability GeoTIFFs",
+      "candidate_pixels": 16
+    },
+    "T07": {
+      "kind": "author public agricultural point series plus synthetic controlled checks",
+      "observations": 502,
+      "initialize": 361,
+      "update": 141,
+      "processing_level": "unverified_author_tutorial",
+      "event_ground_truth": false
+    },
+    "T08": {
+      "kind": "synthetic SAR and auxiliary GeoTIFFs",
+      "candidate_pixels": 150,
+      "method": "UN-SPIDER-inspired local linear-power-ratio variant"
+    },
+    "T09": {
+      "kind": "synthetic optical spectral GeoTIFFs",
+      "candidate_pixels": 90,
+      "valid_pixels": 1494,
+      "invalid_pixels": 42,
+      "dnbr_scale": "unscaled before minus after"
+    }
+  },
+  "limitations": [
+    "No user real-scene data",
+    "No GEE connection or online export",
+    "T06: product analysis, not local DW network inference or permanent/legal land-use finding",
+    "T07: point series, standard six-band API; not full agricultural tutorial reproduction or whole-raster monitoring",
+    "T08: variant, not exact original GEE dB-quotient reproduction",
+    "T09: provisional 0.2 policy; no severity grades",
+    "Scene policies uncalibrated; no independent accuracy evaluation",
+    "New algorithms CPU-only; no GPU claim",
+    "Host hot reload and autonomous LLM scheduling not verified"
+  ]
+}

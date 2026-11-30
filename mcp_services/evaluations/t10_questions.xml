@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Read-only metadata evaluation candidates. No LLM dispatch evaluation executed. -->
+<evaluation>
+  <qa_pair><question>发现工具并读取T10能力资源。已有前后12波段S2 L2A与高程/坡度/坡向，目标为事件后新增滑坡，工具名是什么？只返回工具名。</question><answer>rs_bbunet_detect_new_landslides</answer></qa_pair>
+  <qa_pair><question>结合工具参数和能力资源，只有两张RGB PNG、没有地形，能否直接执行T10？只返回“能”或“不能”。</question><answer>不能</answer></qa_pair>
+  <qa_pair><question>查看T10输入及模型地形通道定义。清单准备的物理地形层数量是多少？只返回整数。</question><answer>3</answer></qa_pair>
+  <qa_pair><question>查看T10输入及模型地形通道定义。内部编码后的地形模型通道数量是多少？只返回整数。</question><answer>4</answer></qa_pair>
+  <qa_pair><question>对照能力资源中的实际波段和传感器。固定权重的每期光谱通道数是多少？只返回整数。</question><answer>12</answer></qa_pair>
+  <qa_pair><question>查看T10工具schema与能力资源。是否暴露了训练工具？只返回“是”或“否”。</question><answer>否</answer></qa_pair>
+  <qa_pair><question>查看T10输出标签和无效区含义。无效像素的Mask编码是多少？只返回整数。</question><answer>255</answer></qa_pair>
+  <qa_pair><question>查看T10能力及输出边界。它是否直接输出建筑毁损等级？只返回“是”或“否”。</question><answer>否</answer></qa_pair>
+  <qa_pair><question>查看T10实际坡向模型通道，三角函数内采用pi/180还是pi/360？只返回分式。</question><answer>pi/360</answer></qa_pair>
+  <qa_pair><question>查看T10阈值策略和比较约定。概率恰等于策略阈值且像素有效时，是候选还是非候选？只返回“候选”或“非候选”。</question><answer>非候选</answer></qa_pair>
+</evaluation>

@@ -1,0 +1,61 @@
+{
+  "task_id": "T14",
+  "algorithm": "FC-Siam-diff",
+  "configuration": "published_OSCD_13_band_reproduction",
+  "filename": "net_final.pth.tar",
+  "sha256": "bae5c55b7c6c9cfd979538dc10930f5cf28d0a8825812d8e398487ab30bde96b",
+  "serialization": "state_dict",
+  "tensor_count": 143,
+  "input_size": [
+    96,
+    96
+  ],
+  "bands": [
+    "B04",
+    "B03",
+    "B02",
+    "B08",
+    "B05",
+    "B06",
+    "B07",
+    "B8A",
+    "B11",
+    "B12",
+    "B01",
+    "B09",
+    "B10"
+  ],
+  "native_resolution_m": [
+    10,
+    10,
+    10,
+    10,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    60,
+    60,
+    60
+  ],
+  "processing_level": "L1C",
+  "normalization": "separate scalar mean/std for each complete date-scene across all channels and radiometrically valid pixels; never per crop or per channel",
+  "output": "two-channel log-softmax; class1 change, argmax labels",
+  "upstream": {
+    "architecture_repo": "https://github.com/rcdaudt/fully_convolutional_change_detection",
+    "architecture_commit": "4dd83231f25319a7ebb16cbfa9912541ceabac9a",
+    "architecture_file": "siamunet_diff.py",
+    "architecture_sha256": "7fb2db177141865333d931ff24c00c35b9df60481ce2b978d3db674867f01e07",
+    "original_notebook_sha256": "2a7ba518088d15cbe958a8843f4a3455e12769e2b760a4af5d24c2ff3783fc31",
+    "weight_publisher": "smile-research/DeepEnsembles4ChangeDetection",
+    "weight_commit": "c0935a0377ea5ddad5303d65004889989e03646b",
+    "weight_path": "Trained models/FC-Siam-diff/net_final.pth.tar",
+    "weight_url": "https://raw.githubusercontent.com/smile-research/DeepEnsembles4ChangeDetection/c0935a0377ea5ddad5303d65004889989e03646b/Trained%20models/FC-Siam-diff/net_final.pth.tar",
+    "publisher_reported_training": "OSCD, 50 epochs; not trained in this project",
+    "source_notice": "Publisher README refers to the original training notebook. Channel count is verified from the actual state_dict; complete training split and run metadata are not bundled.",
+    "license_notice": "Original architecture has author credit but no standalone license file in repository tree. Weight publisher README declares MIT, no standalone LICENSE found. No broader redistribution rights are inferred.",
+    "checked_client_date": "2026-11-29"
+  }
+}

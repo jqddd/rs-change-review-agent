@@ -1,0 +1,557 @@
+{
+  "client_date": "2026-11-29",
+  "status": "passed",
+  "scope": "Four first-version primary routes, code/native inference/MCP contracts; no independent scene accuracy or autonomous Agent dispatch.",
+  "new_services": 4,
+  "new_tools": 4,
+  "registered_services": 14,
+  "registered_tools": 15,
+  "unit_contract_checks": 88,
+  "checks": [
+    {
+      "service": "changeos",
+      "task": "t11",
+      "tests": 22,
+      "status": "passed",
+      "log": "t11\\checks\\test_changeos.py.log"
+    },
+    {
+      "service": "sar_change",
+      "task": "t12",
+      "tests": 26,
+      "status": "passed",
+      "log": "t12\\checks\\test_sar_change.py.log"
+    },
+    {
+      "service": "irg_mcs",
+      "task": "t13",
+      "tests": 21,
+      "status": "passed",
+      "log": "t13\\checks\\test_irg_mcs.py.log"
+    },
+    {
+      "service": "fc_siam_diff",
+      "task": "t14",
+      "tests": 19,
+      "status": "passed",
+      "log": "t14\\checks\\test_fc_siam_diff.py.log"
+    }
+  ],
+  "real_mcp_cpu": {
+    "changeos": {
+      "status": "passed",
+      "successful_calls": 2,
+      "expected_error_calls": 2,
+      "repeat_mask_identical": true,
+      "elapsed_seconds_including_loading_and_io": [
+        7.290855900006136,
+        6.881782700002077
+      ],
+      "source": {
+        "kind": "synthetic",
+        "real_event": false,
+        "ground_truth": null,
+        "description": "Constructed RGB blocks and pixel values on an assigned 0.5m projected grid, not real imagery, structures or damage annotations."
+      },
+      "diagnostics": {
+        "building_pixels": 25118,
+        "damage_pixels": {
+          "no_damage": 25118,
+          "minor_damage": 0,
+          "major_damage": 0,
+          "destroyed": 0
+        },
+        "valid_pixels": 1048448,
+        "invalid_pixels": 128,
+        "policy": {
+          "profile_id": "changeos-r18-author-object-vote-v1",
+          "method": "official_changeos_object_vote",
+          "localization_logit_threshold": 0.0,
+          "damage_class_weights": [
+            8.0,
+            38.0,
+            25.0,
+            11.0
+          ],
+          "connectivity": 8,
+          "calibration_status": "unvalidated_local_scene",
+          "description": "Fixed author postprocessing reproduced locally; no new scene calibration. Invalid pixels are removed before connected-component voting."
+        },
+        "policy_sha256": "bd71573ccbfa5fe44c66a11c64a3c325f15a19ae74b419e20b8d7458903761da",
+        "object_voting": "8-connected author weighted vote; invalid excluded before components",
+        "threshold_calibrated_for_scene": false,
+        "grid_alignment": "metadata only, not an estimated registration"
+      },
+      "report": "protocol_cpu.json"
+    },
+    "sar_change": {
+      "status": "passed",
+      "successful_calls": 2,
+      "expected_error_calls": 2,
+      "repeat_mask_identical": true,
+      "elapsed_seconds_including_loading_and_io": [
+        0.05604150000726804,
+        0.03349230000458192
+      ],
+      "source": {
+        "kind": "synthetic",
+        "real_event": false,
+        "ground_truth": null,
+        "description": "48x64 projected toy SAR dB arrays with known signed differences and quality exclusions. Not real radar observations or semantic event GT."
+      },
+      "diagnostics": {
+        "candidate_pixels": 210,
+        "increase_pixels": 114,
+        "decrease_pixels": 96,
+        "valid_pixels": 3036,
+        "invalid_pixels": 36,
+        "excluded_nonpositive_power_before_after": [
+          0,
+          0
+        ],
+        "direction": "both",
+        "threshold": {
+          "strategy": "otsu",
+          "raw_otsu_threshold_db": 0.015625,
+          "minimum_change_db": 2.0,
+          "actual_threshold_db": 2.0,
+          "comparison": "strict_greater_than",
+          "degenerate_otsu_fallback_reason": null,
+          "degenerate_otsu_behavior": "use_minimum_change_db",
+          "valid_score_range_db": [
+            0.0,
+            8.0
+          ]
+        },
+        "policy": {
+          "schema_version": "0.1",
+          "profile_id": "sar-change-otsu-floor-research-v1",
+          "method": "prepared_sar_after_minus_before_db",
+          "calibration_status": "experimental",
+          "direction": "both",
+          "threshold_strategy": "otsu",
+          "minimum_change_db": 2.0,
+          "otsu_bins": 256,
+          "otsu_min_valid_pixels": 32,
+          "otsu_min_dynamic_range_db": 0.5,
+          "degenerate_otsu_behavior": "use_minimum_change_db",
+          "description": "Engineering baseline only: scene-adaptive Otsu plus an uncalibrated 2dB minimum floor. Degenerate distributions explicitly use that floor. No semantic/cause or operating-accuracy claim."
+        },
+        "policy_sha256": "4acaccc0d585af3505a17b431c86b3803d69c31508becf62d375b102895ddf41",
+        "scene_accuracy_validated": false,
+        "area_unit": "pixel",
+        "smoothing": "none",
+        "actual_device": "cpu"
+      },
+      "report": "protocol_cpu.json"
+    },
+    "irg_mcs": {
+      "status": "passed",
+      "successful_calls": 2,
+      "expected_error_calls": 2,
+      "repeat_mask_identical": true,
+      "elapsed_seconds_including_loading_and_io": [
+        120.95582840000861,
+        11.42437809999683
+      ],
+      "source": {
+        "kind": "synthetic",
+        "real_event": false,
+        "ground_truth": null,
+        "description": "128x128 optical-like and positive linear-power SAR-like arrays on an invented 10m projected grid. Only native integration and coordinate checks; perturbation is not a real change label."
+      },
+      "diagnostics": {
+        "candidate_pixels": 430,
+        "valid_pixels": 16384,
+        "invalid_pixels": 0,
+        "policy": {
+          "profile_id": "irg-mcs-synthetic-smoke-v1",
+          "method": "official_irg_mcs_v2",
+          "calibration_status": "experimental",
+          "superpixels": 400,
+          "iterations": 2,
+          "lambda": 0.05,
+          "rng_seed": 71
+        },
+        "policy_sha256": "7918bb53c6c1a9925b99543c862bb3c87337b0e46d71c0cc9488c3b23c4966de",
+        "native": {
+          "matlab_version": "24.1.0.2537033 (R2024a)",
+          "superpixels_actual": 400,
+          "Ns_requested": 400,
+          "iterations": 2,
+          "lambda": 0.05,
+          "graphcut_mex": "D:\\AIProjects\\Change-Agent\\work\\t13-implementation\\GC\\GC\\graphCutMex.mexw64",
+          "Kmin": 2,
+          "Kmax": 20,
+          "elapsed_seconds": 2.6492849,
+          "native_original_functions": 1
+        },
+        "grid_alignment": "metadata match only; no registration estimated",
+        "requires_fully_valid_crop": true
+      },
+      "report": "protocol_cpu.json"
+    },
+    "fc_siam_diff": {
+      "status": "passed",
+      "successful_calls": 2,
+      "expected_error_calls": 2,
+      "repeat_mask_identical": true,
+      "elapsed_seconds_including_loading_and_io": [
+        0.4609963999973843,
+        0.2934449000022141
+      ],
+      "source": {
+        "kind": "synthetic",
+        "real_scene": false,
+        "ground_truth": null,
+        "description": "Constructed spectral scene contexts and perturbation only; not an OSCD sample or urban-change annotation."
+      },
+      "diagnostics": {
+        "candidate_pixels": 0,
+        "valid_pixels": 9178,
+        "invalid_pixels": 38,
+        "normalization": {
+          "before": {
+            "mean": 0.2439543797342161,
+            "std": 0.10479728509123268,
+            "radiometric_valid_pixels": 18426,
+            "radiometric_invalid_pixels": 6,
+            "statistics_scope": "entire supplied date-scene across all 13 channels",
+            "quality_mask_used_for_statistics": false,
+            "missing_data_statistics_adaptation": true
+          },
+          "after": {
+            "mean": 0.24424815726332966,
+            "std": 0.1045109830762324,
+            "radiometric_valid_pixels": 18426,
+            "radiometric_invalid_pixels": 6,
+            "statistics_scope": "entire supplied date-scene across all 13 channels",
+            "quality_mask_used_for_statistics": false,
+            "missing_data_statistics_adaptation": true
+          }
+        },
+        "inference_window": {
+          "row_off": 16,
+          "col_off": 24,
+          "height": 96,
+          "width": 96
+        },
+        "policy": {
+          "profile_id": "fc-siam-diff-oscd13-research-v1",
+          "method": "published_fc_siam_diff_argmax",
+          "calibration_status": "experimental",
+          "description": "Two-class log-softmax argmax for published 13-band OSCD reproduction. No local training, fusion or scene-effectiveness claim."
+        },
+        "policy_sha256": "9e4c0717d232f8d7aa38e9d5974d5820571de5fb41ddae1cc432ae3147d07a66",
+        "label_decision": "argmax over two log-softmax channels; ties class0",
+        "input_coregistration": "grid metadata match only",
+        "fusion_implemented": false,
+        "planned_10_band_configuration_implemented": false
+      },
+      "report": "protocol_cpu.json"
+    }
+  },
+  "real_mcp_cuda": {
+    "changeos": {
+      "status": "passed",
+      "successful_calls": 2,
+      "expected_error_calls": 2,
+      "repeat_mask_identical": true,
+      "elapsed_seconds_including_loading_and_io": [
+        3.0142430999985663,
+        0.9016407000017352
+      ],
+      "source": {
+        "kind": "synthetic",
+        "real_event": false,
+        "ground_truth": null,
+        "description": "Constructed RGB blocks and pixel values on an assigned 0.5m projected grid, not real imagery, structures or damage annotations."
+      },
+      "diagnostics": {
+        "building_pixels": 25118,
+        "damage_pixels": {
+          "no_damage": 25118,
+          "minor_damage": 0,
+          "major_damage": 0,
+          "destroyed": 0
+        },
+        "valid_pixels": 1048448,
+        "invalid_pixels": 128,
+        "policy": {
+          "profile_id": "changeos-r18-author-object-vote-v1",
+          "method": "official_changeos_object_vote",
+          "localization_logit_threshold": 0.0,
+          "damage_class_weights": [
+            8.0,
+            38.0,
+            25.0,
+            11.0
+          ],
+          "connectivity": 8,
+          "calibration_status": "unvalidated_local_scene",
+          "description": "Fixed author postprocessing reproduced locally; no new scene calibration. Invalid pixels are removed before connected-component voting."
+        },
+        "policy_sha256": "bd71573ccbfa5fe44c66a11c64a3c325f15a19ae74b419e20b8d7458903761da",
+        "object_voting": "8-connected author weighted vote; invalid excluded before components",
+        "threshold_calibrated_for_scene": false,
+        "grid_alignment": "metadata only, not an estimated registration"
+      },
+      "report": "protocol_changeos_cuda.json"
+    },
+    "fc_siam_diff": {
+      "status": "passed",
+      "successful_calls": 2,
+      "expected_error_calls": 2,
+      "repeat_mask_identical": true,
+      "elapsed_seconds_including_loading_and_io": [
+        0.6073504000087269,
+        0.22682480000366922
+      ],
+      "source": {
+        "kind": "synthetic",
+        "real_scene": false,
+        "ground_truth": null,
+        "description": "Constructed spectral scene contexts and perturbation only; not an OSCD sample or urban-change annotation."
+      },
+      "diagnostics": {
+        "candidate_pixels": 0,
+        "valid_pixels": 9178,
+        "invalid_pixels": 38,
+        "normalization": {
+          "before": {
+            "mean": 0.2439543797342161,
+            "std": 0.10479728509123268,
+            "radiometric_valid_pixels": 18426,
+            "radiometric_invalid_pixels": 6,
+            "statistics_scope": "entire supplied date-scene across all 13 channels",
+            "quality_mask_used_for_statistics": false,
+            "missing_data_statistics_adaptation": true
+          },
+          "after": {
+            "mean": 0.24424815726332966,
+            "std": 0.1045109830762324,
+            "radiometric_valid_pixels": 18426,
+            "radiometric_invalid_pixels": 6,
+            "statistics_scope": "entire supplied date-scene across all 13 channels",
+            "quality_mask_used_for_statistics": false,
+            "missing_data_statistics_adaptation": true
+          }
+        },
+        "inference_window": {
+          "row_off": 16,
+          "col_off": 24,
+          "height": 96,
+          "width": 96
+        },
+        "policy": {
+          "profile_id": "fc-siam-diff-oscd13-research-v1",
+          "method": "published_fc_siam_diff_argmax",
+          "calibration_status": "experimental",
+          "description": "Two-class log-softmax argmax for published 13-band OSCD reproduction. No local training, fusion or scene-effectiveness claim."
+        },
+        "policy_sha256": "9e4c0717d232f8d7aa38e9d5974d5820571de5fb41ddae1cc432ae3147d07a66",
+        "label_decision": "argmax over two log-softmax channels; ties class0",
+        "input_coregistration": "grid metadata match only",
+        "fusion_implemented": false,
+        "planned_10_band_configuration_implemented": false
+      },
+      "report": "protocol_fc_siam_diff_cuda.json"
+    }
+  },
+  "cpu_cuda_comparison": {
+    "changeos": {
+      "building_mask_differing_pixels": 0,
+      "damage_class_differing_pixels": 0,
+      "scope": "This synthetic fixture only; not universal CPU/GPU equivalence"
+    },
+    "fc_siam_diff": {
+      "mask_label_differing_pixels": 0,
+      "probability_maximum_absolute_difference": 1.1418014764785767e-06,
+      "scope": "This synthetic fixture only; not universal CPU/GPU equivalence"
+    }
+  },
+  "actual_mcp_successful_calls": 12,
+  "actual_mcp_expected_error_calls": 12,
+  "inspector": [
+    {
+      "file": "inspector_rs-changeos.json",
+      "tools": [
+        "rs_changeos_assess_building_damage"
+      ]
+    },
+    {
+      "file": "inspector_rs-fc-siam-diff.json",
+      "tools": [
+        "rs_fc_siam_diff_detect_urban_changes"
+      ]
+    },
+    {
+      "file": "inspector_rs-irg-mcs.json",
+      "tools": [
+        "rs_irg_mcs_detect_heterogeneous_changes"
+      ]
+    },
+    {
+      "file": "inspector_rs-sar-change.json",
+      "tools": [
+        "rs_sar_detect_general_changes"
+      ]
+    }
+  ],
+  "manifest_discovery_regression": "9 services passed; resources/schema/error input only",
+  "independent_environments": [
+    {
+      "executable": "D:\\AIProjects\\Change-Agent\\mcp_services\\changeos\\.venv\\Scripts\\python.exe",
+      "prefix": "D:\\AIProjects\\Change-Agent\\mcp_services\\changeos\\.venv",
+      "base_prefix": "D:\\AIProjects\\Change-Agent\\work\\uv-python\\cpython-3.11-windows-x86_64-none",
+      "user_site": false,
+      "packages": {
+        "mcp": "1.30.0",
+        "numpy": "1.26.4",
+        "rasterio": "1.4.4",
+        "scipy": "1.11.4",
+        "torch": "2.1.2+cu121"
+      },
+      "service": "changeos",
+      "isolated": true
+    },
+    {
+      "executable": "D:\\AIProjects\\Change-Agent\\mcp_services\\sar_change\\.venv\\Scripts\\python.exe",
+      "prefix": "D:\\AIProjects\\Change-Agent\\mcp_services\\sar_change\\.venv",
+      "base_prefix": "D:\\AIProjects\\Change-Agent\\work\\uv-python\\cpython-3.11-windows-x86_64-none",
+      "user_site": false,
+      "packages": {
+        "mcp": "1.30.0",
+        "numpy": "1.26.4",
+        "rasterio": "1.4.4",
+        "scipy": null,
+        "torch": null
+      },
+      "service": "sar_change",
+      "isolated": true
+    },
+    {
+      "executable": "D:\\AIProjects\\Change-Agent\\mcp_services\\irg_mcs\\.venv\\Scripts\\python.exe",
+      "prefix": "D:\\AIProjects\\Change-Agent\\mcp_services\\irg_mcs\\.venv",
+      "base_prefix": "D:\\AIProjects\\Change-Agent\\work\\uv-python\\cpython-3.11-windows-x86_64-none",
+      "user_site": false,
+      "packages": {
+        "mcp": "1.30.0",
+        "numpy": "1.26.4",
+        "rasterio": "1.4.4",
+        "scipy": "1.11.4",
+        "torch": null
+      },
+      "service": "irg_mcs",
+      "isolated": true
+    },
+    {
+      "executable": "D:\\AIProjects\\Change-Agent\\mcp_services\\fc_siam_diff\\.venv\\Scripts\\python.exe",
+      "prefix": "D:\\AIProjects\\Change-Agent\\mcp_services\\fc_siam_diff\\.venv",
+      "base_prefix": "D:\\AIProjects\\Change-Agent\\work\\uv-python\\cpython-3.11-windows-x86_64-none",
+      "user_site": false,
+      "packages": {
+        "mcp": "1.30.0",
+        "numpy": "1.26.4",
+        "rasterio": "1.4.4",
+        "scipy": null,
+        "torch": "2.1.2+cu121"
+      },
+      "service": "fc_siam_diff",
+      "isolated": true
+    }
+  ],
+  "original_conda_key_packages_unchanged": true,
+  "native_equivalence": {
+    "changeos_object_vote_cases": 12,
+    "irg_mcs": {
+      "status": "passed",
+      "scope": "Same synthetic input/parameters/RNG: extracted untouched official demo core vs inference-only MATLAB bridge. Does not establish scene accuracy.",
+      "maximum_absolute_differences": {
+        "mask": 0.0,
+        "difference_forward": 0.0,
+        "difference_backward": 0.0,
+        "difference_fused": 0.0
+      },
+      "official_core_source": "vendor/IRGMcS_demo.m",
+      "upstream_commit": "eec2afce73d9da749034354b7522c69c82c0404a"
+    }
+  },
+  "syntax_checked_files": 22,
+  "readonly_metadata_evaluation_candidates": 10,
+  "llm_dispatch_evaluation_executed": false,
+  "input_data": "All four primary protocol fixtures are explicitly synthetic and have no task GT.",
+  "coverage_limits": {
+    "T11": "Only RGB ChangeOS-r18 implemented. MMBDA optical-SAR backup not implemented.",
+    "T12": "Prepared comparable SAR GeoTIFF baseline. Not raw preprocessing, semantic interpretation or complete NISAR/isce3 workflow.",
+    "T13": "Requires available licensed MATLAB/toolboxes and original MEX. Fully valid 32..512 pixel aligned crops only. No semantic classes.",
+    "T14": "Published 13-band L1C OSCD reproduction, not original-author checkpoint. Actual channels verified; complete training run metadata not bundled. Planned 10-band checkpoint and S1/S2 fusion absent."
+  },
+  "remaining_validation": [
+    "Real event/city/scenario GT and held-out accuracy",
+    "Scene threshold/policy calibration",
+    "Broader coverage and fusion branches",
+    "Client hot reload and autonomous Agent dispatch"
+  ],
+  "t14_published_profile": {
+    "task_id": "T14",
+    "algorithm": "FC-Siam-diff",
+    "configuration": "published_OSCD_13_band_reproduction",
+    "filename": "net_final.pth.tar",
+    "sha256": "bae5c55b7c6c9cfd979538dc10930f5cf28d0a8825812d8e398487ab30bde96b",
+    "serialization": "state_dict",
+    "tensor_count": 143,
+    "input_size": [
+      96,
+      96
+    ],
+    "bands": [
+      "B04",
+      "B03",
+      "B02",
+      "B08",
+      "B05",
+      "B06",
+      "B07",
+      "B8A",
+      "B11",
+      "B12",
+      "B01",
+      "B09",
+      "B10"
+    ],
+    "native_resolution_m": [
+      10,
+      10,
+      10,
+      10,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      60,
+      60,
+      60
+    ],
+    "processing_level": "L1C",
+    "normalization": "separate scalar mean/std for each complete date-scene across all channels and radiometrically valid pixels; never per crop or per channel",
+    "output": "two-channel log-softmax; class1 change, argmax labels",
+    "upstream": {
+      "architecture_repo": "https://github.com/rcdaudt/fully_convolutional_change_detection",
+      "architecture_commit": "4dd83231f25319a7ebb16cbfa9912541ceabac9a",
+      "architecture_file": "siamunet_diff.py",
+      "architecture_sha256": "7fb2db177141865333d931ff24c00c35b9df60481ce2b978d3db674867f01e07",
+      "original_notebook_sha256": "2a7ba518088d15cbe958a8843f4a3455e12769e2b760a4af5d24c2ff3783fc31",
+      "weight_publisher": "smile-research/DeepEnsembles4ChangeDetection",
+      "weight_commit": "c0935a0377ea5ddad5303d65004889989e03646b",
+      "weight_path": "Trained models/FC-Siam-diff/net_final.pth.tar",
+      "weight_url": "https://raw.githubusercontent.com/smile-research/DeepEnsembles4ChangeDetection/c0935a0377ea5ddad5303d65004889989e03646b/Trained%20models/FC-Siam-diff/net_final.pth.tar",
+      "publisher_reported_training": "OSCD, 50 epochs; not trained in this project",
+      "source_notice": "Publisher README refers to the original training notebook. Channel count is verified from the actual state_dict; complete training split and run metadata are not bundled.",
+      "license_notice": "Original architecture has author credit but no standalone license file in repository tree. Weight publisher README declares MIT, no standalone LICENSE found. No broader redistribution rights are inferred.",
+      "checked_client_date": "2026-11-29"
+    }
+  }
+}

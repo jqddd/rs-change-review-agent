@@ -1,0 +1,519 @@
+{
+  "status": "passed",
+  "results": [
+    {
+      "schema_version": "0.1",
+      "run_id": "hyperspectral_cva_c60b22d188f444e2b4b1c4e05f3f2927",
+      "summary": "170 unvalidated class-agnostic hyperspectral change candidate pixels.",
+      "artifacts": [
+        {
+          "kind": "cva_magnitude",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t15-native\\hyperspectral_cva_c60b22d188f444e2b4b1c4e05f3f2927\\cva_magnitude.tif",
+          "encoding": "float32",
+          "nodata": -9999.0,
+          "shape": [
+            48,
+            64
+          ],
+          "bands": 1,
+          "crs": "EPSG:32650",
+          "transform": [
+            30.0,
+            0.0,
+            500000.0,
+            0.0,
+            -30.0,
+            3200000.0
+          ]
+        },
+        {
+          "kind": "spectral_difference",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t15-native\\hyperspectral_cva_c60b22d188f444e2b4b1c4e05f3f2927\\spectral_difference.tif",
+          "encoding": "float32",
+          "nodata": -9999.0,
+          "shape": [
+            48,
+            64
+          ],
+          "bands": 13,
+          "crs": "EPSG:32650",
+          "transform": [
+            30.0,
+            0.0,
+            500000.0,
+            0.0,
+            -30.0,
+            3200000.0
+          ]
+        },
+        {
+          "kind": "mask_label",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t15-native\\hyperspectral_cva_c60b22d188f444e2b4b1c4e05f3f2927\\mask_label.tif",
+          "encoding": "uint8",
+          "nodata": 255,
+          "shape": [
+            48,
+            64
+          ],
+          "bands": 1,
+          "crs": "EPSG:32650",
+          "transform": [
+            30.0,
+            0.0,
+            500000.0,
+            0.0,
+            -30.0,
+            3200000.0
+          ],
+          "labels": {
+            "0": "below_threshold",
+            "1": "spectral_change_candidate",
+            "255": "invalid"
+          }
+        },
+        {
+          "kind": "valid_mask",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t15-native\\hyperspectral_cva_c60b22d188f444e2b4b1c4e05f3f2927\\valid_mask.tif",
+          "encoding": "uint8",
+          "nodata": null,
+          "shape": [
+            48,
+            64
+          ],
+          "bands": 1,
+          "crs": "EPSG:32650",
+          "transform": [
+            30.0,
+            0.0,
+            500000.0,
+            0.0,
+            -30.0,
+            3200000.0
+          ],
+          "labels": {
+            "0": "invalid",
+            "1": "valid"
+          }
+        },
+        {
+          "kind": "run_record",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t15-native\\hyperspectral_cva_c60b22d188f444e2b4b1c4e05f3f2927\\result.json"
+        }
+      ],
+      "diagnostics": {
+        "candidate_pixels": 170,
+        "valid_pixels": 3036,
+        "invalid_pixels": 36,
+        "retained_bands": [
+          {
+            "band_id": "B001",
+            "wavelength_nm": 450,
+            "fwhm_nm": 10
+          },
+          {
+            "band_id": "B002",
+            "wavelength_nm": 460,
+            "fwhm_nm": 10
+          },
+          {
+            "band_id": "B004",
+            "wavelength_nm": 480,
+            "fwhm_nm": 10
+          },
+          {
+            "band_id": "B005",
+            "wavelength_nm": 490,
+            "fwhm_nm": 10
+          },
+          {
+            "band_id": "B006",
+            "wavelength_nm": 500,
+            "fwhm_nm": 10
+          },
+          {
+            "band_id": "B007",
+            "wavelength_nm": 510,
+            "fwhm_nm": 10
+          },
+          {
+            "band_id": "B008",
+            "wavelength_nm": 520,
+            "fwhm_nm": 10
+          },
+          {
+            "band_id": "B009",
+            "wavelength_nm": 530,
+            "fwhm_nm": 10
+          },
+          {
+            "band_id": "B011",
+            "wavelength_nm": 550,
+            "fwhm_nm": 10
+          },
+          {
+            "band_id": "B013",
+            "wavelength_nm": 570,
+            "fwhm_nm": 10
+          },
+          {
+            "band_id": "B014",
+            "wavelength_nm": 580,
+            "fwhm_nm": 10
+          },
+          {
+            "band_id": "B015",
+            "wavelength_nm": 590,
+            "fwhm_nm": 10
+          },
+          {
+            "band_id": "B016",
+            "wavelength_nm": 600,
+            "fwhm_nm": 10
+          }
+        ],
+        "retained_band_count": 13,
+        "excluded_band_ids": [
+          "B003",
+          "B010",
+          "B012"
+        ],
+        "threshold": {
+          "strategy": "otsu",
+          "raw_otsu_threshold": 0.0005633673822709569,
+          "minimum_magnitude": 0.06,
+          "actual_threshold": 0.06,
+          "comparison": "strict_greater_than",
+          "degenerate_fallback_reason": null,
+          "valid_magnitude_range": [
+            0.0,
+            0.28844409972272994
+          ]
+        },
+        "policy": {
+          "schema_version": "0.1",
+          "profile_id": "hyperspectral-cva-l2-research-v1",
+          "method": "hyperspectral_cva_l2_reflectance",
+          "magnitude_unit": "reflectance_l2",
+          "calibration_status": "experimental",
+          "threshold_strategy": "otsu",
+          "minimum_magnitude": 0.06,
+          "otsu_bins": 256,
+          "otsu_min_valid_pixels": 32,
+          "otsu_min_dynamic_range": 0.005,
+          "degenerate_otsu_behavior": "use_minimum_magnitude"
+        },
+        "policy_sha256": "8ad577617749dadacf4c3342c278b424371aa35b82d16f0983ab218b2557d81e",
+        "magnitude_definition": "sqrt(sum((reflectance_after-reflectance_before)^2)) over retained bands",
+        "magnitude_unit": "reflectance_l2",
+        "automatic_coregistration": false,
+        "area_unit": "pixel"
+      },
+      "warnings": [
+        "CVA magnitude is class-agnostic spectral change, not semantic class/cause or calibrated probability.",
+        "Input sensor identity, wavelength/FWHM and harmonization are explicit metadata contracts, not automatic physical verification.",
+        "The magnitude depends on the number and selection of retained bands; the threshold is an uncalibrated experimental policy, not universally transferable.",
+        "Otsu is distribution-dependent; constant/weak/insufficient samples use a recorded magnitude floor. No real scene accuracy has been established."
+      ],
+      "elapsed_seconds": 0.1449090999958571,
+      "provenance": {
+        "algorithm": "independent CVA L2 + Otsu/fixed experimental policy",
+        "device": "cpu",
+        "weights": "not_applicable",
+        "reference": "https://github.com/ashnair1/changedet/blob/master/changedet/algos/cva.py",
+        "source": {
+          "kind": "synthetic",
+          "real_scene": false,
+          "ground_truth": null,
+          "description": "48x64,16 constructed spectral bands and known numerical perturbations. Not real HSI observations or semantic change GT."
+        },
+        "normalization": {
+          "method": "physical_reflectance"
+        },
+        "inputs": [
+          {
+            "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t15\\after.tif",
+            "sha256": "1794bbfa5324347051e2c87a02b104fa86cdf7fb6531c21d1690470e0a8eb1c6"
+          },
+          {
+            "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t15\\after_valid.tif",
+            "sha256": "18d6597db01adf570f65fba90c669e3989591ba410cafd4e76c8d60b92fbbaec"
+          },
+          {
+            "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t15\\analysis_manifest.json",
+            "sha256": "a5693b52c2616acc19801b3008dfa0a35251b8cd38d5d783d73c24a6256201f2"
+          },
+          {
+            "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t15\\before.tif",
+            "sha256": "484d7b4a18f460fa37af9e98432cdb57f8b2a0ff038923f04e9e39c83f4a46c0"
+          },
+          {
+            "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t15\\before_valid.tif",
+            "sha256": "91054594a672b548853b0cd2baceb0a3b1a7813212770393ed2d411080151018"
+          },
+          {
+            "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t15\\policy.json",
+            "sha256": "8ad577617749dadacf4c3342c278b424371aa35b82d16f0983ab218b2557d81e"
+          }
+        ]
+      }
+    },
+    {
+      "schema_version": "0.1",
+      "run_id": "hyperspectral_cva_725f748ffe3f4e7d8d9d823d7df99ca3",
+      "summary": "170 unvalidated class-agnostic hyperspectral change candidate pixels.",
+      "artifacts": [
+        {
+          "kind": "cva_magnitude",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t15-native\\hyperspectral_cva_725f748ffe3f4e7d8d9d823d7df99ca3\\cva_magnitude.tif",
+          "encoding": "float32",
+          "nodata": -9999.0,
+          "shape": [
+            48,
+            64
+          ],
+          "bands": 1,
+          "crs": "EPSG:32650",
+          "transform": [
+            30.0,
+            0.0,
+            500000.0,
+            0.0,
+            -30.0,
+            3200000.0
+          ]
+        },
+        {
+          "kind": "spectral_difference",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t15-native\\hyperspectral_cva_725f748ffe3f4e7d8d9d823d7df99ca3\\spectral_difference.tif",
+          "encoding": "float32",
+          "nodata": -9999.0,
+          "shape": [
+            48,
+            64
+          ],
+          "bands": 13,
+          "crs": "EPSG:32650",
+          "transform": [
+            30.0,
+            0.0,
+            500000.0,
+            0.0,
+            -30.0,
+            3200000.0
+          ]
+        },
+        {
+          "kind": "mask_label",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t15-native\\hyperspectral_cva_725f748ffe3f4e7d8d9d823d7df99ca3\\mask_label.tif",
+          "encoding": "uint8",
+          "nodata": 255,
+          "shape": [
+            48,
+            64
+          ],
+          "bands": 1,
+          "crs": "EPSG:32650",
+          "transform": [
+            30.0,
+            0.0,
+            500000.0,
+            0.0,
+            -30.0,
+            3200000.0
+          ],
+          "labels": {
+            "0": "below_threshold",
+            "1": "spectral_change_candidate",
+            "255": "invalid"
+          }
+        },
+        {
+          "kind": "valid_mask",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t15-native\\hyperspectral_cva_725f748ffe3f4e7d8d9d823d7df99ca3\\valid_mask.tif",
+          "encoding": "uint8",
+          "nodata": null,
+          "shape": [
+            48,
+            64
+          ],
+          "bands": 1,
+          "crs": "EPSG:32650",
+          "transform": [
+            30.0,
+            0.0,
+            500000.0,
+            0.0,
+            -30.0,
+            3200000.0
+          ],
+          "labels": {
+            "0": "invalid",
+            "1": "valid"
+          }
+        },
+        {
+          "kind": "run_record",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t15-native\\hyperspectral_cva_725f748ffe3f4e7d8d9d823d7df99ca3\\result.json"
+        }
+      ],
+      "diagnostics": {
+        "candidate_pixels": 170,
+        "valid_pixels": 3036,
+        "invalid_pixels": 36,
+        "retained_bands": [
+          {
+            "band_id": "B001",
+            "wavelength_nm": 450,
+            "fwhm_nm": 10
+          },
+          {
+            "band_id": "B002",
+            "wavelength_nm": 460,
+            "fwhm_nm": 10
+          },
+          {
+            "band_id": "B004",
+            "wavelength_nm": 480,
+            "fwhm_nm": 10
+          },
+          {
+            "band_id": "B005",
+            "wavelength_nm": 490,
+            "fwhm_nm": 10
+          },
+          {
+            "band_id": "B006",
+            "wavelength_nm": 500,
+            "fwhm_nm": 10
+          },
+          {
+            "band_id": "B007",
+            "wavelength_nm": 510,
+            "fwhm_nm": 10
+          },
+          {
+            "band_id": "B008",
+            "wavelength_nm": 520,
+            "fwhm_nm": 10
+          },
+          {
+            "band_id": "B009",
+            "wavelength_nm": 530,
+            "fwhm_nm": 10
+          },
+          {
+            "band_id": "B011",
+            "wavelength_nm": 550,
+            "fwhm_nm": 10
+          },
+          {
+            "band_id": "B013",
+            "wavelength_nm": 570,
+            "fwhm_nm": 10
+          },
+          {
+            "band_id": "B014",
+            "wavelength_nm": 580,
+            "fwhm_nm": 10
+          },
+          {
+            "band_id": "B015",
+            "wavelength_nm": 590,
+            "fwhm_nm": 10
+          },
+          {
+            "band_id": "B016",
+            "wavelength_nm": 600,
+            "fwhm_nm": 10
+          }
+        ],
+        "retained_band_count": 13,
+        "excluded_band_ids": [
+          "B003",
+          "B010",
+          "B012"
+        ],
+        "threshold": {
+          "strategy": "otsu",
+          "raw_otsu_threshold": 0.0005633673822709569,
+          "minimum_magnitude": 0.06,
+          "actual_threshold": 0.06,
+          "comparison": "strict_greater_than",
+          "degenerate_fallback_reason": null,
+          "valid_magnitude_range": [
+            0.0,
+            0.28844409972272994
+          ]
+        },
+        "policy": {
+          "schema_version": "0.1",
+          "profile_id": "hyperspectral-cva-l2-research-v1",
+          "method": "hyperspectral_cva_l2_reflectance",
+          "magnitude_unit": "reflectance_l2",
+          "calibration_status": "experimental",
+          "threshold_strategy": "otsu",
+          "minimum_magnitude": 0.06,
+          "otsu_bins": 256,
+          "otsu_min_valid_pixels": 32,
+          "otsu_min_dynamic_range": 0.005,
+          "degenerate_otsu_behavior": "use_minimum_magnitude"
+        },
+        "policy_sha256": "8ad577617749dadacf4c3342c278b424371aa35b82d16f0983ab218b2557d81e",
+        "magnitude_definition": "sqrt(sum((reflectance_after-reflectance_before)^2)) over retained bands",
+        "magnitude_unit": "reflectance_l2",
+        "automatic_coregistration": false,
+        "area_unit": "pixel"
+      },
+      "warnings": [
+        "CVA magnitude is class-agnostic spectral change, not semantic class/cause or calibrated probability.",
+        "Input sensor identity, wavelength/FWHM and harmonization are explicit metadata contracts, not automatic physical verification.",
+        "The magnitude depends on the number and selection of retained bands; the threshold is an uncalibrated experimental policy, not universally transferable.",
+        "Otsu is distribution-dependent; constant/weak/insufficient samples use a recorded magnitude floor. No real scene accuracy has been established."
+      ],
+      "elapsed_seconds": 0.1360467000049539,
+      "provenance": {
+        "algorithm": "independent CVA L2 + Otsu/fixed experimental policy",
+        "device": "cpu",
+        "weights": "not_applicable",
+        "reference": "https://github.com/ashnair1/changedet/blob/master/changedet/algos/cva.py",
+        "source": {
+          "kind": "synthetic",
+          "real_scene": false,
+          "ground_truth": null,
+          "description": "48x64,16 constructed spectral bands and known numerical perturbations. Not real HSI observations or semantic change GT."
+        },
+        "normalization": {
+          "method": "physical_reflectance"
+        },
+        "inputs": [
+          {
+            "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t15\\after.tif",
+            "sha256": "1794bbfa5324347051e2c87a02b104fa86cdf7fb6531c21d1690470e0a8eb1c6"
+          },
+          {
+            "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t15\\after_valid.tif",
+            "sha256": "18d6597db01adf570f65fba90c669e3989591ba410cafd4e76c8d60b92fbbaec"
+          },
+          {
+            "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t15\\analysis_manifest.json",
+            "sha256": "a5693b52c2616acc19801b3008dfa0a35251b8cd38d5d783d73c24a6256201f2"
+          },
+          {
+            "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t15\\before.tif",
+            "sha256": "484d7b4a18f460fa37af9e98432cdb57f8b2a0ff038923f04e9e39c83f4a46c0"
+          },
+          {
+            "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t15\\before_valid.tif",
+            "sha256": "91054594a672b548853b0cd2baceb0a3b1a7813212770393ed2d411080151018"
+          },
+          {
+            "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t15\\policy.json",
+            "sha256": "8ad577617749dadacf4c3342c278b424371aa35b82d16f0983ab218b2557d81e"
+          }
+        ]
+      }
+    }
+  ],
+  "input_immutable": true,
+  "repeat_mask_identical": true
+}

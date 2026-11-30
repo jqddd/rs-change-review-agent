@@ -1,0 +1,20 @@
+test_256_image_rejected_for_native_512_model (test_semantic_contract.SemanticContractTests.test_256_image_rejected_for_native_512_model) ... ok
+test_changed_but_unassigned_semantics_are_kept_without_fabricating_transition (test_semantic_contract.SemanticContractTests.test_changed_but_unassigned_semantics_are_kept_without_fabricating_transition) ... ok
+test_semantic_masks_transitions_scope_and_pixel_totals (test_semantic_contract.SemanticContractTests.test_semantic_masks_transitions_scope_and_pixel_totals) ... ok
+test_undeclared_semantic_label_rejected_before_writing (test_semantic_contract.SemanticContractTests.test_undeclared_semantic_label_rejected_before_writing) ... SemanticTest inference failed
+Traceback (most recent call last):
+  File "D:\AIProjects\Change-Agent\mcp_services\common.py", line 130, in run
+    raise RuntimeError(f"{key} has labels outside the declared taxonomy")
+RuntimeError: semantic_after has labels outside the declared taxonomy
+ok
+test_ungated_semantics_rejected_instead_of_misleading_transitions (test_semantic_contract.SemanticContractTests.test_ungated_semantics_rejected_instead_of_misleading_transitions) ... SemanticTest inference failed
+Traceback (most recent call last):
+  File "D:\AIProjects\Change-Agent\mcp_services\common.py", line 132, in run
+    raise RuntimeError(f"{key} must use 0 outside changes; 0 inside changes remains explicitly unassigned")
+RuntimeError: semantic_before must use 0 outside changes; 0 inside changes remains explicitly unassigned
+ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.226s
+
+OK

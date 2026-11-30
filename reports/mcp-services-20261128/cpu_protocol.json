@@ -1,0 +1,1143 @@
+{
+  "started_at": "2026-11-28T06:11:26.525072+00:00",
+  "client_python": "3.11.18 (main, Nov 24 2026, 16:57:14) [MSC v.1944 64 bit (AMD64)]",
+  "mcp_sdk_version": "1.30.0",
+  "scope": "stdio interface and inference artifact contract; not model accuracy or autonomous routing",
+  "services": [
+    {
+      "server": "tinycd",
+      "command": [
+        "D:\\AIProjects\\Change-Agent\\work\\mcp-tooling\\bin\\uv.exe",
+        "--directory",
+        "D:\\AIProjects\\Change-Agent\\mcp_services\\tinycd",
+        "run",
+        "--frozen",
+        "--no-sync",
+        "python",
+        "server.py"
+      ],
+      "requested_device": "cpu",
+      "inference_requested": true,
+      "stderr_log": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T061126Z-637bc6f6\\tinycd\\server_stderr.log",
+      "calls": [
+        {
+          "case": "missing_before",
+          "wall_seconds": 0.0019977999982074834,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_tinycd_detect_buildings: image_before: image file does not exist: D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T061126Z-637bc6f6\\tinycd\\fixtures\\missing_image.png"
+          ]
+        },
+        {
+          "case": "missing_after",
+          "wall_seconds": 0.03489380000246456,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_tinycd_detect_buildings: image_after: image file does not exist: D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T061126Z-637bc6f6\\tinycd\\fixtures\\missing_image.png"
+          ]
+        },
+        {
+          "case": "grayscale_before",
+          "wall_seconds": 0.0034266000002389774,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_tinycd_detect_buildings: image_before: expected RGB PNG/JPEG, exactly 256x256; no automatic resizing or channel conversion"
+          ]
+        },
+        {
+          "case": "grayscale_after",
+          "wall_seconds": 0.004008299998531584,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_tinycd_detect_buildings: image_after: expected RGB PNG/JPEG, exactly 256x256; no automatic resizing or channel conversion"
+          ]
+        },
+        {
+          "case": "wrong_size",
+          "wall_seconds": 0.0030966999984229915,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_tinycd_detect_buildings: image_before: expected RGB PNG/JPEG, exactly 256x256; no automatic resizing or channel conversion"
+          ]
+        },
+        {
+          "case": "corrupt_image",
+          "wall_seconds": 0.25054899999668123,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_tinycd_detect_buildings: image_after: cannot decode image: D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T061126Z-637bc6f6\\tinycd\\fixtures\\invalid_bytes.png"
+          ]
+        },
+        {
+          "case": "missing_required_argument",
+          "wall_seconds": 0.0011247000002185814,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_tinycd_detect_buildings: 1 validation error for detectArguments\nimage_after\n  Field required [type=missing, input_value={'image_before': 'D:\\\\AIP...\\\\invalid_call_outputs'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+          ]
+        },
+        {
+          "case": "valid_inference_1",
+          "wall_seconds": 6.4972397000019555,
+          "result": {
+            "schema_version": "0.1",
+            "run_id": "tinycd_e4545cbae4f14e74819a80750a4ae08c",
+            "summary": "TinyCD: 21366 predicted building_change pixels; not an object count or a quality guarantee.",
+            "artifacts": [
+              {
+                "kind": "mask_label",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T061126Z-637bc6f6\\tinycd\\inference\\tinycd_e4545cbae4f14e74819a80750a4ae08c\\mask_label.png",
+                "encoding": "uint8",
+                "labels": {
+                  "0": "unchanged_or_other",
+                  "1": "building_change"
+                },
+                "shape": [
+                  256,
+                  256
+                ],
+                "reference": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+                "coordinate_system": "pixel",
+                "origin": "top_left",
+                "x_direction": "right",
+                "y_direction": "down",
+                "valid_region": [
+                  0,
+                  0,
+                  256,
+                  256
+                ],
+                "alignment_verified": false,
+                "georeferencing": null
+              },
+              {
+                "kind": "mask_viz",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T061126Z-637bc6f6\\tinycd\\inference\\tinycd_e4545cbae4f14e74819a80750a4ae08c\\mask_viz.png",
+                "encoding": "RGB",
+                "foreground_color": "red",
+                "shape": [
+                  256,
+                  256
+                ],
+                "reference": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+                "coordinate_system": "pixel",
+                "origin": "top_left",
+                "x_direction": "right",
+                "y_direction": "down",
+                "valid_region": [
+                  0,
+                  0,
+                  256,
+                  256
+                ],
+                "alignment_verified": false,
+                "georeferencing": null
+              },
+              {
+                "kind": "run_record",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T061126Z-637bc6f6\\tinycd\\inference\\tinycd_e4545cbae4f14e74819a80750a4ae08c\\result.json"
+              }
+            ],
+            "diagnostics": {
+              "changed_pixels": 21366,
+              "total_pixels": 65536,
+              "changed_fraction": 0.326019287109375,
+              "area_unit": "pixel",
+              "model_loaded_this_call": true,
+              "elapsed_includes_first_load_when_needed": true,
+              "elapsed_includes_weight_hash_and_image_writes": true,
+              "elapsed_excludes_final_record_write": true
+            },
+            "warnings": [
+              "Inputs must already share a spatial grid; this tool does not check or correct alignment.",
+              "Binary change does not distinguish construction from demolition; no calibrated confidence or square-metre area is returned."
+            ],
+            "elapsed_seconds": 6.462929699999222,
+            "provenance": {
+              "algorithm": "TinyCD",
+              "task": "building_change",
+              "device": "cpu",
+              "weight_path": "D:\\AIProjects\\Change-Agent\\RS-Weight\\tinycd\\levir_best.pth",
+              "weight_sha256": "743645b87199c96bd0c3271ae5df6f0918b3f1d84618dfb9396843ca08ee4a3e",
+              "python_executable": "D:\\AIProjects\\Change-Agent\\mcp_services\\tinycd\\.venv\\Scripts\\python.exe",
+              "inputs": {
+                "image_before": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+                "image_after": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\B.png"
+              },
+              "algorithm_details": {
+                "implementation": "algorithms/tinycd/inference.py",
+                "torch": "2.1.2+cu121",
+                "torchvision": "0.16.2+cu121",
+                "cuda_runtime": "12.1",
+                "preprocessing": "RGB 256x256; ToTensor; ImageNet mean/std; no resizing",
+                "prediction": "sigmoid > 0.5",
+                "training_dataset": "LEVIR-CD",
+                "checkpoint": "official levir_best.pth",
+                "pretrained_downloads": false
+              }
+            }
+          },
+          "artifacts_verified": [
+            {
+              "kind": "mask_label",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T061126Z-637bc6f6\\tinycd\\inference\\tinycd_e4545cbae4f14e74819a80750a4ae08c\\mask_label.png",
+              "sha256": "628610940f2b1c2d2cfeeea6ad0c5354a127af8b1885048dc16de8ac2467f67f",
+              "size_bytes": 2188
+            },
+            {
+              "kind": "mask_viz",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T061126Z-637bc6f6\\tinycd\\inference\\tinycd_e4545cbae4f14e74819a80750a4ae08c\\mask_viz.png",
+              "sha256": "24d0e63bca398bedb031ed73e232e45b3a84b2facd3b5cba0b5883ea264c6bbb",
+              "size_bytes": 2771
+            },
+            {
+              "kind": "run_record",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T061126Z-637bc6f6\\tinycd\\inference\\tinycd_e4545cbae4f14e74819a80750a4ae08c\\result.json",
+              "sha256": "efa9f0dcb55bd4d5f6640634bd39e132fc02196e37254e8911de00d43fb3a162",
+              "size_bytes": 3561
+            }
+          ],
+          "mask_verified": {
+            "mode": "L",
+            "size": [
+              256,
+              256
+            ],
+            "values": [
+              0,
+              1
+            ],
+            "foreground_pixels": 21366
+          }
+        },
+        {
+          "case": "valid_inference_2",
+          "wall_seconds": 0.1269899000035366,
+          "result": {
+            "schema_version": "0.1",
+            "run_id": "tinycd_d1c463e89c1b4584beda1e79b68195a2",
+            "summary": "TinyCD: 21366 predicted building_change pixels; not an object count or a quality guarantee.",
+            "artifacts": [
+              {
+                "kind": "mask_label",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T061126Z-637bc6f6\\tinycd\\inference\\tinycd_d1c463e89c1b4584beda1e79b68195a2\\mask_label.png",
+                "encoding": "uint8",
+                "labels": {
+                  "0": "unchanged_or_other",
+                  "1": "building_change"
+                },
+                "shape": [
+                  256,
+                  256
+                ],
+                "reference": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+                "coordinate_system": "pixel",
+                "origin": "top_left",
+                "x_direction": "right",
+                "y_direction": "down",
+                "valid_region": [
+                  0,
+                  0,
+                  256,
+                  256
+                ],
+                "alignment_verified": false,
+                "georeferencing": null
+              },
+              {
+                "kind": "mask_viz",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T061126Z-637bc6f6\\tinycd\\inference\\tinycd_d1c463e89c1b4584beda1e79b68195a2\\mask_viz.png",
+                "encoding": "RGB",
+                "foreground_color": "red",
+                "shape": [
+                  256,
+                  256
+                ],
+                "reference": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+                "coordinate_system": "pixel",
+                "origin": "top_left",
+                "x_direction": "right",
+                "y_direction": "down",
+                "valid_region": [
+                  0,
+                  0,
+                  256,
+                  256
+                ],
+                "alignment_verified": false,
+                "georeferencing": null
+              },
+              {
+                "kind": "run_record",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T061126Z-637bc6f6\\tinycd\\inference\\tinycd_d1c463e89c1b4584beda1e79b68195a2\\result.json"
+              }
+            ],
+            "diagnostics": {
+              "changed_pixels": 21366,
+              "total_pixels": 65536,
+              "changed_fraction": 0.326019287109375,
+              "area_unit": "pixel",
+              "model_loaded_this_call": false,
+              "elapsed_includes_first_load_when_needed": true,
+              "elapsed_includes_weight_hash_and_image_writes": true,
+              "elapsed_excludes_final_record_write": true
+            },
+            "warnings": [
+              "Inputs must already share a spatial grid; this tool does not check or correct alignment.",
+              "Binary change does not distinguish construction from demolition; no calibrated confidence or square-metre area is returned."
+            ],
+            "elapsed_seconds": 0.09727160000329604,
+            "provenance": {
+              "algorithm": "TinyCD",
+              "task": "building_change",
+              "device": "cpu",
+              "weight_path": "D:\\AIProjects\\Change-Agent\\RS-Weight\\tinycd\\levir_best.pth",
+              "weight_sha256": "743645b87199c96bd0c3271ae5df6f0918b3f1d84618dfb9396843ca08ee4a3e",
+              "python_executable": "D:\\AIProjects\\Change-Agent\\mcp_services\\tinycd\\.venv\\Scripts\\python.exe",
+              "inputs": {
+                "image_before": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+                "image_after": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\B.png"
+              },
+              "algorithm_details": {
+                "implementation": "algorithms/tinycd/inference.py",
+                "torch": "2.1.2+cu121",
+                "torchvision": "0.16.2+cu121",
+                "cuda_runtime": "12.1",
+                "preprocessing": "RGB 256x256; ToTensor; ImageNet mean/std; no resizing",
+                "prediction": "sigmoid > 0.5",
+                "training_dataset": "LEVIR-CD",
+                "checkpoint": "official levir_best.pth",
+                "pretrained_downloads": false
+              }
+            }
+          },
+          "artifacts_verified": [
+            {
+              "kind": "mask_label",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T061126Z-637bc6f6\\tinycd\\inference\\tinycd_d1c463e89c1b4584beda1e79b68195a2\\mask_label.png",
+              "sha256": "628610940f2b1c2d2cfeeea6ad0c5354a127af8b1885048dc16de8ac2467f67f",
+              "size_bytes": 2188
+            },
+            {
+              "kind": "mask_viz",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T061126Z-637bc6f6\\tinycd\\inference\\tinycd_d1c463e89c1b4584beda1e79b68195a2\\mask_viz.png",
+              "sha256": "24d0e63bca398bedb031ed73e232e45b3a84b2facd3b5cba0b5883ea264c6bbb",
+              "size_bytes": 2771
+            },
+            {
+              "kind": "run_record",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T061126Z-637bc6f6\\tinycd\\inference\\tinycd_d1c463e89c1b4584beda1e79b68195a2\\result.json",
+              "sha256": "6df3eca9ecec2d23931d0a590ef4e8d65e4eb0967a6036393e71d2d07b85395e",
+              "size_bytes": 3564
+            }
+          ],
+          "mask_verified": {
+            "mode": "L",
+            "size": [
+              256,
+              256
+            ],
+            "values": [
+              0,
+              1
+            ],
+            "foreground_pixels": 21366
+          }
+        }
+      ],
+      "status": "passed",
+      "initialize": {
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "experimental": {},
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "subscribe": false,
+            "listChanged": false
+          },
+          "tools": {
+            "listChanged": false
+          }
+        },
+        "serverInfo": {
+          "name": "rs_tinycd_mcp",
+          "version": "1.30.0"
+        },
+        "instructions": "Local inference only. Inputs must be aligned RGB 256x256 PNG/JPEG files. No training or testing tools are exposed."
+      },
+      "tool": {
+        "name": "rs_tinycd_detect_buildings",
+        "description": "Detect binary building changes between two aligned RGB optical images using TinyCD (LEVIR-CD weights). Requires native 256x256 PNG/JPEG; no resizing. Returns a 0/1 label mask, separate colour preview, pixel statistics and provenance. Creates new local output files. Does not classify roads, vegetation, construction/demolition direction, or validate result quality.",
+        "inputSchema": {
+          "properties": {
+            "image_before": {
+              "description": "Absolute local path of T1, before-change RGB PNG/JPEG, exactly 256x256.",
+              "title": "Image Before",
+              "type": "string"
+            },
+            "image_after": {
+              "description": "Absolute local path of T2, after-change RGB PNG/JPEG, exactly 256x256, aligned with T1.",
+              "title": "Image After",
+              "type": "string"
+            },
+            "output_dir": {
+              "description": "Absolute local output directory; a unique child directory is created, without modifying inputs.",
+              "title": "Output Dir",
+              "type": "string"
+            }
+          },
+          "required": [
+            "image_before",
+            "image_after",
+            "output_dir"
+          ],
+          "title": "detectArguments",
+          "type": "object"
+        },
+        "outputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "schema_version": {
+              "default": "0.1",
+              "title": "Schema Version",
+              "type": "string"
+            },
+            "run_id": {
+              "title": "Run Id",
+              "type": "string"
+            },
+            "summary": {
+              "title": "Summary",
+              "type": "string"
+            },
+            "artifacts": {
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "title": "Artifacts",
+              "type": "array"
+            },
+            "diagnostics": {
+              "additionalProperties": true,
+              "title": "Diagnostics",
+              "type": "object"
+            },
+            "warnings": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Warnings",
+              "type": "array"
+            },
+            "elapsed_seconds": {
+              "title": "Elapsed Seconds",
+              "type": "number"
+            },
+            "provenance": {
+              "additionalProperties": true,
+              "title": "Provenance",
+              "type": "object"
+            }
+          },
+          "required": [
+            "run_id",
+            "summary",
+            "artifacts",
+            "diagnostics",
+            "warnings",
+            "elapsed_seconds",
+            "provenance"
+          ],
+          "title": "InferenceResult",
+          "type": "object"
+        },
+        "annotations": {
+          "title": "Detect binary building changes between two aligned RGB optical images using TinyCD (LEVIR-CD weights)",
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "idempotentHint": false,
+          "openWorldHint": false
+        }
+      },
+      "capability_profile": {
+        "schema_version": "0.1",
+        "algorithm": "TinyCD",
+        "tool_name": "rs_tinycd_detect_buildings",
+        "task": "building_change",
+        "input_modality": "RGB optical",
+        "input_formats": [
+          "PNG",
+          "JPEG"
+        ],
+        "input_size": [
+          256,
+          256
+        ],
+        "input_paths": "absolute paths on the MCP server computer",
+        "alignment": "inputs must already be aligned; not checked or corrected here",
+        "automatic_resize": false,
+        "supported_devices": [
+          "cpu",
+          "cuda:0"
+        ],
+        "device_selection": "server environment RS_DEVICE; auto prefers CUDA when available",
+        "training_dataset": "LEVIR-CD",
+        "output_labels": {
+          "0": "unchanged_or_other",
+          "1": "building_change"
+        },
+        "original_target_class": null,
+        "output_artifacts": [
+          "mask_label",
+          "mask_viz",
+          "run_record"
+        ],
+        "area_unit": "pixel",
+        "reports_construction_or_demolition": false,
+        "reports_calibrated_confidence": false,
+        "training_tool_exposed": false,
+        "model_loading": "lazy, cached within this service process",
+        "integration_validation_scope": "protocol and sample numerical compatibility; not autonomous scheduling or cross-dataset accuracy"
+      },
+      "input_files_unchanged": true,
+      "wall_seconds": 9.461408700000902
+    },
+    {
+      "server": "mci_road",
+      "command": [
+        "D:\\AIProjects\\Change-Agent\\work\\mcp-tooling\\bin\\uv.exe",
+        "--directory",
+        "D:\\AIProjects\\Change-Agent\\mcp_services\\mci_road",
+        "run",
+        "--frozen",
+        "--no-sync",
+        "python",
+        "server.py"
+      ],
+      "requested_device": "cpu",
+      "inference_requested": true,
+      "stderr_log": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T061126Z-637bc6f6\\mci_road\\server_stderr.log",
+      "calls": [
+        {
+          "case": "missing_before",
+          "wall_seconds": 0.0019191000028513372,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_mci_detect_roads: image_before: image file does not exist: D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T061126Z-637bc6f6\\mci_road\\fixtures\\missing_image.png"
+          ]
+        },
+        {
+          "case": "missing_after",
+          "wall_seconds": 0.03251560000353493,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_mci_detect_roads: image_after: image file does not exist: D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T061126Z-637bc6f6\\mci_road\\fixtures\\missing_image.png"
+          ]
+        },
+        {
+          "case": "grayscale_before",
+          "wall_seconds": 0.0030584999985876493,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_mci_detect_roads: image_before: expected RGB PNG/JPEG, exactly 256x256; no automatic resizing or channel conversion"
+          ]
+        },
+        {
+          "case": "grayscale_after",
+          "wall_seconds": 0.003482599997369107,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_mci_detect_roads: image_after: expected RGB PNG/JPEG, exactly 256x256; no automatic resizing or channel conversion"
+          ]
+        },
+        {
+          "case": "wrong_size",
+          "wall_seconds": 0.0025497999959043227,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_mci_detect_roads: image_before: expected RGB PNG/JPEG, exactly 256x256; no automatic resizing or channel conversion"
+          ]
+        },
+        {
+          "case": "corrupt_image",
+          "wall_seconds": 0.25595280000561615,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_mci_detect_roads: image_after: cannot decode image: D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T061126Z-637bc6f6\\mci_road\\fixtures\\invalid_bytes.png"
+          ]
+        },
+        {
+          "case": "missing_required_argument",
+          "wall_seconds": 0.0011085000005550683,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_mci_detect_roads: 1 validation error for detectArguments\nimage_after\n  Field required [type=missing, input_value={'image_before': 'D:\\\\AIP...\\\\invalid_call_outputs'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+          ]
+        },
+        {
+          "case": "valid_inference_1",
+          "wall_seconds": 7.781545099998766,
+          "result": {
+            "schema_version": "0.1",
+            "run_id": "mci_1ea2c2cfbeee45978363425a880e0532",
+            "summary": "MCI: 11935 predicted road_change pixels; not an object count or a quality guarantee.",
+            "artifacts": [
+              {
+                "kind": "mask_label",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T061126Z-637bc6f6\\mci_road\\inference\\mci_1ea2c2cfbeee45978363425a880e0532\\mask_label.png",
+                "encoding": "uint8",
+                "labels": {
+                  "0": "unchanged_or_other",
+                  "1": "road_change"
+                },
+                "shape": [
+                  256,
+                  256
+                ],
+                "reference": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+                "coordinate_system": "pixel",
+                "origin": "top_left",
+                "x_direction": "right",
+                "y_direction": "down",
+                "valid_region": [
+                  0,
+                  0,
+                  256,
+                  256
+                ],
+                "alignment_verified": false,
+                "georeferencing": null
+              },
+              {
+                "kind": "mask_viz",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T061126Z-637bc6f6\\mci_road\\inference\\mci_1ea2c2cfbeee45978363425a880e0532\\mask_viz.png",
+                "encoding": "RGB",
+                "foreground_color": "yellow",
+                "shape": [
+                  256,
+                  256
+                ],
+                "reference": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+                "coordinate_system": "pixel",
+                "origin": "top_left",
+                "x_direction": "right",
+                "y_direction": "down",
+                "valid_region": [
+                  0,
+                  0,
+                  256,
+                  256
+                ],
+                "alignment_verified": false,
+                "georeferencing": null
+              },
+              {
+                "kind": "run_record",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T061126Z-637bc6f6\\mci_road\\inference\\mci_1ea2c2cfbeee45978363425a880e0532\\result.json"
+              }
+            ],
+            "diagnostics": {
+              "changed_pixels": 11935,
+              "total_pixels": 65536,
+              "changed_fraction": 0.1821136474609375,
+              "area_unit": "pixel",
+              "model_loaded_this_call": true,
+              "elapsed_includes_first_load_when_needed": true,
+              "elapsed_includes_weight_hash_and_image_writes": true,
+              "elapsed_excludes_final_record_write": true
+            },
+            "warnings": [
+              "Inputs must already share a spatial grid; this tool does not check or correct alignment.",
+              "Binary change does not distinguish construction from demolition; no calibrated confidence or square-metre area is returned."
+            ],
+            "elapsed_seconds": 7.749832600005902,
+            "provenance": {
+              "algorithm": "MCI",
+              "task": "road_change",
+              "device": "cpu",
+              "weight_path": "D:\\AIProjects\\Change-Agent\\RS-Weight\\mci\\MCI_model.pth",
+              "weight_sha256": "34c6926342c40fdd6d50b43d50257cb46cb6b61763448de9ee551828a64b3eb9",
+              "python_executable": "D:\\AIProjects\\Change-Agent\\mcp_services\\mci_road\\.venv\\Scripts\\python.exe",
+              "inputs": {
+                "image_before": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+                "image_after": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\B.png"
+              },
+              "algorithm_details": {
+                "implementation": "original MCI networks with inference-only construction adapter",
+                "torch": "2.1.2+cu121",
+                "cuda_runtime": "12.1",
+                "training_dataset": "LEVIR-MCI",
+                "target_class": 1,
+                "original_classes": {
+                  "0": "background",
+                  "1": "road",
+                  "2": "building"
+                },
+                "prediction": "numpy argmax over all three original logits, then class==1",
+                "preprocessing": {
+                  "mean": [
+                    99.63615,
+                    98.48865,
+                    84.12195
+                  ],
+                  "std": [
+                    39.088950000000004,
+                    37.3014,
+                    34.8024
+                  ],
+                  "method": "imageio RGB -> float32 CHW -> in-place channel subtract/divide; no resize"
+                },
+                "resident_modules": [
+                  "encoder",
+                  "encoder_trans",
+                  "caption_decoder"
+                ],
+                "caption_inference": false,
+                "num_threads": 4,
+                "checkpoint_loading": {
+                  "encoder": {
+                    "current_tensor_count": 176,
+                    "loaded_tensor_count": 176,
+                    "missing_keys": [],
+                    "ignored_checkpoint_tensor_count": 0,
+                    "ignored_checkpoint_key_roots": {}
+                  },
+                  "encoder_trans": {
+                    "current_tensor_count": 966,
+                    "loaded_tensor_count": 966,
+                    "missing_keys": [],
+                    "ignored_checkpoint_tensor_count": 942,
+                    "ignored_checkpoint_key_roots": {
+                      "BI_fus_cap": 12,
+                      "Dynamic_DIF_aware_TR": 90,
+                      "Q_transformer_CC": 188,
+                      "Q_transformer_CD": 188,
+                      "Transformer_aug_CC": 12,
+                      "Transformer_aug_CD": 84,
+                      "Transformer_aug_CD2": 24,
+                      "Transformer_fused": 340,
+                      "linear_fus": 4
+                    }
+                  },
+                  "decoder": {
+                    "current_tensor_count": 52,
+                    "loaded_tensor_count": 52,
+                    "missing_keys": [],
+                    "ignored_checkpoint_tensor_count": 0,
+                    "ignored_checkpoint_key_roots": {}
+                  }
+                },
+                "compatibility_adaptations": [
+                  "Instance-only positional index placement uses input device, preserving original embedding arithmetic",
+                  "Skipped redundant ImageNet initialization; every current encoder tensor strictly loaded from MCI weight",
+                  "Exactly two unused OpenMMLab initialization imports removed from loaded AST; unavailable helper names raise if called; network code unchanged"
+                ],
+                "source_sha256": {
+                  "Multi_change/model/model_encoder_att.py": "a93c1d2d4516a565684cf8a9711f98a6860b55ba58a5b4c67462b66286a5dc10",
+                  "Multi_change/model/model_decoder.py": "b9a23acd40ddbbcda39ccdaf5d97277a2369f46951c0452fc85da87cf9d3d4f7",
+                  "Multi_change/model/segformer.py": "661dad3a812d3a69aee25ef38877c0d5fd63a9982dd78c0bbbcbe59ac11a2d27",
+                  "Multi_change/data/LEVIR_MCI/vocab.json": "c9323565663797aac437e1ad4cd5f0f0a7da8b08d8d438bcfa70708ddcca8fc5"
+                }
+              }
+            }
+          },
+          "artifacts_verified": [
+            {
+              "kind": "mask_label",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T061126Z-637bc6f6\\mci_road\\inference\\mci_1ea2c2cfbeee45978363425a880e0532\\mask_label.png",
+              "sha256": "985f94213ac0722c77a5e154efc426540eb48d8d32995266e6d568bca5ae5f00",
+              "size_bytes": 1662
+            },
+            {
+              "kind": "mask_viz",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T061126Z-637bc6f6\\mci_road\\inference\\mci_1ea2c2cfbeee45978363425a880e0532\\mask_viz.png",
+              "sha256": "c96a9b8500c43908b4d41c7a2c4ffa0f1aa15c217a4266e0ae1a20508fa48786",
+              "size_bytes": 2085
+            },
+            {
+              "kind": "run_record",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T061126Z-637bc6f6\\mci_road\\inference\\mci_1ea2c2cfbeee45978363425a880e0532\\result.json",
+              "sha256": "615750f94a8abd67dadf89bd97844ce05a5a398946fae75db082d7245fa9c561",
+              "size_bytes": 6089
+            }
+          ],
+          "mask_verified": {
+            "mode": "L",
+            "size": [
+              256,
+              256
+            ],
+            "values": [
+              0,
+              1
+            ],
+            "foreground_pixels": 11935
+          }
+        },
+        {
+          "case": "valid_inference_2",
+          "wall_seconds": 0.2580164999963017,
+          "result": {
+            "schema_version": "0.1",
+            "run_id": "mci_8650b39dc3e849babd9369a9cf1371b1",
+            "summary": "MCI: 11935 predicted road_change pixels; not an object count or a quality guarantee.",
+            "artifacts": [
+              {
+                "kind": "mask_label",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T061126Z-637bc6f6\\mci_road\\inference\\mci_8650b39dc3e849babd9369a9cf1371b1\\mask_label.png",
+                "encoding": "uint8",
+                "labels": {
+                  "0": "unchanged_or_other",
+                  "1": "road_change"
+                },
+                "shape": [
+                  256,
+                  256
+                ],
+                "reference": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+                "coordinate_system": "pixel",
+                "origin": "top_left",
+                "x_direction": "right",
+                "y_direction": "down",
+                "valid_region": [
+                  0,
+                  0,
+                  256,
+                  256
+                ],
+                "alignment_verified": false,
+                "georeferencing": null
+              },
+              {
+                "kind": "mask_viz",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T061126Z-637bc6f6\\mci_road\\inference\\mci_8650b39dc3e849babd9369a9cf1371b1\\mask_viz.png",
+                "encoding": "RGB",
+                "foreground_color": "yellow",
+                "shape": [
+                  256,
+                  256
+                ],
+                "reference": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+                "coordinate_system": "pixel",
+                "origin": "top_left",
+                "x_direction": "right",
+                "y_direction": "down",
+                "valid_region": [
+                  0,
+                  0,
+                  256,
+                  256
+                ],
+                "alignment_verified": false,
+                "georeferencing": null
+              },
+              {
+                "kind": "run_record",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T061126Z-637bc6f6\\mci_road\\inference\\mci_8650b39dc3e849babd9369a9cf1371b1\\result.json"
+              }
+            ],
+            "diagnostics": {
+              "changed_pixels": 11935,
+              "total_pixels": 65536,
+              "changed_fraction": 0.1821136474609375,
+              "area_unit": "pixel",
+              "model_loaded_this_call": false,
+              "elapsed_includes_first_load_when_needed": true,
+              "elapsed_includes_weight_hash_and_image_writes": true,
+              "elapsed_excludes_final_record_write": true
+            },
+            "warnings": [
+              "Inputs must already share a spatial grid; this tool does not check or correct alignment.",
+              "Binary change does not distinguish construction from demolition; no calibrated confidence or square-metre area is returned."
+            ],
+            "elapsed_seconds": 0.22886290000315057,
+            "provenance": {
+              "algorithm": "MCI",
+              "task": "road_change",
+              "device": "cpu",
+              "weight_path": "D:\\AIProjects\\Change-Agent\\RS-Weight\\mci\\MCI_model.pth",
+              "weight_sha256": "34c6926342c40fdd6d50b43d50257cb46cb6b61763448de9ee551828a64b3eb9",
+              "python_executable": "D:\\AIProjects\\Change-Agent\\mcp_services\\mci_road\\.venv\\Scripts\\python.exe",
+              "inputs": {
+                "image_before": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+                "image_after": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\B.png"
+              },
+              "algorithm_details": {
+                "implementation": "original MCI networks with inference-only construction adapter",
+                "torch": "2.1.2+cu121",
+                "cuda_runtime": "12.1",
+                "training_dataset": "LEVIR-MCI",
+                "target_class": 1,
+                "original_classes": {
+                  "0": "background",
+                  "1": "road",
+                  "2": "building"
+                },
+                "prediction": "numpy argmax over all three original logits, then class==1",
+                "preprocessing": {
+                  "mean": [
+                    99.63615,
+                    98.48865,
+                    84.12195
+                  ],
+                  "std": [
+                    39.088950000000004,
+                    37.3014,
+                    34.8024
+                  ],
+                  "method": "imageio RGB -> float32 CHW -> in-place channel subtract/divide; no resize"
+                },
+                "resident_modules": [
+                  "encoder",
+                  "encoder_trans",
+                  "caption_decoder"
+                ],
+                "caption_inference": false,
+                "num_threads": 4,
+                "checkpoint_loading": {
+                  "encoder": {
+                    "current_tensor_count": 176,
+                    "loaded_tensor_count": 176,
+                    "missing_keys": [],
+                    "ignored_checkpoint_tensor_count": 0,
+                    "ignored_checkpoint_key_roots": {}
+                  },
+                  "encoder_trans": {
+                    "current_tensor_count": 966,
+                    "loaded_tensor_count": 966,
+                    "missing_keys": [],
+                    "ignored_checkpoint_tensor_count": 942,
+                    "ignored_checkpoint_key_roots": {
+                      "BI_fus_cap": 12,
+                      "Dynamic_DIF_aware_TR": 90,
+                      "Q_transformer_CC": 188,
+                      "Q_transformer_CD": 188,
+                      "Transformer_aug_CC": 12,
+                      "Transformer_aug_CD": 84,
+                      "Transformer_aug_CD2": 24,
+                      "Transformer_fused": 340,
+                      "linear_fus": 4
+                    }
+                  },
+                  "decoder": {
+                    "current_tensor_count": 52,
+                    "loaded_tensor_count": 52,
+                    "missing_keys": [],
+                    "ignored_checkpoint_tensor_count": 0,
+                    "ignored_checkpoint_key_roots": {}
+                  }
+                },
+                "compatibility_adaptations": [
+                  "Instance-only positional index placement uses input device, preserving original embedding arithmetic",
+                  "Skipped redundant ImageNet initialization; every current encoder tensor strictly loaded from MCI weight",
+                  "Exactly two unused OpenMMLab initialization imports removed from loaded AST; unavailable helper names raise if called; network code unchanged"
+                ],
+                "source_sha256": {
+                  "Multi_change/model/model_encoder_att.py": "a93c1d2d4516a565684cf8a9711f98a6860b55ba58a5b4c67462b66286a5dc10",
+                  "Multi_change/model/model_decoder.py": "b9a23acd40ddbbcda39ccdaf5d97277a2369f46951c0452fc85da87cf9d3d4f7",
+                  "Multi_change/model/segformer.py": "661dad3a812d3a69aee25ef38877c0d5fd63a9982dd78c0bbbcbe59ac11a2d27",
+                  "Multi_change/data/LEVIR_MCI/vocab.json": "c9323565663797aac437e1ad4cd5f0f0a7da8b08d8d438bcfa70708ddcca8fc5"
+                }
+              }
+            }
+          },
+          "artifacts_verified": [
+            {
+              "kind": "mask_label",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T061126Z-637bc6f6\\mci_road\\inference\\mci_8650b39dc3e849babd9369a9cf1371b1\\mask_label.png",
+              "sha256": "985f94213ac0722c77a5e154efc426540eb48d8d32995266e6d568bca5ae5f00",
+              "size_bytes": 1662
+            },
+            {
+              "kind": "mask_viz",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T061126Z-637bc6f6\\mci_road\\inference\\mci_8650b39dc3e849babd9369a9cf1371b1\\mask_viz.png",
+              "sha256": "c96a9b8500c43908b4d41c7a2c4ffa0f1aa15c217a4266e0ae1a20508fa48786",
+              "size_bytes": 2085
+            },
+            {
+              "kind": "run_record",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T061126Z-637bc6f6\\mci_road\\inference\\mci_8650b39dc3e849babd9369a9cf1371b1\\result.json",
+              "sha256": "84f851cdff1fa3bd5bcab4acca77e7f6b9ba785cf6249e7fa0b99c68be713bdd",
+              "size_bytes": 6092
+            }
+          ],
+          "mask_verified": {
+            "mode": "L",
+            "size": [
+              256,
+              256
+            ],
+            "values": [
+              0,
+              1
+            ],
+            "foreground_pixels": 11935
+          }
+        }
+      ],
+      "status": "passed",
+      "initialize": {
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "experimental": {},
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "subscribe": false,
+            "listChanged": false
+          },
+          "tools": {
+            "listChanged": false
+          }
+        },
+        "serverInfo": {
+          "name": "rs_mci_road_mcp",
+          "version": "1.30.0"
+        },
+        "instructions": "Local inference only. Inputs must be aligned RGB 256x256 PNG/JPEG files. No training or testing tools are exposed."
+      },
+      "tool": {
+        "name": "rs_mci_detect_roads",
+        "description": "Detect binary road changes between two aligned RGB optical images using MCI (LEVIR-MCI weights). Requires native 256x256 PNG/JPEG; no resizing. Uses the original three-class argmax then selects road class 1, returning a 0/1 label mask, separate preview, pixel statistics and provenance. Creates new files. No captioning, road topology, change direction or road-quality guarantee.",
+        "inputSchema": {
+          "properties": {
+            "image_before": {
+              "description": "Absolute local path of T1, before-change RGB PNG/JPEG, exactly 256x256.",
+              "title": "Image Before",
+              "type": "string"
+            },
+            "image_after": {
+              "description": "Absolute local path of T2, after-change RGB PNG/JPEG, exactly 256x256, aligned with T1.",
+              "title": "Image After",
+              "type": "string"
+            },
+            "output_dir": {
+              "description": "Absolute local output directory; a unique child directory is created, without modifying inputs.",
+              "title": "Output Dir",
+              "type": "string"
+            }
+          },
+          "required": [
+            "image_before",
+            "image_after",
+            "output_dir"
+          ],
+          "title": "detectArguments",
+          "type": "object"
+        },
+        "outputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "schema_version": {
+              "default": "0.1",
+              "title": "Schema Version",
+              "type": "string"
+            },
+            "run_id": {
+              "title": "Run Id",
+              "type": "string"
+            },
+            "summary": {
+              "title": "Summary",
+              "type": "string"
+            },
+            "artifacts": {
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "title": "Artifacts",
+              "type": "array"
+            },
+            "diagnostics": {
+              "additionalProperties": true,
+              "title": "Diagnostics",
+              "type": "object"
+            },
+            "warnings": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Warnings",
+              "type": "array"
+            },
+            "elapsed_seconds": {
+              "title": "Elapsed Seconds",
+              "type": "number"
+            },
+            "provenance": {
+              "additionalProperties": true,
+              "title": "Provenance",
+              "type": "object"
+            }
+          },
+          "required": [
+            "run_id",
+            "summary",
+            "artifacts",
+            "diagnostics",
+            "warnings",
+            "elapsed_seconds",
+            "provenance"
+          ],
+          "title": "InferenceResult",
+          "type": "object"
+        },
+        "annotations": {
+          "title": "Detect binary road changes between two aligned RGB optical images using MCI (LEVIR-MCI weights)",
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "idempotentHint": false,
+          "openWorldHint": false
+        }
+      },
+      "capability_profile": {
+        "schema_version": "0.1",
+        "algorithm": "MCI",
+        "tool_name": "rs_mci_detect_roads",
+        "task": "road_change",
+        "input_modality": "RGB optical",
+        "input_formats": [
+          "PNG",
+          "JPEG"
+        ],
+        "input_size": [
+          256,
+          256
+        ],
+        "input_paths": "absolute paths on the MCP server computer",
+        "alignment": "inputs must already be aligned; not checked or corrected here",
+        "automatic_resize": false,
+        "supported_devices": [
+          "cpu",
+          "cuda:0"
+        ],
+        "device_selection": "server environment RS_DEVICE; auto prefers CUDA when available",
+        "training_dataset": "LEVIR-MCI",
+        "output_labels": {
+          "0": "unchanged_or_other",
+          "1": "road_change"
+        },
+        "original_target_class": 1,
+        "output_artifacts": [
+          "mask_label",
+          "mask_viz",
+          "run_record"
+        ],
+        "area_unit": "pixel",
+        "reports_construction_or_demolition": false,
+        "reports_calibrated_confidence": false,
+        "training_tool_exposed": false,
+        "model_loading": "lazy, cached within this service process",
+        "integration_validation_scope": "protocol and sample numerical compatibility; not autonomous scheduling or cross-dataset accuracy"
+      },
+      "input_files_unchanged": true,
+      "wall_seconds": 10.87705399999686
+    }
+  ],
+  "status": "passed"
+}

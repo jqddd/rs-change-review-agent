@@ -1,0 +1,16 @@
+test_backend_invalid_label_becomes_tool_error (test_service_contract.ContractTests.test_backend_invalid_label_becomes_tool_error) ... Test inference failed
+Traceback (most recent call last):
+  File "D:\AIProjects\Change-Agent\mcp_services\common.py", line 120, in run
+    raise RuntimeError("Backend returned labels outside {0,1}")
+RuntimeError: Backend returned labels outside {0,1}
+ok
+test_cache_unique_outputs_inputs_unchanged_and_binary_encoding (test_service_contract.ContractTests.test_cache_unique_outputs_inputs_unchanged_and_binary_encoding) ... ok
+test_invalid_channels_do_not_load_or_write (test_service_contract.ContractTests.test_invalid_channels_do_not_load_or_write) ... ok
+test_missing_weight_fails_before_backend (test_service_contract.ContractTests.test_missing_weight_fails_before_backend) ... ok
+test_relative_path_rejected (test_service_contract.ContractTests.test_relative_path_rejected) ... ok
+test_wrong_size_is_rejected_without_resize (test_service_contract.ContractTests.test_wrong_size_is_rejected_without_resize) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.226s
+
+OK

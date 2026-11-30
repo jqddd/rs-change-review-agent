@@ -1,0 +1,320 @@
+{
+  "status": "passed",
+  "transport": "stdio",
+  "device": "cpu",
+  "initialize": {
+    "meta": null,
+    "protocolVersion": "2025-11-25",
+    "capabilities": {
+      "experimental": {},
+      "logging": null,
+      "prompts": {
+        "listChanged": false
+      },
+      "resources": {
+        "subscribe": false,
+        "listChanged": false
+      },
+      "tools": {
+        "listChanged": false
+      },
+      "completions": null,
+      "tasks": null
+    },
+    "serverInfo": {
+      "name": "rs_changeformer_dsifn_mcp",
+      "title": null,
+      "version": "1.30.0",
+      "websiteUrl": null,
+      "icons": null
+    },
+    "instructions": "Local inference only. Inputs must be aligned RGB 256x256 PNG/JPEG files. No training or testing tools are exposed."
+  },
+  "tool": {
+    "name": "rs_changeformer_detect_mixed_changes",
+    "title": null,
+    "description": "Detect mixed land-cover binary changes using ChangeFormerV6 with verified official DSIFN-CD task weights. Inputs must be aligned RGB optical PNG/JPEG, native 256x256. Returns a 0/1 label mask, separate preview and provenance. Class 1 means DSIFN-defined change, not a named land-cover class. No semantic transitions, cause, calibrated confidence or automatic resizing. Creates new local files.",
+    "inputSchema": {
+      "properties": {
+        "image_before": {
+          "description": "Absolute local path of T1, before-change RGB PNG/JPEG, exactly 256x256.",
+          "title": "Image Before",
+          "type": "string"
+        },
+        "image_after": {
+          "description": "Absolute local path of T2, after-change RGB PNG/JPEG, exactly 256x256, aligned with T1.",
+          "title": "Image After",
+          "type": "string"
+        },
+        "output_dir": {
+          "description": "Absolute local output directory; a unique child directory is created, without modifying inputs.",
+          "title": "Output Dir",
+          "type": "string"
+        }
+      },
+      "required": [
+        "image_before",
+        "image_after",
+        "output_dir"
+      ],
+      "title": "detectArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "artifacts": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Artifacts",
+          "type": "array"
+        },
+        "diagnostics": {
+          "additionalProperties": true,
+          "title": "Diagnostics",
+          "type": "object"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        },
+        "elapsed_seconds": {
+          "title": "Elapsed Seconds",
+          "type": "number"
+        },
+        "provenance": {
+          "additionalProperties": true,
+          "title": "Provenance",
+          "type": "object"
+        }
+      },
+      "required": [
+        "run_id",
+        "summary",
+        "artifacts",
+        "diagnostics",
+        "warnings",
+        "elapsed_seconds",
+        "provenance"
+      ],
+      "title": "InferenceResult",
+      "type": "object"
+    },
+    "icons": null,
+    "annotations": {
+      "title": "Detect mixed land-cover binary changes using ChangeFormerV6 with verified official DSIFN-CD task weights",
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    },
+    "meta": null,
+    "execution": null
+  },
+  "missing_image_is_error": true,
+  "capability_profile": {
+    "schema_version": "0.1",
+    "algorithm": "ChangeFormer-DSIFN",
+    "tool_name": "rs_changeformer_detect_mixed_changes",
+    "task": "mixed_landcover_change",
+    "input_modality": "RGB optical",
+    "input_formats": [
+      "PNG",
+      "JPEG"
+    ],
+    "input_size": [
+      256,
+      256
+    ],
+    "input_paths": "absolute paths on the MCP server computer",
+    "alignment": "inputs must already be aligned; not checked or corrected here",
+    "automatic_resize": false,
+    "supported_devices": [
+      "cpu",
+      "cuda:0"
+    ],
+    "device_selection": "server environment RS_DEVICE; auto prefers CUDA when available",
+    "training_dataset": "DSIFN",
+    "output_labels": {
+      "0": "unchanged_or_other",
+      "1": "mixed_landcover_change"
+    },
+    "original_target_class": null,
+    "output_artifacts": [
+      "mask_label",
+      "mask_viz",
+      "run_record"
+    ],
+    "area_unit": "pixel",
+    "reports_construction_or_demolition": false,
+    "reports_calibrated_confidence": false,
+    "training_tool_exposed": false,
+    "model_loading": "lazy, cached within this service process",
+    "integration_validation_scope": "protocol and sample numerical compatibility; not autonomous scheduling or cross-dataset accuracy",
+    "task_id": "T03",
+    "scope": "Binary change following DSIFN annotations; no semantic land-cover transitions",
+    "reports_semantic_transitions": false,
+    "independent_domain_accuracy_validated": false
+  },
+  "result": {
+    "schema_version": "0.1",
+    "run_id": "changeformer-dsifn_d660d8f8e0594731a3f08b7159b4519c",
+    "summary": "ChangeFormer-DSIFN: 4647 predicted mixed_landcover_change pixels; not an object count or a quality guarantee.",
+    "artifacts": [
+      {
+        "kind": "mask_label",
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t03-smoke\\changeformer-dsifn_d660d8f8e0594731a3f08b7159b4519c\\mask_label.png",
+        "encoding": "uint8",
+        "labels": {
+          "0": "unchanged_or_other",
+          "1": "mixed_landcover_change"
+        },
+        "shape": [
+          256,
+          256
+        ],
+        "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t03\\A.png",
+        "coordinate_system": "pixel",
+        "origin": "top_left",
+        "x_direction": "right",
+        "y_direction": "down",
+        "valid_region": [
+          0,
+          0,
+          256,
+          256
+        ],
+        "alignment_verified": false,
+        "georeferencing": null
+      },
+      {
+        "kind": "mask_viz",
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t03-smoke\\changeformer-dsifn_d660d8f8e0594731a3f08b7159b4519c\\mask_viz.png",
+        "encoding": "RGB",
+        "foreground_color": [
+          255,
+          255,
+          255
+        ],
+        "shape": [
+          256,
+          256
+        ],
+        "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t03\\A.png",
+        "coordinate_system": "pixel",
+        "origin": "top_left",
+        "x_direction": "right",
+        "y_direction": "down",
+        "valid_region": [
+          0,
+          0,
+          256,
+          256
+        ],
+        "alignment_verified": false,
+        "georeferencing": null
+      },
+      {
+        "kind": "run_record",
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t03-smoke\\changeformer-dsifn_d660d8f8e0594731a3f08b7159b4519c\\result.json"
+      }
+    ],
+    "diagnostics": {
+      "changed_pixels": 4647,
+      "total_pixels": 65536,
+      "changed_fraction": 0.0709075927734375,
+      "area_unit": "pixel",
+      "model_loaded_this_call": true,
+      "elapsed_includes_first_load_when_needed": true,
+      "elapsed_includes_weight_hash_and_image_writes": true,
+      "elapsed_excludes_final_record_write": true
+    },
+    "warnings": [
+      "Inputs must already share a spatial grid; this tool does not check or correct alignment.",
+      "Binary change does not distinguish construction from demolition; no calibrated confidence or square-metre area is returned."
+    ],
+    "elapsed_seconds": 10.710719000002427,
+    "provenance": {
+      "algorithm": "ChangeFormer-DSIFN",
+      "task": "mixed_landcover_change",
+      "device": "cpu",
+      "weight_path": "D:\\AIProjects\\Change-Agent\\RS-Weight\\changeformer_dsifn\\best_ckpt.pt",
+      "weight_sha256": "df2bc1e3e48980c6d6f5dfd226eaea38a0a950f62f117b0a0f903f2c9b491330",
+      "python_executable": "D:\\AIProjects\\Change-Agent\\mcp_services\\changeformer_dsifn\\.venv\\Scripts\\python.exe",
+      "inputs": {
+        "image_before": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t03\\A.png",
+        "image_after": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t03\\B.png"
+      },
+      "algorithm_details": {
+        "implementation": "unchanged algorithms/changeformer/models/ChangeFormer.py:ChangeFormerV6",
+        "upstream_repository": "https://github.com/wgcban/ChangeFormer",
+        "upstream_commit": "afd1b7ed640aa265a2c730de958416ae7356a2f9",
+        "weight_release": "v0.1.0 DSIFN task best_ckpt.pt",
+        "verified_weight_sha256": "df2bc1e3e48980c6d6f5dfd226eaea38a0a950f62f117b0a0f903f2c9b491330",
+        "training_dataset": "DSIFN-CD",
+        "task": "mixed_landcover_change",
+        "target_class": 1,
+        "labels": {
+          "0": "no_change",
+          "1": "DSIFN_defined_change"
+        },
+        "network": {
+          "name": "ChangeFormerV6",
+          "embed_dim": 256,
+          "input_channels": 3,
+          "output_classes": 2
+        },
+        "preprocessing": "native RGB256; torchvision ToTensor; mean=std=[0.5,0.5,0.5]; no resize/augmentation",
+        "prediction": "last decoder output, then argmax over two logits",
+        "checkpoint_loading": {
+          "strict": true,
+          "loaded_tensor_count": 373,
+          "missing_keys": [],
+          "unexpected_keys": [],
+          "shape_mismatches": [],
+          "unused_checkpoint_fields": [
+            "best_epoch_id",
+            "best_val_acc",
+            "epoch_id",
+            "exp_lr_scheduler_G_state_dict",
+            "optimizer_G_state_dict"
+          ]
+        },
+        "checkpoint_deserialization": "fixed verified official-asset SHA256 before torch.load(weights_only=False); legacy NumPy scalar metadata requires full-checkpoint decoding on torch 2.1",
+        "torch": "2.1.2+cu121",
+        "timm": "0.9.12",
+        "cuda_runtime": "12.1",
+        "num_threads": 4,
+        "calibrated_confidence": false,
+        "scope_limits": [
+          "Binary DSIFN-defined change; no semantic class labels or land-cover transition types",
+          "No independent mixed-domain accuracy claim from smoke tests"
+        ],
+        "source_sha256": {
+          "models/ChangeFormer.py": "5b0fcf51d2d4fb2cbd790b76646dcc7c7da37a07b2296043fa14111ee61fb074",
+          "models/ChangeFormerBaseNetworks.py": "c16e6d9032a6ae542863f5576471a840aae101649716f29ae9a9d50a587935ed",
+          "models/help_funcs.py": "2ff8a572d3aeea8e35228d3f2d7b4b2e4fc94aba09a6dacb3895bd42d4a23f08",
+          "models/pixel_shuffel_up.py": "47fc13599ff5b288e09a37608980c17cda76ecaf081d4b0bcddc5d2669b1bd82"
+        }
+      }
+    }
+  }
+}

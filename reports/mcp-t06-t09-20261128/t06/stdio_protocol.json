@@ -1,0 +1,1159 @@
+{
+  "scope": "synthetic GeoTIFF functional and protocol validation; not real-world accuracy",
+  "calls": [
+    {
+      "case": "missing_manifest",
+      "isError": true
+    },
+    {
+      "case": "valid_analysis_1",
+      "isError": false,
+      "result": {
+        "schema_version": "0.1",
+        "run_id": "dynamicworld_b27d25952ba24036855c8e5268c3079a",
+        "summary": "16 experimental crop-to-built candidate pixels; permanent/legal land use has not been established.",
+        "artifacts": [
+          {
+            "kind": "candidate_mask",
+            "path": "D:\\AIProjects\\Change-Agent\\work\\t06-implementation\\protocol_outputs\\dynamicworld_b27d25952ba24036855c8e5268c3079a\\candidate_mask.tif",
+            "encoding": "uint8",
+            "nodata": 255,
+            "shape": [
+              16,
+              16
+            ],
+            "crs": "EPSG:32649",
+            "transform": [
+              10.0,
+              0.0,
+              500000.0,
+              0.0,
+              -10.0,
+              3000000.0
+            ],
+            "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+            "coordinate_system": "projected",
+            "nominal_resolution_m": [
+              10,
+              10
+            ],
+            "alignment_verified": "grid metadata match only; image registration not estimated",
+            "labels": {
+              "0": "no_candidate",
+              "1": "crop_to_built_candidate",
+              "255": "invalid_or_insufficient"
+            }
+          },
+          {
+            "kind": "landcover_before",
+            "path": "D:\\AIProjects\\Change-Agent\\work\\t06-implementation\\protocol_outputs\\dynamicworld_b27d25952ba24036855c8e5268c3079a\\landcover_before.tif",
+            "encoding": "uint8",
+            "nodata": 255,
+            "shape": [
+              16,
+              16
+            ],
+            "crs": "EPSG:32649",
+            "transform": [
+              10.0,
+              0.0,
+              500000.0,
+              0.0,
+              -10.0,
+              3000000.0
+            ],
+            "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+            "coordinate_system": "projected",
+            "nominal_resolution_m": [
+              10,
+              10
+            ],
+            "alignment_verified": "grid metadata match only; image registration not estimated",
+            "labels": {
+              "0": "water",
+              "1": "trees",
+              "2": "grass",
+              "3": "flooded_vegetation",
+              "4": "crops",
+              "5": "shrub_and_scrub",
+              "6": "built",
+              "7": "bare",
+              "8": "snow_and_ice",
+              "255": "invalid_or_insufficient_observations"
+            }
+          },
+          {
+            "kind": "landcover_after",
+            "path": "D:\\AIProjects\\Change-Agent\\work\\t06-implementation\\protocol_outputs\\dynamicworld_b27d25952ba24036855c8e5268c3079a\\landcover_after.tif",
+            "encoding": "uint8",
+            "nodata": 255,
+            "shape": [
+              16,
+              16
+            ],
+            "crs": "EPSG:32649",
+            "transform": [
+              10.0,
+              0.0,
+              500000.0,
+              0.0,
+              -10.0,
+              3000000.0
+            ],
+            "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+            "coordinate_system": "projected",
+            "nominal_resolution_m": [
+              10,
+              10
+            ],
+            "alignment_verified": "grid metadata match only; image registration not estimated",
+            "labels": {
+              "0": "water",
+              "1": "trees",
+              "2": "grass",
+              "3": "flooded_vegetation",
+              "4": "crops",
+              "5": "shrub_and_scrub",
+              "6": "built",
+              "7": "bare",
+              "8": "snow_and_ice",
+              "255": "invalid_or_insufficient_observations"
+            }
+          },
+          {
+            "kind": "valid_mask",
+            "path": "D:\\AIProjects\\Change-Agent\\work\\t06-implementation\\protocol_outputs\\dynamicworld_b27d25952ba24036855c8e5268c3079a\\valid_mask.tif",
+            "encoding": "uint8",
+            "nodata": null,
+            "shape": [
+              16,
+              16
+            ],
+            "crs": "EPSG:32649",
+            "transform": [
+              10.0,
+              0.0,
+              500000.0,
+              0.0,
+              -10.0,
+              3000000.0
+            ],
+            "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+            "coordinate_system": "projected",
+            "nominal_resolution_m": [
+              10,
+              10
+            ],
+            "alignment_verified": "grid metadata match only; image registration not estimated",
+            "labels": {
+              "0": "invalid_or_insufficient",
+              "1": "usable_in_both_windows"
+            }
+          },
+          {
+            "kind": "valid_observations_before",
+            "path": "D:\\AIProjects\\Change-Agent\\work\\t06-implementation\\protocol_outputs\\dynamicworld_b27d25952ba24036855c8e5268c3079a\\valid_observations_before.tif",
+            "encoding": "uint16",
+            "nodata": null,
+            "shape": [
+              16,
+              16
+            ],
+            "crs": "EPSG:32649",
+            "transform": [
+              10.0,
+              0.0,
+              500000.0,
+              0.0,
+              -10.0,
+              3000000.0
+            ],
+            "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+            "coordinate_system": "projected",
+            "nominal_resolution_m": [
+              10,
+              10
+            ],
+            "alignment_verified": "grid metadata match only; image registration not estimated"
+          },
+          {
+            "kind": "valid_observations_after",
+            "path": "D:\\AIProjects\\Change-Agent\\work\\t06-implementation\\protocol_outputs\\dynamicworld_b27d25952ba24036855c8e5268c3079a\\valid_observations_after.tif",
+            "encoding": "uint16",
+            "nodata": null,
+            "shape": [
+              16,
+              16
+            ],
+            "crs": "EPSG:32649",
+            "transform": [
+              10.0,
+              0.0,
+              500000.0,
+              0.0,
+              -10.0,
+              3000000.0
+            ],
+            "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+            "coordinate_system": "projected",
+            "nominal_resolution_m": [
+              10,
+              10
+            ],
+            "alignment_verified": "grid metadata match only; image registration not estimated"
+          },
+          {
+            "kind": "crop_support_count",
+            "path": "D:\\AIProjects\\Change-Agent\\work\\t06-implementation\\protocol_outputs\\dynamicworld_b27d25952ba24036855c8e5268c3079a\\crop_support_count.tif",
+            "encoding": "uint16",
+            "nodata": null,
+            "shape": [
+              16,
+              16
+            ],
+            "crs": "EPSG:32649",
+            "transform": [
+              10.0,
+              0.0,
+              500000.0,
+              0.0,
+              -10.0,
+              3000000.0
+            ],
+            "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+            "coordinate_system": "projected",
+            "nominal_resolution_m": [
+              10,
+              10
+            ],
+            "alignment_verified": "grid metadata match only; image registration not estimated"
+          },
+          {
+            "kind": "built_support_count",
+            "path": "D:\\AIProjects\\Change-Agent\\work\\t06-implementation\\protocol_outputs\\dynamicworld_b27d25952ba24036855c8e5268c3079a\\built_support_count.tif",
+            "encoding": "uint16",
+            "nodata": null,
+            "shape": [
+              16,
+              16
+            ],
+            "crs": "EPSG:32649",
+            "transform": [
+              10.0,
+              0.0,
+              500000.0,
+              0.0,
+              -10.0,
+              3000000.0
+            ],
+            "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+            "coordinate_system": "projected",
+            "nominal_resolution_m": [
+              10,
+              10
+            ],
+            "alignment_verified": "grid metadata match only; image registration not estimated"
+          },
+          {
+            "kind": "crop_support_span_days",
+            "path": "D:\\AIProjects\\Change-Agent\\work\\t06-implementation\\protocol_outputs\\dynamicworld_b27d25952ba24036855c8e5268c3079a\\crop_support_span_days.tif",
+            "encoding": "uint16",
+            "nodata": null,
+            "shape": [
+              16,
+              16
+            ],
+            "crs": "EPSG:32649",
+            "transform": [
+              10.0,
+              0.0,
+              500000.0,
+              0.0,
+              -10.0,
+              3000000.0
+            ],
+            "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+            "coordinate_system": "projected",
+            "nominal_resolution_m": [
+              10,
+              10
+            ],
+            "alignment_verified": "grid metadata match only; image registration not estimated"
+          },
+          {
+            "kind": "built_support_span_days",
+            "path": "D:\\AIProjects\\Change-Agent\\work\\t06-implementation\\protocol_outputs\\dynamicworld_b27d25952ba24036855c8e5268c3079a\\built_support_span_days.tif",
+            "encoding": "uint16",
+            "nodata": null,
+            "shape": [
+              16,
+              16
+            ],
+            "crs": "EPSG:32649",
+            "transform": [
+              10.0,
+              0.0,
+              500000.0,
+              0.0,
+              -10.0,
+              3000000.0
+            ],
+            "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+            "coordinate_system": "projected",
+            "nominal_resolution_m": [
+              10,
+              10
+            ],
+            "alignment_verified": "grid metadata match only; image registration not estimated"
+          },
+          {
+            "kind": "crop_support_fraction",
+            "path": "D:\\AIProjects\\Change-Agent\\work\\t06-implementation\\protocol_outputs\\dynamicworld_b27d25952ba24036855c8e5268c3079a\\crop_support_fraction.tif",
+            "encoding": "float32",
+            "nodata": null,
+            "shape": [
+              16,
+              16
+            ],
+            "crs": "EPSG:32649",
+            "transform": [
+              10.0,
+              0.0,
+              500000.0,
+              0.0,
+              -10.0,
+              3000000.0
+            ],
+            "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+            "coordinate_system": "projected",
+            "nominal_resolution_m": [
+              10,
+              10
+            ],
+            "alignment_verified": "grid metadata match only; image registration not estimated"
+          },
+          {
+            "kind": "built_support_fraction",
+            "path": "D:\\AIProjects\\Change-Agent\\work\\t06-implementation\\protocol_outputs\\dynamicworld_b27d25952ba24036855c8e5268c3079a\\built_support_fraction.tif",
+            "encoding": "float32",
+            "nodata": null,
+            "shape": [
+              16,
+              16
+            ],
+            "crs": "EPSG:32649",
+            "transform": [
+              10.0,
+              0.0,
+              500000.0,
+              0.0,
+              -10.0,
+              3000000.0
+            ],
+            "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+            "coordinate_system": "projected",
+            "nominal_resolution_m": [
+              10,
+              10
+            ],
+            "alignment_verified": "grid metadata match only; image registration not estimated"
+          },
+          {
+            "kind": "run_record",
+            "path": "D:\\AIProjects\\Change-Agent\\work\\t06-implementation\\protocol_outputs\\dynamicworld_b27d25952ba24036855c8e5268c3079a\\result.json"
+          }
+        ],
+        "diagnostics": {
+          "candidate_pixels": 16,
+          "valid_pixels": 224,
+          "invalid_or_insufficient_pixels": 32,
+          "total_pixels": 256,
+          "area_unit": "pixel",
+          "before_observations": 3,
+          "after_observations": 3,
+          "threshold_calibration_verified": false,
+          "permanent_conversion_confirmed": false,
+          "season_matching": "same month/day window boundaries, not a calibrated local crop calendar",
+          "after_last_observation_must_support_built": true,
+          "elapsed_includes_input_hash_and_raster_writes": true,
+          "elapsed_excludes_final_record_write": true
+        },
+        "warnings": [
+          "Experimental policy thresholds and season/persistence rules are not calibrated for business use.",
+          "crops denotes observed crop cover, not legal cropland; built includes more than individual buildings.",
+          "This tool reads existing local exports; Earth Engine authentication, online retrieval and real-scene accuracy are not verified.",
+          "Persistence is finite-window evidence, not proof that conversion is permanent.",
+          "Grid metadata matching does not prove sub-pixel registration or that cloud masks are correct.",
+          "Synthetic fixture: functional verification only, no real Dynamic World accuracy evidence."
+        ],
+        "elapsed_seconds": 0.13179749999835622,
+        "provenance": {
+          "algorithm": "DynamicWorldTemporalCropToBuiltPolicy",
+          "task_id": "T06",
+          "device": "cpu",
+          "weights": "not applicable; consumes exported Dynamic World V1 probability products",
+          "analysis_manifest": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\analysis_manifest.json",
+          "manifest_sha256": "fa65052d6b8c75eba5b049ecb7701158f30cf6cdba746ea535d14fb497337bdf",
+          "policy_path": "D:\\AIProjects\\Change-Agent\\algorithms\\dynamicworld_transition\\policies\\experimental_v1.json",
+          "policy_sha256": "0c4b3929adcec8f9fddfe308de5751a980d5e5150b8317ddc864fa07f0d730d1",
+          "policy": {
+            "policy_id": "dw_crop_to_built_experimental_v1",
+            "calibration_status": "experimental_unvalidated",
+            "dataset": "GOOGLE/DYNAMICWORLD/V1",
+            "crop_probability_threshold": 0.6,
+            "built_probability_threshold": 0.6,
+            "min_valid_observations": 3,
+            "min_target_observations": 3,
+            "min_target_support_fraction": 0.8,
+            "min_observation_span_days": 60,
+            "min_target_span_days": 60,
+            "max_observation_gap_days": 45,
+            "probability_sum_tolerance": 0.02,
+            "max_pixels": 1048576,
+            "max_observations": 256
+          },
+          "source": {
+            "kind": "synthetic_fixture",
+            "description": "Program-created probability GeoTIFFs, not real Dynamic World products. Covers stable crop-to-built, harvest-like bare soil, transient built, pre-existing built and cloud/insufficient observations. No real-world GT."
+          },
+          "dataset": "GOOGLE/DYNAMICWORLD/V1",
+          "dataset_documentation": "https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_DYNAMICWORLD_V1",
+          "input_band_order": [
+            "water",
+            "trees",
+            "grass",
+            "flooded_vegetation",
+            "crops",
+            "shrub_and_scrub",
+            "built",
+            "bare",
+            "snow_and_ice"
+          ],
+          "before_inputs": [
+            {
+              "id": "synthetic_before_2022-06-01",
+              "date": "2022-06-01",
+              "probabilities": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+              "probability_sha256": "ef3e1a54a1ab5aefc97a3d996d73ac2253df3176211e5b67cfb31965ede27a17",
+              "valid_mask": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_valid.tif",
+              "valid_mask_sha256": "8524f233a9888e173e5062ed0c863d585a3f830daa63e82b48d737dcaa21f473"
+            },
+            {
+              "id": "synthetic_before_2022-07-01",
+              "date": "2022-07-01",
+              "probabilities": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-07-01_probabilities.tif",
+              "probability_sha256": "ef3e1a54a1ab5aefc97a3d996d73ac2253df3176211e5b67cfb31965ede27a17",
+              "valid_mask": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-07-01_valid.tif",
+              "valid_mask_sha256": "8524f233a9888e173e5062ed0c863d585a3f830daa63e82b48d737dcaa21f473"
+            },
+            {
+              "id": "synthetic_before_2022-08-01",
+              "date": "2022-08-01",
+              "probabilities": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-08-01_probabilities.tif",
+              "probability_sha256": "ef3e1a54a1ab5aefc97a3d996d73ac2253df3176211e5b67cfb31965ede27a17",
+              "valid_mask": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-08-01_valid.tif",
+              "valid_mask_sha256": "8524f233a9888e173e5062ed0c863d585a3f830daa63e82b48d737dcaa21f473"
+            }
+          ],
+          "after_inputs": [
+            {
+              "id": "synthetic_after_2023-06-01",
+              "date": "2023-06-01",
+              "probabilities": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\after_2023-06-01_probabilities.tif",
+              "probability_sha256": "3a2d73433cc75dc81402dd10e77f208e7d522eede0d272661d01fc148494650f",
+              "valid_mask": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\after_2023-06-01_valid.tif",
+              "valid_mask_sha256": "a4bf29f0f99677eb86ddaa4aa69979e119867fd913939a61e6828e826ecdb991"
+            },
+            {
+              "id": "synthetic_after_2023-07-01",
+              "date": "2023-07-01",
+              "probabilities": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\after_2023-07-01_probabilities.tif",
+              "probability_sha256": "7ea3853a6321dd9951d382e58aa32c06d92c6759506ea73d29bde51ea1b4fac2",
+              "valid_mask": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\after_2023-07-01_valid.tif",
+              "valid_mask_sha256": "a4bf29f0f99677eb86ddaa4aa69979e119867fd913939a61e6828e826ecdb991"
+            },
+            {
+              "id": "synthetic_after_2023-08-01",
+              "date": "2023-08-01",
+              "probabilities": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\after_2023-08-01_probabilities.tif",
+              "probability_sha256": "7ea3853a6321dd9951d382e58aa32c06d92c6759506ea73d29bde51ea1b4fac2",
+              "valid_mask": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\after_2023-08-01_valid.tif",
+              "valid_mask_sha256": "1c75f1f6bb3e34dabd30daf8eda21b2ce80609042347df3c682c4d7d308133ae"
+            }
+          ],
+          "numpy": "1.26.4",
+          "rasterio": "1.4.4",
+          "grid": {
+            "shape": [
+              16,
+              16
+            ],
+            "crs": "EPSG:32649",
+            "transform": [
+              10.0,
+              0.0,
+              500000.0,
+              0.0,
+              -10.0,
+              3000000.0
+            ],
+            "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+            "coordinate_system": "projected",
+            "nominal_resolution_m": [
+              10,
+              10
+            ],
+            "alignment_verified": "grid metadata match only; image registration not estimated"
+          }
+        }
+      }
+    },
+    {
+      "case": "valid_analysis_2",
+      "isError": false,
+      "result": {
+        "schema_version": "0.1",
+        "run_id": "dynamicworld_cae608fe6b644800b2b3899e312e808e",
+        "summary": "16 experimental crop-to-built candidate pixels; permanent/legal land use has not been established.",
+        "artifacts": [
+          {
+            "kind": "candidate_mask",
+            "path": "D:\\AIProjects\\Change-Agent\\work\\t06-implementation\\protocol_outputs\\dynamicworld_cae608fe6b644800b2b3899e312e808e\\candidate_mask.tif",
+            "encoding": "uint8",
+            "nodata": 255,
+            "shape": [
+              16,
+              16
+            ],
+            "crs": "EPSG:32649",
+            "transform": [
+              10.0,
+              0.0,
+              500000.0,
+              0.0,
+              -10.0,
+              3000000.0
+            ],
+            "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+            "coordinate_system": "projected",
+            "nominal_resolution_m": [
+              10,
+              10
+            ],
+            "alignment_verified": "grid metadata match only; image registration not estimated",
+            "labels": {
+              "0": "no_candidate",
+              "1": "crop_to_built_candidate",
+              "255": "invalid_or_insufficient"
+            }
+          },
+          {
+            "kind": "landcover_before",
+            "path": "D:\\AIProjects\\Change-Agent\\work\\t06-implementation\\protocol_outputs\\dynamicworld_cae608fe6b644800b2b3899e312e808e\\landcover_before.tif",
+            "encoding": "uint8",
+            "nodata": 255,
+            "shape": [
+              16,
+              16
+            ],
+            "crs": "EPSG:32649",
+            "transform": [
+              10.0,
+              0.0,
+              500000.0,
+              0.0,
+              -10.0,
+              3000000.0
+            ],
+            "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+            "coordinate_system": "projected",
+            "nominal_resolution_m": [
+              10,
+              10
+            ],
+            "alignment_verified": "grid metadata match only; image registration not estimated",
+            "labels": {
+              "0": "water",
+              "1": "trees",
+              "2": "grass",
+              "3": "flooded_vegetation",
+              "4": "crops",
+              "5": "shrub_and_scrub",
+              "6": "built",
+              "7": "bare",
+              "8": "snow_and_ice",
+              "255": "invalid_or_insufficient_observations"
+            }
+          },
+          {
+            "kind": "landcover_after",
+            "path": "D:\\AIProjects\\Change-Agent\\work\\t06-implementation\\protocol_outputs\\dynamicworld_cae608fe6b644800b2b3899e312e808e\\landcover_after.tif",
+            "encoding": "uint8",
+            "nodata": 255,
+            "shape": [
+              16,
+              16
+            ],
+            "crs": "EPSG:32649",
+            "transform": [
+              10.0,
+              0.0,
+              500000.0,
+              0.0,
+              -10.0,
+              3000000.0
+            ],
+            "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+            "coordinate_system": "projected",
+            "nominal_resolution_m": [
+              10,
+              10
+            ],
+            "alignment_verified": "grid metadata match only; image registration not estimated",
+            "labels": {
+              "0": "water",
+              "1": "trees",
+              "2": "grass",
+              "3": "flooded_vegetation",
+              "4": "crops",
+              "5": "shrub_and_scrub",
+              "6": "built",
+              "7": "bare",
+              "8": "snow_and_ice",
+              "255": "invalid_or_insufficient_observations"
+            }
+          },
+          {
+            "kind": "valid_mask",
+            "path": "D:\\AIProjects\\Change-Agent\\work\\t06-implementation\\protocol_outputs\\dynamicworld_cae608fe6b644800b2b3899e312e808e\\valid_mask.tif",
+            "encoding": "uint8",
+            "nodata": null,
+            "shape": [
+              16,
+              16
+            ],
+            "crs": "EPSG:32649",
+            "transform": [
+              10.0,
+              0.0,
+              500000.0,
+              0.0,
+              -10.0,
+              3000000.0
+            ],
+            "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+            "coordinate_system": "projected",
+            "nominal_resolution_m": [
+              10,
+              10
+            ],
+            "alignment_verified": "grid metadata match only; image registration not estimated",
+            "labels": {
+              "0": "invalid_or_insufficient",
+              "1": "usable_in_both_windows"
+            }
+          },
+          {
+            "kind": "valid_observations_before",
+            "path": "D:\\AIProjects\\Change-Agent\\work\\t06-implementation\\protocol_outputs\\dynamicworld_cae608fe6b644800b2b3899e312e808e\\valid_observations_before.tif",
+            "encoding": "uint16",
+            "nodata": null,
+            "shape": [
+              16,
+              16
+            ],
+            "crs": "EPSG:32649",
+            "transform": [
+              10.0,
+              0.0,
+              500000.0,
+              0.0,
+              -10.0,
+              3000000.0
+            ],
+            "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+            "coordinate_system": "projected",
+            "nominal_resolution_m": [
+              10,
+              10
+            ],
+            "alignment_verified": "grid metadata match only; image registration not estimated"
+          },
+          {
+            "kind": "valid_observations_after",
+            "path": "D:\\AIProjects\\Change-Agent\\work\\t06-implementation\\protocol_outputs\\dynamicworld_cae608fe6b644800b2b3899e312e808e\\valid_observations_after.tif",
+            "encoding": "uint16",
+            "nodata": null,
+            "shape": [
+              16,
+              16
+            ],
+            "crs": "EPSG:32649",
+            "transform": [
+              10.0,
+              0.0,
+              500000.0,
+              0.0,
+              -10.0,
+              3000000.0
+            ],
+            "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+            "coordinate_system": "projected",
+            "nominal_resolution_m": [
+              10,
+              10
+            ],
+            "alignment_verified": "grid metadata match only; image registration not estimated"
+          },
+          {
+            "kind": "crop_support_count",
+            "path": "D:\\AIProjects\\Change-Agent\\work\\t06-implementation\\protocol_outputs\\dynamicworld_cae608fe6b644800b2b3899e312e808e\\crop_support_count.tif",
+            "encoding": "uint16",
+            "nodata": null,
+            "shape": [
+              16,
+              16
+            ],
+            "crs": "EPSG:32649",
+            "transform": [
+              10.0,
+              0.0,
+              500000.0,
+              0.0,
+              -10.0,
+              3000000.0
+            ],
+            "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+            "coordinate_system": "projected",
+            "nominal_resolution_m": [
+              10,
+              10
+            ],
+            "alignment_verified": "grid metadata match only; image registration not estimated"
+          },
+          {
+            "kind": "built_support_count",
+            "path": "D:\\AIProjects\\Change-Agent\\work\\t06-implementation\\protocol_outputs\\dynamicworld_cae608fe6b644800b2b3899e312e808e\\built_support_count.tif",
+            "encoding": "uint16",
+            "nodata": null,
+            "shape": [
+              16,
+              16
+            ],
+            "crs": "EPSG:32649",
+            "transform": [
+              10.0,
+              0.0,
+              500000.0,
+              0.0,
+              -10.0,
+              3000000.0
+            ],
+            "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+            "coordinate_system": "projected",
+            "nominal_resolution_m": [
+              10,
+              10
+            ],
+            "alignment_verified": "grid metadata match only; image registration not estimated"
+          },
+          {
+            "kind": "crop_support_span_days",
+            "path": "D:\\AIProjects\\Change-Agent\\work\\t06-implementation\\protocol_outputs\\dynamicworld_cae608fe6b644800b2b3899e312e808e\\crop_support_span_days.tif",
+            "encoding": "uint16",
+            "nodata": null,
+            "shape": [
+              16,
+              16
+            ],
+            "crs": "EPSG:32649",
+            "transform": [
+              10.0,
+              0.0,
+              500000.0,
+              0.0,
+              -10.0,
+              3000000.0
+            ],
+            "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+            "coordinate_system": "projected",
+            "nominal_resolution_m": [
+              10,
+              10
+            ],
+            "alignment_verified": "grid metadata match only; image registration not estimated"
+          },
+          {
+            "kind": "built_support_span_days",
+            "path": "D:\\AIProjects\\Change-Agent\\work\\t06-implementation\\protocol_outputs\\dynamicworld_cae608fe6b644800b2b3899e312e808e\\built_support_span_days.tif",
+            "encoding": "uint16",
+            "nodata": null,
+            "shape": [
+              16,
+              16
+            ],
+            "crs": "EPSG:32649",
+            "transform": [
+              10.0,
+              0.0,
+              500000.0,
+              0.0,
+              -10.0,
+              3000000.0
+            ],
+            "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+            "coordinate_system": "projected",
+            "nominal_resolution_m": [
+              10,
+              10
+            ],
+            "alignment_verified": "grid metadata match only; image registration not estimated"
+          },
+          {
+            "kind": "crop_support_fraction",
+            "path": "D:\\AIProjects\\Change-Agent\\work\\t06-implementation\\protocol_outputs\\dynamicworld_cae608fe6b644800b2b3899e312e808e\\crop_support_fraction.tif",
+            "encoding": "float32",
+            "nodata": null,
+            "shape": [
+              16,
+              16
+            ],
+            "crs": "EPSG:32649",
+            "transform": [
+              10.0,
+              0.0,
+              500000.0,
+              0.0,
+              -10.0,
+              3000000.0
+            ],
+            "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+            "coordinate_system": "projected",
+            "nominal_resolution_m": [
+              10,
+              10
+            ],
+            "alignment_verified": "grid metadata match only; image registration not estimated"
+          },
+          {
+            "kind": "built_support_fraction",
+            "path": "D:\\AIProjects\\Change-Agent\\work\\t06-implementation\\protocol_outputs\\dynamicworld_cae608fe6b644800b2b3899e312e808e\\built_support_fraction.tif",
+            "encoding": "float32",
+            "nodata": null,
+            "shape": [
+              16,
+              16
+            ],
+            "crs": "EPSG:32649",
+            "transform": [
+              10.0,
+              0.0,
+              500000.0,
+              0.0,
+              -10.0,
+              3000000.0
+            ],
+            "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+            "coordinate_system": "projected",
+            "nominal_resolution_m": [
+              10,
+              10
+            ],
+            "alignment_verified": "grid metadata match only; image registration not estimated"
+          },
+          {
+            "kind": "run_record",
+            "path": "D:\\AIProjects\\Change-Agent\\work\\t06-implementation\\protocol_outputs\\dynamicworld_cae608fe6b644800b2b3899e312e808e\\result.json"
+          }
+        ],
+        "diagnostics": {
+          "candidate_pixels": 16,
+          "valid_pixels": 224,
+          "invalid_or_insufficient_pixels": 32,
+          "total_pixels": 256,
+          "area_unit": "pixel",
+          "before_observations": 3,
+          "after_observations": 3,
+          "threshold_calibration_verified": false,
+          "permanent_conversion_confirmed": false,
+          "season_matching": "same month/day window boundaries, not a calibrated local crop calendar",
+          "after_last_observation_must_support_built": true,
+          "elapsed_includes_input_hash_and_raster_writes": true,
+          "elapsed_excludes_final_record_write": true
+        },
+        "warnings": [
+          "Experimental policy thresholds and season/persistence rules are not calibrated for business use.",
+          "crops denotes observed crop cover, not legal cropland; built includes more than individual buildings.",
+          "This tool reads existing local exports; Earth Engine authentication, online retrieval and real-scene accuracy are not verified.",
+          "Persistence is finite-window evidence, not proof that conversion is permanent.",
+          "Grid metadata matching does not prove sub-pixel registration or that cloud masks are correct.",
+          "Synthetic fixture: functional verification only, no real Dynamic World accuracy evidence."
+        ],
+        "elapsed_seconds": 0.10468469999614172,
+        "provenance": {
+          "algorithm": "DynamicWorldTemporalCropToBuiltPolicy",
+          "task_id": "T06",
+          "device": "cpu",
+          "weights": "not applicable; consumes exported Dynamic World V1 probability products",
+          "analysis_manifest": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\analysis_manifest.json",
+          "manifest_sha256": "fa65052d6b8c75eba5b049ecb7701158f30cf6cdba746ea535d14fb497337bdf",
+          "policy_path": "D:\\AIProjects\\Change-Agent\\algorithms\\dynamicworld_transition\\policies\\experimental_v1.json",
+          "policy_sha256": "0c4b3929adcec8f9fddfe308de5751a980d5e5150b8317ddc864fa07f0d730d1",
+          "policy": {
+            "policy_id": "dw_crop_to_built_experimental_v1",
+            "calibration_status": "experimental_unvalidated",
+            "dataset": "GOOGLE/DYNAMICWORLD/V1",
+            "crop_probability_threshold": 0.6,
+            "built_probability_threshold": 0.6,
+            "min_valid_observations": 3,
+            "min_target_observations": 3,
+            "min_target_support_fraction": 0.8,
+            "min_observation_span_days": 60,
+            "min_target_span_days": 60,
+            "max_observation_gap_days": 45,
+            "probability_sum_tolerance": 0.02,
+            "max_pixels": 1048576,
+            "max_observations": 256
+          },
+          "source": {
+            "kind": "synthetic_fixture",
+            "description": "Program-created probability GeoTIFFs, not real Dynamic World products. Covers stable crop-to-built, harvest-like bare soil, transient built, pre-existing built and cloud/insufficient observations. No real-world GT."
+          },
+          "dataset": "GOOGLE/DYNAMICWORLD/V1",
+          "dataset_documentation": "https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_DYNAMICWORLD_V1",
+          "input_band_order": [
+            "water",
+            "trees",
+            "grass",
+            "flooded_vegetation",
+            "crops",
+            "shrub_and_scrub",
+            "built",
+            "bare",
+            "snow_and_ice"
+          ],
+          "before_inputs": [
+            {
+              "id": "synthetic_before_2022-06-01",
+              "date": "2022-06-01",
+              "probabilities": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+              "probability_sha256": "ef3e1a54a1ab5aefc97a3d996d73ac2253df3176211e5b67cfb31965ede27a17",
+              "valid_mask": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_valid.tif",
+              "valid_mask_sha256": "8524f233a9888e173e5062ed0c863d585a3f830daa63e82b48d737dcaa21f473"
+            },
+            {
+              "id": "synthetic_before_2022-07-01",
+              "date": "2022-07-01",
+              "probabilities": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-07-01_probabilities.tif",
+              "probability_sha256": "ef3e1a54a1ab5aefc97a3d996d73ac2253df3176211e5b67cfb31965ede27a17",
+              "valid_mask": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-07-01_valid.tif",
+              "valid_mask_sha256": "8524f233a9888e173e5062ed0c863d585a3f830daa63e82b48d737dcaa21f473"
+            },
+            {
+              "id": "synthetic_before_2022-08-01",
+              "date": "2022-08-01",
+              "probabilities": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-08-01_probabilities.tif",
+              "probability_sha256": "ef3e1a54a1ab5aefc97a3d996d73ac2253df3176211e5b67cfb31965ede27a17",
+              "valid_mask": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-08-01_valid.tif",
+              "valid_mask_sha256": "8524f233a9888e173e5062ed0c863d585a3f830daa63e82b48d737dcaa21f473"
+            }
+          ],
+          "after_inputs": [
+            {
+              "id": "synthetic_after_2023-06-01",
+              "date": "2023-06-01",
+              "probabilities": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\after_2023-06-01_probabilities.tif",
+              "probability_sha256": "3a2d73433cc75dc81402dd10e77f208e7d522eede0d272661d01fc148494650f",
+              "valid_mask": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\after_2023-06-01_valid.tif",
+              "valid_mask_sha256": "a4bf29f0f99677eb86ddaa4aa69979e119867fd913939a61e6828e826ecdb991"
+            },
+            {
+              "id": "synthetic_after_2023-07-01",
+              "date": "2023-07-01",
+              "probabilities": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\after_2023-07-01_probabilities.tif",
+              "probability_sha256": "7ea3853a6321dd9951d382e58aa32c06d92c6759506ea73d29bde51ea1b4fac2",
+              "valid_mask": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\after_2023-07-01_valid.tif",
+              "valid_mask_sha256": "a4bf29f0f99677eb86ddaa4aa69979e119867fd913939a61e6828e826ecdb991"
+            },
+            {
+              "id": "synthetic_after_2023-08-01",
+              "date": "2023-08-01",
+              "probabilities": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\after_2023-08-01_probabilities.tif",
+              "probability_sha256": "7ea3853a6321dd9951d382e58aa32c06d92c6759506ea73d29bde51ea1b4fac2",
+              "valid_mask": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\after_2023-08-01_valid.tif",
+              "valid_mask_sha256": "1c75f1f6bb3e34dabd30daf8eda21b2ce80609042347df3c682c4d7d308133ae"
+            }
+          ],
+          "numpy": "1.26.4",
+          "rasterio": "1.4.4",
+          "grid": {
+            "shape": [
+              16,
+              16
+            ],
+            "crs": "EPSG:32649",
+            "transform": [
+              10.0,
+              0.0,
+              500000.0,
+              0.0,
+              -10.0,
+              3000000.0
+            ],
+            "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+            "coordinate_system": "projected",
+            "nominal_resolution_m": [
+              10,
+              10
+            ],
+            "alignment_verified": "grid metadata match only; image registration not estimated"
+          }
+        }
+      }
+    }
+  ],
+  "protocol_version": "2025-11-25",
+  "tool": {
+    "name": "rs_dynamicworld_detect_crop_conversions",
+    "title": null,
+    "description": "Find persistent crop-to-built candidates from multi-date Dynamic World exports.\n\n    Inputs are probability products, not RGB images, label-only maps or arbitrary Sentinel screenshots.\n    Retains CRS/grid, valid area, class maps and observation/persistence evidence. The thresholds are\n    explicitly experimental; output does not establish permanent conversion, legal cropland or accuracy.\n    This service neither fetches Earth Engine data nor performs Dynamic World neural inference.\n    ",
+    "inputSchema": {
+      "properties": {
+        "analysis_manifest": {
+          "description": "Absolute path to local JSON manifest: dated before/after Dynamic World nine-probability-band GeoTIFFs, valid masks, matched seasonal windows, and policy_path/policy_sha256.",
+          "title": "Analysis Manifest",
+          "type": "string"
+        },
+        "output_dir": {
+          "description": "Absolute local output directory; a unique run subdirectory is created without changing inputs.",
+          "title": "Output Dir",
+          "type": "string"
+        }
+      },
+      "required": [
+        "analysis_manifest",
+        "output_dir"
+      ],
+      "title": "detectArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "artifacts": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Artifacts",
+          "type": "array"
+        },
+        "diagnostics": {
+          "additionalProperties": true,
+          "title": "Diagnostics",
+          "type": "object"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        },
+        "elapsed_seconds": {
+          "title": "Elapsed Seconds",
+          "type": "number"
+        },
+        "provenance": {
+          "additionalProperties": true,
+          "title": "Provenance",
+          "type": "object"
+        }
+      },
+      "required": [
+        "run_id",
+        "summary",
+        "artifacts",
+        "diagnostics",
+        "warnings",
+        "elapsed_seconds",
+        "provenance"
+      ],
+      "title": "InferenceResult",
+      "type": "object"
+    },
+    "icons": null,
+    "annotations": {
+      "title": "Find experimental crop-to-built transition candidates",
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    },
+    "_meta": null,
+    "execution": null
+  },
+  "capability_profile": {
+    "schema_version": "0.1",
+    "task_id": "T06",
+    "algorithm": "DynamicWorldTemporalCropToBuiltPolicy",
+    "tool_name": "rs_dynamicworld_detect_crop_conversions",
+    "input_kind": "analysis_manifest",
+    "dataset": "GOOGLE/DYNAMICWORLD/V1",
+    "probability_band_order": [
+      "water",
+      "trees",
+      "grass",
+      "flooded_vegetation",
+      "crops",
+      "shrub_and_scrub",
+      "built",
+      "bare",
+      "snow_and_ice"
+    ],
+    "input_formats": [
+      "GeoTIFF probability products",
+      "JSON manifest"
+    ],
+    "input_modality": "exported Sentinel-2-derived Dynamic World probabilities",
+    "grid_requirements": "same north-up projected CRS/transform/shape; nominal10m pixel dimensions; explicit valid masks",
+    "supported_devices": [
+      "cpu"
+    ],
+    "gpu_applicable": false,
+    "network_required": false,
+    "earth_engine_connected": false,
+    "dynamic_world_local_neural_model_executed": false,
+    "training_tool_exposed": false,
+    "output_semantics": "experimental crop-to-built candidate; finite-window persistence evidence only",
+    "outputs": [
+      "candidate_mask",
+      "landcover_before",
+      "landcover_after",
+      "valid_mask",
+      "observation counts",
+      "target support counts/spans/fractions"
+    ],
+    "candidate_nodata": 255,
+    "calibration_status": "experimental_unvalidated",
+    "independent_domain_accuracy_validated": false,
+    "permanent_conversion_confirmed": false,
+    "legal_cropland_identification": false,
+    "profile_controls": "manifest policy_path and matching policy_sha256; named policy and all thresholds returned in provenance"
+  },
+  "all_inputs_unchanged": true,
+  "status": "passed"
+}

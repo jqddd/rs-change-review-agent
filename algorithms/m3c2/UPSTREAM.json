@@ -1,0 +1,44 @@
+{
+  "algorithm": "Original CloudCompare M3C2",
+  "repository": "https://github.com/CloudCompare/CloudCompare",
+  "tag": "v2.13.2",
+  "official_documentation": [
+    "https://www.cloudcompare.org/doc/wiki/index.php/M3C2_(plugin)",
+    "https://www.cloudcompare.org/doc/wiki/index.php/Command_line_mode"
+  ],
+  "official_download_page": "https://www.cloudcompare.org/release/",
+  "official_archive": "https://www.cloudcompare.org/release/CloudCompare_v2.13.2_bin_x64.7z",
+  "official_archive_md5": "55f90e46bd9565907e50b49a2f5f9490",
+  "archive_sha256": "b5c534443eb58a80b54cef23c525d1c92534400e76fe068bb45ad13cb0a1ff29",
+  "source_license": "GPL-2.0-or-later; package retains original license.txt, binary and source references. No native program code is vendored in this Python adapter.",
+  "source_audit_sha256": {
+    "qM3C2.cpp": "db1b7ad3f3809b0f720770731540545f4189a0567b1e6326baf8b20d3102faa6",
+    "qM3C2Commands.h": "2c9b73f143c40c3e2d5eb8c4dbbb3a63f377350c373fc6cfd3f281fbef376ec5",
+    "qM3C2Dialog.cpp": "7f42525766c80fc6226eb4e5c03323e26454bf5709c4ae5607b586ba2bd9993b",
+    "qM3C2Dialog.h": "f163c6ddde972c2cbe7bb0d20c9d525c718bb350c2e56ad9c8f6c80ddeaf3666",
+    "qM3C2Tools.h": "8757c107746ea2887d3e9f1c7990415e620204d033b8dc3730f63fe4ec3fd7bf",
+    "qM3C2Process.cpp": "b63a9650cc70108ab3122d7247e4287ffc576a43ea5aea1d313260c5750f033e",
+    "ccCommandLineCommands.cpp": "9b9ca7eeeee7fbbd69fbd1eccc93b20736498fc8133c547d58ffa839379657b8"
+  },
+  "native_fields": {
+    "M3C2 distance": "signed cloud2 minus cloud1 along oriented normal, metres",
+    "distance uncertainty": "M3C2 native LOD95, metres",
+    "significant change": "native0/1; by itself0 also appears for unsupported points, so explicit validity is essential",
+    "Npoints_cloud1": "projection-neighborhood sample count",
+    "Npoints_cloud2": "projection-neighborhood sample count"
+  },
+  "core_points": "all first-cloud points; SubsampleEnabled=false,ProjDestIndex=2,UseOriginalCloud=false; verify unchanged row order and local coordinates before restoring original double XYZ",
+  "normal_modes": {
+    "vertical_positive_z": 3,
+    "estimated_preferred_positive_z": 0,
+    "estimated_preferred_orientation_index": 4
+  },
+  "parameters": "QSettings INI General group with M3C2VER=1; full policy exported per run",
+  "deployment_changes": [
+    "Only input validation, bounded deterministic coordinate origin shift, native subprocess invocation, output parsing and provenance.",
+    "No point-to-point substitute, no neural model, no registration, no estimated volume.",
+    "Official portable Windows package contains qwindows.dll only, so QT_QPA_PLATFORM=windows and CLI -SILENT are used.",
+    "ASC PREC12 applies to numerical output; -SF_PREC is unsupported by2.13.2 and is not used."
+  ],
+  "checked_client_date": "2026-11-29"
+}

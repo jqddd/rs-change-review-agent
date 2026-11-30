@@ -1,0 +1,4672 @@
+{
+  "started_at": "2026-11-28T12:17:55.279293+00:00",
+  "mcp_sdk": "1.30.0",
+  "scope": "Real stdio execution and file/metadata contract only; fixture source declarations do not establish real-scene accuracy or autonomous dispatch",
+  "services": [
+    {
+      "service": "dynamicworld_transition",
+      "task_id": "T06",
+      "status": "passed",
+      "calls": [
+        {
+          "case": "missing_manifest",
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_dynamicworld_detect_crop_conversions: T06 analysis failed (ValueError): analysis_manifest: absolute local file does not exist: D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\not_existing_manifest.json"
+          ]
+        },
+        {
+          "case": "missing_required_argument",
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_dynamicworld_detect_crop_conversions: 1 validation error for detectArguments\nanalysis_manifest\n  Field required [type=missing, input_value={'output_dir': 'D:\\\\AIPro...ld_transition\\\\outputs'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+          ]
+        },
+        {
+          "case": "valid_analysis_1",
+          "isError": false,
+          "result": {
+            "schema_version": "0.1",
+            "run_id": "dynamicworld_b6792502e1ae47d3a75113de2a70fd1a",
+            "summary": "16 experimental crop-to-built candidate pixels; permanent/legal land use has not been established.",
+            "artifacts": [
+              {
+                "kind": "candidate_mask",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\dynamicworld_transition\\outputs\\dynamicworld_b6792502e1ae47d3a75113de2a70fd1a\\candidate_mask.tif",
+                "encoding": "uint8",
+                "nodata": 255,
+                "shape": [
+                  16,
+                  16
+                ],
+                "crs": "EPSG:32649",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3000000.0
+                ],
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+                "coordinate_system": "projected",
+                "nominal_resolution_m": [
+                  10,
+                  10
+                ],
+                "alignment_verified": "grid metadata match only; image registration not estimated",
+                "labels": {
+                  "0": "no_candidate",
+                  "1": "crop_to_built_candidate",
+                  "255": "invalid_or_insufficient"
+                }
+              },
+              {
+                "kind": "landcover_before",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\dynamicworld_transition\\outputs\\dynamicworld_b6792502e1ae47d3a75113de2a70fd1a\\landcover_before.tif",
+                "encoding": "uint8",
+                "nodata": 255,
+                "shape": [
+                  16,
+                  16
+                ],
+                "crs": "EPSG:32649",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3000000.0
+                ],
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+                "coordinate_system": "projected",
+                "nominal_resolution_m": [
+                  10,
+                  10
+                ],
+                "alignment_verified": "grid metadata match only; image registration not estimated",
+                "labels": {
+                  "0": "water",
+                  "1": "trees",
+                  "2": "grass",
+                  "3": "flooded_vegetation",
+                  "4": "crops",
+                  "5": "shrub_and_scrub",
+                  "6": "built",
+                  "7": "bare",
+                  "8": "snow_and_ice",
+                  "255": "invalid_or_insufficient_observations"
+                }
+              },
+              {
+                "kind": "landcover_after",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\dynamicworld_transition\\outputs\\dynamicworld_b6792502e1ae47d3a75113de2a70fd1a\\landcover_after.tif",
+                "encoding": "uint8",
+                "nodata": 255,
+                "shape": [
+                  16,
+                  16
+                ],
+                "crs": "EPSG:32649",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3000000.0
+                ],
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+                "coordinate_system": "projected",
+                "nominal_resolution_m": [
+                  10,
+                  10
+                ],
+                "alignment_verified": "grid metadata match only; image registration not estimated",
+                "labels": {
+                  "0": "water",
+                  "1": "trees",
+                  "2": "grass",
+                  "3": "flooded_vegetation",
+                  "4": "crops",
+                  "5": "shrub_and_scrub",
+                  "6": "built",
+                  "7": "bare",
+                  "8": "snow_and_ice",
+                  "255": "invalid_or_insufficient_observations"
+                }
+              },
+              {
+                "kind": "valid_mask",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\dynamicworld_transition\\outputs\\dynamicworld_b6792502e1ae47d3a75113de2a70fd1a\\valid_mask.tif",
+                "encoding": "uint8",
+                "nodata": null,
+                "shape": [
+                  16,
+                  16
+                ],
+                "crs": "EPSG:32649",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3000000.0
+                ],
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+                "coordinate_system": "projected",
+                "nominal_resolution_m": [
+                  10,
+                  10
+                ],
+                "alignment_verified": "grid metadata match only; image registration not estimated",
+                "labels": {
+                  "0": "invalid_or_insufficient",
+                  "1": "usable_in_both_windows"
+                }
+              },
+              {
+                "kind": "valid_observations_before",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\dynamicworld_transition\\outputs\\dynamicworld_b6792502e1ae47d3a75113de2a70fd1a\\valid_observations_before.tif",
+                "encoding": "uint16",
+                "nodata": null,
+                "shape": [
+                  16,
+                  16
+                ],
+                "crs": "EPSG:32649",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3000000.0
+                ],
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+                "coordinate_system": "projected",
+                "nominal_resolution_m": [
+                  10,
+                  10
+                ],
+                "alignment_verified": "grid metadata match only; image registration not estimated"
+              },
+              {
+                "kind": "valid_observations_after",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\dynamicworld_transition\\outputs\\dynamicworld_b6792502e1ae47d3a75113de2a70fd1a\\valid_observations_after.tif",
+                "encoding": "uint16",
+                "nodata": null,
+                "shape": [
+                  16,
+                  16
+                ],
+                "crs": "EPSG:32649",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3000000.0
+                ],
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+                "coordinate_system": "projected",
+                "nominal_resolution_m": [
+                  10,
+                  10
+                ],
+                "alignment_verified": "grid metadata match only; image registration not estimated"
+              },
+              {
+                "kind": "crop_support_count",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\dynamicworld_transition\\outputs\\dynamicworld_b6792502e1ae47d3a75113de2a70fd1a\\crop_support_count.tif",
+                "encoding": "uint16",
+                "nodata": null,
+                "shape": [
+                  16,
+                  16
+                ],
+                "crs": "EPSG:32649",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3000000.0
+                ],
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+                "coordinate_system": "projected",
+                "nominal_resolution_m": [
+                  10,
+                  10
+                ],
+                "alignment_verified": "grid metadata match only; image registration not estimated"
+              },
+              {
+                "kind": "built_support_count",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\dynamicworld_transition\\outputs\\dynamicworld_b6792502e1ae47d3a75113de2a70fd1a\\built_support_count.tif",
+                "encoding": "uint16",
+                "nodata": null,
+                "shape": [
+                  16,
+                  16
+                ],
+                "crs": "EPSG:32649",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3000000.0
+                ],
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+                "coordinate_system": "projected",
+                "nominal_resolution_m": [
+                  10,
+                  10
+                ],
+                "alignment_verified": "grid metadata match only; image registration not estimated"
+              },
+              {
+                "kind": "crop_support_span_days",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\dynamicworld_transition\\outputs\\dynamicworld_b6792502e1ae47d3a75113de2a70fd1a\\crop_support_span_days.tif",
+                "encoding": "uint16",
+                "nodata": null,
+                "shape": [
+                  16,
+                  16
+                ],
+                "crs": "EPSG:32649",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3000000.0
+                ],
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+                "coordinate_system": "projected",
+                "nominal_resolution_m": [
+                  10,
+                  10
+                ],
+                "alignment_verified": "grid metadata match only; image registration not estimated"
+              },
+              {
+                "kind": "built_support_span_days",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\dynamicworld_transition\\outputs\\dynamicworld_b6792502e1ae47d3a75113de2a70fd1a\\built_support_span_days.tif",
+                "encoding": "uint16",
+                "nodata": null,
+                "shape": [
+                  16,
+                  16
+                ],
+                "crs": "EPSG:32649",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3000000.0
+                ],
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+                "coordinate_system": "projected",
+                "nominal_resolution_m": [
+                  10,
+                  10
+                ],
+                "alignment_verified": "grid metadata match only; image registration not estimated"
+              },
+              {
+                "kind": "crop_support_fraction",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\dynamicworld_transition\\outputs\\dynamicworld_b6792502e1ae47d3a75113de2a70fd1a\\crop_support_fraction.tif",
+                "encoding": "float32",
+                "nodata": null,
+                "shape": [
+                  16,
+                  16
+                ],
+                "crs": "EPSG:32649",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3000000.0
+                ],
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+                "coordinate_system": "projected",
+                "nominal_resolution_m": [
+                  10,
+                  10
+                ],
+                "alignment_verified": "grid metadata match only; image registration not estimated"
+              },
+              {
+                "kind": "built_support_fraction",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\dynamicworld_transition\\outputs\\dynamicworld_b6792502e1ae47d3a75113de2a70fd1a\\built_support_fraction.tif",
+                "encoding": "float32",
+                "nodata": null,
+                "shape": [
+                  16,
+                  16
+                ],
+                "crs": "EPSG:32649",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3000000.0
+                ],
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+                "coordinate_system": "projected",
+                "nominal_resolution_m": [
+                  10,
+                  10
+                ],
+                "alignment_verified": "grid metadata match only; image registration not estimated"
+              },
+              {
+                "kind": "run_record",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\dynamicworld_transition\\outputs\\dynamicworld_b6792502e1ae47d3a75113de2a70fd1a\\result.json"
+              }
+            ],
+            "diagnostics": {
+              "candidate_pixels": 16,
+              "valid_pixels": 224,
+              "invalid_or_insufficient_pixels": 32,
+              "total_pixels": 256,
+              "area_unit": "pixel",
+              "before_observations": 3,
+              "after_observations": 3,
+              "threshold_calibration_verified": false,
+              "permanent_conversion_confirmed": false,
+              "season_matching": "same month/day window boundaries, not a calibrated local crop calendar",
+              "after_last_observation_must_support_built": true,
+              "elapsed_includes_input_hash_and_raster_writes": true,
+              "elapsed_excludes_final_record_write": true
+            },
+            "warnings": [
+              "Experimental policy thresholds and season/persistence rules are not calibrated for business use.",
+              "crops denotes observed crop cover, not legal cropland; built includes more than individual buildings.",
+              "This tool reads existing local exports; Earth Engine authentication, online retrieval and real-scene accuracy are not verified.",
+              "Persistence is finite-window evidence, not proof that conversion is permanent.",
+              "Grid metadata matching does not prove sub-pixel registration or that cloud masks are correct.",
+              "Synthetic fixture: functional verification only, no real Dynamic World accuracy evidence."
+            ],
+            "elapsed_seconds": 0.15246949999709614,
+            "provenance": {
+              "algorithm": "DynamicWorldTemporalCropToBuiltPolicy",
+              "task_id": "T06",
+              "device": "cpu",
+              "weights": "not applicable; consumes exported Dynamic World V1 probability products",
+              "analysis_manifest": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\analysis_manifest.json",
+              "manifest_sha256": "fa65052d6b8c75eba5b049ecb7701158f30cf6cdba746ea535d14fb497337bdf",
+              "policy_path": "D:\\AIProjects\\Change-Agent\\algorithms\\dynamicworld_transition\\policies\\experimental_v1.json",
+              "policy_sha256": "0c4b3929adcec8f9fddfe308de5751a980d5e5150b8317ddc864fa07f0d730d1",
+              "policy": {
+                "policy_id": "dw_crop_to_built_experimental_v1",
+                "calibration_status": "experimental_unvalidated",
+                "dataset": "GOOGLE/DYNAMICWORLD/V1",
+                "crop_probability_threshold": 0.6,
+                "built_probability_threshold": 0.6,
+                "min_valid_observations": 3,
+                "min_target_observations": 3,
+                "min_target_support_fraction": 0.8,
+                "min_observation_span_days": 60,
+                "min_target_span_days": 60,
+                "max_observation_gap_days": 45,
+                "probability_sum_tolerance": 0.02,
+                "max_pixels": 1048576,
+                "max_observations": 256
+              },
+              "source": {
+                "kind": "synthetic_fixture",
+                "description": "Program-created probability GeoTIFFs, not real Dynamic World products. Covers stable crop-to-built, harvest-like bare soil, transient built, pre-existing built and cloud/insufficient observations. No real-world GT."
+              },
+              "dataset": "GOOGLE/DYNAMICWORLD/V1",
+              "dataset_documentation": "https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_DYNAMICWORLD_V1",
+              "input_band_order": [
+                "water",
+                "trees",
+                "grass",
+                "flooded_vegetation",
+                "crops",
+                "shrub_and_scrub",
+                "built",
+                "bare",
+                "snow_and_ice"
+              ],
+              "before_inputs": [
+                {
+                  "id": "synthetic_before_2022-06-01",
+                  "date": "2022-06-01",
+                  "probabilities": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+                  "probability_sha256": "ef3e1a54a1ab5aefc97a3d996d73ac2253df3176211e5b67cfb31965ede27a17",
+                  "valid_mask": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_valid.tif",
+                  "valid_mask_sha256": "8524f233a9888e173e5062ed0c863d585a3f830daa63e82b48d737dcaa21f473"
+                },
+                {
+                  "id": "synthetic_before_2022-07-01",
+                  "date": "2022-07-01",
+                  "probabilities": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-07-01_probabilities.tif",
+                  "probability_sha256": "ef3e1a54a1ab5aefc97a3d996d73ac2253df3176211e5b67cfb31965ede27a17",
+                  "valid_mask": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-07-01_valid.tif",
+                  "valid_mask_sha256": "8524f233a9888e173e5062ed0c863d585a3f830daa63e82b48d737dcaa21f473"
+                },
+                {
+                  "id": "synthetic_before_2022-08-01",
+                  "date": "2022-08-01",
+                  "probabilities": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-08-01_probabilities.tif",
+                  "probability_sha256": "ef3e1a54a1ab5aefc97a3d996d73ac2253df3176211e5b67cfb31965ede27a17",
+                  "valid_mask": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-08-01_valid.tif",
+                  "valid_mask_sha256": "8524f233a9888e173e5062ed0c863d585a3f830daa63e82b48d737dcaa21f473"
+                }
+              ],
+              "after_inputs": [
+                {
+                  "id": "synthetic_after_2023-06-01",
+                  "date": "2023-06-01",
+                  "probabilities": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\after_2023-06-01_probabilities.tif",
+                  "probability_sha256": "3a2d73433cc75dc81402dd10e77f208e7d522eede0d272661d01fc148494650f",
+                  "valid_mask": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\after_2023-06-01_valid.tif",
+                  "valid_mask_sha256": "a4bf29f0f99677eb86ddaa4aa69979e119867fd913939a61e6828e826ecdb991"
+                },
+                {
+                  "id": "synthetic_after_2023-07-01",
+                  "date": "2023-07-01",
+                  "probabilities": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\after_2023-07-01_probabilities.tif",
+                  "probability_sha256": "7ea3853a6321dd9951d382e58aa32c06d92c6759506ea73d29bde51ea1b4fac2",
+                  "valid_mask": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\after_2023-07-01_valid.tif",
+                  "valid_mask_sha256": "a4bf29f0f99677eb86ddaa4aa69979e119867fd913939a61e6828e826ecdb991"
+                },
+                {
+                  "id": "synthetic_after_2023-08-01",
+                  "date": "2023-08-01",
+                  "probabilities": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\after_2023-08-01_probabilities.tif",
+                  "probability_sha256": "7ea3853a6321dd9951d382e58aa32c06d92c6759506ea73d29bde51ea1b4fac2",
+                  "valid_mask": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\after_2023-08-01_valid.tif",
+                  "valid_mask_sha256": "1c75f1f6bb3e34dabd30daf8eda21b2ce80609042347df3c682c4d7d308133ae"
+                }
+              ],
+              "numpy": "1.26.4",
+              "rasterio": "1.4.4",
+              "grid": {
+                "shape": [
+                  16,
+                  16
+                ],
+                "crs": "EPSG:32649",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3000000.0
+                ],
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+                "coordinate_system": "projected",
+                "nominal_resolution_m": [
+                  10,
+                  10
+                ],
+                "alignment_verified": "grid metadata match only; image registration not estimated"
+              }
+            }
+          },
+          "artifacts_verified": [
+            {
+              "kind": "candidate_mask",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\dynamicworld_transition\\outputs\\dynamicworld_b6792502e1ae47d3a75113de2a70fd1a\\candidate_mask.tif",
+              "size_bytes": 909,
+              "sha256": "8139cb76fca3a9ee2fca95b63c85e505d3880ce08ea42fb4ead3cccf0e3a95c4",
+              "raster": {
+                "shape": [
+                  16,
+                  16
+                ],
+                "bands": 1,
+                "crs": "EPSG:32649",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3000000.0
+                ],
+                "dtype": [
+                  "uint8"
+                ],
+                "nodata": 255.0,
+                "valid_value_min": 0.0,
+                "valid_value_max": 1.0
+              }
+            },
+            {
+              "kind": "landcover_before",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\dynamicworld_transition\\outputs\\dynamicworld_b6792502e1ae47d3a75113de2a70fd1a\\landcover_before.tif",
+              "size_bytes": 911,
+              "sha256": "d328d05f6e11d9a27e90b3c11e610993e1c354c47b782672ee88bd7eb69c87a1",
+              "raster": {
+                "shape": [
+                  16,
+                  16
+                ],
+                "bands": 1,
+                "crs": "EPSG:32649",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3000000.0
+                ],
+                "dtype": [
+                  "uint8"
+                ],
+                "nodata": 255.0,
+                "valid_value_min": 1.0,
+                "valid_value_max": 6.0
+              }
+            },
+            {
+              "kind": "landcover_after",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\dynamicworld_transition\\outputs\\dynamicworld_b6792502e1ae47d3a75113de2a70fd1a\\landcover_after.tif",
+              "size_bytes": 918,
+              "sha256": "43c955aba78f0bfd973a009c360436c09c2da286d99012046a41600c1441fc7e",
+              "raster": {
+                "shape": [
+                  16,
+                  16
+                ],
+                "bands": 1,
+                "crs": "EPSG:32649",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3000000.0
+                ],
+                "dtype": [
+                  "uint8"
+                ],
+                "nodata": 255.0,
+                "valid_value_min": 1.0,
+                "valid_value_max": 7.0
+              }
+            },
+            {
+              "kind": "valid_mask",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\dynamicworld_transition\\outputs\\dynamicworld_b6792502e1ae47d3a75113de2a70fd1a\\valid_mask.tif",
+              "size_bytes": 873,
+              "sha256": "05539b72085cd5a978c776dbf0c6ae02d832d403b08b91f095e2b91d27c455e4",
+              "raster": {
+                "shape": [
+                  16,
+                  16
+                ],
+                "bands": 1,
+                "crs": "EPSG:32649",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3000000.0
+                ],
+                "dtype": [
+                  "uint8"
+                ],
+                "nodata": null,
+                "valid_value_min": 0.0,
+                "valid_value_max": 1.0
+              }
+            },
+            {
+              "kind": "valid_observations_before",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\dynamicworld_transition\\outputs\\dynamicworld_b6792502e1ae47d3a75113de2a70fd1a\\valid_observations_before.tif",
+              "size_bytes": 886,
+              "sha256": "fd23d35a217f3448eb23797e213bc965a833bc3924a2a2059472c5822ede0a6a",
+              "raster": {
+                "shape": [
+                  16,
+                  16
+                ],
+                "bands": 1,
+                "crs": "EPSG:32649",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3000000.0
+                ],
+                "dtype": [
+                  "uint16"
+                ],
+                "nodata": null,
+                "valid_value_min": 3.0,
+                "valid_value_max": 3.0
+              }
+            },
+            {
+              "kind": "valid_observations_after",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\dynamicworld_transition\\outputs\\dynamicworld_b6792502e1ae47d3a75113de2a70fd1a\\valid_observations_after.tif",
+              "size_bytes": 891,
+              "sha256": "276b8bfbc36c0e193676c18bf5da6cf454477975a6e430206de9e2aa73b1f55d",
+              "raster": {
+                "shape": [
+                  16,
+                  16
+                ],
+                "bands": 1,
+                "crs": "EPSG:32649",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3000000.0
+                ],
+                "dtype": [
+                  "uint16"
+                ],
+                "nodata": null,
+                "valid_value_min": 0.0,
+                "valid_value_max": 3.0
+              }
+            },
+            {
+              "kind": "crop_support_count",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\dynamicworld_transition\\outputs\\dynamicworld_b6792502e1ae47d3a75113de2a70fd1a\\crop_support_count.tif",
+              "size_bytes": 889,
+              "sha256": "bffab04a43f0c0eda24bfe2e0a4b1b8b8d36ec8c63f3bd44140a04ac4af25b62",
+              "raster": {
+                "shape": [
+                  16,
+                  16
+                ],
+                "bands": 1,
+                "crs": "EPSG:32649",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3000000.0
+                ],
+                "dtype": [
+                  "uint16"
+                ],
+                "nodata": null,
+                "valid_value_min": 0.0,
+                "valid_value_max": 3.0
+              }
+            },
+            {
+              "kind": "built_support_count",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\dynamicworld_transition\\outputs\\dynamicworld_b6792502e1ae47d3a75113de2a70fd1a\\built_support_count.tif",
+              "size_bytes": 896,
+              "sha256": "eeb655429b6e4f800daa0ffd030962af0642f94f11c3edb10ce82c03da0f01b2",
+              "raster": {
+                "shape": [
+                  16,
+                  16
+                ],
+                "bands": 1,
+                "crs": "EPSG:32649",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3000000.0
+                ],
+                "dtype": [
+                  "uint16"
+                ],
+                "nodata": null,
+                "valid_value_min": 0.0,
+                "valid_value_max": 3.0
+              }
+            },
+            {
+              "kind": "crop_support_span_days",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\dynamicworld_transition\\outputs\\dynamicworld_b6792502e1ae47d3a75113de2a70fd1a\\crop_support_span_days.tif",
+              "size_bytes": 893,
+              "sha256": "9a746b2df6662e48f2588c3c996df06c612a01bf9f7ca310c88891397f7c258e",
+              "raster": {
+                "shape": [
+                  16,
+                  16
+                ],
+                "bands": 1,
+                "crs": "EPSG:32649",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3000000.0
+                ],
+                "dtype": [
+                  "uint16"
+                ],
+                "nodata": null,
+                "valid_value_min": 0.0,
+                "valid_value_max": 61.0
+              }
+            },
+            {
+              "kind": "built_support_span_days",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\dynamicworld_transition\\outputs\\dynamicworld_b6792502e1ae47d3a75113de2a70fd1a\\built_support_span_days.tif",
+              "size_bytes": 894,
+              "sha256": "487c4528b924c2774077ea182a05ef0384e807aeab5506d51970c465c5ad0937",
+              "raster": {
+                "shape": [
+                  16,
+                  16
+                ],
+                "bands": 1,
+                "crs": "EPSG:32649",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3000000.0
+                ],
+                "dtype": [
+                  "uint16"
+                ],
+                "nodata": null,
+                "valid_value_min": 0.0,
+                "valid_value_max": 61.0
+              }
+            },
+            {
+              "kind": "crop_support_fraction",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\dynamicworld_transition\\outputs\\dynamicworld_b6792502e1ae47d3a75113de2a70fd1a\\crop_support_fraction.tif",
+              "size_bytes": 898,
+              "sha256": "4d9a8fabc56aa9fffa8cf59bd415fd8f797620f26d0d29ea5f803181bbb43cb4",
+              "raster": {
+                "shape": [
+                  16,
+                  16
+                ],
+                "bands": 1,
+                "crs": "EPSG:32649",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3000000.0
+                ],
+                "dtype": [
+                  "float32"
+                ],
+                "nodata": null,
+                "valid_value_min": 0.0,
+                "valid_value_max": 1.0
+              }
+            },
+            {
+              "kind": "built_support_fraction",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\dynamicworld_transition\\outputs\\dynamicworld_b6792502e1ae47d3a75113de2a70fd1a\\built_support_fraction.tif",
+              "size_bytes": 903,
+              "sha256": "442adf9a4c7376663c2475bd8110f756d34251671821a4cf0415f3aa108a4843",
+              "raster": {
+                "shape": [
+                  16,
+                  16
+                ],
+                "bands": 1,
+                "crs": "EPSG:32649",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3000000.0
+                ],
+                "dtype": [
+                  "float32"
+                ],
+                "nodata": null,
+                "valid_value_min": 0.0,
+                "valid_value_max": 1.0
+              }
+            },
+            {
+              "kind": "run_record",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\dynamicworld_transition\\outputs\\dynamicworld_b6792502e1ae47d3a75113de2a70fd1a\\result.json",
+              "size_bytes": 18355,
+              "sha256": "130b01fabf75ba60c769c2508ddfa0592b4507f1ac85b00dcfbe6b9d72d99896"
+            }
+          ]
+        },
+        {
+          "case": "valid_analysis_2",
+          "isError": false,
+          "result": {
+            "schema_version": "0.1",
+            "run_id": "dynamicworld_5f83ba8dcb6c4210809c5f88cd1b9695",
+            "summary": "16 experimental crop-to-built candidate pixels; permanent/legal land use has not been established.",
+            "artifacts": [
+              {
+                "kind": "candidate_mask",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\dynamicworld_transition\\outputs\\dynamicworld_5f83ba8dcb6c4210809c5f88cd1b9695\\candidate_mask.tif",
+                "encoding": "uint8",
+                "nodata": 255,
+                "shape": [
+                  16,
+                  16
+                ],
+                "crs": "EPSG:32649",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3000000.0
+                ],
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+                "coordinate_system": "projected",
+                "nominal_resolution_m": [
+                  10,
+                  10
+                ],
+                "alignment_verified": "grid metadata match only; image registration not estimated",
+                "labels": {
+                  "0": "no_candidate",
+                  "1": "crop_to_built_candidate",
+                  "255": "invalid_or_insufficient"
+                }
+              },
+              {
+                "kind": "landcover_before",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\dynamicworld_transition\\outputs\\dynamicworld_5f83ba8dcb6c4210809c5f88cd1b9695\\landcover_before.tif",
+                "encoding": "uint8",
+                "nodata": 255,
+                "shape": [
+                  16,
+                  16
+                ],
+                "crs": "EPSG:32649",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3000000.0
+                ],
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+                "coordinate_system": "projected",
+                "nominal_resolution_m": [
+                  10,
+                  10
+                ],
+                "alignment_verified": "grid metadata match only; image registration not estimated",
+                "labels": {
+                  "0": "water",
+                  "1": "trees",
+                  "2": "grass",
+                  "3": "flooded_vegetation",
+                  "4": "crops",
+                  "5": "shrub_and_scrub",
+                  "6": "built",
+                  "7": "bare",
+                  "8": "snow_and_ice",
+                  "255": "invalid_or_insufficient_observations"
+                }
+              },
+              {
+                "kind": "landcover_after",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\dynamicworld_transition\\outputs\\dynamicworld_5f83ba8dcb6c4210809c5f88cd1b9695\\landcover_after.tif",
+                "encoding": "uint8",
+                "nodata": 255,
+                "shape": [
+                  16,
+                  16
+                ],
+                "crs": "EPSG:32649",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3000000.0
+                ],
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+                "coordinate_system": "projected",
+                "nominal_resolution_m": [
+                  10,
+                  10
+                ],
+                "alignment_verified": "grid metadata match only; image registration not estimated",
+                "labels": {
+                  "0": "water",
+                  "1": "trees",
+                  "2": "grass",
+                  "3": "flooded_vegetation",
+                  "4": "crops",
+                  "5": "shrub_and_scrub",
+                  "6": "built",
+                  "7": "bare",
+                  "8": "snow_and_ice",
+                  "255": "invalid_or_insufficient_observations"
+                }
+              },
+              {
+                "kind": "valid_mask",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\dynamicworld_transition\\outputs\\dynamicworld_5f83ba8dcb6c4210809c5f88cd1b9695\\valid_mask.tif",
+                "encoding": "uint8",
+                "nodata": null,
+                "shape": [
+                  16,
+                  16
+                ],
+                "crs": "EPSG:32649",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3000000.0
+                ],
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+                "coordinate_system": "projected",
+                "nominal_resolution_m": [
+                  10,
+                  10
+                ],
+                "alignment_verified": "grid metadata match only; image registration not estimated",
+                "labels": {
+                  "0": "invalid_or_insufficient",
+                  "1": "usable_in_both_windows"
+                }
+              },
+              {
+                "kind": "valid_observations_before",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\dynamicworld_transition\\outputs\\dynamicworld_5f83ba8dcb6c4210809c5f88cd1b9695\\valid_observations_before.tif",
+                "encoding": "uint16",
+                "nodata": null,
+                "shape": [
+                  16,
+                  16
+                ],
+                "crs": "EPSG:32649",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3000000.0
+                ],
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+                "coordinate_system": "projected",
+                "nominal_resolution_m": [
+                  10,
+                  10
+                ],
+                "alignment_verified": "grid metadata match only; image registration not estimated"
+              },
+              {
+                "kind": "valid_observations_after",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\dynamicworld_transition\\outputs\\dynamicworld_5f83ba8dcb6c4210809c5f88cd1b9695\\valid_observations_after.tif",
+                "encoding": "uint16",
+                "nodata": null,
+                "shape": [
+                  16,
+                  16
+                ],
+                "crs": "EPSG:32649",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3000000.0
+                ],
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+                "coordinate_system": "projected",
+                "nominal_resolution_m": [
+                  10,
+                  10
+                ],
+                "alignment_verified": "grid metadata match only; image registration not estimated"
+              },
+              {
+                "kind": "crop_support_count",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\dynamicworld_transition\\outputs\\dynamicworld_5f83ba8dcb6c4210809c5f88cd1b9695\\crop_support_count.tif",
+                "encoding": "uint16",
+                "nodata": null,
+                "shape": [
+                  16,
+                  16
+                ],
+                "crs": "EPSG:32649",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3000000.0
+                ],
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+                "coordinate_system": "projected",
+                "nominal_resolution_m": [
+                  10,
+                  10
+                ],
+                "alignment_verified": "grid metadata match only; image registration not estimated"
+              },
+              {
+                "kind": "built_support_count",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\dynamicworld_transition\\outputs\\dynamicworld_5f83ba8dcb6c4210809c5f88cd1b9695\\built_support_count.tif",
+                "encoding": "uint16",
+                "nodata": null,
+                "shape": [
+                  16,
+                  16
+                ],
+                "crs": "EPSG:32649",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3000000.0
+                ],
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+                "coordinate_system": "projected",
+                "nominal_resolution_m": [
+                  10,
+                  10
+                ],
+                "alignment_verified": "grid metadata match only; image registration not estimated"
+              },
+              {
+                "kind": "crop_support_span_days",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\dynamicworld_transition\\outputs\\dynamicworld_5f83ba8dcb6c4210809c5f88cd1b9695\\crop_support_span_days.tif",
+                "encoding": "uint16",
+                "nodata": null,
+                "shape": [
+                  16,
+                  16
+                ],
+                "crs": "EPSG:32649",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3000000.0
+                ],
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+                "coordinate_system": "projected",
+                "nominal_resolution_m": [
+                  10,
+                  10
+                ],
+                "alignment_verified": "grid metadata match only; image registration not estimated"
+              },
+              {
+                "kind": "built_support_span_days",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\dynamicworld_transition\\outputs\\dynamicworld_5f83ba8dcb6c4210809c5f88cd1b9695\\built_support_span_days.tif",
+                "encoding": "uint16",
+                "nodata": null,
+                "shape": [
+                  16,
+                  16
+                ],
+                "crs": "EPSG:32649",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3000000.0
+                ],
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+                "coordinate_system": "projected",
+                "nominal_resolution_m": [
+                  10,
+                  10
+                ],
+                "alignment_verified": "grid metadata match only; image registration not estimated"
+              },
+              {
+                "kind": "crop_support_fraction",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\dynamicworld_transition\\outputs\\dynamicworld_5f83ba8dcb6c4210809c5f88cd1b9695\\crop_support_fraction.tif",
+                "encoding": "float32",
+                "nodata": null,
+                "shape": [
+                  16,
+                  16
+                ],
+                "crs": "EPSG:32649",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3000000.0
+                ],
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+                "coordinate_system": "projected",
+                "nominal_resolution_m": [
+                  10,
+                  10
+                ],
+                "alignment_verified": "grid metadata match only; image registration not estimated"
+              },
+              {
+                "kind": "built_support_fraction",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\dynamicworld_transition\\outputs\\dynamicworld_5f83ba8dcb6c4210809c5f88cd1b9695\\built_support_fraction.tif",
+                "encoding": "float32",
+                "nodata": null,
+                "shape": [
+                  16,
+                  16
+                ],
+                "crs": "EPSG:32649",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3000000.0
+                ],
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+                "coordinate_system": "projected",
+                "nominal_resolution_m": [
+                  10,
+                  10
+                ],
+                "alignment_verified": "grid metadata match only; image registration not estimated"
+              },
+              {
+                "kind": "run_record",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\dynamicworld_transition\\outputs\\dynamicworld_5f83ba8dcb6c4210809c5f88cd1b9695\\result.json"
+              }
+            ],
+            "diagnostics": {
+              "candidate_pixels": 16,
+              "valid_pixels": 224,
+              "invalid_or_insufficient_pixels": 32,
+              "total_pixels": 256,
+              "area_unit": "pixel",
+              "before_observations": 3,
+              "after_observations": 3,
+              "threshold_calibration_verified": false,
+              "permanent_conversion_confirmed": false,
+              "season_matching": "same month/day window boundaries, not a calibrated local crop calendar",
+              "after_last_observation_must_support_built": true,
+              "elapsed_includes_input_hash_and_raster_writes": true,
+              "elapsed_excludes_final_record_write": true
+            },
+            "warnings": [
+              "Experimental policy thresholds and season/persistence rules are not calibrated for business use.",
+              "crops denotes observed crop cover, not legal cropland; built includes more than individual buildings.",
+              "This tool reads existing local exports; Earth Engine authentication, online retrieval and real-scene accuracy are not verified.",
+              "Persistence is finite-window evidence, not proof that conversion is permanent.",
+              "Grid metadata matching does not prove sub-pixel registration or that cloud masks are correct.",
+              "Synthetic fixture: functional verification only, no real Dynamic World accuracy evidence."
+            ],
+            "elapsed_seconds": 0.1168926999962423,
+            "provenance": {
+              "algorithm": "DynamicWorldTemporalCropToBuiltPolicy",
+              "task_id": "T06",
+              "device": "cpu",
+              "weights": "not applicable; consumes exported Dynamic World V1 probability products",
+              "analysis_manifest": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\analysis_manifest.json",
+              "manifest_sha256": "fa65052d6b8c75eba5b049ecb7701158f30cf6cdba746ea535d14fb497337bdf",
+              "policy_path": "D:\\AIProjects\\Change-Agent\\algorithms\\dynamicworld_transition\\policies\\experimental_v1.json",
+              "policy_sha256": "0c4b3929adcec8f9fddfe308de5751a980d5e5150b8317ddc864fa07f0d730d1",
+              "policy": {
+                "policy_id": "dw_crop_to_built_experimental_v1",
+                "calibration_status": "experimental_unvalidated",
+                "dataset": "GOOGLE/DYNAMICWORLD/V1",
+                "crop_probability_threshold": 0.6,
+                "built_probability_threshold": 0.6,
+                "min_valid_observations": 3,
+                "min_target_observations": 3,
+                "min_target_support_fraction": 0.8,
+                "min_observation_span_days": 60,
+                "min_target_span_days": 60,
+                "max_observation_gap_days": 45,
+                "probability_sum_tolerance": 0.02,
+                "max_pixels": 1048576,
+                "max_observations": 256
+              },
+              "source": {
+                "kind": "synthetic_fixture",
+                "description": "Program-created probability GeoTIFFs, not real Dynamic World products. Covers stable crop-to-built, harvest-like bare soil, transient built, pre-existing built and cloud/insufficient observations. No real-world GT."
+              },
+              "dataset": "GOOGLE/DYNAMICWORLD/V1",
+              "dataset_documentation": "https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_DYNAMICWORLD_V1",
+              "input_band_order": [
+                "water",
+                "trees",
+                "grass",
+                "flooded_vegetation",
+                "crops",
+                "shrub_and_scrub",
+                "built",
+                "bare",
+                "snow_and_ice"
+              ],
+              "before_inputs": [
+                {
+                  "id": "synthetic_before_2022-06-01",
+                  "date": "2022-06-01",
+                  "probabilities": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+                  "probability_sha256": "ef3e1a54a1ab5aefc97a3d996d73ac2253df3176211e5b67cfb31965ede27a17",
+                  "valid_mask": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_valid.tif",
+                  "valid_mask_sha256": "8524f233a9888e173e5062ed0c863d585a3f830daa63e82b48d737dcaa21f473"
+                },
+                {
+                  "id": "synthetic_before_2022-07-01",
+                  "date": "2022-07-01",
+                  "probabilities": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-07-01_probabilities.tif",
+                  "probability_sha256": "ef3e1a54a1ab5aefc97a3d996d73ac2253df3176211e5b67cfb31965ede27a17",
+                  "valid_mask": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-07-01_valid.tif",
+                  "valid_mask_sha256": "8524f233a9888e173e5062ed0c863d585a3f830daa63e82b48d737dcaa21f473"
+                },
+                {
+                  "id": "synthetic_before_2022-08-01",
+                  "date": "2022-08-01",
+                  "probabilities": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-08-01_probabilities.tif",
+                  "probability_sha256": "ef3e1a54a1ab5aefc97a3d996d73ac2253df3176211e5b67cfb31965ede27a17",
+                  "valid_mask": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-08-01_valid.tif",
+                  "valid_mask_sha256": "8524f233a9888e173e5062ed0c863d585a3f830daa63e82b48d737dcaa21f473"
+                }
+              ],
+              "after_inputs": [
+                {
+                  "id": "synthetic_after_2023-06-01",
+                  "date": "2023-06-01",
+                  "probabilities": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\after_2023-06-01_probabilities.tif",
+                  "probability_sha256": "3a2d73433cc75dc81402dd10e77f208e7d522eede0d272661d01fc148494650f",
+                  "valid_mask": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\after_2023-06-01_valid.tif",
+                  "valid_mask_sha256": "a4bf29f0f99677eb86ddaa4aa69979e119867fd913939a61e6828e826ecdb991"
+                },
+                {
+                  "id": "synthetic_after_2023-07-01",
+                  "date": "2023-07-01",
+                  "probabilities": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\after_2023-07-01_probabilities.tif",
+                  "probability_sha256": "7ea3853a6321dd9951d382e58aa32c06d92c6759506ea73d29bde51ea1b4fac2",
+                  "valid_mask": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\after_2023-07-01_valid.tif",
+                  "valid_mask_sha256": "a4bf29f0f99677eb86ddaa4aa69979e119867fd913939a61e6828e826ecdb991"
+                },
+                {
+                  "id": "synthetic_after_2023-08-01",
+                  "date": "2023-08-01",
+                  "probabilities": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\after_2023-08-01_probabilities.tif",
+                  "probability_sha256": "7ea3853a6321dd9951d382e58aa32c06d92c6759506ea73d29bde51ea1b4fac2",
+                  "valid_mask": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\after_2023-08-01_valid.tif",
+                  "valid_mask_sha256": "1c75f1f6bb3e34dabd30daf8eda21b2ce80609042347df3c682c4d7d308133ae"
+                }
+              ],
+              "numpy": "1.26.4",
+              "rasterio": "1.4.4",
+              "grid": {
+                "shape": [
+                  16,
+                  16
+                ],
+                "crs": "EPSG:32649",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3000000.0
+                ],
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+                "coordinate_system": "projected",
+                "nominal_resolution_m": [
+                  10,
+                  10
+                ],
+                "alignment_verified": "grid metadata match only; image registration not estimated"
+              }
+            }
+          },
+          "artifacts_verified": [
+            {
+              "kind": "candidate_mask",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\dynamicworld_transition\\outputs\\dynamicworld_5f83ba8dcb6c4210809c5f88cd1b9695\\candidate_mask.tif",
+              "size_bytes": 909,
+              "sha256": "8139cb76fca3a9ee2fca95b63c85e505d3880ce08ea42fb4ead3cccf0e3a95c4",
+              "raster": {
+                "shape": [
+                  16,
+                  16
+                ],
+                "bands": 1,
+                "crs": "EPSG:32649",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3000000.0
+                ],
+                "dtype": [
+                  "uint8"
+                ],
+                "nodata": 255.0,
+                "valid_value_min": 0.0,
+                "valid_value_max": 1.0
+              }
+            },
+            {
+              "kind": "landcover_before",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\dynamicworld_transition\\outputs\\dynamicworld_5f83ba8dcb6c4210809c5f88cd1b9695\\landcover_before.tif",
+              "size_bytes": 911,
+              "sha256": "d328d05f6e11d9a27e90b3c11e610993e1c354c47b782672ee88bd7eb69c87a1",
+              "raster": {
+                "shape": [
+                  16,
+                  16
+                ],
+                "bands": 1,
+                "crs": "EPSG:32649",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3000000.0
+                ],
+                "dtype": [
+                  "uint8"
+                ],
+                "nodata": 255.0,
+                "valid_value_min": 1.0,
+                "valid_value_max": 6.0
+              }
+            },
+            {
+              "kind": "landcover_after",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\dynamicworld_transition\\outputs\\dynamicworld_5f83ba8dcb6c4210809c5f88cd1b9695\\landcover_after.tif",
+              "size_bytes": 918,
+              "sha256": "43c955aba78f0bfd973a009c360436c09c2da286d99012046a41600c1441fc7e",
+              "raster": {
+                "shape": [
+                  16,
+                  16
+                ],
+                "bands": 1,
+                "crs": "EPSG:32649",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3000000.0
+                ],
+                "dtype": [
+                  "uint8"
+                ],
+                "nodata": 255.0,
+                "valid_value_min": 1.0,
+                "valid_value_max": 7.0
+              }
+            },
+            {
+              "kind": "valid_mask",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\dynamicworld_transition\\outputs\\dynamicworld_5f83ba8dcb6c4210809c5f88cd1b9695\\valid_mask.tif",
+              "size_bytes": 873,
+              "sha256": "05539b72085cd5a978c776dbf0c6ae02d832d403b08b91f095e2b91d27c455e4",
+              "raster": {
+                "shape": [
+                  16,
+                  16
+                ],
+                "bands": 1,
+                "crs": "EPSG:32649",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3000000.0
+                ],
+                "dtype": [
+                  "uint8"
+                ],
+                "nodata": null,
+                "valid_value_min": 0.0,
+                "valid_value_max": 1.0
+              }
+            },
+            {
+              "kind": "valid_observations_before",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\dynamicworld_transition\\outputs\\dynamicworld_5f83ba8dcb6c4210809c5f88cd1b9695\\valid_observations_before.tif",
+              "size_bytes": 886,
+              "sha256": "fd23d35a217f3448eb23797e213bc965a833bc3924a2a2059472c5822ede0a6a",
+              "raster": {
+                "shape": [
+                  16,
+                  16
+                ],
+                "bands": 1,
+                "crs": "EPSG:32649",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3000000.0
+                ],
+                "dtype": [
+                  "uint16"
+                ],
+                "nodata": null,
+                "valid_value_min": 3.0,
+                "valid_value_max": 3.0
+              }
+            },
+            {
+              "kind": "valid_observations_after",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\dynamicworld_transition\\outputs\\dynamicworld_5f83ba8dcb6c4210809c5f88cd1b9695\\valid_observations_after.tif",
+              "size_bytes": 891,
+              "sha256": "276b8bfbc36c0e193676c18bf5da6cf454477975a6e430206de9e2aa73b1f55d",
+              "raster": {
+                "shape": [
+                  16,
+                  16
+                ],
+                "bands": 1,
+                "crs": "EPSG:32649",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3000000.0
+                ],
+                "dtype": [
+                  "uint16"
+                ],
+                "nodata": null,
+                "valid_value_min": 0.0,
+                "valid_value_max": 3.0
+              }
+            },
+            {
+              "kind": "crop_support_count",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\dynamicworld_transition\\outputs\\dynamicworld_5f83ba8dcb6c4210809c5f88cd1b9695\\crop_support_count.tif",
+              "size_bytes": 889,
+              "sha256": "bffab04a43f0c0eda24bfe2e0a4b1b8b8d36ec8c63f3bd44140a04ac4af25b62",
+              "raster": {
+                "shape": [
+                  16,
+                  16
+                ],
+                "bands": 1,
+                "crs": "EPSG:32649",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3000000.0
+                ],
+                "dtype": [
+                  "uint16"
+                ],
+                "nodata": null,
+                "valid_value_min": 0.0,
+                "valid_value_max": 3.0
+              }
+            },
+            {
+              "kind": "built_support_count",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\dynamicworld_transition\\outputs\\dynamicworld_5f83ba8dcb6c4210809c5f88cd1b9695\\built_support_count.tif",
+              "size_bytes": 896,
+              "sha256": "eeb655429b6e4f800daa0ffd030962af0642f94f11c3edb10ce82c03da0f01b2",
+              "raster": {
+                "shape": [
+                  16,
+                  16
+                ],
+                "bands": 1,
+                "crs": "EPSG:32649",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3000000.0
+                ],
+                "dtype": [
+                  "uint16"
+                ],
+                "nodata": null,
+                "valid_value_min": 0.0,
+                "valid_value_max": 3.0
+              }
+            },
+            {
+              "kind": "crop_support_span_days",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\dynamicworld_transition\\outputs\\dynamicworld_5f83ba8dcb6c4210809c5f88cd1b9695\\crop_support_span_days.tif",
+              "size_bytes": 893,
+              "sha256": "9a746b2df6662e48f2588c3c996df06c612a01bf9f7ca310c88891397f7c258e",
+              "raster": {
+                "shape": [
+                  16,
+                  16
+                ],
+                "bands": 1,
+                "crs": "EPSG:32649",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3000000.0
+                ],
+                "dtype": [
+                  "uint16"
+                ],
+                "nodata": null,
+                "valid_value_min": 0.0,
+                "valid_value_max": 61.0
+              }
+            },
+            {
+              "kind": "built_support_span_days",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\dynamicworld_transition\\outputs\\dynamicworld_5f83ba8dcb6c4210809c5f88cd1b9695\\built_support_span_days.tif",
+              "size_bytes": 894,
+              "sha256": "487c4528b924c2774077ea182a05ef0384e807aeab5506d51970c465c5ad0937",
+              "raster": {
+                "shape": [
+                  16,
+                  16
+                ],
+                "bands": 1,
+                "crs": "EPSG:32649",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3000000.0
+                ],
+                "dtype": [
+                  "uint16"
+                ],
+                "nodata": null,
+                "valid_value_min": 0.0,
+                "valid_value_max": 61.0
+              }
+            },
+            {
+              "kind": "crop_support_fraction",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\dynamicworld_transition\\outputs\\dynamicworld_5f83ba8dcb6c4210809c5f88cd1b9695\\crop_support_fraction.tif",
+              "size_bytes": 898,
+              "sha256": "4d9a8fabc56aa9fffa8cf59bd415fd8f797620f26d0d29ea5f803181bbb43cb4",
+              "raster": {
+                "shape": [
+                  16,
+                  16
+                ],
+                "bands": 1,
+                "crs": "EPSG:32649",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3000000.0
+                ],
+                "dtype": [
+                  "float32"
+                ],
+                "nodata": null,
+                "valid_value_min": 0.0,
+                "valid_value_max": 1.0
+              }
+            },
+            {
+              "kind": "built_support_fraction",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\dynamicworld_transition\\outputs\\dynamicworld_5f83ba8dcb6c4210809c5f88cd1b9695\\built_support_fraction.tif",
+              "size_bytes": 903,
+              "sha256": "442adf9a4c7376663c2475bd8110f756d34251671821a4cf0415f3aa108a4843",
+              "raster": {
+                "shape": [
+                  16,
+                  16
+                ],
+                "bands": 1,
+                "crs": "EPSG:32649",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3000000.0
+                ],
+                "dtype": [
+                  "float32"
+                ],
+                "nodata": null,
+                "valid_value_min": 0.0,
+                "valid_value_max": 1.0
+              }
+            },
+            {
+              "kind": "run_record",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\dynamicworld_transition\\outputs\\dynamicworld_5f83ba8dcb6c4210809c5f88cd1b9695\\result.json",
+              "size_bytes": 18354,
+              "sha256": "5a861afdd1615e47eae2b80310002fd49c7ca223a6303f4559a89ad847a2ed8f"
+            }
+          ]
+        }
+      ],
+      "command": [
+        "D:\\AIProjects\\Change-Agent\\work\\mcp-tooling\\bin\\uv.exe",
+        "--directory",
+        "D:\\AIProjects\\Change-Agent\\mcp_services\\dynamicworld_transition",
+        "run",
+        "--frozen",
+        "--no-sync",
+        "python",
+        "server.py"
+      ],
+      "stderr_log": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\dynamicworld_transition\\server_stderr.log",
+      "initialize": {
+        "_meta": null,
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "experimental": {},
+          "logging": null,
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "subscribe": false,
+            "listChanged": false
+          },
+          "tools": {
+            "listChanged": false
+          },
+          "completions": null,
+          "tasks": null
+        },
+        "serverInfo": {
+          "name": "rs_dynamicworld_transition_mcp",
+          "title": null,
+          "version": "1.30.0",
+          "websiteUrl": null,
+          "icons": null
+        },
+        "instructions": "Local CPU analysis of exported Dynamic World V1 products. Requires dated nine-band probability GeoTIFFs on an aligned projected 10m grid, explicit quality masks and a hash-frozen experimental policy. Outputs candidates, never confirmed permanent/legal land use. No training, tests, or online authentication tools."
+      },
+      "tools": [
+        {
+          "name": "rs_dynamicworld_detect_crop_conversions",
+          "title": null,
+          "description": "Find persistent crop-to-built candidates from multi-date Dynamic World exports.\n\n    Inputs are probability products, not RGB images, label-only maps or arbitrary Sentinel screenshots.\n    Retains CRS/grid, valid area, class maps and observation/persistence evidence. The thresholds are\n    explicitly experimental; output does not establish permanent conversion, legal cropland or accuracy.\n    This service neither fetches Earth Engine data nor performs Dynamic World neural inference.\n    ",
+          "inputSchema": {
+            "properties": {
+              "analysis_manifest": {
+                "description": "Absolute path to local JSON manifest: dated before/after Dynamic World nine-probability-band GeoTIFFs, valid masks, matched seasonal windows, and policy_path/policy_sha256.",
+                "title": "Analysis Manifest",
+                "type": "string"
+              },
+              "output_dir": {
+                "description": "Absolute local output directory; a unique run subdirectory is created without changing inputs.",
+                "title": "Output Dir",
+                "type": "string"
+              }
+            },
+            "required": [
+              "analysis_manifest",
+              "output_dir"
+            ],
+            "title": "detectArguments",
+            "type": "object"
+          },
+          "outputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "schema_version": {
+                "default": "0.1",
+                "title": "Schema Version",
+                "type": "string"
+              },
+              "run_id": {
+                "title": "Run Id",
+                "type": "string"
+              },
+              "summary": {
+                "title": "Summary",
+                "type": "string"
+              },
+              "artifacts": {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "title": "Artifacts",
+                "type": "array"
+              },
+              "diagnostics": {
+                "additionalProperties": true,
+                "title": "Diagnostics",
+                "type": "object"
+              },
+              "warnings": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Warnings",
+                "type": "array"
+              },
+              "elapsed_seconds": {
+                "title": "Elapsed Seconds",
+                "type": "number"
+              },
+              "provenance": {
+                "additionalProperties": true,
+                "title": "Provenance",
+                "type": "object"
+              }
+            },
+            "required": [
+              "run_id",
+              "summary",
+              "artifacts",
+              "diagnostics",
+              "warnings",
+              "elapsed_seconds",
+              "provenance"
+            ],
+            "title": "InferenceResult",
+            "type": "object"
+          },
+          "icons": null,
+          "annotations": {
+            "title": "Find experimental crop-to-built transition candidates",
+            "readOnlyHint": false,
+            "destructiveHint": false,
+            "idempotentHint": false,
+            "openWorldHint": false
+          },
+          "_meta": null,
+          "execution": null
+        }
+      ],
+      "capability_profile": {
+        "schema_version": "0.1",
+        "task_id": "T06",
+        "algorithm": "DynamicWorldTemporalCropToBuiltPolicy",
+        "tool_name": "rs_dynamicworld_detect_crop_conversions",
+        "input_kind": "analysis_manifest",
+        "dataset": "GOOGLE/DYNAMICWORLD/V1",
+        "probability_band_order": [
+          "water",
+          "trees",
+          "grass",
+          "flooded_vegetation",
+          "crops",
+          "shrub_and_scrub",
+          "built",
+          "bare",
+          "snow_and_ice"
+        ],
+        "input_formats": [
+          "GeoTIFF probability products",
+          "JSON manifest"
+        ],
+        "input_modality": "exported Sentinel-2-derived Dynamic World probabilities",
+        "grid_requirements": "same north-up projected CRS/transform/shape; nominal10m pixel dimensions; explicit valid masks",
+        "supported_devices": [
+          "cpu"
+        ],
+        "gpu_applicable": false,
+        "network_required": false,
+        "earth_engine_connected": false,
+        "dynamic_world_local_neural_model_executed": false,
+        "training_tool_exposed": false,
+        "output_semantics": "experimental crop-to-built candidate; finite-window persistence evidence only",
+        "outputs": [
+          "candidate_mask",
+          "landcover_before",
+          "landcover_after",
+          "valid_mask",
+          "observation counts",
+          "target support counts/spans/fractions"
+        ],
+        "candidate_nodata": 255,
+        "calibration_status": "experimental_unvalidated",
+        "independent_domain_accuracy_validated": false,
+        "permanent_conversion_confirmed": false,
+        "legal_cropland_identification": false,
+        "profile_controls": "manifest policy_path and matching policy_sha256; named policy and all thresholds returned in provenance"
+      },
+      "inputs_unchanged": true
+    },
+    {
+      "service": "sccd_monitor",
+      "task_id": "T07",
+      "status": "passed",
+      "calls": [
+        {
+          "case": "missing_manifest",
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_sccd_initialize_monitor: S-CCD ValueError: analysis_manifest file does not exist: D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t07\\not_existing_manifest.json"
+          ]
+        },
+        {
+          "case": "missing_required_argument",
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_sccd_initialize_monitor: 1 validation error for initializeArguments\nanalysis_manifest\n  Field required [type=missing, input_value={'output_dir': 'D:\\\\AIPro...\\sccd_monitor\\\\outputs'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+          ]
+        },
+        {
+          "case": "valid_analysis_1",
+          "isError": false,
+          "result": {
+            "schema_version": "0.1",
+            "run_id": "sccd_b05883571bb449349e57352285670517",
+            "summary": "Official S-CCD processed 361 observations; native mode=1, monitoring_ready=True.",
+            "artifacts": [
+              {
+                "kind": "monitor_state",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\sccd_monitor\\outputs\\sccd_b05883571bb449349e57352285670517\\monitor_state.json"
+              },
+              {
+                "kind": "monitor_arrays",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\sccd_monitor\\outputs\\sccd_b05883571bb449349e57352285670517\\monitor_arrays.npz",
+                "format": "NPZ; no pickle"
+              },
+              {
+                "kind": "seasonal_states",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\sccd_monitor\\outputs\\sccd_b05883571bb449349e57352285670517\\seasonal_states.csv",
+                "columns": [
+                  "dates",
+                  "blue_trend",
+                  "green_trend",
+                  "red_trend",
+                  "nir_trend",
+                  "swir1_trend",
+                  "swir2_trend",
+                  "blue_annual",
+                  "green_annual",
+                  "red_annual",
+                  "nir_annual",
+                  "swir1_annual",
+                  "swir2_annual",
+                  "blue_semiannual",
+                  "green_semiannual",
+                  "red_semiannual",
+                  "nir_semiannual",
+                  "swir1_semiannual",
+                  "swir2_semiannual"
+                ],
+                "scope": "historical initialization states, may be retrospective within history; not causal labels or previously-issued online alerts"
+              },
+              {
+                "kind": "current_model",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\sccd_monitor\\outputs\\sccd_b05883571bb449349e57352285670517\\current_model.json"
+              },
+              {
+                "kind": "run_record",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\sccd_monitor\\outputs\\sccd_b05883571bb449349e57352285670517\\result.json"
+              }
+            ],
+            "diagnostics": {
+              "nrt_mode": 1,
+              "nrt_mode_name": "monitor_standard",
+              "model_initialized": true,
+              "monitoring_ready": true,
+              "completed_spectral_breaks": [],
+              "queue_observations": 0,
+              "cause_identified": false,
+              "crop_type_identified": false,
+              "consecutive_anomaly_observations": 0,
+              "native_scaled_change_magnitude": -9999,
+              "native_scaled_change_angle": -9999,
+              "operation": "initialize",
+              "new_observations": 361,
+              "new_clear_observations": 166,
+              "last_observation": "2023-12-03",
+              "policy_calibrated": false,
+              "analysis_as_of": "2023-12-03"
+            },
+            "warnings": [
+              "Single-pixel/representative-point standard six-band monitoring, not automatic whole-field classification.",
+              "Algorithm defaults/history gates are uncalibrated for agriculture; spectral anomalies do not identify drought, pests, crop type or permanent land-use conversion.",
+              "Historical initialization is retrospective through as_of; only subsequent strictly-new observations count as online updates."
+            ],
+            "elapsed_seconds": 0.043107199991936795,
+            "provenance": {
+              "algorithm": "S-CCD",
+              "implementation": "official pyxccd native Windows wheel",
+              "pyxccd_version": "1.1.1",
+              "numpy_version": "2.0.2",
+              "python_executable": "D:\\AIProjects\\Change-Agent\\mcp_services\\sccd_monitor\\.venv\\Scripts\\python.exe",
+              "device": "cpu",
+              "weights": "not applicable",
+              "identity": {
+                "pixel_id": "author-crop-sentinel2-point",
+                "sensor": "Sentinel-2 tutorial CSV",
+                "processing_level": "unverified_author_tutorial_reflectance",
+                "bands": [
+                  "blue",
+                  "green",
+                  "red",
+                  "nir",
+                  "swir1",
+                  "swir2"
+                ],
+                "units": "reflectance_scaled_10000",
+                "spatial_reference": {
+                  "type": "unreferenced_point",
+                  "source_id": "https://raw.githubusercontent.com/Remote-Sensing-of-Land-Resource-Lab/pyxccd/80881ce265ef4f2cff7c58217223ea6ca2caac04/tutorials/datasets/3_crop_sentinel2.csv"
+                }
+              },
+              "policy": {
+                "profile_id": "sccd-standard6-author-defaults-provisional-v1",
+                "calibrated": false,
+                "minimum_clear_observations": 24,
+                "minimum_history_days": 730,
+                "p_cg": 0.99,
+                "conse": 6,
+                "anomaly_pcg": 0.9,
+                "predictability_pcg": 0.9,
+                "state_intervaldays": 30,
+                "lam": 20
+              },
+              "policy_sha256": "e1ab29ea6a508991d02a1620958e513ae5fcbc1e408fb33d26fcfc2d4f9e1d93",
+              "inputs": {
+                "analysis_manifest": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t07\\manifest.json",
+                "series_path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t07\\initialize_series.npz",
+                "series_sha256": "d9422dc2e39675c9967a4749c135f9b6f9cf0f6b5a62d6bb51ee9eba33673f82",
+                "previous_state": null
+              },
+              "sensor_preparation": {
+                "source_url": "https://raw.githubusercontent.com/Remote-Sensing-of-Land-Resource-Lab/pyxccd/80881ce265ef4f2cff7c58217223ea6ca2caac04/tutorials/datasets/3_crop_sentinel2.csv",
+                "source_commit": "80881ce265ef4f2cff7c58217223ea6ca2caac04",
+                "source_sha256": "cc8b14ff72b7438b60dad27896284c7fa33c2d875b14e33f99ed79d8a0bea276",
+                "source_rows": 502,
+                "prepared_dates": 502,
+                "duplicate_date_rows": 0,
+                "canonical_band_mapping": {
+                  "blue": "B2",
+                  "green": "B3",
+                  "red": "B4",
+                  "nir": "B8",
+                  "swir1": "B11",
+                  "swir2": "B12"
+                },
+                "qa_mapping": "QA60>0 -> cfmask4, QA60=0 ->0; no inferred cloud-shadow mask",
+                "invalid_clear_reflectance_rows_to_fill255": 3,
+                "same_day_preparation": "sort dates; median clear observations on duplicate days; otherwise first available flagged observation",
+                "scope": "real author agricultural point, adapted standard6 profile; no GT and not exact flexible5+EVI tutorial replication"
+              },
+              "elapsed_includes_native_processing_and_artifact_writes": true,
+              "elapsed_excludes_final_record_write": true
+            }
+          },
+          "artifacts_verified": [
+            {
+              "kind": "monitor_state",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\sccd_monitor\\outputs\\sccd_b05883571bb449349e57352285670517\\monitor_state.json",
+              "size_bytes": 1749,
+              "sha256": "7c275a91c0414d5cbdf4be813313f5053e94a56dfc81c36975693104f0896fb1"
+            },
+            {
+              "kind": "monitor_arrays",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\sccd_monitor\\outputs\\sccd_b05883571bb449349e57352285670517\\monitor_arrays.npz",
+              "size_bytes": 1909,
+              "sha256": "153f5c7928d262d5920b5b6f0b3b961905392fe383c716432b80e80e945317ba",
+              "npz_arrays": [
+                "rec_cg",
+                "min_rmse",
+                "nrt_model",
+                "nrt_queue"
+              ]
+            },
+            {
+              "kind": "seasonal_states",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\sccd_monitor\\outputs\\sccd_b05883571bb449349e57352285670517\\seasonal_states.csv",
+              "size_bytes": 21024,
+              "sha256": "68d430676f32f98993c7c45b2531119da18d1f4749c0163823b1598ce6f61e1b"
+            },
+            {
+              "kind": "current_model",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\sccd_monitor\\outputs\\sccd_b05883571bb449349e57352285670517\\current_model.json",
+              "size_bytes": 8380,
+              "sha256": "23fd193b960c67b68e2a87259bf2268923a187fee85c7c8b430b92c93ab46615"
+            },
+            {
+              "kind": "run_record",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\sccd_monitor\\outputs\\sccd_b05883571bb449349e57352285670517\\result.json",
+              "size_bytes": 6055,
+              "sha256": "ef0e4927ecd4a5afc7032373072ebe608dadc8d444e4797a8fafa826f579a5d3"
+            }
+          ]
+        },
+        {
+          "case": "valid_analysis_2",
+          "isError": false,
+          "result": {
+            "schema_version": "0.1",
+            "run_id": "sccd_e1f9be5571ec4b8592a8c4e81261ccd4",
+            "summary": "Official S-CCD processed 361 observations; native mode=1, monitoring_ready=True.",
+            "artifacts": [
+              {
+                "kind": "monitor_state",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\sccd_monitor\\outputs\\sccd_e1f9be5571ec4b8592a8c4e81261ccd4\\monitor_state.json"
+              },
+              {
+                "kind": "monitor_arrays",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\sccd_monitor\\outputs\\sccd_e1f9be5571ec4b8592a8c4e81261ccd4\\monitor_arrays.npz",
+                "format": "NPZ; no pickle"
+              },
+              {
+                "kind": "seasonal_states",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\sccd_monitor\\outputs\\sccd_e1f9be5571ec4b8592a8c4e81261ccd4\\seasonal_states.csv",
+                "columns": [
+                  "dates",
+                  "blue_trend",
+                  "green_trend",
+                  "red_trend",
+                  "nir_trend",
+                  "swir1_trend",
+                  "swir2_trend",
+                  "blue_annual",
+                  "green_annual",
+                  "red_annual",
+                  "nir_annual",
+                  "swir1_annual",
+                  "swir2_annual",
+                  "blue_semiannual",
+                  "green_semiannual",
+                  "red_semiannual",
+                  "nir_semiannual",
+                  "swir1_semiannual",
+                  "swir2_semiannual"
+                ],
+                "scope": "historical initialization states, may be retrospective within history; not causal labels or previously-issued online alerts"
+              },
+              {
+                "kind": "current_model",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\sccd_monitor\\outputs\\sccd_e1f9be5571ec4b8592a8c4e81261ccd4\\current_model.json"
+              },
+              {
+                "kind": "run_record",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\sccd_monitor\\outputs\\sccd_e1f9be5571ec4b8592a8c4e81261ccd4\\result.json"
+              }
+            ],
+            "diagnostics": {
+              "nrt_mode": 1,
+              "nrt_mode_name": "monitor_standard",
+              "model_initialized": true,
+              "monitoring_ready": true,
+              "completed_spectral_breaks": [],
+              "queue_observations": 0,
+              "cause_identified": false,
+              "crop_type_identified": false,
+              "consecutive_anomaly_observations": 0,
+              "native_scaled_change_magnitude": -9999,
+              "native_scaled_change_angle": -9999,
+              "operation": "initialize",
+              "new_observations": 361,
+              "new_clear_observations": 166,
+              "last_observation": "2023-12-03",
+              "policy_calibrated": false,
+              "analysis_as_of": "2023-12-03"
+            },
+            "warnings": [
+              "Single-pixel/representative-point standard six-band monitoring, not automatic whole-field classification.",
+              "Algorithm defaults/history gates are uncalibrated for agriculture; spectral anomalies do not identify drought, pests, crop type or permanent land-use conversion.",
+              "Historical initialization is retrospective through as_of; only subsequent strictly-new observations count as online updates."
+            ],
+            "elapsed_seconds": 0.02421930000127759,
+            "provenance": {
+              "algorithm": "S-CCD",
+              "implementation": "official pyxccd native Windows wheel",
+              "pyxccd_version": "1.1.1",
+              "numpy_version": "2.0.2",
+              "python_executable": "D:\\AIProjects\\Change-Agent\\mcp_services\\sccd_monitor\\.venv\\Scripts\\python.exe",
+              "device": "cpu",
+              "weights": "not applicable",
+              "identity": {
+                "pixel_id": "author-crop-sentinel2-point",
+                "sensor": "Sentinel-2 tutorial CSV",
+                "processing_level": "unverified_author_tutorial_reflectance",
+                "bands": [
+                  "blue",
+                  "green",
+                  "red",
+                  "nir",
+                  "swir1",
+                  "swir2"
+                ],
+                "units": "reflectance_scaled_10000",
+                "spatial_reference": {
+                  "type": "unreferenced_point",
+                  "source_id": "https://raw.githubusercontent.com/Remote-Sensing-of-Land-Resource-Lab/pyxccd/80881ce265ef4f2cff7c58217223ea6ca2caac04/tutorials/datasets/3_crop_sentinel2.csv"
+                }
+              },
+              "policy": {
+                "profile_id": "sccd-standard6-author-defaults-provisional-v1",
+                "calibrated": false,
+                "minimum_clear_observations": 24,
+                "minimum_history_days": 730,
+                "p_cg": 0.99,
+                "conse": 6,
+                "anomaly_pcg": 0.9,
+                "predictability_pcg": 0.9,
+                "state_intervaldays": 30,
+                "lam": 20
+              },
+              "policy_sha256": "e1ab29ea6a508991d02a1620958e513ae5fcbc1e408fb33d26fcfc2d4f9e1d93",
+              "inputs": {
+                "analysis_manifest": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t07\\manifest.json",
+                "series_path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t07\\initialize_series.npz",
+                "series_sha256": "d9422dc2e39675c9967a4749c135f9b6f9cf0f6b5a62d6bb51ee9eba33673f82",
+                "previous_state": null
+              },
+              "sensor_preparation": {
+                "source_url": "https://raw.githubusercontent.com/Remote-Sensing-of-Land-Resource-Lab/pyxccd/80881ce265ef4f2cff7c58217223ea6ca2caac04/tutorials/datasets/3_crop_sentinel2.csv",
+                "source_commit": "80881ce265ef4f2cff7c58217223ea6ca2caac04",
+                "source_sha256": "cc8b14ff72b7438b60dad27896284c7fa33c2d875b14e33f99ed79d8a0bea276",
+                "source_rows": 502,
+                "prepared_dates": 502,
+                "duplicate_date_rows": 0,
+                "canonical_band_mapping": {
+                  "blue": "B2",
+                  "green": "B3",
+                  "red": "B4",
+                  "nir": "B8",
+                  "swir1": "B11",
+                  "swir2": "B12"
+                },
+                "qa_mapping": "QA60>0 -> cfmask4, QA60=0 ->0; no inferred cloud-shadow mask",
+                "invalid_clear_reflectance_rows_to_fill255": 3,
+                "same_day_preparation": "sort dates; median clear observations on duplicate days; otherwise first available flagged observation",
+                "scope": "real author agricultural point, adapted standard6 profile; no GT and not exact flexible5+EVI tutorial replication"
+              },
+              "elapsed_includes_native_processing_and_artifact_writes": true,
+              "elapsed_excludes_final_record_write": true
+            }
+          },
+          "artifacts_verified": [
+            {
+              "kind": "monitor_state",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\sccd_monitor\\outputs\\sccd_e1f9be5571ec4b8592a8c4e81261ccd4\\monitor_state.json",
+              "size_bytes": 1749,
+              "sha256": "c386a177c794e61757fe7b8a987d0dbbbba6dfa7c8e414e74322cc026b1324bd"
+            },
+            {
+              "kind": "monitor_arrays",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\sccd_monitor\\outputs\\sccd_e1f9be5571ec4b8592a8c4e81261ccd4\\monitor_arrays.npz",
+              "size_bytes": 1909,
+              "sha256": "153f5c7928d262d5920b5b6f0b3b961905392fe383c716432b80e80e945317ba",
+              "npz_arrays": [
+                "rec_cg",
+                "min_rmse",
+                "nrt_model",
+                "nrt_queue"
+              ]
+            },
+            {
+              "kind": "seasonal_states",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\sccd_monitor\\outputs\\sccd_e1f9be5571ec4b8592a8c4e81261ccd4\\seasonal_states.csv",
+              "size_bytes": 21024,
+              "sha256": "68d430676f32f98993c7c45b2531119da18d1f4749c0163823b1598ce6f61e1b"
+            },
+            {
+              "kind": "current_model",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\sccd_monitor\\outputs\\sccd_e1f9be5571ec4b8592a8c4e81261ccd4\\current_model.json",
+              "size_bytes": 8380,
+              "sha256": "23fd193b960c67b68e2a87259bf2268923a187fee85c7c8b430b92c93ab46615"
+            },
+            {
+              "kind": "run_record",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\sccd_monitor\\outputs\\sccd_e1f9be5571ec4b8592a8c4e81261ccd4\\result.json",
+              "size_bytes": 6054,
+              "sha256": "d4ed97f58ce9635ee565a5c024ef15703cf671defcd0e6e32011dbd986253b4e"
+            }
+          ]
+        },
+        {
+          "case": "valid_incremental_update",
+          "isError": false,
+          "result": {
+            "schema_version": "0.1",
+            "run_id": "sccd_9bc956e820954b21bde8088d64a5552b",
+            "summary": "Official S-CCD processed 141 observations; native mode=1, monitoring_ready=True.",
+            "artifacts": [
+              {
+                "kind": "monitor_state",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\sccd_monitor\\outputs\\sccd_9bc956e820954b21bde8088d64a5552b\\monitor_state.json"
+              },
+              {
+                "kind": "monitor_arrays",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\sccd_monitor\\outputs\\sccd_9bc956e820954b21bde8088d64a5552b\\monitor_arrays.npz",
+                "format": "NPZ; no pickle"
+              },
+              {
+                "kind": "current_model",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\sccd_monitor\\outputs\\sccd_9bc956e820954b21bde8088d64a5552b\\current_model.json"
+              },
+              {
+                "kind": "run_record",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\sccd_monitor\\outputs\\sccd_9bc956e820954b21bde8088d64a5552b\\result.json"
+              }
+            ],
+            "diagnostics": {
+              "nrt_mode": 1,
+              "nrt_mode_name": "monitor_standard",
+              "model_initialized": true,
+              "monitoring_ready": true,
+              "completed_spectral_breaks": [],
+              "queue_observations": 0,
+              "cause_identified": false,
+              "crop_type_identified": false,
+              "consecutive_anomaly_observations": 0,
+              "native_scaled_change_magnitude": -9999,
+              "native_scaled_change_angle": -9999,
+              "operation": "update",
+              "new_observations": 141,
+              "new_clear_observations": 65,
+              "last_observation": "2025-09-23",
+              "policy_calibrated": false,
+              "analysis_as_of": "2025-09-23"
+            },
+            "warnings": [
+              "Single-pixel/representative-point standard six-band monitoring, not automatic whole-field classification.",
+              "Algorithm defaults/history gates are uncalibrated for agriculture; spectral anomalies do not identify drought, pests, crop type or permanent land-use conversion.",
+              "Historical initialization is retrospective through as_of; only subsequent strictly-new observations count as online updates."
+            ],
+            "elapsed_seconds": 0.03147890001127962,
+            "provenance": {
+              "algorithm": "S-CCD",
+              "implementation": "official pyxccd native Windows wheel",
+              "pyxccd_version": "1.1.1",
+              "numpy_version": "2.0.2",
+              "python_executable": "D:\\AIProjects\\Change-Agent\\mcp_services\\sccd_monitor\\.venv\\Scripts\\python.exe",
+              "device": "cpu",
+              "weights": "not applicable",
+              "identity": {
+                "pixel_id": "author-crop-sentinel2-point",
+                "sensor": "Sentinel-2 tutorial CSV",
+                "processing_level": "unverified_author_tutorial_reflectance",
+                "bands": [
+                  "blue",
+                  "green",
+                  "red",
+                  "nir",
+                  "swir1",
+                  "swir2"
+                ],
+                "units": "reflectance_scaled_10000",
+                "spatial_reference": {
+                  "type": "unreferenced_point",
+                  "source_id": "https://raw.githubusercontent.com/Remote-Sensing-of-Land-Resource-Lab/pyxccd/80881ce265ef4f2cff7c58217223ea6ca2caac04/tutorials/datasets/3_crop_sentinel2.csv"
+                }
+              },
+              "policy": {
+                "profile_id": "sccd-standard6-author-defaults-provisional-v1",
+                "calibrated": false,
+                "minimum_clear_observations": 24,
+                "minimum_history_days": 730,
+                "p_cg": 0.99,
+                "conse": 6,
+                "anomaly_pcg": 0.9,
+                "predictability_pcg": 0.9,
+                "state_intervaldays": 30,
+                "lam": 20
+              },
+              "policy_sha256": "e1ab29ea6a508991d02a1620958e513ae5fcbc1e408fb33d26fcfc2d4f9e1d93",
+              "inputs": {
+                "analysis_manifest": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t07\\update_manifest.json",
+                "series_path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t07\\update_series.npz",
+                "series_sha256": "e75f3316ae41b121156c580830686ffb6bd6fca684bccdf02a34348c903f7ea7",
+                "previous_state": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\sccd_monitor\\outputs\\sccd_b05883571bb449349e57352285670517\\monitor_state.json"
+              },
+              "sensor_preparation": {
+                "source_url": "https://raw.githubusercontent.com/Remote-Sensing-of-Land-Resource-Lab/pyxccd/80881ce265ef4f2cff7c58217223ea6ca2caac04/tutorials/datasets/3_crop_sentinel2.csv",
+                "source_commit": "80881ce265ef4f2cff7c58217223ea6ca2caac04",
+                "source_sha256": "cc8b14ff72b7438b60dad27896284c7fa33c2d875b14e33f99ed79d8a0bea276",
+                "source_rows": 502,
+                "prepared_dates": 502,
+                "duplicate_date_rows": 0,
+                "canonical_band_mapping": {
+                  "blue": "B2",
+                  "green": "B3",
+                  "red": "B4",
+                  "nir": "B8",
+                  "swir1": "B11",
+                  "swir2": "B12"
+                },
+                "qa_mapping": "QA60>0 -> cfmask4, QA60=0 ->0; no inferred cloud-shadow mask",
+                "invalid_clear_reflectance_rows_to_fill255": 3,
+                "same_day_preparation": "sort dates; median clear observations on duplicate days; otherwise first available flagged observation",
+                "scope": "real author agricultural point, adapted standard6 profile; no GT and not exact flexible5+EVI tutorial replication"
+              },
+              "elapsed_includes_native_processing_and_artifact_writes": true,
+              "elapsed_excludes_final_record_write": true
+            }
+          },
+          "artifacts_verified": [
+            {
+              "kind": "monitor_state",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\sccd_monitor\\outputs\\sccd_9bc956e820954b21bde8088d64a5552b\\monitor_state.json",
+              "size_bytes": 1749,
+              "sha256": "1f5f05651dff90f93f08e981b9f21f22a0efc22dd53328c5e0c96d4ac38c7837"
+            },
+            {
+              "kind": "monitor_arrays",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\sccd_monitor\\outputs\\sccd_9bc956e820954b21bde8088d64a5552b\\monitor_arrays.npz",
+              "size_bytes": 1901,
+              "sha256": "8ee3ec49e28d82a7e3bcb9411ed40c70a39dbc90b7d4ab859fc69337857b94ac",
+              "npz_arrays": [
+                "rec_cg",
+                "min_rmse",
+                "nrt_model",
+                "nrt_queue"
+              ]
+            },
+            {
+              "kind": "current_model",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\sccd_monitor\\outputs\\sccd_9bc956e820954b21bde8088d64a5552b\\current_model.json",
+              "size_bytes": 8360,
+              "sha256": "dc57637440a643bac3d8bcc087f43ced11bcc997ea5286d5e83451d95e588b64"
+            },
+            {
+              "kind": "run_record",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\sccd_monitor\\outputs\\sccd_9bc956e820954b21bde8088d64a5552b\\result.json",
+              "size_bytes": 5339,
+              "sha256": "b1f3969177dfe2940bb9ef0d5cc385a812ead0433223ddec122c5c2958ba7149"
+            }
+          ]
+        },
+        {
+          "case": "wrong_series_identity",
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_sccd_update_monitor: S-CCD ValueError: State pixel/sensor/grid/band/unit identity differs from new observations"
+          ]
+        },
+        {
+          "case": "replayed_observation",
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_sccd_update_monitor: S-CCD ValueError: Update observations must be strictly later than saved state; duplicate/replayed/backward observations forbidden"
+          ]
+        }
+      ],
+      "command": [
+        "D:\\AIProjects\\Change-Agent\\work\\mcp-tooling\\bin\\uv.exe",
+        "--directory",
+        "D:\\AIProjects\\Change-Agent\\mcp_services\\sccd_monitor",
+        "run",
+        "--frozen",
+        "--no-sync",
+        "python",
+        "server.py"
+      ],
+      "stderr_log": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\sccd_monitor\\server_stderr.log",
+      "initialize": {
+        "_meta": null,
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "experimental": {},
+          "logging": null,
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "subscribe": false,
+            "listChanged": false
+          },
+          "tools": {
+            "listChanged": false
+          },
+          "completions": null,
+          "tasks": null
+        },
+        "serverInfo": {
+          "name": "rs_sccd_monitor_mcp",
+          "title": null,
+          "version": "1.30.0",
+          "websiteUrl": null,
+          "icons": null
+        },
+        "instructions": "Official CPU S-CCD point time-series monitoring. Requires dated scaled six-band reflectance and canonical quality flags. No neural checkpoint, training, crop classification or automatic causal diagnosis."
+      },
+      "tools": [
+        {
+          "name": "rs_sccd_initialize_monitor",
+          "title": null,
+          "description": "Fit official S-CCD historical states for one pixel using sufficient dated observations. Returns native monitor/queue mode and safe state files; no crop type or anomaly cause is inferred.",
+          "inputSchema": {
+            "properties": {
+              "analysis_manifest": {
+                "description": "Absolute local JSON manifest referencing dated six-band integer reflectance NPZ, pixel/sensor/grid identity, as_of, and uncalibrated frozen policy.",
+                "title": "Analysis Manifest",
+                "type": "string"
+              },
+              "output_dir": {
+                "description": "Absolute output directory; creates unique state NPZ/JSON, historical seasonal states CSV and result files.",
+                "title": "Output Dir",
+                "type": "string"
+              }
+            },
+            "required": [
+              "analysis_manifest",
+              "output_dir"
+            ],
+            "title": "initializeArguments",
+            "type": "object"
+          },
+          "outputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "schema_version": {
+                "default": "0.1",
+                "title": "Schema Version",
+                "type": "string"
+              },
+              "run_id": {
+                "title": "Run Id",
+                "type": "string"
+              },
+              "summary": {
+                "title": "Summary",
+                "type": "string"
+              },
+              "artifacts": {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "title": "Artifacts",
+                "type": "array"
+              },
+              "diagnostics": {
+                "additionalProperties": true,
+                "title": "Diagnostics",
+                "type": "object"
+              },
+              "warnings": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Warnings",
+                "type": "array"
+              },
+              "elapsed_seconds": {
+                "title": "Elapsed Seconds",
+                "type": "number"
+              },
+              "provenance": {
+                "additionalProperties": true,
+                "title": "Provenance",
+                "type": "object"
+              }
+            },
+            "required": [
+              "run_id",
+              "summary",
+              "artifacts",
+              "diagnostics",
+              "warnings",
+              "elapsed_seconds",
+              "provenance"
+            ],
+            "title": "InferenceResult",
+            "type": "object"
+          },
+          "icons": null,
+          "annotations": {
+            "title": null,
+            "readOnlyHint": false,
+            "destructiveHint": false,
+            "idempotentHint": false,
+            "openWorldHint": false
+          },
+          "_meta": null,
+          "execution": null
+        },
+        {
+          "name": "rs_sccd_update_monitor",
+          "title": null,
+          "description": "Update official S-CCD recursively with new observations. Rejects state mismatches, duplicate/replayed dates and future leakage. Returns spectral monitoring state, not agricultural causation.",
+          "inputSchema": {
+            "properties": {
+              "analysis_manifest": {
+                "description": "Absolute JSON manifest containing strictly newer observations with the same identity, units, bands and frozen policy as saved state.",
+                "title": "Analysis Manifest",
+                "type": "string"
+              },
+              "state_path": {
+                "description": "Absolute monitor_state JSON returned by initialization or the previous update; its paired NPZ is checked and loaded without pickle.",
+                "title": "State Path",
+                "type": "string"
+              },
+              "output_dir": {
+                "description": "Absolute output directory for a new immutable state version and result record.",
+                "title": "Output Dir",
+                "type": "string"
+              }
+            },
+            "required": [
+              "analysis_manifest",
+              "state_path",
+              "output_dir"
+            ],
+            "title": "updateArguments",
+            "type": "object"
+          },
+          "outputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "schema_version": {
+                "default": "0.1",
+                "title": "Schema Version",
+                "type": "string"
+              },
+              "run_id": {
+                "title": "Run Id",
+                "type": "string"
+              },
+              "summary": {
+                "title": "Summary",
+                "type": "string"
+              },
+              "artifacts": {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "title": "Artifacts",
+                "type": "array"
+              },
+              "diagnostics": {
+                "additionalProperties": true,
+                "title": "Diagnostics",
+                "type": "object"
+              },
+              "warnings": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Warnings",
+                "type": "array"
+              },
+              "elapsed_seconds": {
+                "title": "Elapsed Seconds",
+                "type": "number"
+              },
+              "provenance": {
+                "additionalProperties": true,
+                "title": "Provenance",
+                "type": "object"
+              }
+            },
+            "required": [
+              "run_id",
+              "summary",
+              "artifacts",
+              "diagnostics",
+              "warnings",
+              "elapsed_seconds",
+              "provenance"
+            ],
+            "title": "InferenceResult",
+            "type": "object"
+          },
+          "icons": null,
+          "annotations": {
+            "title": null,
+            "readOnlyHint": false,
+            "destructiveHint": false,
+            "idempotentHint": false,
+            "openWorldHint": false
+          },
+          "_meta": null,
+          "execution": null
+        }
+      ],
+      "capability_profile": {
+        "schema_version": "0.1",
+        "task_id": "T07",
+        "algorithm": "S-CCD",
+        "package": "pyxccd==1.1.1",
+        "tools": [
+          "rs_sccd_initialize_monitor",
+          "rs_sccd_update_monitor"
+        ],
+        "device": "cpu",
+        "input": "Single-point dated six-band blue/green/red/nir/swir1/swir2 reflectance scaled10000, QA, identity and as_of",
+        "state_format": "identity-bound JSON + SHA256 checked NPZ; allow_pickle=False",
+        "outputs": [
+          "monitor_state",
+          "monitor_arrays",
+          "seasonal_states",
+          "current_model",
+          "run_record"
+        ],
+        "policy_calibrated": false,
+        "independent_agricultural_accuracy_validated": false,
+        "limitations": [
+          "not RGB-pair change detection",
+          "not full-field raster inference",
+          "no crop type or anomaly cause",
+          "historical states do not prove past online warning"
+        ]
+      },
+      "inputs_unchanged": true
+    },
+    {
+      "service": "sar_flood",
+      "task_id": "T08",
+      "status": "passed",
+      "calls": [
+        {
+          "case": "missing_manifest",
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_sentinel1_detect_new_flood: T08 analysis failed (ValueError): analysis_manifest file missing: D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\not_existing_manifest.json"
+          ]
+        },
+        {
+          "case": "missing_required_argument",
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_sentinel1_detect_new_flood: 1 validation error for detectArguments\nanalysis_manifest\n  Field required [type=missing, input_value={'output_dir': 'D:\\\\AIPro...6e\\\\sar_flood\\\\outputs'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+          ]
+        },
+        {
+          "case": "valid_analysis_1",
+          "isError": false,
+          "result": {
+            "schema_version": "0.1",
+            "run_id": "sar_flood_3d97939c1093410cb8f03e5d1e0bd0ed",
+            "summary": "150 potential newly inundated open-water pixels after explicit water, terrain and component filters.",
+            "artifacts": [
+              {
+                "kind": "power_ratio_after_before",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\sar_flood\\outputs\\sar_flood_3d97939c1093410cb8f03e5d1e0bd0ed\\power_ratio_after_before.tif",
+                "nodata": -9999.0,
+                "encoding": "float32",
+                "shape": [
+                  80,
+                  80
+                ],
+                "crs": "EPSG:32648",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  2000000.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\before_db.tif",
+                "grid_alignment": "validated, no resampling",
+                "coordinates": "source georeferenced grid"
+              },
+              {
+                "kind": "backscatter_change_db",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\sar_flood\\outputs\\sar_flood_3d97939c1093410cb8f03e5d1e0bd0ed\\backscatter_change_db.tif",
+                "nodata": -9999.0,
+                "encoding": "float32",
+                "shape": [
+                  80,
+                  80
+                ],
+                "crs": "EPSG:32648",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  2000000.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\before_db.tif",
+                "grid_alignment": "validated, no resampling",
+                "coordinates": "source georeferenced grid"
+              },
+              {
+                "kind": "raw_flood_candidate",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\sar_flood\\outputs\\sar_flood_3d97939c1093410cb8f03e5d1e0bd0ed\\raw_flood_candidate.tif",
+                "nodata": 255,
+                "encoding": "uint8",
+                "shape": [
+                  80,
+                  80
+                ],
+                "crs": "EPSG:32648",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  2000000.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\before_db.tif",
+                "grid_alignment": "validated, no resampling",
+                "coordinates": "source georeferenced grid",
+                "labels": {
+                  "0": "not_candidate",
+                  "1": "potential_new_open_water_flood",
+                  "255": "invalid"
+                }
+              },
+              {
+                "kind": "new_flood_candidate",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\sar_flood\\outputs\\sar_flood_3d97939c1093410cb8f03e5d1e0bd0ed\\new_flood_candidate.tif",
+                "nodata": 255,
+                "encoding": "uint8",
+                "shape": [
+                  80,
+                  80
+                ],
+                "crs": "EPSG:32648",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  2000000.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\before_db.tif",
+                "grid_alignment": "validated, no resampling",
+                "coordinates": "source georeferenced grid",
+                "labels": {
+                  "0": "not_candidate",
+                  "1": "potential_new_open_water_flood",
+                  "255": "invalid"
+                }
+              },
+              {
+                "kind": "valid_mask",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\sar_flood\\outputs\\sar_flood_3d97939c1093410cb8f03e5d1e0bd0ed\\valid_mask.tif",
+                "encoding": "uint8",
+                "labels": {
+                  "0": "invalid",
+                  "1": "valid"
+                },
+                "shape": [
+                  80,
+                  80
+                ],
+                "crs": "EPSG:32648",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  2000000.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\before_db.tif",
+                "grid_alignment": "validated, no resampling",
+                "coordinates": "source georeferenced grid"
+              },
+              {
+                "kind": "run_record",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\sar_flood\\outputs\\sar_flood_3d97939c1093410cb8f03e5d1e0bd0ed\\result.json"
+              }
+            ],
+            "diagnostics": {
+              "raw_candidate_pixels": 321,
+              "excluded_permanent_water_pixels": 64,
+              "excluded_pre_event_water_pixels": 50,
+              "excluded_slope_pixels": 56,
+              "removed_small_component_pixels": 1,
+              "candidate_component_count_before_size_filter": 2,
+              "retained_component_count": 1,
+              "new_flood_candidate_pixels": 150,
+              "valid_pixels": 6375,
+              "area_unit": "pixel",
+              "filters_applied": {
+                "pre_event_water": true,
+                "permanent_water": true,
+                "slope": true,
+                "component_size": true,
+                "smoothing": false,
+                "quality_mask": true
+              },
+              "policy_calibrated_for_operational_use": false
+            },
+            "warnings": [
+              "Unvalidated research thresholds: output is an open-water flood candidate, not a confirmed inundation map.",
+              "This local variant uses linear power ratio, not the tutorial's dB-value quotient; no original GEE numerical equivalence is claimed.",
+              "Calibration, orbit, polarization and source dates are caller declarations; raw Sentinel-1 metadata/calibration are not reconstructed here.",
+              "Urban double-bounce, vegetation-covered flooding, wet soil, shadow and observation-geometry effects require independent validation.",
+              "Synthetic GeoTIFF fixture: proves execution/logic only, not real flood accuracy."
+            ],
+            "elapsed_seconds": 0.059913800010690466,
+            "provenance": {
+              "algorithm": "UN-SPIDER-inspired Sentinel-1 local power-ratio baseline",
+              "task_id": "T08",
+              "device": "cpu",
+              "source": "https://un-spider.org/advisory-support/recommended-practices/recommended-practice-google-earth-engine-flood-mapping/step-by-step",
+              "method": "after_before_linear_power_ratio",
+              "comparison": "ratio < threshold and post-event dB <= water threshold",
+              "db_difference_definition": "10*log10(smoothed_after_power/smoothed_before_power)",
+              "manifest": {
+                "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\analysis_manifest.json",
+                "sha256": "5cb87e59020762ec1cbc8831a1c9003d0009bb43e5855e36e8b56002064626a1"
+              },
+              "policy": {
+                "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\policy.json",
+                "sha256": "692a7c88f880be4e010f0ed00eca3a0cbb48e65a92feb6b25e69a35e43471a2a",
+                "configuration": {
+                  "schema_version": "0.1",
+                  "profile_id": "t08-synthetic-logic-v1",
+                  "calibration_status": "unvalidated_research",
+                  "method": "after_before_linear_power_ratio",
+                  "ratio_threshold": 0.4,
+                  "post_event_water_max_db": -16.0,
+                  "max_slope_degrees": 3.0,
+                  "smoothing_radius_pixels": 0,
+                  "smoothing_min_valid_fraction": 0.8,
+                  "min_component_pixels": 4,
+                  "connectivity": 8,
+                  "max_pre_water_age_days": 365
+                }
+              },
+              "inputs": {
+                "before": {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\before_db.tif",
+                  "sha256": "d113d1a86136799f5f6cac1584162b276474053fca7bb8a6f6e33f5822da17a4",
+                  "band": 1
+                },
+                "after": {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\after_db.tif",
+                  "sha256": "0d5c65c008e98773e9fca9b2ef0372bcec9e2fbb38160f8cf0adee73719a4ee1",
+                  "band": 1
+                },
+                "permanent_water": {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\permanent_water.tif",
+                  "sha256": "d7e5335de72e9cf23cc657b5b813705dcbaee9e64c21e06a23de259da1f02af4",
+                  "band": 1
+                },
+                "pre_event_water": {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\pre_event_water.tif",
+                  "sha256": "ab2669d45236bec511743ceca63dcf8768d3f869e47d5aae9ff9ac4c28891c9a",
+                  "band": 1
+                },
+                "slope": {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\slope_degrees.tif",
+                  "sha256": "06a1cd5f4d6cb6ad9d780a5108f3b992569de73479556db49d33a36639ff3ec2",
+                  "band": 1
+                },
+                "valid_mask": {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\valid_mask.tif",
+                  "sha256": "1ad11bb20d773eb23c89f017481a6634f72b6e7e02b0b3187f52a7cebd22de96",
+                  "band": 1
+                }
+              },
+              "sar_metadata": {
+                "before": {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\before_db.tif",
+                  "date": "2020-06-01",
+                  "sensor": "Sentinel-1",
+                  "source_id": "synthetic-before_db.tif",
+                  "instrument_mode": "IW",
+                  "polarization": "VH",
+                  "orbit_direction": "DESCENDING",
+                  "relative_orbit": 35,
+                  "units": "sigma0_db",
+                  "radiometric_calibrated": true,
+                  "terrain_corrected": true
+                },
+                "after": {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\after_db.tif",
+                  "date": "2020-06-13",
+                  "sensor": "Sentinel-1",
+                  "source_id": "synthetic-after_db.tif",
+                  "instrument_mode": "IW",
+                  "polarization": "VH",
+                  "orbit_direction": "DESCENDING",
+                  "relative_orbit": 35,
+                  "units": "sigma0_db",
+                  "radiometric_calibrated": true,
+                  "terrain_corrected": true
+                }
+              },
+              "data_kind": "synthetic_fixture",
+              "raw_calibration_performed": false,
+              "resampling_performed": false,
+              "online_data_access": false,
+              "numpy": "1.26.4",
+              "rasterio": "1.4.4"
+            }
+          },
+          "artifacts_verified": [
+            {
+              "kind": "power_ratio_after_before",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\sar_flood\\outputs\\sar_flood_3d97939c1093410cb8f03e5d1e0bd0ed\\power_ratio_after_before.tif",
+              "size_bytes": 909,
+              "sha256": "d30396c04781fff9ce63a47b072be30736dd7c6f1c58f9794e50db3d6b9eec64",
+              "raster": {
+                "shape": [
+                  80,
+                  80
+                ],
+                "bands": 1,
+                "crs": "EPSG:32648",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  2000000.0
+                ],
+                "dtype": [
+                  "float32"
+                ],
+                "nodata": -9999.0,
+                "valid_value_min": 0.10000000149011612,
+                "valid_value_max": 1.0
+              }
+            },
+            {
+              "kind": "backscatter_change_db",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\sar_flood\\outputs\\sar_flood_3d97939c1093410cb8f03e5d1e0bd0ed\\backscatter_change_db.tif",
+              "size_bytes": 899,
+              "sha256": "638c831ecfef6cfc1316fe6a31cf3992bae1aaa571a270d786cee548eec3f926",
+              "raster": {
+                "shape": [
+                  80,
+                  80
+                ],
+                "bands": 1,
+                "crs": "EPSG:32648",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  2000000.0
+                ],
+                "dtype": [
+                  "float32"
+                ],
+                "nodata": -9999.0,
+                "valid_value_min": -10.0,
+                "valid_value_max": 0.0
+              }
+            },
+            {
+              "kind": "raw_flood_candidate",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\sar_flood\\outputs\\sar_flood_3d97939c1093410cb8f03e5d1e0bd0ed\\raw_flood_candidate.tif",
+              "size_bytes": 771,
+              "sha256": "930f3f795af67b3ca0854aa444ee9d620cdbc4cbc88dce1de5b0d177a221220c",
+              "raster": {
+                "shape": [
+                  80,
+                  80
+                ],
+                "bands": 1,
+                "crs": "EPSG:32648",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  2000000.0
+                ],
+                "dtype": [
+                  "uint8"
+                ],
+                "nodata": 255.0,
+                "valid_value_min": 0.0,
+                "valid_value_max": 1.0
+              }
+            },
+            {
+              "kind": "new_flood_candidate",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\sar_flood\\outputs\\sar_flood_3d97939c1093410cb8f03e5d1e0bd0ed\\new_flood_candidate.tif",
+              "size_bytes": 751,
+              "sha256": "7d04e10e2b26a93b0a044f3e3507c9a2854241eeb59ba484b691f3c260073a58",
+              "raster": {
+                "shape": [
+                  80,
+                  80
+                ],
+                "bands": 1,
+                "crs": "EPSG:32648",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  2000000.0
+                ],
+                "dtype": [
+                  "uint8"
+                ],
+                "nodata": 255.0,
+                "valid_value_min": 0.0,
+                "valid_value_max": 1.0
+              }
+            },
+            {
+              "kind": "valid_mask",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\sar_flood\\outputs\\sar_flood_3d97939c1093410cb8f03e5d1e0bd0ed\\valid_mask.tif",
+              "size_bytes": 485,
+              "sha256": "5436ad061d74d853b9fc06535cf81e45d55181882f2908942d7a4aa5def37020",
+              "raster": {
+                "shape": [
+                  80,
+                  80
+                ],
+                "bands": 1,
+                "crs": "EPSG:32648",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  2000000.0
+                ],
+                "dtype": [
+                  "uint8"
+                ],
+                "nodata": null,
+                "valid_value_min": 0.0,
+                "valid_value_max": 1.0
+              }
+            },
+            {
+              "kind": "run_record",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\sar_flood\\outputs\\sar_flood_3d97939c1093410cb8f03e5d1e0bd0ed\\result.json",
+              "size_bytes": 9882,
+              "sha256": "b4f5743896cf17acb4d6380c9e9e354f21557f824766bb9acb04147cc26ef977"
+            }
+          ]
+        },
+        {
+          "case": "valid_analysis_2",
+          "isError": false,
+          "result": {
+            "schema_version": "0.1",
+            "run_id": "sar_flood_cc65d70831e34e949805a6fe5f0fc3ee",
+            "summary": "150 potential newly inundated open-water pixels after explicit water, terrain and component filters.",
+            "artifacts": [
+              {
+                "kind": "power_ratio_after_before",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\sar_flood\\outputs\\sar_flood_cc65d70831e34e949805a6fe5f0fc3ee\\power_ratio_after_before.tif",
+                "nodata": -9999.0,
+                "encoding": "float32",
+                "shape": [
+                  80,
+                  80
+                ],
+                "crs": "EPSG:32648",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  2000000.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\before_db.tif",
+                "grid_alignment": "validated, no resampling",
+                "coordinates": "source georeferenced grid"
+              },
+              {
+                "kind": "backscatter_change_db",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\sar_flood\\outputs\\sar_flood_cc65d70831e34e949805a6fe5f0fc3ee\\backscatter_change_db.tif",
+                "nodata": -9999.0,
+                "encoding": "float32",
+                "shape": [
+                  80,
+                  80
+                ],
+                "crs": "EPSG:32648",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  2000000.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\before_db.tif",
+                "grid_alignment": "validated, no resampling",
+                "coordinates": "source georeferenced grid"
+              },
+              {
+                "kind": "raw_flood_candidate",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\sar_flood\\outputs\\sar_flood_cc65d70831e34e949805a6fe5f0fc3ee\\raw_flood_candidate.tif",
+                "nodata": 255,
+                "encoding": "uint8",
+                "shape": [
+                  80,
+                  80
+                ],
+                "crs": "EPSG:32648",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  2000000.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\before_db.tif",
+                "grid_alignment": "validated, no resampling",
+                "coordinates": "source georeferenced grid",
+                "labels": {
+                  "0": "not_candidate",
+                  "1": "potential_new_open_water_flood",
+                  "255": "invalid"
+                }
+              },
+              {
+                "kind": "new_flood_candidate",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\sar_flood\\outputs\\sar_flood_cc65d70831e34e949805a6fe5f0fc3ee\\new_flood_candidate.tif",
+                "nodata": 255,
+                "encoding": "uint8",
+                "shape": [
+                  80,
+                  80
+                ],
+                "crs": "EPSG:32648",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  2000000.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\before_db.tif",
+                "grid_alignment": "validated, no resampling",
+                "coordinates": "source georeferenced grid",
+                "labels": {
+                  "0": "not_candidate",
+                  "1": "potential_new_open_water_flood",
+                  "255": "invalid"
+                }
+              },
+              {
+                "kind": "valid_mask",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\sar_flood\\outputs\\sar_flood_cc65d70831e34e949805a6fe5f0fc3ee\\valid_mask.tif",
+                "encoding": "uint8",
+                "labels": {
+                  "0": "invalid",
+                  "1": "valid"
+                },
+                "shape": [
+                  80,
+                  80
+                ],
+                "crs": "EPSG:32648",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  2000000.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\before_db.tif",
+                "grid_alignment": "validated, no resampling",
+                "coordinates": "source georeferenced grid"
+              },
+              {
+                "kind": "run_record",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\sar_flood\\outputs\\sar_flood_cc65d70831e34e949805a6fe5f0fc3ee\\result.json"
+              }
+            ],
+            "diagnostics": {
+              "raw_candidate_pixels": 321,
+              "excluded_permanent_water_pixels": 64,
+              "excluded_pre_event_water_pixels": 50,
+              "excluded_slope_pixels": 56,
+              "removed_small_component_pixels": 1,
+              "candidate_component_count_before_size_filter": 2,
+              "retained_component_count": 1,
+              "new_flood_candidate_pixels": 150,
+              "valid_pixels": 6375,
+              "area_unit": "pixel",
+              "filters_applied": {
+                "pre_event_water": true,
+                "permanent_water": true,
+                "slope": true,
+                "component_size": true,
+                "smoothing": false,
+                "quality_mask": true
+              },
+              "policy_calibrated_for_operational_use": false
+            },
+            "warnings": [
+              "Unvalidated research thresholds: output is an open-water flood candidate, not a confirmed inundation map.",
+              "This local variant uses linear power ratio, not the tutorial's dB-value quotient; no original GEE numerical equivalence is claimed.",
+              "Calibration, orbit, polarization and source dates are caller declarations; raw Sentinel-1 metadata/calibration are not reconstructed here.",
+              "Urban double-bounce, vegetation-covered flooding, wet soil, shadow and observation-geometry effects require independent validation.",
+              "Synthetic GeoTIFF fixture: proves execution/logic only, not real flood accuracy."
+            ],
+            "elapsed_seconds": 0.04202939999231603,
+            "provenance": {
+              "algorithm": "UN-SPIDER-inspired Sentinel-1 local power-ratio baseline",
+              "task_id": "T08",
+              "device": "cpu",
+              "source": "https://un-spider.org/advisory-support/recommended-practices/recommended-practice-google-earth-engine-flood-mapping/step-by-step",
+              "method": "after_before_linear_power_ratio",
+              "comparison": "ratio < threshold and post-event dB <= water threshold",
+              "db_difference_definition": "10*log10(smoothed_after_power/smoothed_before_power)",
+              "manifest": {
+                "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\analysis_manifest.json",
+                "sha256": "5cb87e59020762ec1cbc8831a1c9003d0009bb43e5855e36e8b56002064626a1"
+              },
+              "policy": {
+                "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\policy.json",
+                "sha256": "692a7c88f880be4e010f0ed00eca3a0cbb48e65a92feb6b25e69a35e43471a2a",
+                "configuration": {
+                  "schema_version": "0.1",
+                  "profile_id": "t08-synthetic-logic-v1",
+                  "calibration_status": "unvalidated_research",
+                  "method": "after_before_linear_power_ratio",
+                  "ratio_threshold": 0.4,
+                  "post_event_water_max_db": -16.0,
+                  "max_slope_degrees": 3.0,
+                  "smoothing_radius_pixels": 0,
+                  "smoothing_min_valid_fraction": 0.8,
+                  "min_component_pixels": 4,
+                  "connectivity": 8,
+                  "max_pre_water_age_days": 365
+                }
+              },
+              "inputs": {
+                "before": {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\before_db.tif",
+                  "sha256": "d113d1a86136799f5f6cac1584162b276474053fca7bb8a6f6e33f5822da17a4",
+                  "band": 1
+                },
+                "after": {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\after_db.tif",
+                  "sha256": "0d5c65c008e98773e9fca9b2ef0372bcec9e2fbb38160f8cf0adee73719a4ee1",
+                  "band": 1
+                },
+                "permanent_water": {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\permanent_water.tif",
+                  "sha256": "d7e5335de72e9cf23cc657b5b813705dcbaee9e64c21e06a23de259da1f02af4",
+                  "band": 1
+                },
+                "pre_event_water": {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\pre_event_water.tif",
+                  "sha256": "ab2669d45236bec511743ceca63dcf8768d3f869e47d5aae9ff9ac4c28891c9a",
+                  "band": 1
+                },
+                "slope": {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\slope_degrees.tif",
+                  "sha256": "06a1cd5f4d6cb6ad9d780a5108f3b992569de73479556db49d33a36639ff3ec2",
+                  "band": 1
+                },
+                "valid_mask": {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\valid_mask.tif",
+                  "sha256": "1ad11bb20d773eb23c89f017481a6634f72b6e7e02b0b3187f52a7cebd22de96",
+                  "band": 1
+                }
+              },
+              "sar_metadata": {
+                "before": {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\before_db.tif",
+                  "date": "2020-06-01",
+                  "sensor": "Sentinel-1",
+                  "source_id": "synthetic-before_db.tif",
+                  "instrument_mode": "IW",
+                  "polarization": "VH",
+                  "orbit_direction": "DESCENDING",
+                  "relative_orbit": 35,
+                  "units": "sigma0_db",
+                  "radiometric_calibrated": true,
+                  "terrain_corrected": true
+                },
+                "after": {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\after_db.tif",
+                  "date": "2020-06-13",
+                  "sensor": "Sentinel-1",
+                  "source_id": "synthetic-after_db.tif",
+                  "instrument_mode": "IW",
+                  "polarization": "VH",
+                  "orbit_direction": "DESCENDING",
+                  "relative_orbit": 35,
+                  "units": "sigma0_db",
+                  "radiometric_calibrated": true,
+                  "terrain_corrected": true
+                }
+              },
+              "data_kind": "synthetic_fixture",
+              "raw_calibration_performed": false,
+              "resampling_performed": false,
+              "online_data_access": false,
+              "numpy": "1.26.4",
+              "rasterio": "1.4.4"
+            }
+          },
+          "artifacts_verified": [
+            {
+              "kind": "power_ratio_after_before",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\sar_flood\\outputs\\sar_flood_cc65d70831e34e949805a6fe5f0fc3ee\\power_ratio_after_before.tif",
+              "size_bytes": 909,
+              "sha256": "d30396c04781fff9ce63a47b072be30736dd7c6f1c58f9794e50db3d6b9eec64",
+              "raster": {
+                "shape": [
+                  80,
+                  80
+                ],
+                "bands": 1,
+                "crs": "EPSG:32648",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  2000000.0
+                ],
+                "dtype": [
+                  "float32"
+                ],
+                "nodata": -9999.0,
+                "valid_value_min": 0.10000000149011612,
+                "valid_value_max": 1.0
+              }
+            },
+            {
+              "kind": "backscatter_change_db",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\sar_flood\\outputs\\sar_flood_cc65d70831e34e949805a6fe5f0fc3ee\\backscatter_change_db.tif",
+              "size_bytes": 899,
+              "sha256": "638c831ecfef6cfc1316fe6a31cf3992bae1aaa571a270d786cee548eec3f926",
+              "raster": {
+                "shape": [
+                  80,
+                  80
+                ],
+                "bands": 1,
+                "crs": "EPSG:32648",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  2000000.0
+                ],
+                "dtype": [
+                  "float32"
+                ],
+                "nodata": -9999.0,
+                "valid_value_min": -10.0,
+                "valid_value_max": 0.0
+              }
+            },
+            {
+              "kind": "raw_flood_candidate",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\sar_flood\\outputs\\sar_flood_cc65d70831e34e949805a6fe5f0fc3ee\\raw_flood_candidate.tif",
+              "size_bytes": 771,
+              "sha256": "930f3f795af67b3ca0854aa444ee9d620cdbc4cbc88dce1de5b0d177a221220c",
+              "raster": {
+                "shape": [
+                  80,
+                  80
+                ],
+                "bands": 1,
+                "crs": "EPSG:32648",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  2000000.0
+                ],
+                "dtype": [
+                  "uint8"
+                ],
+                "nodata": 255.0,
+                "valid_value_min": 0.0,
+                "valid_value_max": 1.0
+              }
+            },
+            {
+              "kind": "new_flood_candidate",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\sar_flood\\outputs\\sar_flood_cc65d70831e34e949805a6fe5f0fc3ee\\new_flood_candidate.tif",
+              "size_bytes": 751,
+              "sha256": "7d04e10e2b26a93b0a044f3e3507c9a2854241eeb59ba484b691f3c260073a58",
+              "raster": {
+                "shape": [
+                  80,
+                  80
+                ],
+                "bands": 1,
+                "crs": "EPSG:32648",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  2000000.0
+                ],
+                "dtype": [
+                  "uint8"
+                ],
+                "nodata": 255.0,
+                "valid_value_min": 0.0,
+                "valid_value_max": 1.0
+              }
+            },
+            {
+              "kind": "valid_mask",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\sar_flood\\outputs\\sar_flood_cc65d70831e34e949805a6fe5f0fc3ee\\valid_mask.tif",
+              "size_bytes": 485,
+              "sha256": "5436ad061d74d853b9fc06535cf81e45d55181882f2908942d7a4aa5def37020",
+              "raster": {
+                "shape": [
+                  80,
+                  80
+                ],
+                "bands": 1,
+                "crs": "EPSG:32648",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  2000000.0
+                ],
+                "dtype": [
+                  "uint8"
+                ],
+                "nodata": null,
+                "valid_value_min": 0.0,
+                "valid_value_max": 1.0
+              }
+            },
+            {
+              "kind": "run_record",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\sar_flood\\outputs\\sar_flood_cc65d70831e34e949805a6fe5f0fc3ee\\result.json",
+              "size_bytes": 9881,
+              "sha256": "9367360e533dc009cf0cb8a8865a2d1ba6669a73bed680f17c342db84a9c00f1"
+            }
+          ]
+        }
+      ],
+      "command": [
+        "D:\\AIProjects\\Change-Agent\\work\\mcp-tooling\\bin\\uv.exe",
+        "--directory",
+        "D:\\AIProjects\\Change-Agent\\mcp_services\\sar_flood",
+        "run",
+        "--frozen",
+        "--no-sync",
+        "python",
+        "server.py"
+      ],
+      "stderr_log": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\sar_flood\\server_stderr.log",
+      "initialize": {
+        "_meta": null,
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "experimental": {},
+          "logging": null,
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "subscribe": false,
+            "listChanged": false
+          },
+          "tools": {
+            "listChanged": false
+          },
+          "completions": null,
+          "tasks": null
+        },
+        "serverInfo": {
+          "name": "rs_sentinel1_flood_mcp",
+          "title": null,
+          "version": "1.30.0",
+          "websiteUrl": null,
+          "icons": null
+        },
+        "instructions": "Local CPU inference on prepared georeferenced Sentinel-1 sigma0 data. Requires matching grids and water/terrain auxiliary rasters. Experimental flood candidates only; no raw calibration, training, online GEE access or confirmed flood claims."
+      },
+      "tools": [
+        {
+          "name": "rs_sentinel1_detect_new_flood",
+          "title": null,
+          "description": "Compute after/before LINEAR power-ratio flood candidates and explicit water/terrain/component filters. Outputs continuous ratio/dB change, candidate GeoTIFFs, validity mask and provenance. Not a dB-value ratio, raw SAR processor or confirmed/vegetation-covered/urban flood detector.",
+          "inputSchema": {
+            "properties": {
+              "analysis_manifest": {
+                "description": "Absolute path of T08 JSON manifest with calibrated before/after Sentinel-1 GeoTIFFs, compatible dates/orbit/polarization, pre-event water, permanent water, slope and an unvalidated named policy profile.",
+                "title": "Analysis Manifest",
+                "type": "string"
+              },
+              "output_dir": {
+                "description": "Absolute local output directory; a new unique child directory is created.",
+                "title": "Output Dir",
+                "type": "string"
+              }
+            },
+            "required": [
+              "analysis_manifest",
+              "output_dir"
+            ],
+            "title": "detectArguments",
+            "type": "object"
+          },
+          "outputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "schema_version": {
+                "default": "0.1",
+                "title": "Schema Version",
+                "type": "string"
+              },
+              "run_id": {
+                "title": "Run Id",
+                "type": "string"
+              },
+              "summary": {
+                "title": "Summary",
+                "type": "string"
+              },
+              "artifacts": {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "title": "Artifacts",
+                "type": "array"
+              },
+              "diagnostics": {
+                "additionalProperties": true,
+                "title": "Diagnostics",
+                "type": "object"
+              },
+              "warnings": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Warnings",
+                "type": "array"
+              },
+              "elapsed_seconds": {
+                "title": "Elapsed Seconds",
+                "type": "number"
+              },
+              "provenance": {
+                "additionalProperties": true,
+                "title": "Provenance",
+                "type": "object"
+              }
+            },
+            "required": [
+              "run_id",
+              "summary",
+              "artifacts",
+              "diagnostics",
+              "warnings",
+              "elapsed_seconds",
+              "provenance"
+            ],
+            "title": "InferenceResult",
+            "type": "object"
+          },
+          "icons": null,
+          "annotations": {
+            "title": "Detect open-water flood-change candidates",
+            "readOnlyHint": false,
+            "destructiveHint": false,
+            "idempotentHint": false,
+            "openWorldHint": false
+          },
+          "_meta": null,
+          "execution": null
+        }
+      ],
+      "capability_profile": {
+        "task_id": "T08",
+        "algorithm": "UN-SPIDER-inspired local linear-power ratio baseline",
+        "tool_name": "rs_sentinel1_detect_new_flood",
+        "input_modality": "calibrated terrain-corrected Sentinel-1 IW sigma0 GeoTIFF",
+        "supported_devices": [
+          "cpu"
+        ],
+        "requires_model_weights": false,
+        "automatic_resampling": false,
+        "max_raster_pixels": 4194304,
+        "required_auxiliaries": [
+          "pre_event_water",
+          "permanent_water",
+          "slope_degrees"
+        ],
+        "outputs": [
+          "power_ratio_after_before",
+          "backscatter_change_db",
+          "raw_flood_candidate",
+          "new_flood_candidate",
+          "valid_mask",
+          "run_record"
+        ],
+        "area_unit": "pixel",
+        "policy_calibrated": false,
+        "scope": "open-water backscatter decrease; not urban/vegetation flood validation",
+        "online_data_access": false,
+        "independent_event_accuracy_validated": false,
+        "original_gee_script_equivalence": false
+      },
+      "inputs_unchanged": true
+    },
+    {
+      "service": "burn_change",
+      "task_id": "T09",
+      "status": "passed",
+      "calls": [
+        {
+          "case": "missing_manifest",
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_dnbr_detect_burn_changes: dNBR: ValueError: Analysis manifest does not exist: D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\not_existing_manifest.json"
+          ]
+        },
+        {
+          "case": "missing_required_argument",
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_dnbr_detect_burn_changes: 1 validation error for detectArguments\nanalysis_manifest\n  Field required [type=missing, input_value={'output_dir': 'D:\\\\AIPro...\\\\burn_change\\\\outputs'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+          ]
+        },
+        {
+          "case": "valid_analysis_1",
+          "isError": false,
+          "result": {
+            "schema_version": "0.1",
+            "run_id": "dnbr_83e4a604b2d444a9b85322c742e26c85",
+            "summary": "dNBR produced 90 threshold-exceeding candidate pixels from 1494 valid pixels; cause/severity not inferred.",
+            "artifacts": [
+              {
+                "kind": "nbr_before",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\burn_change\\outputs\\dnbr_83e4a604b2d444a9b85322c742e26c85\\nbr_before.tif",
+                "dtype": "float32",
+                "nodata": -9999.0,
+                "units": "dimensionless_unscaled",
+                "shape": [
+                  32,
+                  48
+                ],
+                "crs": "EPSG:32650",
+                "transform": [
+                  20.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -20.0,
+                  4200000.0
+                ],
+                "coordinate_system": "raster_crs",
+                "alignment_verified": "grid metadata only; no image registration estimated",
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\before.tif"
+              },
+              {
+                "kind": "nbr_after",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\burn_change\\outputs\\dnbr_83e4a604b2d444a9b85322c742e26c85\\nbr_after.tif",
+                "dtype": "float32",
+                "nodata": -9999.0,
+                "units": "dimensionless_unscaled",
+                "shape": [
+                  32,
+                  48
+                ],
+                "crs": "EPSG:32650",
+                "transform": [
+                  20.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -20.0,
+                  4200000.0
+                ],
+                "coordinate_system": "raster_crs",
+                "alignment_verified": "grid metadata only; no image registration estimated",
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\before.tif"
+              },
+              {
+                "kind": "dnbr",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\burn_change\\outputs\\dnbr_83e4a604b2d444a9b85322c742e26c85\\dnbr.tif",
+                "dtype": "float32",
+                "nodata": -9999.0,
+                "units": "dimensionless_unscaled",
+                "shape": [
+                  32,
+                  48
+                ],
+                "crs": "EPSG:32650",
+                "transform": [
+                  20.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -20.0,
+                  4200000.0
+                ],
+                "coordinate_system": "raster_crs",
+                "alignment_verified": "grid metadata only; no image registration estimated",
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\before.tif"
+              },
+              {
+                "kind": "mask_label",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\burn_change\\outputs\\dnbr_83e4a604b2d444a9b85322c742e26c85\\mask_label.tif",
+                "dtype": "uint8",
+                "nodata": 255,
+                "labels": {
+                  "0": "below_threshold",
+                  "1": "burn_change_candidate",
+                  "255": "invalid"
+                },
+                "shape": [
+                  32,
+                  48
+                ],
+                "crs": "EPSG:32650",
+                "transform": [
+                  20.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -20.0,
+                  4200000.0
+                ],
+                "coordinate_system": "raster_crs",
+                "alignment_verified": "grid metadata only; no image registration estimated",
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\before.tif"
+              },
+              {
+                "kind": "valid_mask",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\burn_change\\outputs\\dnbr_83e4a604b2d444a9b85322c742e26c85\\valid_mask.tif",
+                "dtype": "uint8",
+                "nodata": null,
+                "labels": {
+                  "0": "invalid",
+                  "1": "valid"
+                },
+                "shape": [
+                  32,
+                  48
+                ],
+                "crs": "EPSG:32650",
+                "transform": [
+                  20.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -20.0,
+                  4200000.0
+                ],
+                "coordinate_system": "raster_crs",
+                "alignment_verified": "grid metadata only; no image registration estimated",
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\before.tif"
+              },
+              {
+                "kind": "run_record",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\burn_change\\outputs\\dnbr_83e4a604b2d444a9b85322c742e26c85\\result.json"
+              }
+            ],
+            "diagnostics": {
+              "valid_pixels": 1494,
+              "invalid_pixels": 42,
+              "candidate_pixels": 90,
+              "area_unit": "pixel",
+              "dnbr_min": 0.0,
+              "dnbr_max": 1.0000000186264508,
+              "dnbr_mean": 0.06024096497749704,
+              "threshold": 0.2,
+              "threshold_units": "unscaled_dnbr",
+              "calibration_status": "experimental",
+              "quality_masks_supplied": true,
+              "elapsed_excludes_final_record_write": true
+            },
+            "warnings": [
+              "This spectral-change threshold is unvalidated; seasonal change or drought can resemble burns.",
+              "Outputs are burn-change candidates, not calibrated burn severity or building damage levels.",
+              "Cloud/shadow/smoke mask correctness is supplied by the caller, not inferred by this tool."
+            ],
+            "elapsed_seconds": 0.06810439999389928,
+            "provenance": {
+              "algorithm": "dNBR",
+              "task_id": "T09",
+              "device": "cpu",
+              "weights": "not_applicable",
+              "sensor": "Sentinel-2",
+              "processing_level": "surface_reflectance",
+              "dates": [
+                "2023-06-01",
+                "2023-07-01"
+              ],
+              "formula": "NBR=(NIR-SWIR2)/(NIR+SWIR2); dNBR=NBR_before-NBR_after, unscaled",
+              "policy_path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\policy.json",
+              "policy_sha256": "69128abe2cdb6fe46af8fa4a1d4d4fc241c3540bcd285e3b69cb70c3802d5b7b",
+              "policy_profile": {
+                "profile_id": "dnbr_research_v1",
+                "method": "dnbr_unscaled_before_minus_after",
+                "dnbr_threshold": 0.2,
+                "valid_reflectance_range": [
+                  0.0,
+                  1.5
+                ],
+                "calibration_status": "experimental",
+                "description": "Research plumbing default, not a calibrated USGS severity class or accepted event threshold. Freeze a separate task policy after development-set evaluation."
+              },
+              "inputs_sha256": {
+                "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\after.tif": "b15f2d52561faeaf5479e28db48c7ba0faf38d1d899aea114fbb334a3d9b6ab9",
+                "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\after_valid.tif": "ada1b5893e52d5a1fd9bfb4baed4e0e45f75c650c10a58867294cb17729232f2",
+                "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\analysis_manifest.json": "90ec216d4a6e053ae996429d72b42325aff6323a425cde9c2ea451887d168b1b",
+                "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\before.tif": "f5a94e661963608a9fb1e34ff89312e3ba0e63de22f77ad79ae3ddce75c2a9d1",
+                "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\before_valid.tif": "0358bf2f5253abc61f40cb61c6a22e42c57c5f5c16bb0f83c5cb9f7b89169b28",
+                "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\policy.json": "69128abe2cdb6fe46af8fa4a1d4d4fc241c3540bcd285e3b69cb70c3802d5b7b"
+              },
+              "input_source": {
+                "kind": "synthetic",
+                "real_event": false,
+                "ground_truth": "constructed spectral changes only",
+                "description": "32x48, 20m projected toy grid; not real Sentinel-2 imagery or fire accuracy"
+              },
+              "sources": [
+                "https://www.usgs.gov/landsat-missions/landsat-normalized-burn-ratio",
+                "https://burnseverity.cr.usgs.gov/ravg/background-products-applications"
+              ]
+            }
+          },
+          "artifacts_verified": [
+            {
+              "kind": "nbr_before",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\burn_change\\outputs\\dnbr_83e4a604b2d444a9b85322c742e26c85\\nbr_before.tif",
+              "size_bytes": 996,
+              "sha256": "552c4a16880485127c9be93c38ef5d48f4bb1451a0588cee83c12633de7332ad",
+              "raster": {
+                "shape": [
+                  32,
+                  48
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  20.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -20.0,
+                  4200000.0
+                ],
+                "dtype": [
+                  "float32"
+                ],
+                "nodata": -9999.0,
+                "valid_value_min": 0.5,
+                "valid_value_max": 0.5
+              }
+            },
+            {
+              "kind": "nbr_after",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\burn_change\\outputs\\dnbr_83e4a604b2d444a9b85322c742e26c85\\nbr_after.tif",
+              "size_bytes": 1007,
+              "sha256": "edbd244c7ae45277824c83605e0ae8248a5d5d3dc3b524207c55ae362da77349",
+              "raster": {
+                "shape": [
+                  32,
+                  48
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  20.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -20.0,
+                  4200000.0
+                ],
+                "dtype": [
+                  "float32"
+                ],
+                "nodata": -9999.0,
+                "valid_value_min": -0.5,
+                "valid_value_max": 0.5
+              }
+            },
+            {
+              "kind": "dnbr",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\burn_change\\outputs\\dnbr_83e4a604b2d444a9b85322c742e26c85\\dnbr.tif",
+              "size_bytes": 1002,
+              "sha256": "5c8cbb7de3b635d91d4d5ab718bb29f1db7e0e9870271e47215c07e01f128c53",
+              "raster": {
+                "shape": [
+                  32,
+                  48
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  20.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -20.0,
+                  4200000.0
+                ],
+                "dtype": [
+                  "float32"
+                ],
+                "nodata": -9999.0,
+                "valid_value_min": 0.0,
+                "valid_value_max": 1.0
+              }
+            },
+            {
+              "kind": "mask_label",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\burn_change\\outputs\\dnbr_83e4a604b2d444a9b85322c742e26c85\\mask_label.tif",
+              "size_bytes": 915,
+              "sha256": "1dab27e2feb2a9d74744801659b9353bd4b8d86336b1be9034c1f2ff48dd52ad",
+              "raster": {
+                "shape": [
+                  32,
+                  48
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  20.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -20.0,
+                  4200000.0
+                ],
+                "dtype": [
+                  "uint8"
+                ],
+                "nodata": 255.0,
+                "valid_value_min": 0.0,
+                "valid_value_max": 1.0
+              }
+            },
+            {
+              "kind": "valid_mask",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\burn_change\\outputs\\dnbr_83e4a604b2d444a9b85322c742e26c85\\valid_mask.tif",
+              "size_bytes": 866,
+              "sha256": "9615b347c184a3db06bcaedb9ec27c0e69d3f9346d90c8d4d806e7e42a48401b",
+              "raster": {
+                "shape": [
+                  32,
+                  48
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  20.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -20.0,
+                  4200000.0
+                ],
+                "dtype": [
+                  "uint8"
+                ],
+                "nodata": null,
+                "valid_value_min": 0.0,
+                "valid_value_max": 1.0
+              }
+            },
+            {
+              "kind": "run_record",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\burn_change\\outputs\\dnbr_83e4a604b2d444a9b85322c742e26c85\\result.json",
+              "size_bytes": 7387,
+              "sha256": "72513048e3cef713d6c072ac2bb6b75c13e6786b90f179bb37fed712305b4010"
+            }
+          ]
+        },
+        {
+          "case": "valid_analysis_2",
+          "isError": false,
+          "result": {
+            "schema_version": "0.1",
+            "run_id": "dnbr_6190dd88be6644118c0217c88735e5b0",
+            "summary": "dNBR produced 90 threshold-exceeding candidate pixels from 1494 valid pixels; cause/severity not inferred.",
+            "artifacts": [
+              {
+                "kind": "nbr_before",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\burn_change\\outputs\\dnbr_6190dd88be6644118c0217c88735e5b0\\nbr_before.tif",
+                "dtype": "float32",
+                "nodata": -9999.0,
+                "units": "dimensionless_unscaled",
+                "shape": [
+                  32,
+                  48
+                ],
+                "crs": "EPSG:32650",
+                "transform": [
+                  20.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -20.0,
+                  4200000.0
+                ],
+                "coordinate_system": "raster_crs",
+                "alignment_verified": "grid metadata only; no image registration estimated",
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\before.tif"
+              },
+              {
+                "kind": "nbr_after",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\burn_change\\outputs\\dnbr_6190dd88be6644118c0217c88735e5b0\\nbr_after.tif",
+                "dtype": "float32",
+                "nodata": -9999.0,
+                "units": "dimensionless_unscaled",
+                "shape": [
+                  32,
+                  48
+                ],
+                "crs": "EPSG:32650",
+                "transform": [
+                  20.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -20.0,
+                  4200000.0
+                ],
+                "coordinate_system": "raster_crs",
+                "alignment_verified": "grid metadata only; no image registration estimated",
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\before.tif"
+              },
+              {
+                "kind": "dnbr",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\burn_change\\outputs\\dnbr_6190dd88be6644118c0217c88735e5b0\\dnbr.tif",
+                "dtype": "float32",
+                "nodata": -9999.0,
+                "units": "dimensionless_unscaled",
+                "shape": [
+                  32,
+                  48
+                ],
+                "crs": "EPSG:32650",
+                "transform": [
+                  20.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -20.0,
+                  4200000.0
+                ],
+                "coordinate_system": "raster_crs",
+                "alignment_verified": "grid metadata only; no image registration estimated",
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\before.tif"
+              },
+              {
+                "kind": "mask_label",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\burn_change\\outputs\\dnbr_6190dd88be6644118c0217c88735e5b0\\mask_label.tif",
+                "dtype": "uint8",
+                "nodata": 255,
+                "labels": {
+                  "0": "below_threshold",
+                  "1": "burn_change_candidate",
+                  "255": "invalid"
+                },
+                "shape": [
+                  32,
+                  48
+                ],
+                "crs": "EPSG:32650",
+                "transform": [
+                  20.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -20.0,
+                  4200000.0
+                ],
+                "coordinate_system": "raster_crs",
+                "alignment_verified": "grid metadata only; no image registration estimated",
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\before.tif"
+              },
+              {
+                "kind": "valid_mask",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\burn_change\\outputs\\dnbr_6190dd88be6644118c0217c88735e5b0\\valid_mask.tif",
+                "dtype": "uint8",
+                "nodata": null,
+                "labels": {
+                  "0": "invalid",
+                  "1": "valid"
+                },
+                "shape": [
+                  32,
+                  48
+                ],
+                "crs": "EPSG:32650",
+                "transform": [
+                  20.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -20.0,
+                  4200000.0
+                ],
+                "coordinate_system": "raster_crs",
+                "alignment_verified": "grid metadata only; no image registration estimated",
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\before.tif"
+              },
+              {
+                "kind": "run_record",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\burn_change\\outputs\\dnbr_6190dd88be6644118c0217c88735e5b0\\result.json"
+              }
+            ],
+            "diagnostics": {
+              "valid_pixels": 1494,
+              "invalid_pixels": 42,
+              "candidate_pixels": 90,
+              "area_unit": "pixel",
+              "dnbr_min": 0.0,
+              "dnbr_max": 1.0000000186264508,
+              "dnbr_mean": 0.06024096497749704,
+              "threshold": 0.2,
+              "threshold_units": "unscaled_dnbr",
+              "calibration_status": "experimental",
+              "quality_masks_supplied": true,
+              "elapsed_excludes_final_record_write": true
+            },
+            "warnings": [
+              "This spectral-change threshold is unvalidated; seasonal change or drought can resemble burns.",
+              "Outputs are burn-change candidates, not calibrated burn severity or building damage levels.",
+              "Cloud/shadow/smoke mask correctness is supplied by the caller, not inferred by this tool."
+            ],
+            "elapsed_seconds": 0.05362770000647288,
+            "provenance": {
+              "algorithm": "dNBR",
+              "task_id": "T09",
+              "device": "cpu",
+              "weights": "not_applicable",
+              "sensor": "Sentinel-2",
+              "processing_level": "surface_reflectance",
+              "dates": [
+                "2023-06-01",
+                "2023-07-01"
+              ],
+              "formula": "NBR=(NIR-SWIR2)/(NIR+SWIR2); dNBR=NBR_before-NBR_after, unscaled",
+              "policy_path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\policy.json",
+              "policy_sha256": "69128abe2cdb6fe46af8fa4a1d4d4fc241c3540bcd285e3b69cb70c3802d5b7b",
+              "policy_profile": {
+                "profile_id": "dnbr_research_v1",
+                "method": "dnbr_unscaled_before_minus_after",
+                "dnbr_threshold": 0.2,
+                "valid_reflectance_range": [
+                  0.0,
+                  1.5
+                ],
+                "calibration_status": "experimental",
+                "description": "Research plumbing default, not a calibrated USGS severity class or accepted event threshold. Freeze a separate task policy after development-set evaluation."
+              },
+              "inputs_sha256": {
+                "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\after.tif": "b15f2d52561faeaf5479e28db48c7ba0faf38d1d899aea114fbb334a3d9b6ab9",
+                "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\after_valid.tif": "ada1b5893e52d5a1fd9bfb4baed4e0e45f75c650c10a58867294cb17729232f2",
+                "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\analysis_manifest.json": "90ec216d4a6e053ae996429d72b42325aff6323a425cde9c2ea451887d168b1b",
+                "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\before.tif": "f5a94e661963608a9fb1e34ff89312e3ba0e63de22f77ad79ae3ddce75c2a9d1",
+                "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\before_valid.tif": "0358bf2f5253abc61f40cb61c6a22e42c57c5f5c16bb0f83c5cb9f7b89169b28",
+                "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\policy.json": "69128abe2cdb6fe46af8fa4a1d4d4fc241c3540bcd285e3b69cb70c3802d5b7b"
+              },
+              "input_source": {
+                "kind": "synthetic",
+                "real_event": false,
+                "ground_truth": "constructed spectral changes only",
+                "description": "32x48, 20m projected toy grid; not real Sentinel-2 imagery or fire accuracy"
+              },
+              "sources": [
+                "https://www.usgs.gov/landsat-missions/landsat-normalized-burn-ratio",
+                "https://burnseverity.cr.usgs.gov/ravg/background-products-applications"
+              ]
+            }
+          },
+          "artifacts_verified": [
+            {
+              "kind": "nbr_before",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\burn_change\\outputs\\dnbr_6190dd88be6644118c0217c88735e5b0\\nbr_before.tif",
+              "size_bytes": 996,
+              "sha256": "552c4a16880485127c9be93c38ef5d48f4bb1451a0588cee83c12633de7332ad",
+              "raster": {
+                "shape": [
+                  32,
+                  48
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  20.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -20.0,
+                  4200000.0
+                ],
+                "dtype": [
+                  "float32"
+                ],
+                "nodata": -9999.0,
+                "valid_value_min": 0.5,
+                "valid_value_max": 0.5
+              }
+            },
+            {
+              "kind": "nbr_after",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\burn_change\\outputs\\dnbr_6190dd88be6644118c0217c88735e5b0\\nbr_after.tif",
+              "size_bytes": 1007,
+              "sha256": "edbd244c7ae45277824c83605e0ae8248a5d5d3dc3b524207c55ae362da77349",
+              "raster": {
+                "shape": [
+                  32,
+                  48
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  20.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -20.0,
+                  4200000.0
+                ],
+                "dtype": [
+                  "float32"
+                ],
+                "nodata": -9999.0,
+                "valid_value_min": -0.5,
+                "valid_value_max": 0.5
+              }
+            },
+            {
+              "kind": "dnbr",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\burn_change\\outputs\\dnbr_6190dd88be6644118c0217c88735e5b0\\dnbr.tif",
+              "size_bytes": 1002,
+              "sha256": "5c8cbb7de3b635d91d4d5ab718bb29f1db7e0e9870271e47215c07e01f128c53",
+              "raster": {
+                "shape": [
+                  32,
+                  48
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  20.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -20.0,
+                  4200000.0
+                ],
+                "dtype": [
+                  "float32"
+                ],
+                "nodata": -9999.0,
+                "valid_value_min": 0.0,
+                "valid_value_max": 1.0
+              }
+            },
+            {
+              "kind": "mask_label",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\burn_change\\outputs\\dnbr_6190dd88be6644118c0217c88735e5b0\\mask_label.tif",
+              "size_bytes": 915,
+              "sha256": "1dab27e2feb2a9d74744801659b9353bd4b8d86336b1be9034c1f2ff48dd52ad",
+              "raster": {
+                "shape": [
+                  32,
+                  48
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  20.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -20.0,
+                  4200000.0
+                ],
+                "dtype": [
+                  "uint8"
+                ],
+                "nodata": 255.0,
+                "valid_value_min": 0.0,
+                "valid_value_max": 1.0
+              }
+            },
+            {
+              "kind": "valid_mask",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\burn_change\\outputs\\dnbr_6190dd88be6644118c0217c88735e5b0\\valid_mask.tif",
+              "size_bytes": 866,
+              "sha256": "9615b347c184a3db06bcaedb9ec27c0e69d3f9346d90c8d4d806e7e42a48401b",
+              "raster": {
+                "shape": [
+                  32,
+                  48
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  20.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -20.0,
+                  4200000.0
+                ],
+                "dtype": [
+                  "uint8"
+                ],
+                "nodata": null,
+                "valid_value_min": 0.0,
+                "valid_value_max": 1.0
+              }
+            },
+            {
+              "kind": "run_record",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\burn_change\\outputs\\dnbr_6190dd88be6644118c0217c88735e5b0\\result.json",
+              "size_bytes": 7387,
+              "sha256": "83d6e62f86733b64731ee0a6e90e0aba9e6bda6f5a238ea2596662791578dea3"
+            }
+          ]
+        }
+      ],
+      "command": [
+        "D:\\AIProjects\\Change-Agent\\work\\mcp-tooling\\bin\\uv.exe",
+        "--directory",
+        "D:\\AIProjects\\Change-Agent\\mcp_services\\burn_change",
+        "run",
+        "--frozen",
+        "--no-sync",
+        "python",
+        "server.py"
+      ],
+      "stderr_log": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121755Z-761af36e\\burn_change\\server_stderr.log",
+      "initialize": {
+        "_meta": null,
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "experimental": {},
+          "logging": null,
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "subscribe": false,
+            "listChanged": false
+          },
+          "tools": {
+            "listChanged": false
+          },
+          "completions": null,
+          "tasks": null
+        },
+        "serverInfo": {
+          "name": "rs_burn_change_mcp",
+          "title": null,
+          "version": "1.30.0",
+          "websiteUrl": null,
+          "icons": null
+        },
+        "instructions": "Local CPU spectral-change baseline. Requires aligned calibrated NIR/SWIR2 GeoTIFFs, observation dates and explicit quality masks. Ordinary RGB images are unsupported. Outputs are unvalidated candidates, not severity or causal diagnoses."
+      },
+      "tools": [
+        {
+          "name": "rs_dnbr_detect_burn_changes",
+          "title": null,
+          "description": "Compute pre/post NBR, unscaled dNBR and a provisional threshold Mask, preserving GeoTIFF grid/NoData. Requires supported optical spectral bands; rejects RGB, mixed grids/units/dates. No learned weights, severity classes or independent accuracy guarantee.",
+          "inputSchema": {
+            "properties": {
+              "analysis_manifest": {
+                "description": "Absolute local JSON manifest: task=burn_change_dnbr, sensor, before/after dates, NIR/SWIR2 band paths/names/scales/offsets and 0/1 quality masks, named policy path.",
+                "title": "Analysis Manifest",
+                "type": "string"
+              },
+              "output_dir": {
+                "description": "Absolute local output directory; a unique child directory is created.",
+                "title": "Output Dir",
+                "type": "string"
+              }
+            },
+            "required": [
+              "analysis_manifest",
+              "output_dir"
+            ],
+            "title": "detectArguments",
+            "type": "object"
+          },
+          "outputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "schema_version": {
+                "default": "0.1",
+                "title": "Schema Version",
+                "type": "string"
+              },
+              "run_id": {
+                "title": "Run Id",
+                "type": "string"
+              },
+              "summary": {
+                "title": "Summary",
+                "type": "string"
+              },
+              "artifacts": {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "title": "Artifacts",
+                "type": "array"
+              },
+              "diagnostics": {
+                "additionalProperties": true,
+                "title": "Diagnostics",
+                "type": "object"
+              },
+              "warnings": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Warnings",
+                "type": "array"
+              },
+              "elapsed_seconds": {
+                "title": "Elapsed Seconds",
+                "type": "number"
+              },
+              "provenance": {
+                "additionalProperties": true,
+                "title": "Provenance",
+                "type": "object"
+              }
+            },
+            "required": [
+              "run_id",
+              "summary",
+              "artifacts",
+              "diagnostics",
+              "warnings",
+              "elapsed_seconds",
+              "provenance"
+            ],
+            "title": "InferenceResult",
+            "type": "object"
+          },
+          "icons": null,
+          "annotations": {
+            "title": "Compute dNBR burn-change candidates",
+            "readOnlyHint": false,
+            "destructiveHint": false,
+            "idempotentHint": false,
+            "openWorldHint": false
+          },
+          "_meta": null,
+          "execution": null
+        }
+      ],
+      "capability_profile": {
+        "schema_version": "0.1",
+        "task_id": "T09",
+        "algorithm": "dNBR",
+        "tool_name": "rs_dnbr_detect_burn_changes",
+        "supported_devices": [
+          "cpu"
+        ],
+        "gpu_required": false,
+        "input_kind": "georeferenced_spectral_manifest",
+        "input_modalities": [
+          "optical_NIR_SWIR2"
+        ],
+        "sensors": [
+          "Sentinel-2",
+          "Landsat-8",
+          "Landsat-9"
+        ],
+        "required_inputs": [
+          "before/after NIR and SWIR2",
+          "date",
+          "scale/offset",
+          "quality masks",
+          "same CRS/grid",
+          "named experimental policy"
+        ],
+        "output_artifacts": [
+          "nbr_before",
+          "nbr_after",
+          "dnbr",
+          "mask_label",
+          "valid_mask",
+          "run_record"
+        ],
+        "mask_labels": {
+          "0": "below_threshold",
+          "1": "burn_change_candidate",
+          "255": "invalid"
+        },
+        "quantity_units": "unscaled dNBR, dimensionless",
+        "area_unit": "pixel",
+        "threshold_calibrated": false,
+        "independent_domain_accuracy_validated": false,
+        "reports_burn_severity": false,
+        "reports_building_damage": false,
+        "training_tool_exposed": false,
+        "automatic_registration_or_resampling": false,
+        "maximum_pixels": 16777216,
+        "online_data_access": false,
+        "weights": "not_applicable"
+      },
+      "inputs_unchanged": true
+    }
+  ],
+  "status": "passed"
+}

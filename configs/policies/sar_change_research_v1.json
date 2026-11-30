@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1",
+  "profile_id": "sar-change-otsu-floor-research-v1",
+  "method": "prepared_sar_after_minus_before_db",
+  "calibration_status": "experimental",
+  "direction": "both",
+  "threshold_strategy": "otsu",
+  "minimum_change_db": 2.0,
+  "otsu_bins": 256,
+  "otsu_min_valid_pixels": 32,
+  "otsu_min_dynamic_range_db": 0.5,
+  "degenerate_otsu_behavior": "use_minimum_change_db",
+  "description": "Engineering baseline only: scene-adaptive Otsu plus an uncalibrated 2dB minimum floor. Degenerate distributions explicitly use that floor. No semantic/cause or operating-accuracy claim."
+}

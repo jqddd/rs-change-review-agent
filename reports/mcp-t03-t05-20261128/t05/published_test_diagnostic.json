@@ -1,0 +1,193 @@
+{
+  "scope": "33 publisher test pairs with offline uint8 prepared RGB PNG; diagnostic only, not exact reproduction of official float32-resize image preprocessing or independent generalization",
+  "sample_count": 33,
+  "confusion_matrix_truth_rows_prediction_columns": [
+    [
+      2031546,
+      30712
+    ],
+    [
+      52072,
+      48358
+    ]
+  ],
+  "iou_background": 0.9608462255182493,
+  "iou_forest_change": 0.36874532949017097,
+  "mean_iou": 0.6647957775042102,
+  "f1_forest_change": 0.5388077994428969,
+  "elapsed_seconds": 2.39207969999552,
+  "same_image_negative_control": {
+    "predicted_change_pixels": 5,
+    "total_pixels": 65536,
+    "note": "One constructed identical-image control; not an independent natural no-change cohort"
+  },
+  "reference_label_preparation": "nonzero->1 before OpenCV INTER_LINEAR uint8 resize, matches pinned official ForestChangeDataset",
+  "records": [
+    {
+      "name": "test_000001.png",
+      "predicted_pixels": 4797,
+      "reference_pixels": 5125
+    },
+    {
+      "name": "test_000002.png",
+      "predicted_pixels": 462,
+      "reference_pixels": 620
+    },
+    {
+      "name": "test_000003.png",
+      "predicted_pixels": 559,
+      "reference_pixels": 729
+    },
+    {
+      "name": "test_000004.png",
+      "predicted_pixels": 1708,
+      "reference_pixels": 1390
+    },
+    {
+      "name": "test_000005.png",
+      "predicted_pixels": 11738,
+      "reference_pixels": 10680
+    },
+    {
+      "name": "test_000006.png",
+      "predicted_pixels": 850,
+      "reference_pixels": 714
+    },
+    {
+      "name": "test_000007.png",
+      "predicted_pixels": 4404,
+      "reference_pixels": 4823
+    },
+    {
+      "name": "test_000008.png",
+      "predicted_pixels": 3115,
+      "reference_pixels": 3533
+    },
+    {
+      "name": "test_000009.png",
+      "predicted_pixels": 1927,
+      "reference_pixels": 2086
+    },
+    {
+      "name": "test_000010.png",
+      "predicted_pixels": 456,
+      "reference_pixels": 1105
+    },
+    {
+      "name": "test_000011.png",
+      "predicted_pixels": 9379,
+      "reference_pixels": 8248
+    },
+    {
+      "name": "test_000012.png",
+      "predicted_pixels": 604,
+      "reference_pixels": 1414
+    },
+    {
+      "name": "test_000013.png",
+      "predicted_pixels": 1038,
+      "reference_pixels": 1571
+    },
+    {
+      "name": "test_000014.png",
+      "predicted_pixels": 176,
+      "reference_pixels": 854
+    },
+    {
+      "name": "test_000015.png",
+      "predicted_pixels": 6709,
+      "reference_pixels": 5043
+    },
+    {
+      "name": "test_000016.png",
+      "predicted_pixels": 866,
+      "reference_pixels": 1275
+    },
+    {
+      "name": "test_000017.png",
+      "predicted_pixels": 653,
+      "reference_pixels": 3881
+    },
+    {
+      "name": "test_000018.png",
+      "predicted_pixels": 3418,
+      "reference_pixels": 3630
+    },
+    {
+      "name": "test_000019.png",
+      "predicted_pixels": 866,
+      "reference_pixels": 1504
+    },
+    {
+      "name": "test_000020.png",
+      "predicted_pixels": 2510,
+      "reference_pixels": 8970
+    },
+    {
+      "name": "test_000021.png",
+      "predicted_pixels": 455,
+      "reference_pixels": 389
+    },
+    {
+      "name": "test_000022.png",
+      "predicted_pixels": 24,
+      "reference_pixels": 47
+    },
+    {
+      "name": "test_000023.png",
+      "predicted_pixels": 3432,
+      "reference_pixels": 5932
+    },
+    {
+      "name": "test_000024.png",
+      "predicted_pixels": 6555,
+      "reference_pixels": 9988
+    },
+    {
+      "name": "test_000025.png",
+      "predicted_pixels": 2015,
+      "reference_pixels": 2628
+    },
+    {
+      "name": "test_000026.png",
+      "predicted_pixels": 835,
+      "reference_pixels": 1076
+    },
+    {
+      "name": "test_000027.png",
+      "predicted_pixels": 247,
+      "reference_pixels": 2322
+    },
+    {
+      "name": "test_000028.png",
+      "predicted_pixels": 747,
+      "reference_pixels": 1896
+    },
+    {
+      "name": "test_000029.png",
+      "predicted_pixels": 160,
+      "reference_pixels": 620
+    },
+    {
+      "name": "test_000030.png",
+      "predicted_pixels": 1663,
+      "reference_pixels": 3264
+    },
+    {
+      "name": "test_000031.png",
+      "predicted_pixels": 681,
+      "reference_pixels": 979
+    },
+    {
+      "name": "test_000032.png",
+      "predicted_pixels": 588,
+      "reference_pixels": 10
+    },
+    {
+      "name": "test_000033.png",
+      "predicted_pixels": 5433,
+      "reference_pixels": 4084
+    }
+  ],
+  "image_preparation_difference": "Offline uint8 INTER_LINEAR PNG vs upstream float32 INTER_LINEAR before normalization; small image quantization difference"
+}

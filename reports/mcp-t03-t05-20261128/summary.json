@@ -1,0 +1,360 @@
+{
+  "scope": "Task-specific MCP engineering validation; not autonomous dispatch or independent scene accuracy",
+  "services": {
+    "t03": {
+      "service": "changeformer_dsifn",
+      "protocol": {
+        "cpu": {
+          "status": "passed",
+          "invalid_cases": 7,
+          "valid_calls": 2,
+          "changed_pixels": [
+            4647,
+            4647
+          ],
+          "device": "cpu",
+          "inputs": {
+            "image_before": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t03\\A.png",
+            "image_after": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t03\\B.png"
+          },
+          "first_call_seconds": 8.310733999998774,
+          "cached_call_seconds": 0.7159601999956067,
+          "input_files_unchanged": true
+        },
+        "gpu": {
+          "status": "passed",
+          "invalid_cases": 7,
+          "valid_calls": 2,
+          "changed_pixels": [
+            4646,
+            4646
+          ],
+          "device": "cuda:0",
+          "inputs": {
+            "image_before": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t03\\A.png",
+            "image_after": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t03\\B.png"
+          },
+          "first_call_seconds": 7.544747600004484,
+          "cached_call_seconds": 0.10968839999986812,
+          "input_files_unchanged": true
+        }
+      },
+      "tool": "rs_changeformer_detect_mixed_changes",
+      "capability": {
+        "schema_version": "0.1",
+        "algorithm": "ChangeFormer-DSIFN",
+        "tool_name": "rs_changeformer_detect_mixed_changes",
+        "task": "mixed_landcover_change",
+        "input_modality": "RGB optical",
+        "input_formats": [
+          "PNG",
+          "JPEG"
+        ],
+        "input_size": [
+          256,
+          256
+        ],
+        "input_paths": "absolute paths on the MCP server computer",
+        "alignment": "inputs must already be aligned; not checked or corrected here",
+        "automatic_resize": false,
+        "supported_devices": [
+          "cpu",
+          "cuda:0"
+        ],
+        "device_selection": "server environment RS_DEVICE; auto prefers CUDA when available",
+        "training_dataset": "DSIFN",
+        "output_labels": {
+          "0": "unchanged_or_other",
+          "1": "mixed_landcover_change"
+        },
+        "original_target_class": null,
+        "output_artifacts": [
+          "mask_label",
+          "mask_viz",
+          "run_record"
+        ],
+        "area_unit": "pixel",
+        "reports_construction_or_demolition": false,
+        "reports_calibrated_confidence": false,
+        "training_tool_exposed": false,
+        "model_loading": "lazy, cached within this service process",
+        "integration_validation_scope": "protocol and sample numerical compatibility; not autonomous scheduling or cross-dataset accuracy",
+        "task_id": "T03",
+        "scope": "Binary change following DSIFN annotations; no semantic land-cover transitions",
+        "reports_semantic_transitions": false,
+        "independent_domain_accuracy_validated": false
+      },
+      "weight_sha256": "df2bc1e3e48980c6d6f5dfd226eaea38a0a950f62f117b0a0f903f2c9b491330"
+    },
+    "t04": {
+      "service": "mambascd_second",
+      "protocol": {
+        "cpu": {
+          "status": "passed",
+          "invalid_cases": 7,
+          "valid_calls": 2,
+          "changed_pixels": [
+            25462,
+            25462
+          ],
+          "device": "cpu",
+          "inputs": {
+            "image_before": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t04\\A.png",
+            "image_after": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t04\\B.png"
+          },
+          "first_call_seconds": 11.054766799999925,
+          "cached_call_seconds": 4.71446239999932,
+          "input_files_unchanged": true
+        },
+        "gpu": {
+          "status": "passed",
+          "invalid_cases": 7,
+          "valid_calls": 2,
+          "changed_pixels": [
+            25473,
+            25473
+          ],
+          "device": "cuda:0",
+          "inputs": {
+            "image_before": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t04\\A.png",
+            "image_after": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t04\\B.png"
+          },
+          "first_call_seconds": 7.721532900002785,
+          "cached_call_seconds": 1.135188799999014,
+          "input_files_unchanged": true
+        }
+      },
+      "tool": "rs_mambascd_detect_semantic_changes",
+      "capability": {
+        "schema_version": "0.1",
+        "algorithm": "MambaSCD",
+        "tool_name": "rs_mambascd_detect_semantic_changes",
+        "task": "semantic_land_cover_change",
+        "input_modality": "RGB optical",
+        "input_formats": [
+          "PNG",
+          "JPEG"
+        ],
+        "input_size": [
+          512,
+          512
+        ],
+        "input_paths": "absolute paths on the MCP server computer",
+        "alignment": "inputs must already be aligned; not checked or corrected here",
+        "automatic_resize": false,
+        "supported_devices": [
+          "cpu",
+          "cuda:0"
+        ],
+        "device_selection": "server environment RS_DEVICE; auto prefers CUDA when available",
+        "training_dataset": "SECOND",
+        "output_labels": {
+          "0": "unchanged_or_other",
+          "1": "semantic_land_cover_change"
+        },
+        "original_target_class": null,
+        "output_artifacts": [
+          "mask_label",
+          "mask_viz",
+          "run_record",
+          "semantic_before",
+          "semantic_after",
+          "transition_label"
+        ],
+        "area_unit": "pixel",
+        "reports_construction_or_demolition": false,
+        "reports_calibrated_confidence": false,
+        "training_tool_exposed": false,
+        "model_loading": "lazy, cached within this service process",
+        "integration_validation_scope": "protocol and sample numerical compatibility; not autonomous scheduling or cross-dataset accuracy",
+        "semantic_labels": {
+          "0": "background_or_unassigned",
+          "1": "low_vegetation",
+          "2": "non_vegetated_surface",
+          "3": "tree",
+          "4": "water",
+          "5": "building",
+          "6": "playground"
+        },
+        "semantic_scope": "predicted_changed_pixels_only",
+        "task_id": "T04",
+        "independent_domain_accuracy_validated": false,
+        "semantic_output_scope": "change-gated predictions; unchanged pixels unassigned, not full-scene land-cover truth",
+        "original_semantic_head_channels": 7,
+        "training_semantic_ignore": "official semantic label0 maps to255 ignore in CE/Lovasz",
+        "native_cuda_kernel": false,
+        "portable_scan_backend": "pure PyTorch affine prefix, reference-checked",
+        "label_limitations": "SECOND taxonomy only; no crop species, damage level, or causation"
+      },
+      "weight_sha256": "836065516ceef09689fd3180d7aba8b8777523cb9c41b4e7ff982551d989ee4a"
+    },
+    "t05": {
+      "service": "forest_change",
+      "protocol": {
+        "cpu": {
+          "status": "passed",
+          "invalid_cases": 7,
+          "valid_calls": 2,
+          "changed_pixels": [
+            4797,
+            4797
+          ],
+          "device": "cpu",
+          "inputs": {
+            "image_before": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t05\\A.png",
+            "image_after": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t05\\B.png"
+          },
+          "first_call_seconds": 8.940053000005719,
+          "cached_call_seconds": 0.2280012999981409,
+          "input_files_unchanged": true
+        },
+        "gpu": {
+          "status": "passed",
+          "invalid_cases": 7,
+          "valid_calls": 2,
+          "changed_pixels": [
+            4797,
+            4797
+          ],
+          "device": "cuda:0",
+          "inputs": {
+            "image_before": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t05\\A.png",
+            "image_after": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t05\\B.png"
+          },
+          "first_call_seconds": 9.267730699997628,
+          "cached_call_seconds": 0.06439189999946393,
+          "input_files_unchanged": true
+        }
+      },
+      "tool": "rs_forestchat_detect_forest_changes",
+      "capability": {
+        "schema_version": "0.1",
+        "algorithm": "ForestChat",
+        "tool_name": "rs_forestchat_detect_forest_changes",
+        "task": "forest_change",
+        "input_modality": "RGB optical",
+        "input_formats": [
+          "PNG",
+          "JPEG"
+        ],
+        "input_size": [
+          256,
+          256
+        ],
+        "input_paths": "absolute paths on the MCP server computer",
+        "alignment": "inputs must already be aligned; not checked or corrected here",
+        "automatic_resize": false,
+        "supported_devices": [
+          "cpu",
+          "cuda:0"
+        ],
+        "device_selection": "server environment RS_DEVICE; auto prefers CUDA when available",
+        "training_dataset": "Forest-Change",
+        "output_labels": {
+          "0": "unchanged_or_other",
+          "1": "forest_change"
+        },
+        "original_target_class": null,
+        "output_artifacts": [
+          "mask_label",
+          "mask_viz",
+          "run_record"
+        ],
+        "area_unit": "pixel",
+        "reports_construction_or_demolition": false,
+        "reports_calibrated_confidence": false,
+        "training_tool_exposed": false,
+        "model_loading": "lazy, cached within this service process",
+        "integration_validation_scope": "protocol and sample numerical compatibility; not autonomous scheduling or cross-dataset accuracy",
+        "task_id": "T05",
+        "independent_domain_accuracy_validated": false,
+        "target_definition": "Primarily tropical/subtropical forest-cover loss in the Forest-Change label domain",
+        "spatial_scope": "Source around 30 m/pixel, publisher's 480 crops resized to 256; no single-tree guarantee",
+        "recovery_validation": "not established",
+        "caption_inference": false,
+        "semantic_land_cover_transition": false,
+        "requires_independent_domain_validation": true
+      },
+      "weight_sha256": "15e9b59706654d93990479078f5a1f2243617efa8891022643436856814c849c"
+    }
+  },
+  "independent_environments": {
+    "t03": {
+      "python": "3.11.18 (main, Nov 24 2026, 16:57:14) [MSC v.1944 64 bit (AMD64)]",
+      "prefix": "D:\\AIProjects\\Change-Agent\\mcp_services\\changeformer_dsifn\\.venv",
+      "executable": "D:\\AIProjects\\Change-Agent\\mcp_services\\changeformer_dsifn\\.venv\\Scripts\\python.exe",
+      "user_site": false,
+      "torch": "2.1.2+cu121",
+      "timm": "0.9.12",
+      "mcp": "1.30.0"
+    },
+    "t04": {
+      "python": "3.11.18 (main, Nov 24 2026, 16:57:14) [MSC v.1944 64 bit (AMD64)]",
+      "prefix": "D:\\AIProjects\\Change-Agent\\mcp_services\\mambascd_second\\.venv",
+      "executable": "D:\\AIProjects\\Change-Agent\\mcp_services\\mambascd_second\\.venv\\Scripts\\python.exe",
+      "user_site": false,
+      "torch": "2.1.2+cu121",
+      "timm": "0.4.12",
+      "mcp": "1.30.0"
+    },
+    "t05": {
+      "python": "3.11.18 (main, Nov 24 2026, 16:57:14) [MSC v.1944 64 bit (AMD64)]",
+      "prefix": "D:\\AIProjects\\Change-Agent\\mcp_services\\forest_change\\.venv",
+      "executable": "D:\\AIProjects\\Change-Agent\\mcp_services\\forest_change\\.venv\\Scripts\\python.exe",
+      "user_site": false,
+      "torch": "2.1.2+cu121",
+      "timm": "0.9.12",
+      "mcp": "1.30.0"
+    }
+  },
+  "inspector": {
+    "t03": {
+      "status": "passed",
+      "version": "2.17.0",
+      "tool": "rs_changeformer_detect_mixed_changes"
+    },
+    "t04": {
+      "status": "passed",
+      "version": "2.17.0",
+      "tool": "rs_mambascd_detect_semantic_changes"
+    },
+    "t05": {
+      "status": "passed",
+      "version": "2.17.0",
+      "tool": "rs_forestchat_detect_forest_changes"
+    }
+  },
+  "tests": {
+    "count": 35,
+    "status": "passed"
+  },
+  "all_five_discovery": "passed",
+  "registered_project_servers": [
+    "rs_tinycd",
+    "rs_mci_road",
+    "rs_changeformer_dsifn",
+    "rs_mambascd_second",
+    "rs_forest_change"
+  ],
+  "original_environment_unchanged": true,
+  "validation_boundaries": {
+    "T03": "one official DSIFN demo; not held-out full-test accuracy",
+    "T04": "synthetic native512 smoke and mathematical scan-reference checks; no real SECOND accuracy or native-CUDA whole-model equivalence",
+    "T05": "published forest samples and prepared33-pair diagnostic; not exact original float32 resizing, paper result or independent-region generalization",
+    "llm_dispatch_evaluated": false,
+    "current_client_hot_reload_verified": false
+  },
+  "status": "passed_with_documented_validation_boundaries",
+  "final_t04_cross_device_observation": {
+    "scope": "post-fix float32 preprocessing; native512 synthetic input; not accuracy",
+    "total_pixels": 262144,
+    "mismatch_pixels": {
+      "mask_label": 11,
+      "semantic_before": 11,
+      "semantic_after": 11,
+      "transition_label": 11
+    }
+  },
+  "final_preprocessing_check": "T04 float32-before-normalization matches retained official function elementwise",
+  "validation_revision_note": "Final T04 protocol records follow float32 preprocessing fix and runtime exact-checkpoint SHA guard; earlier standalone backend records are retained as historical measurements."
+}

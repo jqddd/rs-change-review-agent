@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Read-only capability-discovery candidates; no LLM evaluation has been executed. -->
+<evaluation>
+  <qa_pair><question>查看T03到T05三个服务的能力资源与工具说明。对于DSIFN定义的混合地物二值变化，应选择哪个完整工具名？只返回工具名。</question><answer>rs_changeformer_detect_mixed_changes</answer></qa_pair>
+  <qa_pair><question>查看三个新增服务的输出能力。需要区分树木变成建筑而不是只得到变化区域，应选择哪个工具？只返回工具名。</question><answer>rs_mambascd_detect_semantic_changes</answer></qa_pair>
+  <qa_pair><question>查看三个服务的任务权重和能力边界。针对源约30米热带/亚热带森林覆盖损失，应使用哪个工具？只返回工具名。</question><answer>rs_forestchat_detect_forest_changes</answer></qa_pair>
+  <qa_pair><question>查看三个服务输入网格约束和自动缩放策略。原生512×512 RGB可以直接调用其中几个工具？只返回整数。</question><answer>1</answer></qa_pair>
+  <qa_pair><question>查看T04官方标签映射及其语义输出说明。树木类别对应哪个ID？只返回整数。</question><answer>3</answer></qa_pair>
+  <qa_pair><question>查看T04标签映射和转换图编码。树木变建筑时应产生哪个非零转换编码？只返回整数。</question><answer>773</answer></qa_pair>
+  <qa_pair><question>核对T04未指派标签和转换统计范围。二值变化为1，但任意一期语义为0时，能否填成确定地类转换？只返回“能”或“不能”。</question><answer>不能</answer></qa_pair>
+  <qa_pair><question>核对T03权重训练域、二值输出和能力说明。能否直接由其二值标签确定变化区域具体是树木还是建筑？只返回“能”或“不能”。</question><answer>不能</answer></qa_pair>
+  <qa_pair><question>核对T05的空间尺度和验证边界。它是否已经验证了亚米级单木损失检测？只返回“是”或“否”。</question><answer>否</answer></qa_pair>
+  <qa_pair><question>核对T03到T05的模态约束。SAR单通道影像不做模态转换能直接使用其中几个服务？只返回整数。</question><answer>0</answer></qa_pair>
+</evaluation>
