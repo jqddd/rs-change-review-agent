@@ -1,0 +1,28 @@
+[project]
+name = "rs-mambascd-second-mcp"
+version = "0.1.0"
+description = "Inference-only SECOND semantic-change service with portable PyTorch scan"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+  "mcp==1.30.0",
+  "setuptools==69.5.1",
+  "numpy==1.25.2",
+  "pillow==10.0.1",
+  "torch==2.1.2+cu121",
+  "torchvision==0.16.2+cu121",
+  "timm==0.4.12",
+  "einops==0.7.0",
+  "fvcore==0.1.5.post20221221",
+]
+
+[tool.uv]
+package = false
+
+[[tool.uv.index]]
+name = "pytorch-cu121"
+url = "https://download.pytorch.org/whl/cu121"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu121" }
+torchvision = { index = "pytorch-cu121" }

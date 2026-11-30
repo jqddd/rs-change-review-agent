@@ -1,0 +1,913 @@
+{
+  "started_at": "2026-11-28T12:15:36.960626+00:00",
+  "mcp_sdk": "1.30.0",
+  "scope": "Real stdio execution and file/metadata contract only; fixture source declarations do not establish real-scene accuracy or autonomous dispatch",
+  "services": [
+    {
+      "service": "burn_change",
+      "task_id": "T09",
+      "status": "passed",
+      "calls": [
+        {
+          "case": "missing_manifest",
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_dnbr_detect_burn_changes: dNBR: ValueError: Analysis manifest does not exist: D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\not_existing_manifest.json"
+          ]
+        },
+        {
+          "case": "missing_required_argument",
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_dnbr_detect_burn_changes: 1 validation error for detectArguments\nanalysis_manifest\n  Field required [type=missing, input_value={'output_dir': 'D:\\\\AIPro...\\\\burn_change\\\\outputs'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+          ]
+        },
+        {
+          "case": "valid_analysis_1",
+          "isError": false,
+          "result": {
+            "schema_version": "0.1",
+            "run_id": "dnbr_c1c9fa3378664d5e9abdeeeddcd0f1f3",
+            "summary": "dNBR produced 90 threshold-exceeding candidate pixels from 1494 valid pixels; cause/severity not inferred.",
+            "artifacts": [
+              {
+                "kind": "nbr_before",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121536Z-02b01160\\burn_change\\outputs\\dnbr_c1c9fa3378664d5e9abdeeeddcd0f1f3\\nbr_before.tif",
+                "dtype": "float32",
+                "nodata": -9999.0,
+                "units": "dimensionless_unscaled",
+                "shape": [
+                  32,
+                  48
+                ],
+                "crs": "EPSG:32650",
+                "transform": [
+                  20.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -20.0,
+                  4200000.0
+                ],
+                "coordinate_system": "raster_crs",
+                "alignment_verified": "grid metadata only; no image registration estimated",
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\before.tif"
+              },
+              {
+                "kind": "nbr_after",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121536Z-02b01160\\burn_change\\outputs\\dnbr_c1c9fa3378664d5e9abdeeeddcd0f1f3\\nbr_after.tif",
+                "dtype": "float32",
+                "nodata": -9999.0,
+                "units": "dimensionless_unscaled",
+                "shape": [
+                  32,
+                  48
+                ],
+                "crs": "EPSG:32650",
+                "transform": [
+                  20.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -20.0,
+                  4200000.0
+                ],
+                "coordinate_system": "raster_crs",
+                "alignment_verified": "grid metadata only; no image registration estimated",
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\before.tif"
+              },
+              {
+                "kind": "dnbr",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121536Z-02b01160\\burn_change\\outputs\\dnbr_c1c9fa3378664d5e9abdeeeddcd0f1f3\\dnbr.tif",
+                "dtype": "float32",
+                "nodata": -9999.0,
+                "units": "dimensionless_unscaled",
+                "shape": [
+                  32,
+                  48
+                ],
+                "crs": "EPSG:32650",
+                "transform": [
+                  20.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -20.0,
+                  4200000.0
+                ],
+                "coordinate_system": "raster_crs",
+                "alignment_verified": "grid metadata only; no image registration estimated",
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\before.tif"
+              },
+              {
+                "kind": "mask_label",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121536Z-02b01160\\burn_change\\outputs\\dnbr_c1c9fa3378664d5e9abdeeeddcd0f1f3\\mask_label.tif",
+                "dtype": "uint8",
+                "nodata": 255,
+                "labels": {
+                  "0": "below_threshold",
+                  "1": "burn_change_candidate",
+                  "255": "invalid"
+                },
+                "shape": [
+                  32,
+                  48
+                ],
+                "crs": "EPSG:32650",
+                "transform": [
+                  20.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -20.0,
+                  4200000.0
+                ],
+                "coordinate_system": "raster_crs",
+                "alignment_verified": "grid metadata only; no image registration estimated",
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\before.tif"
+              },
+              {
+                "kind": "valid_mask",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121536Z-02b01160\\burn_change\\outputs\\dnbr_c1c9fa3378664d5e9abdeeeddcd0f1f3\\valid_mask.tif",
+                "dtype": "uint8",
+                "nodata": null,
+                "labels": {
+                  "0": "invalid",
+                  "1": "valid"
+                },
+                "shape": [
+                  32,
+                  48
+                ],
+                "crs": "EPSG:32650",
+                "transform": [
+                  20.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -20.0,
+                  4200000.0
+                ],
+                "coordinate_system": "raster_crs",
+                "alignment_verified": "grid metadata only; no image registration estimated",
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\before.tif"
+              },
+              {
+                "kind": "run_record",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121536Z-02b01160\\burn_change\\outputs\\dnbr_c1c9fa3378664d5e9abdeeeddcd0f1f3\\result.json"
+              }
+            ],
+            "diagnostics": {
+              "valid_pixels": 1494,
+              "invalid_pixels": 42,
+              "candidate_pixels": 90,
+              "area_unit": "pixel",
+              "dnbr_min": 0.0,
+              "dnbr_max": 1.0000000186264508,
+              "dnbr_mean": 0.06024096497749704,
+              "threshold": 0.2,
+              "threshold_units": "unscaled_dnbr",
+              "calibration_status": "experimental",
+              "quality_masks_supplied": true,
+              "elapsed_excludes_final_record_write": true
+            },
+            "warnings": [
+              "This spectral-change threshold is unvalidated; seasonal change or drought can resemble burns.",
+              "Outputs are burn-change candidates, not calibrated burn severity or building damage levels.",
+              "Cloud/shadow/smoke mask correctness is supplied by the caller, not inferred by this tool."
+            ],
+            "elapsed_seconds": 0.07133230000908952,
+            "provenance": {
+              "algorithm": "dNBR",
+              "task_id": "T09",
+              "device": "cpu",
+              "weights": "not_applicable",
+              "sensor": "Sentinel-2",
+              "processing_level": "surface_reflectance",
+              "dates": [
+                "2023-06-01",
+                "2023-07-01"
+              ],
+              "formula": "NBR=(NIR-SWIR2)/(NIR+SWIR2); dNBR=NBR_before-NBR_after, unscaled",
+              "policy_path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\policy.json",
+              "policy_sha256": "69128abe2cdb6fe46af8fa4a1d4d4fc241c3540bcd285e3b69cb70c3802d5b7b",
+              "policy_profile": {
+                "profile_id": "dnbr_research_v1",
+                "method": "dnbr_unscaled_before_minus_after",
+                "dnbr_threshold": 0.2,
+                "valid_reflectance_range": [
+                  0.0,
+                  1.5
+                ],
+                "calibration_status": "experimental",
+                "description": "Research plumbing default, not a calibrated USGS severity class or accepted event threshold. Freeze a separate task policy after development-set evaluation."
+              },
+              "inputs_sha256": {
+                "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\after.tif": "b15f2d52561faeaf5479e28db48c7ba0faf38d1d899aea114fbb334a3d9b6ab9",
+                "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\after_valid.tif": "ada1b5893e52d5a1fd9bfb4baed4e0e45f75c650c10a58867294cb17729232f2",
+                "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\analysis_manifest.json": "90ec216d4a6e053ae996429d72b42325aff6323a425cde9c2ea451887d168b1b",
+                "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\before.tif": "f5a94e661963608a9fb1e34ff89312e3ba0e63de22f77ad79ae3ddce75c2a9d1",
+                "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\before_valid.tif": "0358bf2f5253abc61f40cb61c6a22e42c57c5f5c16bb0f83c5cb9f7b89169b28",
+                "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\policy.json": "69128abe2cdb6fe46af8fa4a1d4d4fc241c3540bcd285e3b69cb70c3802d5b7b"
+              },
+              "input_source": {
+                "kind": "synthetic",
+                "real_event": false,
+                "ground_truth": "constructed spectral changes only",
+                "description": "32x48, 20m projected toy grid; not real Sentinel-2 imagery or fire accuracy"
+              },
+              "sources": [
+                "https://www.usgs.gov/landsat-missions/landsat-normalized-burn-ratio",
+                "https://burnseverity.cr.usgs.gov/ravg/background-products-applications"
+              ]
+            }
+          },
+          "artifacts_verified": [
+            {
+              "kind": "nbr_before",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121536Z-02b01160\\burn_change\\outputs\\dnbr_c1c9fa3378664d5e9abdeeeddcd0f1f3\\nbr_before.tif",
+              "size_bytes": 996,
+              "sha256": "552c4a16880485127c9be93c38ef5d48f4bb1451a0588cee83c12633de7332ad",
+              "raster": {
+                "shape": [
+                  32,
+                  48
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  20.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -20.0,
+                  4200000.0
+                ],
+                "dtype": [
+                  "float32"
+                ],
+                "nodata": -9999.0,
+                "valid_value_min": 0.5,
+                "valid_value_max": 0.5
+              }
+            },
+            {
+              "kind": "nbr_after",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121536Z-02b01160\\burn_change\\outputs\\dnbr_c1c9fa3378664d5e9abdeeeddcd0f1f3\\nbr_after.tif",
+              "size_bytes": 1007,
+              "sha256": "edbd244c7ae45277824c83605e0ae8248a5d5d3dc3b524207c55ae362da77349",
+              "raster": {
+                "shape": [
+                  32,
+                  48
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  20.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -20.0,
+                  4200000.0
+                ],
+                "dtype": [
+                  "float32"
+                ],
+                "nodata": -9999.0,
+                "valid_value_min": -0.5,
+                "valid_value_max": 0.5
+              }
+            },
+            {
+              "kind": "dnbr",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121536Z-02b01160\\burn_change\\outputs\\dnbr_c1c9fa3378664d5e9abdeeeddcd0f1f3\\dnbr.tif",
+              "size_bytes": 1002,
+              "sha256": "5c8cbb7de3b635d91d4d5ab718bb29f1db7e0e9870271e47215c07e01f128c53",
+              "raster": {
+                "shape": [
+                  32,
+                  48
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  20.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -20.0,
+                  4200000.0
+                ],
+                "dtype": [
+                  "float32"
+                ],
+                "nodata": -9999.0,
+                "valid_value_min": 0.0,
+                "valid_value_max": 1.0
+              }
+            },
+            {
+              "kind": "mask_label",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121536Z-02b01160\\burn_change\\outputs\\dnbr_c1c9fa3378664d5e9abdeeeddcd0f1f3\\mask_label.tif",
+              "size_bytes": 915,
+              "sha256": "1dab27e2feb2a9d74744801659b9353bd4b8d86336b1be9034c1f2ff48dd52ad",
+              "raster": {
+                "shape": [
+                  32,
+                  48
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  20.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -20.0,
+                  4200000.0
+                ],
+                "dtype": [
+                  "uint8"
+                ],
+                "nodata": 255.0,
+                "valid_value_min": 0.0,
+                "valid_value_max": 1.0
+              }
+            },
+            {
+              "kind": "valid_mask",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121536Z-02b01160\\burn_change\\outputs\\dnbr_c1c9fa3378664d5e9abdeeeddcd0f1f3\\valid_mask.tif",
+              "size_bytes": 866,
+              "sha256": "9615b347c184a3db06bcaedb9ec27c0e69d3f9346d90c8d4d806e7e42a48401b",
+              "raster": {
+                "shape": [
+                  32,
+                  48
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  20.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -20.0,
+                  4200000.0
+                ],
+                "dtype": [
+                  "uint8"
+                ],
+                "nodata": null,
+                "valid_value_min": 0.0,
+                "valid_value_max": 1.0
+              }
+            },
+            {
+              "kind": "run_record",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121536Z-02b01160\\burn_change\\outputs\\dnbr_c1c9fa3378664d5e9abdeeeddcd0f1f3\\result.json",
+              "size_bytes": 7387,
+              "sha256": "4cba6c1d8140f8accc1917b2bd8d9b57b01f7b08d4d524e310b8b0b9e2e6a52e"
+            }
+          ]
+        },
+        {
+          "case": "valid_analysis_2",
+          "isError": false,
+          "result": {
+            "schema_version": "0.1",
+            "run_id": "dnbr_4c3bbc056cb74af19bc4bad02c3d0dee",
+            "summary": "dNBR produced 90 threshold-exceeding candidate pixels from 1494 valid pixels; cause/severity not inferred.",
+            "artifacts": [
+              {
+                "kind": "nbr_before",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121536Z-02b01160\\burn_change\\outputs\\dnbr_4c3bbc056cb74af19bc4bad02c3d0dee\\nbr_before.tif",
+                "dtype": "float32",
+                "nodata": -9999.0,
+                "units": "dimensionless_unscaled",
+                "shape": [
+                  32,
+                  48
+                ],
+                "crs": "EPSG:32650",
+                "transform": [
+                  20.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -20.0,
+                  4200000.0
+                ],
+                "coordinate_system": "raster_crs",
+                "alignment_verified": "grid metadata only; no image registration estimated",
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\before.tif"
+              },
+              {
+                "kind": "nbr_after",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121536Z-02b01160\\burn_change\\outputs\\dnbr_4c3bbc056cb74af19bc4bad02c3d0dee\\nbr_after.tif",
+                "dtype": "float32",
+                "nodata": -9999.0,
+                "units": "dimensionless_unscaled",
+                "shape": [
+                  32,
+                  48
+                ],
+                "crs": "EPSG:32650",
+                "transform": [
+                  20.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -20.0,
+                  4200000.0
+                ],
+                "coordinate_system": "raster_crs",
+                "alignment_verified": "grid metadata only; no image registration estimated",
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\before.tif"
+              },
+              {
+                "kind": "dnbr",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121536Z-02b01160\\burn_change\\outputs\\dnbr_4c3bbc056cb74af19bc4bad02c3d0dee\\dnbr.tif",
+                "dtype": "float32",
+                "nodata": -9999.0,
+                "units": "dimensionless_unscaled",
+                "shape": [
+                  32,
+                  48
+                ],
+                "crs": "EPSG:32650",
+                "transform": [
+                  20.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -20.0,
+                  4200000.0
+                ],
+                "coordinate_system": "raster_crs",
+                "alignment_verified": "grid metadata only; no image registration estimated",
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\before.tif"
+              },
+              {
+                "kind": "mask_label",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121536Z-02b01160\\burn_change\\outputs\\dnbr_4c3bbc056cb74af19bc4bad02c3d0dee\\mask_label.tif",
+                "dtype": "uint8",
+                "nodata": 255,
+                "labels": {
+                  "0": "below_threshold",
+                  "1": "burn_change_candidate",
+                  "255": "invalid"
+                },
+                "shape": [
+                  32,
+                  48
+                ],
+                "crs": "EPSG:32650",
+                "transform": [
+                  20.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -20.0,
+                  4200000.0
+                ],
+                "coordinate_system": "raster_crs",
+                "alignment_verified": "grid metadata only; no image registration estimated",
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\before.tif"
+              },
+              {
+                "kind": "valid_mask",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121536Z-02b01160\\burn_change\\outputs\\dnbr_4c3bbc056cb74af19bc4bad02c3d0dee\\valid_mask.tif",
+                "dtype": "uint8",
+                "nodata": null,
+                "labels": {
+                  "0": "invalid",
+                  "1": "valid"
+                },
+                "shape": [
+                  32,
+                  48
+                ],
+                "crs": "EPSG:32650",
+                "transform": [
+                  20.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -20.0,
+                  4200000.0
+                ],
+                "coordinate_system": "raster_crs",
+                "alignment_verified": "grid metadata only; no image registration estimated",
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\before.tif"
+              },
+              {
+                "kind": "run_record",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121536Z-02b01160\\burn_change\\outputs\\dnbr_4c3bbc056cb74af19bc4bad02c3d0dee\\result.json"
+              }
+            ],
+            "diagnostics": {
+              "valid_pixels": 1494,
+              "invalid_pixels": 42,
+              "candidate_pixels": 90,
+              "area_unit": "pixel",
+              "dnbr_min": 0.0,
+              "dnbr_max": 1.0000000186264508,
+              "dnbr_mean": 0.06024096497749704,
+              "threshold": 0.2,
+              "threshold_units": "unscaled_dnbr",
+              "calibration_status": "experimental",
+              "quality_masks_supplied": true,
+              "elapsed_excludes_final_record_write": true
+            },
+            "warnings": [
+              "This spectral-change threshold is unvalidated; seasonal change or drought can resemble burns.",
+              "Outputs are burn-change candidates, not calibrated burn severity or building damage levels.",
+              "Cloud/shadow/smoke mask correctness is supplied by the caller, not inferred by this tool."
+            ],
+            "elapsed_seconds": 0.05192550001083873,
+            "provenance": {
+              "algorithm": "dNBR",
+              "task_id": "T09",
+              "device": "cpu",
+              "weights": "not_applicable",
+              "sensor": "Sentinel-2",
+              "processing_level": "surface_reflectance",
+              "dates": [
+                "2023-06-01",
+                "2023-07-01"
+              ],
+              "formula": "NBR=(NIR-SWIR2)/(NIR+SWIR2); dNBR=NBR_before-NBR_after, unscaled",
+              "policy_path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\policy.json",
+              "policy_sha256": "69128abe2cdb6fe46af8fa4a1d4d4fc241c3540bcd285e3b69cb70c3802d5b7b",
+              "policy_profile": {
+                "profile_id": "dnbr_research_v1",
+                "method": "dnbr_unscaled_before_minus_after",
+                "dnbr_threshold": 0.2,
+                "valid_reflectance_range": [
+                  0.0,
+                  1.5
+                ],
+                "calibration_status": "experimental",
+                "description": "Research plumbing default, not a calibrated USGS severity class or accepted event threshold. Freeze a separate task policy after development-set evaluation."
+              },
+              "inputs_sha256": {
+                "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\after.tif": "b15f2d52561faeaf5479e28db48c7ba0faf38d1d899aea114fbb334a3d9b6ab9",
+                "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\after_valid.tif": "ada1b5893e52d5a1fd9bfb4baed4e0e45f75c650c10a58867294cb17729232f2",
+                "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\analysis_manifest.json": "90ec216d4a6e053ae996429d72b42325aff6323a425cde9c2ea451887d168b1b",
+                "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\before.tif": "f5a94e661963608a9fb1e34ff89312e3ba0e63de22f77ad79ae3ddce75c2a9d1",
+                "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\before_valid.tif": "0358bf2f5253abc61f40cb61c6a22e42c57c5f5c16bb0f83c5cb9f7b89169b28",
+                "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\policy.json": "69128abe2cdb6fe46af8fa4a1d4d4fc241c3540bcd285e3b69cb70c3802d5b7b"
+              },
+              "input_source": {
+                "kind": "synthetic",
+                "real_event": false,
+                "ground_truth": "constructed spectral changes only",
+                "description": "32x48, 20m projected toy grid; not real Sentinel-2 imagery or fire accuracy"
+              },
+              "sources": [
+                "https://www.usgs.gov/landsat-missions/landsat-normalized-burn-ratio",
+                "https://burnseverity.cr.usgs.gov/ravg/background-products-applications"
+              ]
+            }
+          },
+          "artifacts_verified": [
+            {
+              "kind": "nbr_before",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121536Z-02b01160\\burn_change\\outputs\\dnbr_4c3bbc056cb74af19bc4bad02c3d0dee\\nbr_before.tif",
+              "size_bytes": 996,
+              "sha256": "552c4a16880485127c9be93c38ef5d48f4bb1451a0588cee83c12633de7332ad",
+              "raster": {
+                "shape": [
+                  32,
+                  48
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  20.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -20.0,
+                  4200000.0
+                ],
+                "dtype": [
+                  "float32"
+                ],
+                "nodata": -9999.0,
+                "valid_value_min": 0.5,
+                "valid_value_max": 0.5
+              }
+            },
+            {
+              "kind": "nbr_after",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121536Z-02b01160\\burn_change\\outputs\\dnbr_4c3bbc056cb74af19bc4bad02c3d0dee\\nbr_after.tif",
+              "size_bytes": 1007,
+              "sha256": "edbd244c7ae45277824c83605e0ae8248a5d5d3dc3b524207c55ae362da77349",
+              "raster": {
+                "shape": [
+                  32,
+                  48
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  20.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -20.0,
+                  4200000.0
+                ],
+                "dtype": [
+                  "float32"
+                ],
+                "nodata": -9999.0,
+                "valid_value_min": -0.5,
+                "valid_value_max": 0.5
+              }
+            },
+            {
+              "kind": "dnbr",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121536Z-02b01160\\burn_change\\outputs\\dnbr_4c3bbc056cb74af19bc4bad02c3d0dee\\dnbr.tif",
+              "size_bytes": 1002,
+              "sha256": "5c8cbb7de3b635d91d4d5ab718bb29f1db7e0e9870271e47215c07e01f128c53",
+              "raster": {
+                "shape": [
+                  32,
+                  48
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  20.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -20.0,
+                  4200000.0
+                ],
+                "dtype": [
+                  "float32"
+                ],
+                "nodata": -9999.0,
+                "valid_value_min": 0.0,
+                "valid_value_max": 1.0
+              }
+            },
+            {
+              "kind": "mask_label",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121536Z-02b01160\\burn_change\\outputs\\dnbr_4c3bbc056cb74af19bc4bad02c3d0dee\\mask_label.tif",
+              "size_bytes": 915,
+              "sha256": "1dab27e2feb2a9d74744801659b9353bd4b8d86336b1be9034c1f2ff48dd52ad",
+              "raster": {
+                "shape": [
+                  32,
+                  48
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  20.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -20.0,
+                  4200000.0
+                ],
+                "dtype": [
+                  "uint8"
+                ],
+                "nodata": 255.0,
+                "valid_value_min": 0.0,
+                "valid_value_max": 1.0
+              }
+            },
+            {
+              "kind": "valid_mask",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121536Z-02b01160\\burn_change\\outputs\\dnbr_4c3bbc056cb74af19bc4bad02c3d0dee\\valid_mask.tif",
+              "size_bytes": 866,
+              "sha256": "9615b347c184a3db06bcaedb9ec27c0e69d3f9346d90c8d4d806e7e42a48401b",
+              "raster": {
+                "shape": [
+                  32,
+                  48
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  20.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -20.0,
+                  4200000.0
+                ],
+                "dtype": [
+                  "uint8"
+                ],
+                "nodata": null,
+                "valid_value_min": 0.0,
+                "valid_value_max": 1.0
+              }
+            },
+            {
+              "kind": "run_record",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121536Z-02b01160\\burn_change\\outputs\\dnbr_4c3bbc056cb74af19bc4bad02c3d0dee\\result.json",
+              "size_bytes": 7387,
+              "sha256": "54cc87d45fc5578ef02d8897bc4b8e8fdaf3ca205f8effa7386983fbb8d87f58"
+            }
+          ]
+        }
+      ],
+      "command": [
+        "D:\\AIProjects\\Change-Agent\\work\\mcp-tooling\\bin\\uv.exe",
+        "--directory",
+        "D:\\AIProjects\\Change-Agent\\mcp_services\\burn_change",
+        "run",
+        "--frozen",
+        "--no-sync",
+        "python",
+        "server.py"
+      ],
+      "stderr_log": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T121536Z-02b01160\\burn_change\\server_stderr.log",
+      "initialize": {
+        "_meta": null,
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "experimental": {},
+          "logging": null,
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "subscribe": false,
+            "listChanged": false
+          },
+          "tools": {
+            "listChanged": false
+          },
+          "completions": null,
+          "tasks": null
+        },
+        "serverInfo": {
+          "name": "rs_burn_change_mcp",
+          "title": null,
+          "version": "1.30.0",
+          "websiteUrl": null,
+          "icons": null
+        },
+        "instructions": "Local CPU spectral-change baseline. Requires aligned calibrated NIR/SWIR2 GeoTIFFs, observation dates and explicit quality masks. Ordinary RGB images are unsupported. Outputs are unvalidated candidates, not severity or causal diagnoses."
+      },
+      "tools": [
+        {
+          "name": "rs_dnbr_detect_burn_changes",
+          "title": null,
+          "description": "Compute pre/post NBR, unscaled dNBR and a provisional threshold Mask, preserving GeoTIFF grid/NoData. Requires supported optical spectral bands; rejects RGB, mixed grids/units/dates. No learned weights, severity classes or independent accuracy guarantee.",
+          "inputSchema": {
+            "properties": {
+              "analysis_manifest": {
+                "description": "Absolute local JSON manifest: task=burn_change_dnbr, sensor, before/after dates, NIR/SWIR2 band paths/names/scales/offsets and 0/1 quality masks, named policy path.",
+                "title": "Analysis Manifest",
+                "type": "string"
+              },
+              "output_dir": {
+                "description": "Absolute local output directory; a unique child directory is created.",
+                "title": "Output Dir",
+                "type": "string"
+              }
+            },
+            "required": [
+              "analysis_manifest",
+              "output_dir"
+            ],
+            "title": "detectArguments",
+            "type": "object"
+          },
+          "outputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "schema_version": {
+                "default": "0.1",
+                "title": "Schema Version",
+                "type": "string"
+              },
+              "run_id": {
+                "title": "Run Id",
+                "type": "string"
+              },
+              "summary": {
+                "title": "Summary",
+                "type": "string"
+              },
+              "artifacts": {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "title": "Artifacts",
+                "type": "array"
+              },
+              "diagnostics": {
+                "additionalProperties": true,
+                "title": "Diagnostics",
+                "type": "object"
+              },
+              "warnings": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Warnings",
+                "type": "array"
+              },
+              "elapsed_seconds": {
+                "title": "Elapsed Seconds",
+                "type": "number"
+              },
+              "provenance": {
+                "additionalProperties": true,
+                "title": "Provenance",
+                "type": "object"
+              }
+            },
+            "required": [
+              "run_id",
+              "summary",
+              "artifacts",
+              "diagnostics",
+              "warnings",
+              "elapsed_seconds",
+              "provenance"
+            ],
+            "title": "InferenceResult",
+            "type": "object"
+          },
+          "icons": null,
+          "annotations": {
+            "title": "Compute dNBR burn-change candidates",
+            "readOnlyHint": false,
+            "destructiveHint": false,
+            "idempotentHint": false,
+            "openWorldHint": false
+          },
+          "_meta": null,
+          "execution": null
+        }
+      ],
+      "capability_profile": {
+        "schema_version": "0.1",
+        "task_id": "T09",
+        "algorithm": "dNBR",
+        "tool_name": "rs_dnbr_detect_burn_changes",
+        "supported_devices": [
+          "cpu"
+        ],
+        "gpu_required": false,
+        "input_kind": "georeferenced_spectral_manifest",
+        "input_modalities": [
+          "optical_NIR_SWIR2"
+        ],
+        "sensors": [
+          "Sentinel-2",
+          "Landsat-8",
+          "Landsat-9"
+        ],
+        "required_inputs": [
+          "before/after NIR and SWIR2",
+          "date",
+          "scale/offset",
+          "quality masks",
+          "same CRS/grid",
+          "named experimental policy"
+        ],
+        "output_artifacts": [
+          "nbr_before",
+          "nbr_after",
+          "dnbr",
+          "mask_label",
+          "valid_mask",
+          "run_record"
+        ],
+        "mask_labels": {
+          "0": "below_threshold",
+          "1": "burn_change_candidate",
+          "255": "invalid"
+        },
+        "quantity_units": "unscaled dNBR, dimensionless",
+        "area_unit": "pixel",
+        "threshold_calibrated": false,
+        "independent_domain_accuracy_validated": false,
+        "reports_burn_severity": false,
+        "reports_building_damage": false,
+        "training_tool_exposed": false,
+        "automatic_registration_or_resampling": false,
+        "maximum_pixels": 16777216,
+        "online_data_access": false,
+        "weights": "not_applicable"
+      },
+      "inputs_unchanged": true
+    }
+  ],
+  "status": "passed"
+}

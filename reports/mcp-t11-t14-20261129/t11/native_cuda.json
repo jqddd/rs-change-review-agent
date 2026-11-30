@@ -1,0 +1,437 @@
+{
+  "status": "passed",
+  "device": "cuda",
+  "official_source_sha256": "abe5e01193e920e5c68ff616ce90b3e9ec8a6f77aa262c47a9d127f2f1bf37af",
+  "official_object_vote_equivalence": [
+    {
+      "case": 0,
+      "shape": [
+        65,
+        81
+      ],
+      "exactly_equal": true
+    },
+    {
+      "case": 1,
+      "shape": [
+        65,
+        81
+      ],
+      "exactly_equal": true
+    },
+    {
+      "case": 2,
+      "shape": [
+        65,
+        81
+      ],
+      "exactly_equal": true
+    },
+    {
+      "case": 3,
+      "shape": [
+        65,
+        81
+      ],
+      "exactly_equal": true
+    },
+    {
+      "case": 4,
+      "shape": [
+        65,
+        81
+      ],
+      "exactly_equal": true
+    },
+    {
+      "case": 5,
+      "shape": [
+        65,
+        81
+      ],
+      "exactly_equal": true
+    },
+    {
+      "case": 6,
+      "shape": [
+        65,
+        81
+      ],
+      "exactly_equal": true
+    },
+    {
+      "case": 7,
+      "shape": [
+        65,
+        81
+      ],
+      "exactly_equal": true
+    },
+    {
+      "case": 8,
+      "shape": [
+        65,
+        81
+      ],
+      "exactly_equal": true
+    },
+    {
+      "case": 9,
+      "shape": [
+        65,
+        81
+      ],
+      "exactly_equal": true
+    },
+    {
+      "case": 10,
+      "shape": [
+        65,
+        81
+      ],
+      "exactly_equal": true
+    },
+    {
+      "case": 11,
+      "shape": [
+        65,
+        81
+      ],
+      "exactly_equal": true
+    }
+  ],
+  "inference_network_forbidden": true,
+  "scope": "Actual official TorchScript on synthetic georeferenced RGB, not disaster accuracy",
+  "results": [
+    {
+      "schema_version": "0.1",
+      "run_id": "changeos_a79817f973664e359596c252ab9cace9",
+      "summary": "Building localization and object-voted damage labels saved; 25118 localized building pixels. Scene accuracy unvalidated.",
+      "artifacts": [
+        {
+          "kind": "building_mask",
+          "path": "D:\\AIProjects\\Change-Agent\\reports\\mcp-t11-t14-20261129\\t11\\native_runs\\cuda\\changeos_a79817f973664e359596c252ab9cace9\\building_mask.tif",
+          "encoding": "uint8",
+          "nodata": 255,
+          "shape": [
+            1024,
+            1024
+          ],
+          "crs": "EPSG:32650",
+          "transform": [
+            0.5,
+            0.0,
+            500000.0,
+            0.0,
+            -0.5,
+            3200000.0
+          ],
+          "labels": {
+            "0": "background",
+            "1": "building",
+            "255": "invalid"
+          }
+        },
+        {
+          "kind": "damage_class",
+          "path": "D:\\AIProjects\\Change-Agent\\reports\\mcp-t11-t14-20261129\\t11\\native_runs\\cuda\\changeos_a79817f973664e359596c252ab9cace9\\damage_class.tif",
+          "encoding": "uint8",
+          "nodata": 255,
+          "shape": [
+            1024,
+            1024
+          ],
+          "crs": "EPSG:32650",
+          "transform": [
+            0.5,
+            0.0,
+            500000.0,
+            0.0,
+            -0.5,
+            3200000.0
+          ],
+          "labels": {
+            "0": "background",
+            "1": "no_damage",
+            "2": "minor_damage",
+            "3": "major_damage",
+            "4": "destroyed",
+            "255": "invalid"
+          }
+        },
+        {
+          "kind": "valid_mask",
+          "path": "D:\\AIProjects\\Change-Agent\\reports\\mcp-t11-t14-20261129\\t11\\native_runs\\cuda\\changeos_a79817f973664e359596c252ab9cace9\\valid_mask.tif",
+          "encoding": "uint8",
+          "nodata": null,
+          "shape": [
+            1024,
+            1024
+          ],
+          "crs": "EPSG:32650",
+          "transform": [
+            0.5,
+            0.0,
+            500000.0,
+            0.0,
+            -0.5,
+            3200000.0
+          ],
+          "labels": {
+            "0": "invalid",
+            "1": "valid"
+          }
+        },
+        {
+          "kind": "run_record",
+          "path": "D:\\AIProjects\\Change-Agent\\reports\\mcp-t11-t14-20261129\\t11\\native_runs\\cuda\\changeos_a79817f973664e359596c252ab9cace9\\result.json"
+        }
+      ],
+      "diagnostics": {
+        "building_pixels": 25118,
+        "damage_pixels": {
+          "no_damage": 25118,
+          "minor_damage": 0,
+          "major_damage": 0,
+          "destroyed": 0
+        },
+        "valid_pixels": 1048448,
+        "invalid_pixels": 128,
+        "policy": {
+          "profile_id": "changeos-r18-author-object-vote-v1",
+          "method": "official_changeos_object_vote",
+          "localization_logit_threshold": 0.0,
+          "damage_class_weights": [
+            8.0,
+            38.0,
+            25.0,
+            11.0
+          ],
+          "connectivity": 8,
+          "calibration_status": "unvalidated_local_scene",
+          "description": "Fixed author postprocessing reproduced locally; no new scene calibration. Invalid pixels are removed before connected-component voting."
+        },
+        "policy_sha256": "bd71573ccbfa5fe44c66a11c64a3c325f15a19ae74b419e20b8d7458903761da",
+        "object_voting": "8-connected author weighted vote; invalid excluded before components",
+        "threshold_calibrated_for_scene": false,
+        "grid_alignment": "metadata only, not an estimated registration"
+      },
+      "warnings": [
+        "Real task weights; no independent disaster event accuracy validated.",
+        "Object-voted damage classes are categorical outputs, not calibrated probabilities.",
+        "Invalid RGB inputs are filled with 0 before normalization and removed before component voting; CNN receptive fields may affect adjacent valid pixels.",
+        "Building localization is not a building-change Mask or instance count. No automatic tiling/registration/quality detection."
+      ],
+      "elapsed_seconds": 0.8791410999983782,
+      "provenance": {
+        "algorithm": "ChangeOS-r18",
+        "device": "cuda:0",
+        "parameters": 25247350,
+        "checkpoint_path": "D:\\AIProjects\\Change-Agent\\RS-Weight\\changeos\\changeos_r18.pt",
+        "checkpoint_sha256": "bc7154bc630b18a1995a28a5c4778279cb4e0088195ae403cab6285047a85752",
+        "checkpoint_format": "official_torchscript",
+        "release": "v0.2",
+        "source_commit": "7936b84aceb9c4b89e959690f3da28749b38d10c",
+        "online_download": false,
+        "normalization": "RGB uint8 0..255; subtract [123.675,116.28,103.53] twice, divide [58.395,57.12,57.375] twice",
+        "source": {
+          "kind": "synthetic",
+          "real_event": false,
+          "ground_truth": null,
+          "description": "Constructed RGB blocks and pixel values on an assigned 0.5m projected grid, not real imagery, structures or damage annotations."
+        },
+        "inputs": [
+          {
+            "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t11\\after.tif",
+            "sha256": "e96cd80c86fc61d0ec61bc5542660bf9887cc510ea9df256bb41df71bfe773ff"
+          },
+          {
+            "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t11\\after_valid.tif",
+            "sha256": "aacfc24c76a370d57599045cb43b45683696501aedbf5eb65cccc510d1c4c2f5"
+          },
+          {
+            "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t11\\analysis_manifest.json",
+            "sha256": "e15849efe684602b7b9ec722f86e6a8a9b8281bbec47650a4d87429c411eebbf"
+          },
+          {
+            "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t11\\before.tif",
+            "sha256": "10dd436f2db7803643fbfbca912f3c15da41ad787ad4e42da97fb090be556f0e"
+          },
+          {
+            "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t11\\before_valid.tif",
+            "sha256": "c0c7f6b8322cd063c17b4b5c74417d843d544a2f330eef44da3c865116b64f36"
+          },
+          {
+            "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t11\\policy.json",
+            "sha256": "bd71573ccbfa5fe44c66a11c64a3c325f15a19ae74b419e20b8d7458903761da"
+          }
+        ]
+      }
+    },
+    {
+      "schema_version": "0.1",
+      "run_id": "changeos_09582e93250b4a318f14c137bf1a16f7",
+      "summary": "Building localization and object-voted damage labels saved; 25118 localized building pixels. Scene accuracy unvalidated.",
+      "artifacts": [
+        {
+          "kind": "building_mask",
+          "path": "D:\\AIProjects\\Change-Agent\\reports\\mcp-t11-t14-20261129\\t11\\native_runs\\cuda\\changeos_09582e93250b4a318f14c137bf1a16f7\\building_mask.tif",
+          "encoding": "uint8",
+          "nodata": 255,
+          "shape": [
+            1024,
+            1024
+          ],
+          "crs": "EPSG:32650",
+          "transform": [
+            0.5,
+            0.0,
+            500000.0,
+            0.0,
+            -0.5,
+            3200000.0
+          ],
+          "labels": {
+            "0": "background",
+            "1": "building",
+            "255": "invalid"
+          }
+        },
+        {
+          "kind": "damage_class",
+          "path": "D:\\AIProjects\\Change-Agent\\reports\\mcp-t11-t14-20261129\\t11\\native_runs\\cuda\\changeos_09582e93250b4a318f14c137bf1a16f7\\damage_class.tif",
+          "encoding": "uint8",
+          "nodata": 255,
+          "shape": [
+            1024,
+            1024
+          ],
+          "crs": "EPSG:32650",
+          "transform": [
+            0.5,
+            0.0,
+            500000.0,
+            0.0,
+            -0.5,
+            3200000.0
+          ],
+          "labels": {
+            "0": "background",
+            "1": "no_damage",
+            "2": "minor_damage",
+            "3": "major_damage",
+            "4": "destroyed",
+            "255": "invalid"
+          }
+        },
+        {
+          "kind": "valid_mask",
+          "path": "D:\\AIProjects\\Change-Agent\\reports\\mcp-t11-t14-20261129\\t11\\native_runs\\cuda\\changeos_09582e93250b4a318f14c137bf1a16f7\\valid_mask.tif",
+          "encoding": "uint8",
+          "nodata": null,
+          "shape": [
+            1024,
+            1024
+          ],
+          "crs": "EPSG:32650",
+          "transform": [
+            0.5,
+            0.0,
+            500000.0,
+            0.0,
+            -0.5,
+            3200000.0
+          ],
+          "labels": {
+            "0": "invalid",
+            "1": "valid"
+          }
+        },
+        {
+          "kind": "run_record",
+          "path": "D:\\AIProjects\\Change-Agent\\reports\\mcp-t11-t14-20261129\\t11\\native_runs\\cuda\\changeos_09582e93250b4a318f14c137bf1a16f7\\result.json"
+        }
+      ],
+      "diagnostics": {
+        "building_pixels": 25118,
+        "damage_pixels": {
+          "no_damage": 25118,
+          "minor_damage": 0,
+          "major_damage": 0,
+          "destroyed": 0
+        },
+        "valid_pixels": 1048448,
+        "invalid_pixels": 128,
+        "policy": {
+          "profile_id": "changeos-r18-author-object-vote-v1",
+          "method": "official_changeos_object_vote",
+          "localization_logit_threshold": 0.0,
+          "damage_class_weights": [
+            8.0,
+            38.0,
+            25.0,
+            11.0
+          ],
+          "connectivity": 8,
+          "calibration_status": "unvalidated_local_scene",
+          "description": "Fixed author postprocessing reproduced locally; no new scene calibration. Invalid pixels are removed before connected-component voting."
+        },
+        "policy_sha256": "bd71573ccbfa5fe44c66a11c64a3c325f15a19ae74b419e20b8d7458903761da",
+        "object_voting": "8-connected author weighted vote; invalid excluded before components",
+        "threshold_calibrated_for_scene": false,
+        "grid_alignment": "metadata only, not an estimated registration"
+      },
+      "warnings": [
+        "Real task weights; no independent disaster event accuracy validated.",
+        "Object-voted damage classes are categorical outputs, not calibrated probabilities.",
+        "Invalid RGB inputs are filled with 0 before normalization and removed before component voting; CNN receptive fields may affect adjacent valid pixels.",
+        "Building localization is not a building-change Mask or instance count. No automatic tiling/registration/quality detection."
+      ],
+      "elapsed_seconds": 0.9709559000039008,
+      "provenance": {
+        "algorithm": "ChangeOS-r18",
+        "device": "cuda:0",
+        "parameters": 25247350,
+        "checkpoint_path": "D:\\AIProjects\\Change-Agent\\RS-Weight\\changeos\\changeos_r18.pt",
+        "checkpoint_sha256": "bc7154bc630b18a1995a28a5c4778279cb4e0088195ae403cab6285047a85752",
+        "checkpoint_format": "official_torchscript",
+        "release": "v0.2",
+        "source_commit": "7936b84aceb9c4b89e959690f3da28749b38d10c",
+        "online_download": false,
+        "normalization": "RGB uint8 0..255; subtract [123.675,116.28,103.53] twice, divide [58.395,57.12,57.375] twice",
+        "source": {
+          "kind": "synthetic",
+          "real_event": false,
+          "ground_truth": null,
+          "description": "Constructed RGB blocks and pixel values on an assigned 0.5m projected grid, not real imagery, structures or damage annotations."
+        },
+        "inputs": [
+          {
+            "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t11\\after.tif",
+            "sha256": "e96cd80c86fc61d0ec61bc5542660bf9887cc510ea9df256bb41df71bfe773ff"
+          },
+          {
+            "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t11\\after_valid.tif",
+            "sha256": "aacfc24c76a370d57599045cb43b45683696501aedbf5eb65cccc510d1c4c2f5"
+          },
+          {
+            "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t11\\analysis_manifest.json",
+            "sha256": "e15849efe684602b7b9ec722f86e6a8a9b8281bbec47650a4d87429c411eebbf"
+          },
+          {
+            "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t11\\before.tif",
+            "sha256": "10dd436f2db7803643fbfbca912f3c15da41ad787ad4e42da97fb090be556f0e"
+          },
+          {
+            "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t11\\before_valid.tif",
+            "sha256": "c0c7f6b8322cd063c17b4b5c74417d843d544a2f330eef44da3c865116b64f36"
+          },
+          {
+            "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t11\\policy.json",
+            "sha256": "bd71573ccbfa5fe44c66a11c64a3c325f15a19ae74b419e20b8d7458903761da"
+          }
+        ]
+      }
+    }
+  ]
+}

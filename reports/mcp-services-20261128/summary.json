@@ -1,0 +1,203 @@
+{
+  "scope": "MCP service engineering validation; not model accuracy or autonomous scheduling",
+  "services": {
+    "cpu": [
+      {
+        "server": "tinycd",
+        "status": "passed",
+        "protocol_version": "2025-11-25",
+        "invalid_calls": 7,
+        "valid_calls": [
+          {
+            "case": "valid_inference_1",
+            "foreground_pixels": 21366,
+            "elapsed_seconds": 6.462929699999222,
+            "model_loaded_this_call": true,
+            "device": "cpu"
+          },
+          {
+            "case": "valid_inference_2",
+            "foreground_pixels": 21366,
+            "elapsed_seconds": 0.09727160000329604,
+            "model_loaded_this_call": false,
+            "device": "cpu"
+          }
+        ]
+      },
+      {
+        "server": "mci_road",
+        "status": "passed",
+        "protocol_version": "2025-11-25",
+        "invalid_calls": 7,
+        "valid_calls": [
+          {
+            "case": "valid_inference_1",
+            "foreground_pixels": 11935,
+            "elapsed_seconds": 7.749832600005902,
+            "model_loaded_this_call": true,
+            "device": "cpu"
+          },
+          {
+            "case": "valid_inference_2",
+            "foreground_pixels": 11935,
+            "elapsed_seconds": 0.22886290000315057,
+            "model_loaded_this_call": false,
+            "device": "cpu"
+          }
+        ]
+      }
+    ],
+    "gpu": [
+      {
+        "server": "tinycd",
+        "status": "passed",
+        "protocol_version": "2025-11-25",
+        "invalid_calls": 7,
+        "valid_calls": [
+          {
+            "case": "valid_inference_1",
+            "foreground_pixels": 21365,
+            "elapsed_seconds": 6.613014500006102,
+            "model_loaded_this_call": true,
+            "device": "cuda:0"
+          },
+          {
+            "case": "valid_inference_2",
+            "foreground_pixels": 21365,
+            "elapsed_seconds": 0.02444159999868134,
+            "model_loaded_this_call": false,
+            "device": "cuda:0"
+          }
+        ]
+      },
+      {
+        "server": "mci_road",
+        "status": "passed",
+        "protocol_version": "2025-11-25",
+        "invalid_calls": 7,
+        "valid_calls": [
+          {
+            "case": "valid_inference_1",
+            "foreground_pixels": 11936,
+            "elapsed_seconds": 8.059881599998334,
+            "model_loaded_this_call": true,
+            "device": "cuda:0"
+          },
+          {
+            "case": "valid_inference_2",
+            "foreground_pixels": 11936,
+            "elapsed_seconds": 0.058898399998724926,
+            "model_loaded_this_call": false,
+            "device": "cuda:0"
+          }
+        ]
+      }
+    ]
+  },
+  "tests": {
+    "unit_and_real_stdio_tests": 12,
+    "status": "passed",
+    "log": "D:\\AIProjects\\Change-Agent\\reports\\mcp-services-20261128\\unit_and_protocol_tests.log"
+  },
+  "inspector": {
+    "tinycd": {
+      "version": "2.17.0",
+      "tool": "rs_tinycd_detect_buildings",
+      "status": "passed"
+    },
+    "mci_road": {
+      "version": "2.17.0",
+      "tool": "rs_mci_detect_roads",
+      "status": "passed"
+    }
+  },
+  "environments": {
+    "tinycd": {
+      "python": "3.11.18 (main, Nov 24 2026, 16:57:14) [MSC v.1944 64 bit (AMD64)]",
+      "executable": "D:\\AIProjects\\Change-Agent\\mcp_services\\tinycd\\.venv\\Scripts\\python.exe",
+      "prefix": "D:\\AIProjects\\Change-Agent\\mcp_services\\tinycd\\.venv",
+      "base_prefix": "D:\\AIProjects\\Change-Agent\\work\\uv-python\\cpython-3.11-windows-x86_64-none",
+      "user_site_enabled": false,
+      "mcp": "1.30.0",
+      "torch": "2.1.2+cu121",
+      "numpy": "1.25.2",
+      "include_system_site_packages": false
+    },
+    "mci_road": {
+      "python": "3.11.18 (main, Nov 24 2026, 16:57:14) [MSC v.1944 64 bit (AMD64)]",
+      "executable": "D:\\AIProjects\\Change-Agent\\mcp_services\\mci_road\\.venv\\Scripts\\python.exe",
+      "prefix": "D:\\AIProjects\\Change-Agent\\mcp_services\\mci_road\\.venv",
+      "base_prefix": "D:\\AIProjects\\Change-Agent\\work\\uv-python\\cpython-3.11-windows-x86_64-none",
+      "user_site_enabled": false,
+      "mcp": "1.30.0",
+      "torch": "2.1.2+cu121",
+      "numpy": "1.25.2",
+      "include_system_site_packages": false
+    }
+  },
+  "weight_hardlinks": {
+    "tinycd": {
+      "source": "D:\\AIProjects\\Change-Agent\\algorithms\\tinycd\\pretrained_models\\levir_best.pth",
+      "central": "D:\\AIProjects\\Change-Agent\\RS-Weight\\tinycd\\levir_best.pth",
+      "same_file": true
+    },
+    "mci": {
+      "source": "D:\\AIProjects\\Change-Agent\\Multi_change\\models_ckpt\\MCI_model.pth",
+      "central": "D:\\AIProjects\\Change-Agent\\RS-Weight\\mci\\MCI_model.pth",
+      "same_file": true
+    }
+  },
+  "parity": {
+    "tinycd_cuda": {
+      "mismatch_pixels": 0,
+      "status": "passed"
+    },
+    "tinycd_cpu": {
+      "mismatch_pixels": 0,
+      "comparison_reference_device": "cpu",
+      "status": "passed"
+    },
+    "mci_road_cuda": {
+      "logits_max_absolute_difference": 0.004169464111328125,
+      "logits_mean_absolute_difference": 1.509848516434431e-05,
+      "all_three_class_argmax_mismatch_pixels": 0,
+      "cpu_vs_original_cuda_allclose": false,
+      "mismatch_pixels": 0,
+      "comparison_reference_device": "cuda",
+      "status": "passed"
+    },
+    "mci_road_cpu": {
+      "logits_max_absolute_difference": 0.011220932006835938,
+      "logits_mean_absolute_difference": 0.0013534892350435257,
+      "all_three_class_argmax_mismatch_pixels": 1,
+      "cpu_vs_original_cuda_allclose": false,
+      "mismatch_pixels": 1,
+      "comparison_reference_device": "cuda",
+      "status": "cross_device_difference",
+      "mask_agreement_fraction": 0.9999847412109375
+    }
+  },
+  "cross_device_comparison": {
+    "tinycd": {
+      "mismatch_pixels": 3,
+      "total_pixels": 65536
+    },
+    "mci_road": {
+      "mismatch_pixels": 1,
+      "total_pixels": 65536
+    }
+  },
+  "codex_project_config": {
+    "servers": [
+      "rs_mci_road",
+      "rs_tinycd"
+    ],
+    "status": "written_and_parsed",
+    "live_client_reload_verified": false
+  },
+  "capability_question_candidates": {
+    "count": 10,
+    "llm_evaluation_executed": false
+  },
+  "status": "passed_with_documented_cross_device_differences"
+}

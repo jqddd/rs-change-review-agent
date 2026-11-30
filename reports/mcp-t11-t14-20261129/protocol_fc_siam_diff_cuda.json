@@ -1,0 +1,801 @@
+{
+  "started_at": "2026-11-28T17:40:04.967223+00:00",
+  "mcp_sdk": "1.30.0",
+  "scope": "Real stdio execution and file/metadata contract only; fixture source declarations do not establish real-scene accuracy or autonomous dispatch",
+  "services": [
+    {
+      "service": "fc_siam_diff",
+      "task_id": "T14",
+      "status": "passed",
+      "calls": [
+        {
+          "case": "missing_manifest",
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_fc_siam_diff_detect_urban_changes: T14 FC-Siam-diff: ValueError: analysis_manifest does not exist: D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t14\\not_existing_manifest.json"
+          ]
+        },
+        {
+          "case": "missing_required_argument",
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_fc_siam_diff_detect_urban_changes: 1 validation error for detectArguments\nanalysis_manifest\n  Field required [type=missing, input_value={'output_dir': 'D:\\\\AIPro...\\fc_siam_diff\\\\outputs'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+          ]
+        },
+        {
+          "case": "valid_analysis_1",
+          "isError": false,
+          "result": {
+            "schema_version": "0.1",
+            "run_id": "fc_siam_diff_b6278a0682244831b9305297ceb6eee6",
+            "summary": "0 provisional urban-change candidate pixels from published 13-band FC-Siam-diff; no fusion or accuracy claim.",
+            "artifacts": [
+              {
+                "kind": "urban_change_probability",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T174004Z-b0925314\\fc_siam_diff\\outputs\\fc_siam_diff_b6278a0682244831b9305297ceb6eee6\\urban_change_probability.tif",
+                "encoding": "float32",
+                "nodata": -9999,
+                "shape": [
+                  96,
+                  96
+                ],
+                "crs": "EPSG:32650",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500240.0,
+                  0.0,
+                  -10.0,
+                  3199840.0
+                ]
+              },
+              {
+                "kind": "mask_label",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T174004Z-b0925314\\fc_siam_diff\\outputs\\fc_siam_diff_b6278a0682244831b9305297ceb6eee6\\mask_label.tif",
+                "encoding": "uint8",
+                "nodata": 255,
+                "shape": [
+                  96,
+                  96
+                ],
+                "crs": "EPSG:32650",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500240.0,
+                  0.0,
+                  -10.0,
+                  3199840.0
+                ],
+                "labels": {
+                  "0": "no_urban_change_candidate",
+                  "1": "urban_change_candidate",
+                  "255": "invalid"
+                }
+              },
+              {
+                "kind": "valid_mask",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T174004Z-b0925314\\fc_siam_diff\\outputs\\fc_siam_diff_b6278a0682244831b9305297ceb6eee6\\valid_mask.tif",
+                "encoding": "uint8",
+                "nodata": null,
+                "shape": [
+                  96,
+                  96
+                ],
+                "crs": "EPSG:32650",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500240.0,
+                  0.0,
+                  -10.0,
+                  3199840.0
+                ],
+                "labels": {
+                  "0": "invalid",
+                  "1": "valid"
+                }
+              },
+              {
+                "kind": "run_record",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T174004Z-b0925314\\fc_siam_diff\\outputs\\fc_siam_diff_b6278a0682244831b9305297ceb6eee6\\result.json"
+              }
+            ],
+            "diagnostics": {
+              "candidate_pixels": 0,
+              "valid_pixels": 9178,
+              "invalid_pixels": 38,
+              "normalization": {
+                "before": {
+                  "mean": 0.2439543797342161,
+                  "std": 0.10479728509123268,
+                  "radiometric_valid_pixels": 18426,
+                  "radiometric_invalid_pixels": 6,
+                  "statistics_scope": "entire supplied date-scene across all 13 channels",
+                  "quality_mask_used_for_statistics": false,
+                  "missing_data_statistics_adaptation": true
+                },
+                "after": {
+                  "mean": 0.24424815726332966,
+                  "std": 0.1045109830762324,
+                  "radiometric_valid_pixels": 18426,
+                  "radiometric_invalid_pixels": 6,
+                  "statistics_scope": "entire supplied date-scene across all 13 channels",
+                  "quality_mask_used_for_statistics": false,
+                  "missing_data_statistics_adaptation": true
+                }
+              },
+              "inference_window": {
+                "row_off": 16,
+                "col_off": 24,
+                "height": 96,
+                "width": 96
+              },
+              "policy": {
+                "profile_id": "fc-siam-diff-oscd13-research-v1",
+                "method": "published_fc_siam_diff_argmax",
+                "calibration_status": "experimental",
+                "description": "Two-class log-softmax argmax for published 13-band OSCD reproduction. No local training, fusion or scene-effectiveness claim."
+              },
+              "policy_sha256": "9e4c0717d232f8d7aa38e9d5974d5820571de5fb41ddae1cc432ae3147d07a66",
+              "label_decision": "argmax over two log-softmax channels; ties class0",
+              "input_coregistration": "grid metadata match only",
+              "fusion_implemented": false,
+              "planned_10_band_configuration_implemented": false
+            },
+            "warnings": [
+              "Published reproduction task checkpoint; not an original FC-Siam author release and not independently validated here.",
+              "13-band L1C configuration includes 60m bands resampled upstream to a 10m grid; this creates no additional spatial detail.",
+              "Scene statistics are calculated before cropping, separately for each date. QA masks screen output and do not remove valid cloudy reflectance from normalization.",
+              "NoData is excluded from statistics and filled with zero after normalization; this is a deployment adaptation, and missing/cloud pixels can affect neighboring predictions.",
+              "One 96x96 window per call; no automatic resampling, registration or whole-scene tiling. No S1/S2 fusion or generic land-cover interpretation."
+            ],
+            "elapsed_seconds": 0.6073504000087269,
+            "provenance": {
+              "algorithm": "FC-Siam-diff",
+              "configuration": "published_OSCD_13_band_reproduction",
+              "device": "cuda:0",
+              "checkpoint_path": "D:\\AIProjects\\Change-Agent\\RS-Weight\\fc_siam_diff\\net_final.pth.tar",
+              "checkpoint_sha256": "bae5c55b7c6c9cfd979538dc10930f5cf28d0a8825812d8e398487ab30bde96b",
+              "state_dict_strict": true,
+              "runtime_weights_only": true,
+              "random_weight_fallback": false,
+              "parameters": 1351586,
+              "upstream": {
+                "architecture_repo": "https://github.com/rcdaudt/fully_convolutional_change_detection",
+                "architecture_commit": "4dd83231f25319a7ebb16cbfa9912541ceabac9a",
+                "architecture_file": "siamunet_diff.py",
+                "architecture_sha256": "7fb2db177141865333d931ff24c00c35b9df60481ce2b978d3db674867f01e07",
+                "original_notebook_sha256": "2a7ba518088d15cbe958a8843f4a3455e12769e2b760a4af5d24c2ff3783fc31",
+                "weight_publisher": "smile-research/DeepEnsembles4ChangeDetection",
+                "weight_commit": "c0935a0377ea5ddad5303d65004889989e03646b",
+                "weight_path": "Trained models/FC-Siam-diff/net_final.pth.tar",
+                "weight_url": "https://raw.githubusercontent.com/smile-research/DeepEnsembles4ChangeDetection/c0935a0377ea5ddad5303d65004889989e03646b/Trained%20models/FC-Siam-diff/net_final.pth.tar",
+                "publisher_reported_training": "OSCD, 50 epochs; not trained in this project",
+                "source_notice": "Publisher README refers to the original training notebook. Channel count is verified from the actual state_dict; complete training split and run metadata are not bundled.",
+                "license_notice": "Original architecture has author credit but no standalone license file in repository tree. Weight publisher README declares MIT, no standalone LICENSE found. No broader redistribution rights are inferred.",
+                "checked_client_date": "2026-11-29"
+              },
+              "source": {
+                "kind": "synthetic",
+                "real_scene": false,
+                "ground_truth": null,
+                "description": "Constructed spectral scene contexts and perturbation only; not an OSCD sample or urban-change annotation."
+              },
+              "normalization_context": {
+                "method": "per_date_scalar_scene_zscore",
+                "scene_id": "synthetic-full-context-128x144"
+              },
+              "inputs": [
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t14\\after.tif",
+                  "sha256": "658befb6f2eac727716958839d12afe2076fe3d74916ce9e98cf04547051164d"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t14\\after_valid.tif",
+                  "sha256": "c09d785b4248e1a1d167fd903bccfdeb4424f60c44d4e9fc36fd907a290577cf"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t14\\analysis_manifest.json",
+                  "sha256": "ce611dd65f003c99bbf9c88c676fb7520452866e46d01eecb1b5faa7af02ada0"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t14\\before.tif",
+                  "sha256": "abb9386b940166a12102899435cb666e0e388f7f29a692a32d099c82d1df2d89"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t14\\before_valid.tif",
+                  "sha256": "c7891179a1f1981b1954ad215a97d75fe0fc4f6d226ece2756577aa65cba4190"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t14\\policy.json",
+                  "sha256": "9e4c0717d232f8d7aa38e9d5974d5820571de5fb41ddae1cc432ae3147d07a66"
+                }
+              ]
+            }
+          },
+          "artifacts_verified": [
+            {
+              "kind": "urban_change_probability",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T174004Z-b0925314\\fc_siam_diff\\outputs\\fc_siam_diff_b6278a0682244831b9305297ceb6eee6\\urban_change_probability.tif",
+              "size_bytes": 29304,
+              "sha256": "23cc26ded0216b1473b358c13de1dd3492f454819bde1046a0dab54d4c57b229",
+              "raster": {
+                "shape": [
+                  96,
+                  96
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500240.0,
+                  0.0,
+                  -10.0,
+                  3199840.0
+                ],
+                "dtype": [
+                  "float32"
+                ],
+                "nodata": -9999.0,
+                "valid_value_min": 1.5264318165009172e-07,
+                "valid_value_max": 0.018500789999961853
+              }
+            },
+            {
+              "kind": "mask_label",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T174004Z-b0925314\\fc_siam_diff\\outputs\\fc_siam_diff_b6278a0682244831b9305297ceb6eee6\\mask_label.tif",
+              "size_bytes": 471,
+              "sha256": "153596012d9988ef1d9a782ae02084e66b01437ea5d6073ccbcb35d7dbca9556",
+              "raster": {
+                "shape": [
+                  96,
+                  96
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500240.0,
+                  0.0,
+                  -10.0,
+                  3199840.0
+                ],
+                "dtype": [
+                  "uint8"
+                ],
+                "nodata": 255.0,
+                "valid_value_min": 0.0,
+                "valid_value_max": 0.0
+              }
+            },
+            {
+              "kind": "valid_mask",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T174004Z-b0925314\\fc_siam_diff\\outputs\\fc_siam_diff_b6278a0682244831b9305297ceb6eee6\\valid_mask.tif",
+              "size_bytes": 459,
+              "sha256": "849d4a63c4968aaee9ff1b0e00c00b667ce7b3c6bc15903c8c87cd8ce12f31bb",
+              "raster": {
+                "shape": [
+                  96,
+                  96
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500240.0,
+                  0.0,
+                  -10.0,
+                  3199840.0
+                ],
+                "dtype": [
+                  "uint8"
+                ],
+                "nodata": null,
+                "valid_value_min": 0.0,
+                "valid_value_max": 1.0
+              }
+            },
+            {
+              "kind": "run_record",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T174004Z-b0925314\\fc_siam_diff\\outputs\\fc_siam_diff_b6278a0682244831b9305297ceb6eee6\\result.json",
+              "size_bytes": 8106,
+              "sha256": "24aeee8f39837d0c66f7545d4e1c3ad330ecc17f37c3c5f0fb6b6afa28d25cd3"
+            }
+          ]
+        },
+        {
+          "case": "valid_analysis_2",
+          "isError": false,
+          "result": {
+            "schema_version": "0.1",
+            "run_id": "fc_siam_diff_f886e3d8385d44949933a8d5c83b92f4",
+            "summary": "0 provisional urban-change candidate pixels from published 13-band FC-Siam-diff; no fusion or accuracy claim.",
+            "artifacts": [
+              {
+                "kind": "urban_change_probability",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T174004Z-b0925314\\fc_siam_diff\\outputs\\fc_siam_diff_f886e3d8385d44949933a8d5c83b92f4\\urban_change_probability.tif",
+                "encoding": "float32",
+                "nodata": -9999,
+                "shape": [
+                  96,
+                  96
+                ],
+                "crs": "EPSG:32650",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500240.0,
+                  0.0,
+                  -10.0,
+                  3199840.0
+                ]
+              },
+              {
+                "kind": "mask_label",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T174004Z-b0925314\\fc_siam_diff\\outputs\\fc_siam_diff_f886e3d8385d44949933a8d5c83b92f4\\mask_label.tif",
+                "encoding": "uint8",
+                "nodata": 255,
+                "shape": [
+                  96,
+                  96
+                ],
+                "crs": "EPSG:32650",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500240.0,
+                  0.0,
+                  -10.0,
+                  3199840.0
+                ],
+                "labels": {
+                  "0": "no_urban_change_candidate",
+                  "1": "urban_change_candidate",
+                  "255": "invalid"
+                }
+              },
+              {
+                "kind": "valid_mask",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T174004Z-b0925314\\fc_siam_diff\\outputs\\fc_siam_diff_f886e3d8385d44949933a8d5c83b92f4\\valid_mask.tif",
+                "encoding": "uint8",
+                "nodata": null,
+                "shape": [
+                  96,
+                  96
+                ],
+                "crs": "EPSG:32650",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500240.0,
+                  0.0,
+                  -10.0,
+                  3199840.0
+                ],
+                "labels": {
+                  "0": "invalid",
+                  "1": "valid"
+                }
+              },
+              {
+                "kind": "run_record",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T174004Z-b0925314\\fc_siam_diff\\outputs\\fc_siam_diff_f886e3d8385d44949933a8d5c83b92f4\\result.json"
+              }
+            ],
+            "diagnostics": {
+              "candidate_pixels": 0,
+              "valid_pixels": 9178,
+              "invalid_pixels": 38,
+              "normalization": {
+                "before": {
+                  "mean": 0.2439543797342161,
+                  "std": 0.10479728509123268,
+                  "radiometric_valid_pixels": 18426,
+                  "radiometric_invalid_pixels": 6,
+                  "statistics_scope": "entire supplied date-scene across all 13 channels",
+                  "quality_mask_used_for_statistics": false,
+                  "missing_data_statistics_adaptation": true
+                },
+                "after": {
+                  "mean": 0.24424815726332966,
+                  "std": 0.1045109830762324,
+                  "radiometric_valid_pixels": 18426,
+                  "radiometric_invalid_pixels": 6,
+                  "statistics_scope": "entire supplied date-scene across all 13 channels",
+                  "quality_mask_used_for_statistics": false,
+                  "missing_data_statistics_adaptation": true
+                }
+              },
+              "inference_window": {
+                "row_off": 16,
+                "col_off": 24,
+                "height": 96,
+                "width": 96
+              },
+              "policy": {
+                "profile_id": "fc-siam-diff-oscd13-research-v1",
+                "method": "published_fc_siam_diff_argmax",
+                "calibration_status": "experimental",
+                "description": "Two-class log-softmax argmax for published 13-band OSCD reproduction. No local training, fusion or scene-effectiveness claim."
+              },
+              "policy_sha256": "9e4c0717d232f8d7aa38e9d5974d5820571de5fb41ddae1cc432ae3147d07a66",
+              "label_decision": "argmax over two log-softmax channels; ties class0",
+              "input_coregistration": "grid metadata match only",
+              "fusion_implemented": false,
+              "planned_10_band_configuration_implemented": false
+            },
+            "warnings": [
+              "Published reproduction task checkpoint; not an original FC-Siam author release and not independently validated here.",
+              "13-band L1C configuration includes 60m bands resampled upstream to a 10m grid; this creates no additional spatial detail.",
+              "Scene statistics are calculated before cropping, separately for each date. QA masks screen output and do not remove valid cloudy reflectance from normalization.",
+              "NoData is excluded from statistics and filled with zero after normalization; this is a deployment adaptation, and missing/cloud pixels can affect neighboring predictions.",
+              "One 96x96 window per call; no automatic resampling, registration or whole-scene tiling. No S1/S2 fusion or generic land-cover interpretation."
+            ],
+            "elapsed_seconds": 0.22682480000366922,
+            "provenance": {
+              "algorithm": "FC-Siam-diff",
+              "configuration": "published_OSCD_13_band_reproduction",
+              "device": "cuda:0",
+              "checkpoint_path": "D:\\AIProjects\\Change-Agent\\RS-Weight\\fc_siam_diff\\net_final.pth.tar",
+              "checkpoint_sha256": "bae5c55b7c6c9cfd979538dc10930f5cf28d0a8825812d8e398487ab30bde96b",
+              "state_dict_strict": true,
+              "runtime_weights_only": true,
+              "random_weight_fallback": false,
+              "parameters": 1351586,
+              "upstream": {
+                "architecture_repo": "https://github.com/rcdaudt/fully_convolutional_change_detection",
+                "architecture_commit": "4dd83231f25319a7ebb16cbfa9912541ceabac9a",
+                "architecture_file": "siamunet_diff.py",
+                "architecture_sha256": "7fb2db177141865333d931ff24c00c35b9df60481ce2b978d3db674867f01e07",
+                "original_notebook_sha256": "2a7ba518088d15cbe958a8843f4a3455e12769e2b760a4af5d24c2ff3783fc31",
+                "weight_publisher": "smile-research/DeepEnsembles4ChangeDetection",
+                "weight_commit": "c0935a0377ea5ddad5303d65004889989e03646b",
+                "weight_path": "Trained models/FC-Siam-diff/net_final.pth.tar",
+                "weight_url": "https://raw.githubusercontent.com/smile-research/DeepEnsembles4ChangeDetection/c0935a0377ea5ddad5303d65004889989e03646b/Trained%20models/FC-Siam-diff/net_final.pth.tar",
+                "publisher_reported_training": "OSCD, 50 epochs; not trained in this project",
+                "source_notice": "Publisher README refers to the original training notebook. Channel count is verified from the actual state_dict; complete training split and run metadata are not bundled.",
+                "license_notice": "Original architecture has author credit but no standalone license file in repository tree. Weight publisher README declares MIT, no standalone LICENSE found. No broader redistribution rights are inferred.",
+                "checked_client_date": "2026-11-29"
+              },
+              "source": {
+                "kind": "synthetic",
+                "real_scene": false,
+                "ground_truth": null,
+                "description": "Constructed spectral scene contexts and perturbation only; not an OSCD sample or urban-change annotation."
+              },
+              "normalization_context": {
+                "method": "per_date_scalar_scene_zscore",
+                "scene_id": "synthetic-full-context-128x144"
+              },
+              "inputs": [
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t14\\after.tif",
+                  "sha256": "658befb6f2eac727716958839d12afe2076fe3d74916ce9e98cf04547051164d"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t14\\after_valid.tif",
+                  "sha256": "c09d785b4248e1a1d167fd903bccfdeb4424f60c44d4e9fc36fd907a290577cf"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t14\\analysis_manifest.json",
+                  "sha256": "ce611dd65f003c99bbf9c88c676fb7520452866e46d01eecb1b5faa7af02ada0"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t14\\before.tif",
+                  "sha256": "abb9386b940166a12102899435cb666e0e388f7f29a692a32d099c82d1df2d89"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t14\\before_valid.tif",
+                  "sha256": "c7891179a1f1981b1954ad215a97d75fe0fc4f6d226ece2756577aa65cba4190"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t14\\policy.json",
+                  "sha256": "9e4c0717d232f8d7aa38e9d5974d5820571de5fb41ddae1cc432ae3147d07a66"
+                }
+              ]
+            }
+          },
+          "artifacts_verified": [
+            {
+              "kind": "urban_change_probability",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T174004Z-b0925314\\fc_siam_diff\\outputs\\fc_siam_diff_f886e3d8385d44949933a8d5c83b92f4\\urban_change_probability.tif",
+              "size_bytes": 29361,
+              "sha256": "4030305f1daaad63f650de3b6099f829d3f8b64c09a7c19772cc0c38ce108704",
+              "raster": {
+                "shape": [
+                  96,
+                  96
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500240.0,
+                  0.0,
+                  -10.0,
+                  3199840.0
+                ],
+                "dtype": [
+                  "float32"
+                ],
+                "nodata": -9999.0,
+                "valid_value_min": 1.5264318165009172e-07,
+                "valid_value_max": 0.018500789999961853
+              }
+            },
+            {
+              "kind": "mask_label",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T174004Z-b0925314\\fc_siam_diff\\outputs\\fc_siam_diff_f886e3d8385d44949933a8d5c83b92f4\\mask_label.tif",
+              "size_bytes": 471,
+              "sha256": "153596012d9988ef1d9a782ae02084e66b01437ea5d6073ccbcb35d7dbca9556",
+              "raster": {
+                "shape": [
+                  96,
+                  96
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500240.0,
+                  0.0,
+                  -10.0,
+                  3199840.0
+                ],
+                "dtype": [
+                  "uint8"
+                ],
+                "nodata": 255.0,
+                "valid_value_min": 0.0,
+                "valid_value_max": 0.0
+              }
+            },
+            {
+              "kind": "valid_mask",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T174004Z-b0925314\\fc_siam_diff\\outputs\\fc_siam_diff_f886e3d8385d44949933a8d5c83b92f4\\valid_mask.tif",
+              "size_bytes": 459,
+              "sha256": "849d4a63c4968aaee9ff1b0e00c00b667ce7b3c6bc15903c8c87cd8ce12f31bb",
+              "raster": {
+                "shape": [
+                  96,
+                  96
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500240.0,
+                  0.0,
+                  -10.0,
+                  3199840.0
+                ],
+                "dtype": [
+                  "uint8"
+                ],
+                "nodata": null,
+                "valid_value_min": 0.0,
+                "valid_value_max": 1.0
+              }
+            },
+            {
+              "kind": "run_record",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T174004Z-b0925314\\fc_siam_diff\\outputs\\fc_siam_diff_f886e3d8385d44949933a8d5c83b92f4\\result.json",
+              "size_bytes": 8107,
+              "sha256": "76a32cfc2711999b4d6d9de5e166f99865f9224280993e7af26ba7a5055aece4"
+            }
+          ]
+        }
+      ],
+      "command": [
+        "D:\\AIProjects\\Change-Agent\\work\\mcp-tooling\\bin\\uv.exe",
+        "--directory",
+        "D:\\AIProjects\\Change-Agent\\mcp_services\\fc_siam_diff",
+        "run",
+        "--frozen",
+        "--no-sync",
+        "python",
+        "server.py"
+      ],
+      "stderr_log": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T174004Z-b0925314\\fc_siam_diff\\server_stderr.log",
+      "initialize": {
+        "_meta": null,
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "experimental": {},
+          "logging": null,
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "subscribe": false,
+            "listChanged": false
+          },
+          "tools": {
+            "listChanged": false
+          },
+          "completions": null,
+          "tasks": null
+        },
+        "serverInfo": {
+          "name": "rs_fc_siam_diff_mcp",
+          "title": null,
+          "version": "1.30.0",
+          "websiteUrl": null,
+          "icons": null
+        },
+        "instructions": "T14 restricted urban-change inference: 13-band Sentinel-2 L1C including B10, supplied full-scene normalization contexts, a 96x96 window and explicit QA. Published reproduction OSCD checkpoint. No L2A zero padding, RGB shortcut, training, fusion or independent accuracy guarantee."
+      },
+      "tools": [
+        {
+          "name": "rs_fc_siam_diff_detect_urban_changes",
+          "title": null,
+          "description": "Run the pinned published OSCD FC-Siam-diff checkpoint, using full-scene scalar normalization before cropping. Return georeferenced probability, binary Mask and valid area. Does not implement multisensor fusion or the planned 10-band model.",
+          "inputSchema": {
+            "properties": {
+              "analysis_manifest": {
+                "description": "Absolute local T14 manifest with before/after L1C 13-band GeoTIFF references, dates, scale/offset, QA, normalization_context, 96x96 window and named experimental policy.",
+                "title": "Analysis Manifest",
+                "type": "string"
+              },
+              "output_dir": {
+                "description": "Absolute local output directory; each call creates a unique child directory.",
+                "title": "Output Dir",
+                "type": "string"
+              }
+            },
+            "required": [
+              "analysis_manifest",
+              "output_dir"
+            ],
+            "title": "detectArguments",
+            "type": "object"
+          },
+          "outputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "schema_version": {
+                "default": "0.1",
+                "title": "Schema Version",
+                "type": "string"
+              },
+              "run_id": {
+                "title": "Run Id",
+                "type": "string"
+              },
+              "summary": {
+                "title": "Summary",
+                "type": "string"
+              },
+              "artifacts": {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "title": "Artifacts",
+                "type": "array"
+              },
+              "diagnostics": {
+                "additionalProperties": true,
+                "title": "Diagnostics",
+                "type": "object"
+              },
+              "warnings": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Warnings",
+                "type": "array"
+              },
+              "elapsed_seconds": {
+                "title": "Elapsed Seconds",
+                "type": "number"
+              },
+              "provenance": {
+                "additionalProperties": true,
+                "title": "Provenance",
+                "type": "object"
+              }
+            },
+            "required": [
+              "run_id",
+              "summary",
+              "artifacts",
+              "diagnostics",
+              "warnings",
+              "elapsed_seconds",
+              "provenance"
+            ],
+            "title": "InferenceResult",
+            "type": "object"
+          },
+          "icons": null,
+          "annotations": {
+            "title": "Detect multispectral urban-change candidates",
+            "readOnlyHint": false,
+            "destructiveHint": false,
+            "idempotentHint": false,
+            "openWorldHint": false
+          },
+          "_meta": null,
+          "execution": null
+        }
+      ],
+      "capability_profile": {
+        "schema_version": "0.1",
+        "task_id": "T14",
+        "algorithm": "FC-Siam-diff",
+        "tool_name": "rs_fc_siam_diff_detect_urban_changes",
+        "supported_devices": [
+          "cpu",
+          "cuda"
+        ],
+        "configuration": "published_OSCD_13_band_reproduction",
+        "input_kind": "multispectral_scene_window_manifest",
+        "processing_level": "Sentinel-2 L1C",
+        "bands": [
+          "B04",
+          "B03",
+          "B02",
+          "B08",
+          "B05",
+          "B06",
+          "B07",
+          "B8A",
+          "B11",
+          "B12",
+          "B01",
+          "B09",
+          "B10"
+        ],
+        "native_resolution_m": [
+          10,
+          10,
+          10,
+          10,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          60,
+          60,
+          60
+        ],
+        "output_grid_resolution_m": 10,
+        "input_size": [
+          96,
+          96
+        ],
+        "maximum_context_pixels": 1048576,
+        "normalization": "one scalar mean/std per date over supplied scene across all channels before cropping",
+        "mask_labels": {
+          "0": "no_urban_change_candidate",
+          "1": "urban_change_candidate",
+          "255": "invalid"
+        },
+        "checkpoint_available": true,
+        "checkpoint_sha256": "bae5c55b7c6c9cfd979538dc10930f5cf28d0a8825812d8e398487ab30bde96b",
+        "weight_publisher": "smile-research/DeepEnsembles4ChangeDetection",
+        "original_author_checkpoint": false,
+        "independent_domain_accuracy_validated": false,
+        "automatic_resampling": false,
+        "automatic_registration": false,
+        "whole_scene_tiling": false,
+        "training_tool_exposed": false,
+        "online_data_access": false,
+        "planned_10_band_model_ready": false,
+        "s1_s2_fusion_implemented": false
+      },
+      "inputs_unchanged": true
+    }
+  ],
+  "status": "passed"
+}

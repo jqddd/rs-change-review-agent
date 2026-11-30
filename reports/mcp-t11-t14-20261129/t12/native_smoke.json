@@ -1,0 +1,504 @@
+[
+  {
+    "schema_version": "0.1",
+    "run_id": "sar_change_df965ea4609d41f6922c8982ca1317c5",
+    "summary": "210 experimental same-modality SAR change candidate pixels; no cause or object class assigned.",
+    "artifacts": [
+      {
+        "kind": "signed_change_db",
+        "path": "D:\\AIProjects\\Change-Agent\\reports\\mcp-t11-t14-20261129\\t12\\native_runs\\sar_change_df965ea4609d41f6922c8982ca1317c5\\signed_change_db.tif",
+        "encoding": "float32",
+        "nodata": -9999.0,
+        "shape": [
+          48,
+          64
+        ],
+        "crs": "EPSG:32650",
+        "transform": [
+          10.0,
+          0.0,
+          500000.0,
+          0.0,
+          -10.0,
+          3200000.0
+        ]
+      },
+      {
+        "kind": "change_magnitude_db",
+        "path": "D:\\AIProjects\\Change-Agent\\reports\\mcp-t11-t14-20261129\\t12\\native_runs\\sar_change_df965ea4609d41f6922c8982ca1317c5\\change_magnitude_db.tif",
+        "encoding": "float32",
+        "nodata": -9999.0,
+        "shape": [
+          48,
+          64
+        ],
+        "crs": "EPSG:32650",
+        "transform": [
+          10.0,
+          0.0,
+          500000.0,
+          0.0,
+          -10.0,
+          3200000.0
+        ]
+      },
+      {
+        "kind": "mask_label",
+        "path": "D:\\AIProjects\\Change-Agent\\reports\\mcp-t11-t14-20261129\\t12\\native_runs\\sar_change_df965ea4609d41f6922c8982ca1317c5\\mask_label.tif",
+        "encoding": "uint8",
+        "nodata": 255,
+        "shape": [
+          48,
+          64
+        ],
+        "crs": "EPSG:32650",
+        "transform": [
+          10.0,
+          0.0,
+          500000.0,
+          0.0,
+          -10.0,
+          3200000.0
+        ],
+        "labels": {
+          "0": "below_threshold",
+          "1": "sar_change_candidate",
+          "255": "invalid"
+        }
+      },
+      {
+        "kind": "direction_label",
+        "path": "D:\\AIProjects\\Change-Agent\\reports\\mcp-t11-t14-20261129\\t12\\native_runs\\sar_change_df965ea4609d41f6922c8982ca1317c5\\direction_label.tif",
+        "encoding": "uint8",
+        "nodata": 255,
+        "shape": [
+          48,
+          64
+        ],
+        "crs": "EPSG:32650",
+        "transform": [
+          10.0,
+          0.0,
+          500000.0,
+          0.0,
+          -10.0,
+          3200000.0
+        ],
+        "labels": {
+          "0": "below_threshold",
+          "1": "backscatter_increase_candidate",
+          "2": "backscatter_decrease_candidate",
+          "255": "invalid"
+        }
+      },
+      {
+        "kind": "valid_mask",
+        "path": "D:\\AIProjects\\Change-Agent\\reports\\mcp-t11-t14-20261129\\t12\\native_runs\\sar_change_df965ea4609d41f6922c8982ca1317c5\\valid_mask.tif",
+        "encoding": "uint8",
+        "nodata": null,
+        "shape": [
+          48,
+          64
+        ],
+        "crs": "EPSG:32650",
+        "transform": [
+          10.0,
+          0.0,
+          500000.0,
+          0.0,
+          -10.0,
+          3200000.0
+        ],
+        "labels": {
+          "0": "invalid",
+          "1": "valid"
+        }
+      },
+      {
+        "kind": "run_record",
+        "path": "D:\\AIProjects\\Change-Agent\\reports\\mcp-t11-t14-20261129\\t12\\native_runs\\sar_change_df965ea4609d41f6922c8982ca1317c5\\result.json"
+      }
+    ],
+    "diagnostics": {
+      "candidate_pixels": 210,
+      "increase_pixels": 114,
+      "decrease_pixels": 96,
+      "valid_pixels": 3036,
+      "invalid_pixels": 36,
+      "excluded_nonpositive_power_before_after": [
+        0,
+        0
+      ],
+      "direction": "both",
+      "threshold": {
+        "strategy": "otsu",
+        "raw_otsu_threshold_db": 0.015625,
+        "minimum_change_db": 2.0,
+        "actual_threshold_db": 2.0,
+        "comparison": "strict_greater_than",
+        "degenerate_otsu_fallback_reason": null,
+        "degenerate_otsu_behavior": "use_minimum_change_db",
+        "valid_score_range_db": [
+          0.0,
+          8.0
+        ]
+      },
+      "policy": {
+        "schema_version": "0.1",
+        "profile_id": "sar-change-otsu-floor-research-v1",
+        "method": "prepared_sar_after_minus_before_db",
+        "calibration_status": "experimental",
+        "direction": "both",
+        "threshold_strategy": "otsu",
+        "minimum_change_db": 2.0,
+        "otsu_bins": 256,
+        "otsu_min_valid_pixels": 32,
+        "otsu_min_dynamic_range_db": 0.5,
+        "degenerate_otsu_behavior": "use_minimum_change_db",
+        "description": "Engineering baseline only: scene-adaptive Otsu plus an uncalibrated 2dB minimum floor. Degenerate distributions explicitly use that floor. No semantic/cause or operating-accuracy claim."
+      },
+      "policy_sha256": "4acaccc0d585af3505a17b431c86b3803d69c31508becf62d375b102895ddf41",
+      "scene_accuracy_validated": false,
+      "area_unit": "pixel",
+      "smoothing": "none",
+      "actual_device": "cpu"
+    },
+    "warnings": [
+      "Unvalidated experimental backscatter-change candidates; threshold and independent scene accuracy are not calibrated.",
+      "SAR changes may be caused by moisture, speckle, vegetation, geometry or structure; no building/flood/change-cause semantics are inferred.",
+      "Only declared pair geometry and raster grid metadata are checked; no image registration, raw SAR calibration, terrain correction, speckle filtering or online data acquisition is performed."
+    ],
+    "elapsed_seconds": 0.05270550001296215,
+    "provenance": {
+      "algorithm": "prepared_sar_after_minus_before_db",
+      "source_formula": "https://asfopensarlab.github.io/NISAR_Cookbook/nisar-gcov-sarchangedetectionmethods/",
+      "source_pipeline_equivalence": false,
+      "device": "cpu",
+      "input_metadata_before": {
+        "path": "before.tif",
+        "band": 1,
+        "scale": 1,
+        "offset": 0,
+        "valid_mask": "before_valid.tif",
+        "date": "2023-07-01",
+        "sensor": "Sentinel-1",
+        "polarization": "VV",
+        "frequency_band": "C",
+        "instrument_mode": "IW",
+        "orbit_direction": "ASCENDING",
+        "relative_orbit": 44,
+        "geometry_id": "synthetic-aligned-s1-iw-track44-grid-v1",
+        "calibration": "sigma0",
+        "units": "db",
+        "radiometric_calibrated": true,
+        "terrain_corrected": true,
+        "source_id": "synthetic-before-not-a-real-sar-scene"
+      },
+      "input_metadata_after": {
+        "path": "after.tif",
+        "band": 1,
+        "scale": 1,
+        "offset": 0,
+        "valid_mask": "after_valid.tif",
+        "date": "2023-07-13",
+        "sensor": "Sentinel-1",
+        "polarization": "VV",
+        "frequency_band": "C",
+        "instrument_mode": "IW",
+        "orbit_direction": "ASCENDING",
+        "relative_orbit": 44,
+        "geometry_id": "synthetic-aligned-s1-iw-track44-grid-v1",
+        "calibration": "sigma0",
+        "units": "db",
+        "radiometric_calibrated": true,
+        "terrain_corrected": true,
+        "source_id": "synthetic-after-not-a-real-sar-scene"
+      },
+      "source": {
+        "kind": "synthetic",
+        "real_event": false,
+        "ground_truth": null,
+        "description": "48x64 projected toy SAR dB arrays with known signed differences and quality exclusions. Not real radar observations or semantic event GT."
+      },
+      "inputs": [
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t12\\after.tif",
+          "sha256": "98ce5ccc96d7aae1a09bf04ac2195e9e694c51547df3d92c7bd61503775c214b"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t12\\after_valid.tif",
+          "sha256": "c6a9be28a0055d67c7873907ad5df6c59a383af7fb857f55f4b2c63d66cc5e67"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t12\\analysis_manifest.json",
+          "sha256": "4cee80cf316e7041991a518d66813eba550b7c2f5bf6246100754b3c65ca4537"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t12\\before.tif",
+          "sha256": "f4b50b40f49c643cb4483a899b477436a89e0f5ae15b3fcc6cdcf15f2af4dfd4"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t12\\before_valid.tif",
+          "sha256": "99021610ce244b8dbc4c01d2a42cb5d8a78077dd314ce96e9ebcc101749f9a3d"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t12\\policy.json",
+          "sha256": "4acaccc0d585af3505a17b431c86b3803d69c31508becf62d375b102895ddf41"
+        }
+      ],
+      "formula": "10*log10(after_power/before_power) = after_db-before_db; computed in dB domain after per-input explicit conversion",
+      "weights": "not_applicable"
+    }
+  },
+  {
+    "schema_version": "0.1",
+    "run_id": "sar_change_42daf63b39f047c5a957ff437a457413",
+    "summary": "210 experimental same-modality SAR change candidate pixels; no cause or object class assigned.",
+    "artifacts": [
+      {
+        "kind": "signed_change_db",
+        "path": "D:\\AIProjects\\Change-Agent\\reports\\mcp-t11-t14-20261129\\t12\\native_runs\\sar_change_42daf63b39f047c5a957ff437a457413\\signed_change_db.tif",
+        "encoding": "float32",
+        "nodata": -9999.0,
+        "shape": [
+          48,
+          64
+        ],
+        "crs": "EPSG:32650",
+        "transform": [
+          10.0,
+          0.0,
+          500000.0,
+          0.0,
+          -10.0,
+          3200000.0
+        ]
+      },
+      {
+        "kind": "change_magnitude_db",
+        "path": "D:\\AIProjects\\Change-Agent\\reports\\mcp-t11-t14-20261129\\t12\\native_runs\\sar_change_42daf63b39f047c5a957ff437a457413\\change_magnitude_db.tif",
+        "encoding": "float32",
+        "nodata": -9999.0,
+        "shape": [
+          48,
+          64
+        ],
+        "crs": "EPSG:32650",
+        "transform": [
+          10.0,
+          0.0,
+          500000.0,
+          0.0,
+          -10.0,
+          3200000.0
+        ]
+      },
+      {
+        "kind": "mask_label",
+        "path": "D:\\AIProjects\\Change-Agent\\reports\\mcp-t11-t14-20261129\\t12\\native_runs\\sar_change_42daf63b39f047c5a957ff437a457413\\mask_label.tif",
+        "encoding": "uint8",
+        "nodata": 255,
+        "shape": [
+          48,
+          64
+        ],
+        "crs": "EPSG:32650",
+        "transform": [
+          10.0,
+          0.0,
+          500000.0,
+          0.0,
+          -10.0,
+          3200000.0
+        ],
+        "labels": {
+          "0": "below_threshold",
+          "1": "sar_change_candidate",
+          "255": "invalid"
+        }
+      },
+      {
+        "kind": "direction_label",
+        "path": "D:\\AIProjects\\Change-Agent\\reports\\mcp-t11-t14-20261129\\t12\\native_runs\\sar_change_42daf63b39f047c5a957ff437a457413\\direction_label.tif",
+        "encoding": "uint8",
+        "nodata": 255,
+        "shape": [
+          48,
+          64
+        ],
+        "crs": "EPSG:32650",
+        "transform": [
+          10.0,
+          0.0,
+          500000.0,
+          0.0,
+          -10.0,
+          3200000.0
+        ],
+        "labels": {
+          "0": "below_threshold",
+          "1": "backscatter_increase_candidate",
+          "2": "backscatter_decrease_candidate",
+          "255": "invalid"
+        }
+      },
+      {
+        "kind": "valid_mask",
+        "path": "D:\\AIProjects\\Change-Agent\\reports\\mcp-t11-t14-20261129\\t12\\native_runs\\sar_change_42daf63b39f047c5a957ff437a457413\\valid_mask.tif",
+        "encoding": "uint8",
+        "nodata": null,
+        "shape": [
+          48,
+          64
+        ],
+        "crs": "EPSG:32650",
+        "transform": [
+          10.0,
+          0.0,
+          500000.0,
+          0.0,
+          -10.0,
+          3200000.0
+        ],
+        "labels": {
+          "0": "invalid",
+          "1": "valid"
+        }
+      },
+      {
+        "kind": "run_record",
+        "path": "D:\\AIProjects\\Change-Agent\\reports\\mcp-t11-t14-20261129\\t12\\native_runs\\sar_change_42daf63b39f047c5a957ff437a457413\\result.json"
+      }
+    ],
+    "diagnostics": {
+      "candidate_pixels": 210,
+      "increase_pixels": 114,
+      "decrease_pixels": 96,
+      "valid_pixels": 3036,
+      "invalid_pixels": 36,
+      "excluded_nonpositive_power_before_after": [
+        0,
+        0
+      ],
+      "direction": "both",
+      "threshold": {
+        "strategy": "otsu",
+        "raw_otsu_threshold_db": 0.015625,
+        "minimum_change_db": 2.0,
+        "actual_threshold_db": 2.0,
+        "comparison": "strict_greater_than",
+        "degenerate_otsu_fallback_reason": null,
+        "degenerate_otsu_behavior": "use_minimum_change_db",
+        "valid_score_range_db": [
+          0.0,
+          8.0
+        ]
+      },
+      "policy": {
+        "schema_version": "0.1",
+        "profile_id": "sar-change-otsu-floor-research-v1",
+        "method": "prepared_sar_after_minus_before_db",
+        "calibration_status": "experimental",
+        "direction": "both",
+        "threshold_strategy": "otsu",
+        "minimum_change_db": 2.0,
+        "otsu_bins": 256,
+        "otsu_min_valid_pixels": 32,
+        "otsu_min_dynamic_range_db": 0.5,
+        "degenerate_otsu_behavior": "use_minimum_change_db",
+        "description": "Engineering baseline only: scene-adaptive Otsu plus an uncalibrated 2dB minimum floor. Degenerate distributions explicitly use that floor. No semantic/cause or operating-accuracy claim."
+      },
+      "policy_sha256": "4acaccc0d585af3505a17b431c86b3803d69c31508becf62d375b102895ddf41",
+      "scene_accuracy_validated": false,
+      "area_unit": "pixel",
+      "smoothing": "none",
+      "actual_device": "cpu"
+    },
+    "warnings": [
+      "Unvalidated experimental backscatter-change candidates; threshold and independent scene accuracy are not calibrated.",
+      "SAR changes may be caused by moisture, speckle, vegetation, geometry or structure; no building/flood/change-cause semantics are inferred.",
+      "Only declared pair geometry and raster grid metadata are checked; no image registration, raw SAR calibration, terrain correction, speckle filtering or online data acquisition is performed."
+    ],
+    "elapsed_seconds": 0.03359059999638703,
+    "provenance": {
+      "algorithm": "prepared_sar_after_minus_before_db",
+      "source_formula": "https://asfopensarlab.github.io/NISAR_Cookbook/nisar-gcov-sarchangedetectionmethods/",
+      "source_pipeline_equivalence": false,
+      "device": "cpu",
+      "input_metadata_before": {
+        "path": "before.tif",
+        "band": 1,
+        "scale": 1,
+        "offset": 0,
+        "valid_mask": "before_valid.tif",
+        "date": "2023-07-01",
+        "sensor": "Sentinel-1",
+        "polarization": "VV",
+        "frequency_band": "C",
+        "instrument_mode": "IW",
+        "orbit_direction": "ASCENDING",
+        "relative_orbit": 44,
+        "geometry_id": "synthetic-aligned-s1-iw-track44-grid-v1",
+        "calibration": "sigma0",
+        "units": "db",
+        "radiometric_calibrated": true,
+        "terrain_corrected": true,
+        "source_id": "synthetic-before-not-a-real-sar-scene"
+      },
+      "input_metadata_after": {
+        "path": "after.tif",
+        "band": 1,
+        "scale": 1,
+        "offset": 0,
+        "valid_mask": "after_valid.tif",
+        "date": "2023-07-13",
+        "sensor": "Sentinel-1",
+        "polarization": "VV",
+        "frequency_band": "C",
+        "instrument_mode": "IW",
+        "orbit_direction": "ASCENDING",
+        "relative_orbit": 44,
+        "geometry_id": "synthetic-aligned-s1-iw-track44-grid-v1",
+        "calibration": "sigma0",
+        "units": "db",
+        "radiometric_calibrated": true,
+        "terrain_corrected": true,
+        "source_id": "synthetic-after-not-a-real-sar-scene"
+      },
+      "source": {
+        "kind": "synthetic",
+        "real_event": false,
+        "ground_truth": null,
+        "description": "48x64 projected toy SAR dB arrays with known signed differences and quality exclusions. Not real radar observations or semantic event GT."
+      },
+      "inputs": [
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t12\\after.tif",
+          "sha256": "98ce5ccc96d7aae1a09bf04ac2195e9e694c51547df3d92c7bd61503775c214b"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t12\\after_valid.tif",
+          "sha256": "c6a9be28a0055d67c7873907ad5df6c59a383af7fb857f55f4b2c63d66cc5e67"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t12\\analysis_manifest.json",
+          "sha256": "4cee80cf316e7041991a518d66813eba550b7c2f5bf6246100754b3c65ca4537"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t12\\before.tif",
+          "sha256": "f4b50b40f49c643cb4483a899b477436a89e0f5ae15b3fcc6cdcf15f2af4dfd4"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t12\\before_valid.tif",
+          "sha256": "99021610ce244b8dbc4c01d2a42cb5d8a78077dd314ce96e9ebcc101749f9a3d"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t12\\policy.json",
+          "sha256": "4acaccc0d585af3505a17b431c86b3803d69c31508becf62d375b102895ddf41"
+        }
+      ],
+      "formula": "10*log10(after_power/before_power) = after_db-before_db; computed in dB domain after per-input explicit conversion",
+      "weights": "not_applicable"
+    }
+  }
+]

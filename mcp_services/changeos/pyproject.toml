@@ -1,0 +1,18 @@
+[project]
+name = "rs-changeos-mcp"
+version = "0.1.0"
+description = "Official ChangeOS-r18 building damage assessment, local inference only"
+requires-python = ">=3.11,<3.12"
+dependencies = ["setuptools==69.5.1", "mcp==1.30.0", "numpy==1.26.4", "pillow==10.0.1", "torch==2.1.2+cu121", "torchvision==0.16.2+cu121", "rasterio==1.4.4", "scikit-image==0.22.0", "scipy==1.11.4"]
+
+[tool.uv]
+package = false
+
+[[tool.uv.index]]
+name = "pytorch-cu121"
+url = "https://download.pytorch.org/whl/cu121"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu121" }
+torchvision = { index = "pytorch-cu121" }

@@ -1,0 +1,714 @@
+{
+  "scope": "actual stdio SDK invocation on synthetic georeferenced fixture; not flood accuracy",
+  "calls": [
+    {
+      "schema_version": "0.1",
+      "run_id": "sar_flood_427a074b212d498b85dad06928054e69",
+      "summary": "150 potential newly inundated open-water pixels after explicit water, terrain and component filters.",
+      "artifacts": [
+        {
+          "kind": "power_ratio_after_before",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t08-validation\\sar_flood_427a074b212d498b85dad06928054e69\\power_ratio_after_before.tif",
+          "nodata": -9999.0,
+          "encoding": "float32",
+          "shape": [
+            80,
+            80
+          ],
+          "crs": "EPSG:32648",
+          "transform": [
+            10.0,
+            0.0,
+            500000.0,
+            0.0,
+            -10.0,
+            2000000.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\before_db.tif",
+          "grid_alignment": "validated, no resampling",
+          "coordinates": "source georeferenced grid"
+        },
+        {
+          "kind": "backscatter_change_db",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t08-validation\\sar_flood_427a074b212d498b85dad06928054e69\\backscatter_change_db.tif",
+          "nodata": -9999.0,
+          "encoding": "float32",
+          "shape": [
+            80,
+            80
+          ],
+          "crs": "EPSG:32648",
+          "transform": [
+            10.0,
+            0.0,
+            500000.0,
+            0.0,
+            -10.0,
+            2000000.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\before_db.tif",
+          "grid_alignment": "validated, no resampling",
+          "coordinates": "source georeferenced grid"
+        },
+        {
+          "kind": "raw_flood_candidate",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t08-validation\\sar_flood_427a074b212d498b85dad06928054e69\\raw_flood_candidate.tif",
+          "nodata": 255,
+          "encoding": "uint8",
+          "shape": [
+            80,
+            80
+          ],
+          "crs": "EPSG:32648",
+          "transform": [
+            10.0,
+            0.0,
+            500000.0,
+            0.0,
+            -10.0,
+            2000000.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\before_db.tif",
+          "grid_alignment": "validated, no resampling",
+          "coordinates": "source georeferenced grid",
+          "labels": {
+            "0": "not_candidate",
+            "1": "potential_new_open_water_flood",
+            "255": "invalid"
+          }
+        },
+        {
+          "kind": "new_flood_candidate",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t08-validation\\sar_flood_427a074b212d498b85dad06928054e69\\new_flood_candidate.tif",
+          "nodata": 255,
+          "encoding": "uint8",
+          "shape": [
+            80,
+            80
+          ],
+          "crs": "EPSG:32648",
+          "transform": [
+            10.0,
+            0.0,
+            500000.0,
+            0.0,
+            -10.0,
+            2000000.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\before_db.tif",
+          "grid_alignment": "validated, no resampling",
+          "coordinates": "source georeferenced grid",
+          "labels": {
+            "0": "not_candidate",
+            "1": "potential_new_open_water_flood",
+            "255": "invalid"
+          }
+        },
+        {
+          "kind": "valid_mask",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t08-validation\\sar_flood_427a074b212d498b85dad06928054e69\\valid_mask.tif",
+          "encoding": "uint8",
+          "labels": {
+            "0": "invalid",
+            "1": "valid"
+          },
+          "shape": [
+            80,
+            80
+          ],
+          "crs": "EPSG:32648",
+          "transform": [
+            10.0,
+            0.0,
+            500000.0,
+            0.0,
+            -10.0,
+            2000000.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\before_db.tif",
+          "grid_alignment": "validated, no resampling",
+          "coordinates": "source georeferenced grid"
+        },
+        {
+          "kind": "run_record",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t08-validation\\sar_flood_427a074b212d498b85dad06928054e69\\result.json"
+        }
+      ],
+      "diagnostics": {
+        "raw_candidate_pixels": 321,
+        "excluded_permanent_water_pixels": 64,
+        "excluded_pre_event_water_pixels": 50,
+        "excluded_slope_pixels": 56,
+        "removed_small_component_pixels": 1,
+        "candidate_component_count_before_size_filter": 2,
+        "retained_component_count": 1,
+        "new_flood_candidate_pixels": 150,
+        "valid_pixels": 6375,
+        "area_unit": "pixel",
+        "filters_applied": {
+          "pre_event_water": true,
+          "permanent_water": true,
+          "slope": true,
+          "component_size": true,
+          "smoothing": false,
+          "quality_mask": true
+        },
+        "policy_calibrated_for_operational_use": false
+      },
+      "warnings": [
+        "Unvalidated research thresholds: output is an open-water flood candidate, not a confirmed inundation map.",
+        "This local variant uses linear power ratio, not the tutorial's dB-value quotient; no original GEE numerical equivalence is claimed.",
+        "Calibration, orbit, polarization and source dates are caller declarations; raw Sentinel-1 metadata/calibration are not reconstructed here.",
+        "Urban double-bounce, vegetation-covered flooding, wet soil, shadow and observation-geometry effects require independent validation.",
+        "Synthetic GeoTIFF fixture: proves execution/logic only, not real flood accuracy."
+      ],
+      "elapsed_seconds": 0.05802169999515172,
+      "provenance": {
+        "algorithm": "UN-SPIDER-inspired Sentinel-1 local power-ratio baseline",
+        "task_id": "T08",
+        "device": "cpu",
+        "source": "https://un-spider.org/advisory-support/recommended-practices/recommended-practice-google-earth-engine-flood-mapping/step-by-step",
+        "method": "after_before_linear_power_ratio",
+        "comparison": "ratio < threshold and post-event dB <= water threshold",
+        "db_difference_definition": "10*log10(smoothed_after_power/smoothed_before_power)",
+        "manifest": {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\analysis_manifest.json",
+          "sha256": "5cb87e59020762ec1cbc8831a1c9003d0009bb43e5855e36e8b56002064626a1"
+        },
+        "policy": {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\policy.json",
+          "sha256": "692a7c88f880be4e010f0ed00eca3a0cbb48e65a92feb6b25e69a35e43471a2a",
+          "configuration": {
+            "schema_version": "0.1",
+            "profile_id": "t08-synthetic-logic-v1",
+            "calibration_status": "unvalidated_research",
+            "method": "after_before_linear_power_ratio",
+            "ratio_threshold": 0.4,
+            "post_event_water_max_db": -16.0,
+            "max_slope_degrees": 3.0,
+            "smoothing_radius_pixels": 0,
+            "smoothing_min_valid_fraction": 0.8,
+            "min_component_pixels": 4,
+            "connectivity": 8,
+            "max_pre_water_age_days": 365
+          }
+        },
+        "inputs": {
+          "before": {
+            "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\before_db.tif",
+            "sha256": "d113d1a86136799f5f6cac1584162b276474053fca7bb8a6f6e33f5822da17a4",
+            "band": 1
+          },
+          "after": {
+            "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\after_db.tif",
+            "sha256": "0d5c65c008e98773e9fca9b2ef0372bcec9e2fbb38160f8cf0adee73719a4ee1",
+            "band": 1
+          },
+          "permanent_water": {
+            "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\permanent_water.tif",
+            "sha256": "d7e5335de72e9cf23cc657b5b813705dcbaee9e64c21e06a23de259da1f02af4",
+            "band": 1
+          },
+          "pre_event_water": {
+            "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\pre_event_water.tif",
+            "sha256": "ab2669d45236bec511743ceca63dcf8768d3f869e47d5aae9ff9ac4c28891c9a",
+            "band": 1
+          },
+          "slope": {
+            "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\slope_degrees.tif",
+            "sha256": "06a1cd5f4d6cb6ad9d780a5108f3b992569de73479556db49d33a36639ff3ec2",
+            "band": 1
+          },
+          "valid_mask": {
+            "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\valid_mask.tif",
+            "sha256": "1ad11bb20d773eb23c89f017481a6634f72b6e7e02b0b3187f52a7cebd22de96",
+            "band": 1
+          }
+        },
+        "sar_metadata": {
+          "before": {
+            "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\before_db.tif",
+            "date": "2020-06-01",
+            "sensor": "Sentinel-1",
+            "source_id": "synthetic-before_db.tif",
+            "instrument_mode": "IW",
+            "polarization": "VH",
+            "orbit_direction": "DESCENDING",
+            "relative_orbit": 35,
+            "units": "sigma0_db",
+            "radiometric_calibrated": true,
+            "terrain_corrected": true
+          },
+          "after": {
+            "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\after_db.tif",
+            "date": "2020-06-13",
+            "sensor": "Sentinel-1",
+            "source_id": "synthetic-after_db.tif",
+            "instrument_mode": "IW",
+            "polarization": "VH",
+            "orbit_direction": "DESCENDING",
+            "relative_orbit": 35,
+            "units": "sigma0_db",
+            "radiometric_calibrated": true,
+            "terrain_corrected": true
+          }
+        },
+        "data_kind": "synthetic_fixture",
+        "raw_calibration_performed": false,
+        "resampling_performed": false,
+        "online_data_access": false,
+        "numpy": "1.26.4",
+        "rasterio": "1.4.4"
+      }
+    },
+    {
+      "schema_version": "0.1",
+      "run_id": "sar_flood_aa02ef80d3b248fe852ab94fed47f6c9",
+      "summary": "150 potential newly inundated open-water pixels after explicit water, terrain and component filters.",
+      "artifacts": [
+        {
+          "kind": "power_ratio_after_before",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t08-validation\\sar_flood_aa02ef80d3b248fe852ab94fed47f6c9\\power_ratio_after_before.tif",
+          "nodata": -9999.0,
+          "encoding": "float32",
+          "shape": [
+            80,
+            80
+          ],
+          "crs": "EPSG:32648",
+          "transform": [
+            10.0,
+            0.0,
+            500000.0,
+            0.0,
+            -10.0,
+            2000000.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\before_db.tif",
+          "grid_alignment": "validated, no resampling",
+          "coordinates": "source georeferenced grid"
+        },
+        {
+          "kind": "backscatter_change_db",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t08-validation\\sar_flood_aa02ef80d3b248fe852ab94fed47f6c9\\backscatter_change_db.tif",
+          "nodata": -9999.0,
+          "encoding": "float32",
+          "shape": [
+            80,
+            80
+          ],
+          "crs": "EPSG:32648",
+          "transform": [
+            10.0,
+            0.0,
+            500000.0,
+            0.0,
+            -10.0,
+            2000000.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\before_db.tif",
+          "grid_alignment": "validated, no resampling",
+          "coordinates": "source georeferenced grid"
+        },
+        {
+          "kind": "raw_flood_candidate",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t08-validation\\sar_flood_aa02ef80d3b248fe852ab94fed47f6c9\\raw_flood_candidate.tif",
+          "nodata": 255,
+          "encoding": "uint8",
+          "shape": [
+            80,
+            80
+          ],
+          "crs": "EPSG:32648",
+          "transform": [
+            10.0,
+            0.0,
+            500000.0,
+            0.0,
+            -10.0,
+            2000000.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\before_db.tif",
+          "grid_alignment": "validated, no resampling",
+          "coordinates": "source georeferenced grid",
+          "labels": {
+            "0": "not_candidate",
+            "1": "potential_new_open_water_flood",
+            "255": "invalid"
+          }
+        },
+        {
+          "kind": "new_flood_candidate",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t08-validation\\sar_flood_aa02ef80d3b248fe852ab94fed47f6c9\\new_flood_candidate.tif",
+          "nodata": 255,
+          "encoding": "uint8",
+          "shape": [
+            80,
+            80
+          ],
+          "crs": "EPSG:32648",
+          "transform": [
+            10.0,
+            0.0,
+            500000.0,
+            0.0,
+            -10.0,
+            2000000.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\before_db.tif",
+          "grid_alignment": "validated, no resampling",
+          "coordinates": "source georeferenced grid",
+          "labels": {
+            "0": "not_candidate",
+            "1": "potential_new_open_water_flood",
+            "255": "invalid"
+          }
+        },
+        {
+          "kind": "valid_mask",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t08-validation\\sar_flood_aa02ef80d3b248fe852ab94fed47f6c9\\valid_mask.tif",
+          "encoding": "uint8",
+          "labels": {
+            "0": "invalid",
+            "1": "valid"
+          },
+          "shape": [
+            80,
+            80
+          ],
+          "crs": "EPSG:32648",
+          "transform": [
+            10.0,
+            0.0,
+            500000.0,
+            0.0,
+            -10.0,
+            2000000.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\before_db.tif",
+          "grid_alignment": "validated, no resampling",
+          "coordinates": "source georeferenced grid"
+        },
+        {
+          "kind": "run_record",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t08-validation\\sar_flood_aa02ef80d3b248fe852ab94fed47f6c9\\result.json"
+        }
+      ],
+      "diagnostics": {
+        "raw_candidate_pixels": 321,
+        "excluded_permanent_water_pixels": 64,
+        "excluded_pre_event_water_pixels": 50,
+        "excluded_slope_pixels": 56,
+        "removed_small_component_pixels": 1,
+        "candidate_component_count_before_size_filter": 2,
+        "retained_component_count": 1,
+        "new_flood_candidate_pixels": 150,
+        "valid_pixels": 6375,
+        "area_unit": "pixel",
+        "filters_applied": {
+          "pre_event_water": true,
+          "permanent_water": true,
+          "slope": true,
+          "component_size": true,
+          "smoothing": false,
+          "quality_mask": true
+        },
+        "policy_calibrated_for_operational_use": false
+      },
+      "warnings": [
+        "Unvalidated research thresholds: output is an open-water flood candidate, not a confirmed inundation map.",
+        "This local variant uses linear power ratio, not the tutorial's dB-value quotient; no original GEE numerical equivalence is claimed.",
+        "Calibration, orbit, polarization and source dates are caller declarations; raw Sentinel-1 metadata/calibration are not reconstructed here.",
+        "Urban double-bounce, vegetation-covered flooding, wet soil, shadow and observation-geometry effects require independent validation.",
+        "Synthetic GeoTIFF fixture: proves execution/logic only, not real flood accuracy."
+      ],
+      "elapsed_seconds": 0.03899950000050012,
+      "provenance": {
+        "algorithm": "UN-SPIDER-inspired Sentinel-1 local power-ratio baseline",
+        "task_id": "T08",
+        "device": "cpu",
+        "source": "https://un-spider.org/advisory-support/recommended-practices/recommended-practice-google-earth-engine-flood-mapping/step-by-step",
+        "method": "after_before_linear_power_ratio",
+        "comparison": "ratio < threshold and post-event dB <= water threshold",
+        "db_difference_definition": "10*log10(smoothed_after_power/smoothed_before_power)",
+        "manifest": {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\analysis_manifest.json",
+          "sha256": "5cb87e59020762ec1cbc8831a1c9003d0009bb43e5855e36e8b56002064626a1"
+        },
+        "policy": {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\policy.json",
+          "sha256": "692a7c88f880be4e010f0ed00eca3a0cbb48e65a92feb6b25e69a35e43471a2a",
+          "configuration": {
+            "schema_version": "0.1",
+            "profile_id": "t08-synthetic-logic-v1",
+            "calibration_status": "unvalidated_research",
+            "method": "after_before_linear_power_ratio",
+            "ratio_threshold": 0.4,
+            "post_event_water_max_db": -16.0,
+            "max_slope_degrees": 3.0,
+            "smoothing_radius_pixels": 0,
+            "smoothing_min_valid_fraction": 0.8,
+            "min_component_pixels": 4,
+            "connectivity": 8,
+            "max_pre_water_age_days": 365
+          }
+        },
+        "inputs": {
+          "before": {
+            "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\before_db.tif",
+            "sha256": "d113d1a86136799f5f6cac1584162b276474053fca7bb8a6f6e33f5822da17a4",
+            "band": 1
+          },
+          "after": {
+            "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\after_db.tif",
+            "sha256": "0d5c65c008e98773e9fca9b2ef0372bcec9e2fbb38160f8cf0adee73719a4ee1",
+            "band": 1
+          },
+          "permanent_water": {
+            "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\permanent_water.tif",
+            "sha256": "d7e5335de72e9cf23cc657b5b813705dcbaee9e64c21e06a23de259da1f02af4",
+            "band": 1
+          },
+          "pre_event_water": {
+            "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\pre_event_water.tif",
+            "sha256": "ab2669d45236bec511743ceca63dcf8768d3f869e47d5aae9ff9ac4c28891c9a",
+            "band": 1
+          },
+          "slope": {
+            "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\slope_degrees.tif",
+            "sha256": "06a1cd5f4d6cb6ad9d780a5108f3b992569de73479556db49d33a36639ff3ec2",
+            "band": 1
+          },
+          "valid_mask": {
+            "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\valid_mask.tif",
+            "sha256": "1ad11bb20d773eb23c89f017481a6634f72b6e7e02b0b3187f52a7cebd22de96",
+            "band": 1
+          }
+        },
+        "sar_metadata": {
+          "before": {
+            "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\before_db.tif",
+            "date": "2020-06-01",
+            "sensor": "Sentinel-1",
+            "source_id": "synthetic-before_db.tif",
+            "instrument_mode": "IW",
+            "polarization": "VH",
+            "orbit_direction": "DESCENDING",
+            "relative_orbit": 35,
+            "units": "sigma0_db",
+            "radiometric_calibrated": true,
+            "terrain_corrected": true
+          },
+          "after": {
+            "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\after_db.tif",
+            "date": "2020-06-13",
+            "sensor": "Sentinel-1",
+            "source_id": "synthetic-after_db.tif",
+            "instrument_mode": "IW",
+            "polarization": "VH",
+            "orbit_direction": "DESCENDING",
+            "relative_orbit": 35,
+            "units": "sigma0_db",
+            "radiometric_calibrated": true,
+            "terrain_corrected": true
+          }
+        },
+        "data_kind": "synthetic_fixture",
+        "raw_calibration_performed": false,
+        "resampling_performed": false,
+        "online_data_access": false,
+        "numpy": "1.26.4",
+        "rasterio": "1.4.4"
+      }
+    }
+  ],
+  "initialize": {
+    "_meta": null,
+    "protocolVersion": "2025-11-25",
+    "capabilities": {
+      "experimental": {},
+      "logging": null,
+      "prompts": {
+        "listChanged": false
+      },
+      "resources": {
+        "subscribe": false,
+        "listChanged": false
+      },
+      "tools": {
+        "listChanged": false
+      },
+      "completions": null,
+      "tasks": null
+    },
+    "serverInfo": {
+      "name": "rs_sentinel1_flood_mcp",
+      "title": null,
+      "version": "1.30.0",
+      "websiteUrl": null,
+      "icons": null
+    },
+    "instructions": "Local CPU inference on prepared georeferenced Sentinel-1 sigma0 data. Requires matching grids and water/terrain auxiliary rasters. Experimental flood candidates only; no raw calibration, training, online GEE access or confirmed flood claims."
+  },
+  "tool": {
+    "name": "rs_sentinel1_detect_new_flood",
+    "title": null,
+    "description": "Compute after/before LINEAR power-ratio flood candidates and explicit water/terrain/component filters. Outputs continuous ratio/dB change, candidate GeoTIFFs, validity mask and provenance. Not a dB-value ratio, raw SAR processor or confirmed/vegetation-covered/urban flood detector.",
+    "inputSchema": {
+      "properties": {
+        "analysis_manifest": {
+          "description": "Absolute path of T08 JSON manifest with calibrated before/after Sentinel-1 GeoTIFFs, compatible dates/orbit/polarization, pre-event water, permanent water, slope and an unvalidated named policy profile.",
+          "title": "Analysis Manifest",
+          "type": "string"
+        },
+        "output_dir": {
+          "description": "Absolute local output directory; a new unique child directory is created.",
+          "title": "Output Dir",
+          "type": "string"
+        }
+      },
+      "required": [
+        "analysis_manifest",
+        "output_dir"
+      ],
+      "title": "detectArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "artifacts": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Artifacts",
+          "type": "array"
+        },
+        "diagnostics": {
+          "additionalProperties": true,
+          "title": "Diagnostics",
+          "type": "object"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        },
+        "elapsed_seconds": {
+          "title": "Elapsed Seconds",
+          "type": "number"
+        },
+        "provenance": {
+          "additionalProperties": true,
+          "title": "Provenance",
+          "type": "object"
+        }
+      },
+      "required": [
+        "run_id",
+        "summary",
+        "artifacts",
+        "diagnostics",
+        "warnings",
+        "elapsed_seconds",
+        "provenance"
+      ],
+      "title": "InferenceResult",
+      "type": "object"
+    },
+    "icons": null,
+    "annotations": {
+      "title": "Detect open-water flood-change candidates",
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    },
+    "_meta": null,
+    "execution": null
+  },
+  "capability": {
+    "task_id": "T08",
+    "algorithm": "UN-SPIDER-inspired local linear-power ratio baseline",
+    "tool_name": "rs_sentinel1_detect_new_flood",
+    "input_modality": "calibrated terrain-corrected Sentinel-1 IW sigma0 GeoTIFF",
+    "supported_devices": [
+      "cpu"
+    ],
+    "requires_model_weights": false,
+    "automatic_resampling": false,
+    "max_raster_pixels": 4194304,
+    "required_auxiliaries": [
+      "pre_event_water",
+      "permanent_water",
+      "slope_degrees"
+    ],
+    "outputs": [
+      "power_ratio_after_before",
+      "backscatter_change_db",
+      "raw_flood_candidate",
+      "new_flood_candidate",
+      "valid_mask",
+      "run_record"
+    ],
+    "area_unit": "pixel",
+    "policy_calibrated": false,
+    "scope": "open-water backscatter decrease; not urban/vegetation flood validation",
+    "online_data_access": false,
+    "independent_event_accuracy_validated": false,
+    "original_gee_script_equivalence": false
+  },
+  "invalid_input": {
+    "isError": true,
+    "text": [
+      "Error executing tool rs_sentinel1_detect_new_flood: T08 analysis failed (ValueError): analysis_manifest file missing: D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\missing.json"
+    ]
+  },
+  "status": "passed"
+}

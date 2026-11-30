@@ -1,0 +1,23 @@
+{
+  "python": "3.11.18 (main, Nov 24 2026, 16:57:14) [MSC v.1944 64 bit (AMD64)]",
+  "torch": "2.1.2+cu121",
+  "device": "cuda",
+  "inputs_sha256": {
+    "before": "8daa481c2b006e5e57cc995c29cf26418e2a731956f834a74604926d617a4890",
+    "after": "2c8812020691a0960bac4620fd4051fe1cd96f4172cff07501f533c426a6ca1f"
+  },
+  "mismatch_pixels": 0,
+  "foreground_pixels": 21365,
+  "status": "passed",
+  "provenance": {
+    "implementation": "algorithms/tinycd/inference.py",
+    "torch": "2.1.2+cu121",
+    "torchvision": "0.16.2+cu121",
+    "cuda_runtime": "12.1",
+    "preprocessing": "RGB 256x256; ToTensor; ImageNet mean/std; no resizing",
+    "prediction": "sigmoid > 0.5",
+    "training_dataset": "LEVIR-CD",
+    "checkpoint": "official levir_best.pth",
+    "pretrained_downloads": false
+  }
+}

@@ -1,0 +1,870 @@
+{
+  "client_date": "2026-11-29",
+  "status": "passed",
+  "new_services": 4,
+  "new_tools": 5,
+  "registered_services": 18,
+  "registered_tools": 20,
+  "scope": "Four first-version primary routes: numerical/native models and real MCP contracts, not independent scene accuracy or Agent scheduling.",
+  "unit_contract_checks": 102,
+  "checks": [
+    {
+      "service": "hyperspectral_cva",
+      "task": "t15",
+      "tests": 33,
+      "status": "passed",
+      "log": "t15\\checks\\test_hyperspectral_cva.py.log"
+    },
+    {
+      "service": "cold_monitor",
+      "task": "t16",
+      "tests": 23,
+      "status": "passed",
+      "log": "t16\\checks\\test_cold_monitor.py.log"
+    },
+    {
+      "service": "m3c2",
+      "task": "t17",
+      "tests": 21,
+      "status": "passed",
+      "log": "t17\\checks\\test_m3c2.py.log"
+    },
+    {
+      "service": "anychange",
+      "task": "t18",
+      "tests": 25,
+      "status": "passed",
+      "log": "t18\\checks\\test_anychange.py.log"
+    }
+  ],
+  "real_primary_mcp": {
+    "hyperspectral_cva": {
+      "status": "passed",
+      "successful_calls": 2,
+      "expected_error_calls": 2,
+      "cases": [
+        {
+          "case": "valid_analysis_1",
+          "elapsed_seconds": 0.14246849999472033,
+          "diagnostics": {
+            "candidate_pixels": 170,
+            "valid_pixels": 3036,
+            "invalid_pixels": 36,
+            "retained_bands": [
+              {
+                "band_id": "B001",
+                "wavelength_nm": 450,
+                "fwhm_nm": 10
+              },
+              {
+                "band_id": "B002",
+                "wavelength_nm": 460,
+                "fwhm_nm": 10
+              },
+              {
+                "band_id": "B004",
+                "wavelength_nm": 480,
+                "fwhm_nm": 10
+              },
+              {
+                "band_id": "B005",
+                "wavelength_nm": 490,
+                "fwhm_nm": 10
+              },
+              {
+                "band_id": "B006",
+                "wavelength_nm": 500,
+                "fwhm_nm": 10
+              },
+              {
+                "band_id": "B007",
+                "wavelength_nm": 510,
+                "fwhm_nm": 10
+              },
+              {
+                "band_id": "B008",
+                "wavelength_nm": 520,
+                "fwhm_nm": 10
+              },
+              {
+                "band_id": "B009",
+                "wavelength_nm": 530,
+                "fwhm_nm": 10
+              },
+              {
+                "band_id": "B011",
+                "wavelength_nm": 550,
+                "fwhm_nm": 10
+              },
+              {
+                "band_id": "B013",
+                "wavelength_nm": 570,
+                "fwhm_nm": 10
+              },
+              {
+                "band_id": "B014",
+                "wavelength_nm": 580,
+                "fwhm_nm": 10
+              },
+              {
+                "band_id": "B015",
+                "wavelength_nm": 590,
+                "fwhm_nm": 10
+              },
+              {
+                "band_id": "B016",
+                "wavelength_nm": 600,
+                "fwhm_nm": 10
+              }
+            ],
+            "retained_band_count": 13,
+            "excluded_band_ids": [
+              "B003",
+              "B010",
+              "B012"
+            ],
+            "threshold": {
+              "strategy": "otsu",
+              "raw_otsu_threshold": 0.0005633673822709569,
+              "minimum_magnitude": 0.06,
+              "actual_threshold": 0.06,
+              "comparison": "strict_greater_than",
+              "degenerate_fallback_reason": null,
+              "valid_magnitude_range": [
+                0.0,
+                0.28844409972272994
+              ]
+            },
+            "policy": {
+              "schema_version": "0.1",
+              "profile_id": "hyperspectral-cva-l2-research-v1",
+              "method": "hyperspectral_cva_l2_reflectance",
+              "magnitude_unit": "reflectance_l2",
+              "calibration_status": "experimental",
+              "threshold_strategy": "otsu",
+              "minimum_magnitude": 0.06,
+              "otsu_bins": 256,
+              "otsu_min_valid_pixels": 32,
+              "otsu_min_dynamic_range": 0.005,
+              "degenerate_otsu_behavior": "use_minimum_magnitude"
+            },
+            "policy_sha256": "8ad577617749dadacf4c3342c278b424371aa35b82d16f0983ab218b2557d81e",
+            "magnitude_definition": "sqrt(sum((reflectance_after-reflectance_before)^2)) over retained bands",
+            "magnitude_unit": "reflectance_l2",
+            "automatic_coregistration": false,
+            "area_unit": "pixel"
+          }
+        },
+        {
+          "case": "valid_analysis_2",
+          "elapsed_seconds": 0.1533562999975402,
+          "diagnostics": {
+            "candidate_pixels": 170,
+            "valid_pixels": 3036,
+            "invalid_pixels": 36,
+            "retained_bands": [
+              {
+                "band_id": "B001",
+                "wavelength_nm": 450,
+                "fwhm_nm": 10
+              },
+              {
+                "band_id": "B002",
+                "wavelength_nm": 460,
+                "fwhm_nm": 10
+              },
+              {
+                "band_id": "B004",
+                "wavelength_nm": 480,
+                "fwhm_nm": 10
+              },
+              {
+                "band_id": "B005",
+                "wavelength_nm": 490,
+                "fwhm_nm": 10
+              },
+              {
+                "band_id": "B006",
+                "wavelength_nm": 500,
+                "fwhm_nm": 10
+              },
+              {
+                "band_id": "B007",
+                "wavelength_nm": 510,
+                "fwhm_nm": 10
+              },
+              {
+                "band_id": "B008",
+                "wavelength_nm": 520,
+                "fwhm_nm": 10
+              },
+              {
+                "band_id": "B009",
+                "wavelength_nm": 530,
+                "fwhm_nm": 10
+              },
+              {
+                "band_id": "B011",
+                "wavelength_nm": 550,
+                "fwhm_nm": 10
+              },
+              {
+                "band_id": "B013",
+                "wavelength_nm": 570,
+                "fwhm_nm": 10
+              },
+              {
+                "band_id": "B014",
+                "wavelength_nm": 580,
+                "fwhm_nm": 10
+              },
+              {
+                "band_id": "B015",
+                "wavelength_nm": 590,
+                "fwhm_nm": 10
+              },
+              {
+                "band_id": "B016",
+                "wavelength_nm": 600,
+                "fwhm_nm": 10
+              }
+            ],
+            "retained_band_count": 13,
+            "excluded_band_ids": [
+              "B003",
+              "B010",
+              "B012"
+            ],
+            "threshold": {
+              "strategy": "otsu",
+              "raw_otsu_threshold": 0.0005633673822709569,
+              "minimum_magnitude": 0.06,
+              "actual_threshold": 0.06,
+              "comparison": "strict_greater_than",
+              "degenerate_fallback_reason": null,
+              "valid_magnitude_range": [
+                0.0,
+                0.28844409972272994
+              ]
+            },
+            "policy": {
+              "schema_version": "0.1",
+              "profile_id": "hyperspectral-cva-l2-research-v1",
+              "method": "hyperspectral_cva_l2_reflectance",
+              "magnitude_unit": "reflectance_l2",
+              "calibration_status": "experimental",
+              "threshold_strategy": "otsu",
+              "minimum_magnitude": 0.06,
+              "otsu_bins": 256,
+              "otsu_min_valid_pixels": 32,
+              "otsu_min_dynamic_range": 0.005,
+              "degenerate_otsu_behavior": "use_minimum_magnitude"
+            },
+            "policy_sha256": "8ad577617749dadacf4c3342c278b424371aa35b82d16f0983ab218b2557d81e",
+            "magnitude_definition": "sqrt(sum((reflectance_after-reflectance_before)^2)) over retained bands",
+            "magnitude_unit": "reflectance_l2",
+            "automatic_coregistration": false,
+            "area_unit": "pixel"
+          }
+        }
+      ],
+      "input_files_unchanged": true,
+      "repeat_outputs_identical_on_this_fixture": true,
+      "report": "protocol_primary.json"
+    },
+    "cold_monitor": {
+      "status": "passed",
+      "successful_calls": 2,
+      "expected_error_calls": 2,
+      "cases": [
+        {
+          "case": "valid_analysis_1",
+          "elapsed_seconds": 0.03902110000490211,
+          "diagnostics": {
+            "segment_count": 2,
+            "break_count": 1,
+            "confirmed_break_count": 1,
+            "breakpoints": [
+              {
+                "segment_index": 0,
+                "ordinal": 733784,
+                "date": "2010-01-12",
+                "confirmed_by_native_consecutive_rule": true,
+                "native_change_support_percent": 100,
+                "native_support_is_calibrated_probability": false,
+                "magnitude": [
+                  319.58203125,
+                  265.06353759765625,
+                  517.3517456054688,
+                  -2181.0185546875,
+                  717.9666748046875,
+                  913.6712646484375
+                ],
+                "empirical_spectral_rule": {
+                  "code": 1,
+                  "name": "land_disturbance_empirical_hypothesis",
+                  "source": "official pyxccd.utils.getcategory_cold_flex",
+                  "is_semantic_ground_truth": false,
+                  "independent_validation": false
+                },
+                "cause_identified": false
+              }
+            ],
+            "observations": 480,
+            "usable_clear_or_water_observations": 463,
+            "first_observation": "2000-01-01",
+            "last_observation": "2020-12-25",
+            "as_of": "2020-12-25",
+            "analysis_type": "retrospective",
+            "online_detection_delay_reported": false,
+            "policy": {
+              "profile_id": "cold-flex-six-band-retrospective-research-v1",
+              "calibration_status": "experimental",
+              "minimum_clear_observations": 48,
+              "minimum_history_days": 730,
+              "p_cg": 0.99,
+              "conse": 6,
+              "gap_days": 365.25,
+              "lam": 20,
+              "tmask_b1_index": 2,
+              "tmask_b2_index": 5,
+              "trajectory_interval_days": 30,
+              "empirical_category_threshold": -200
+            },
+            "policy_sha256": "ca332876dc5de4f1f6d31960a21dd9fe63014b8c8ebb311e98cabce0355dfdcb",
+            "calibrated": false
+          }
+        },
+        {
+          "case": "valid_analysis_2",
+          "elapsed_seconds": 0.028860999998869374,
+          "diagnostics": {
+            "segment_count": 2,
+            "break_count": 1,
+            "confirmed_break_count": 1,
+            "breakpoints": [
+              {
+                "segment_index": 0,
+                "ordinal": 733784,
+                "date": "2010-01-12",
+                "confirmed_by_native_consecutive_rule": true,
+                "native_change_support_percent": 100,
+                "native_support_is_calibrated_probability": false,
+                "magnitude": [
+                  319.58203125,
+                  265.06353759765625,
+                  517.3517456054688,
+                  -2181.0185546875,
+                  717.9666748046875,
+                  913.6712646484375
+                ],
+                "empirical_spectral_rule": {
+                  "code": 1,
+                  "name": "land_disturbance_empirical_hypothesis",
+                  "source": "official pyxccd.utils.getcategory_cold_flex",
+                  "is_semantic_ground_truth": false,
+                  "independent_validation": false
+                },
+                "cause_identified": false
+              }
+            ],
+            "observations": 480,
+            "usable_clear_or_water_observations": 463,
+            "first_observation": "2000-01-01",
+            "last_observation": "2020-12-25",
+            "as_of": "2020-12-25",
+            "analysis_type": "retrospective",
+            "online_detection_delay_reported": false,
+            "policy": {
+              "profile_id": "cold-flex-six-band-retrospective-research-v1",
+              "calibration_status": "experimental",
+              "minimum_clear_observations": 48,
+              "minimum_history_days": 730,
+              "p_cg": 0.99,
+              "conse": 6,
+              "gap_days": 365.25,
+              "lam": 20,
+              "tmask_b1_index": 2,
+              "tmask_b2_index": 5,
+              "trajectory_interval_days": 30,
+              "empirical_category_threshold": -200
+            },
+            "policy_sha256": "ca332876dc5de4f1f6d31960a21dd9fe63014b8c8ebb311e98cabce0355dfdcb",
+            "calibrated": false
+          }
+        }
+      ],
+      "input_files_unchanged": true,
+      "repeat_outputs_identical_on_this_fixture": true,
+      "report": "protocol_primary.json"
+    },
+    "m3c2": {
+      "status": "passed",
+      "successful_calls": 2,
+      "expected_error_calls": 2,
+      "cases": [
+        {
+          "case": "valid_analysis_1",
+          "elapsed_seconds": 1.9599993000010727,
+          "diagnostics": {
+            "reference_points": 1681,
+            "valid_points": 1630,
+            "invalid_points": 51,
+            "significant_points": 194,
+            "stable_points": 1436,
+            "policy": {
+              "profile_id": "m3c2-geometric-research-v1",
+              "method": "native_cloudcompare_m3c2",
+              "calibration_status": "experimental",
+              "normal_mode": "vertical_positive_z",
+              "normal_diameter_m": 1.0,
+              "projection_diameter_m": 0.6,
+              "search_half_length_m": 1.0,
+              "min_points": 5,
+              "max_threads": 2
+            },
+            "policy_sha256": "a3c8e82241250a74f03f70053bef70ed6170dcc3dcc2484544f9bfe8a878686e",
+            "normal_convention": "vertical_positive_z",
+            "positive_distance": "cloud2 minus cloud1 along oriented normal",
+            "registration_error_m": 0.01,
+            "native_coordinate_tolerance_m": 2e-06,
+            "native_origin_shift": [
+              500001.0,
+              4200002.0,
+              100.0
+            ]
+          }
+        },
+        {
+          "case": "valid_analysis_2",
+          "elapsed_seconds": 1.7007432999962475,
+          "diagnostics": {
+            "reference_points": 1681,
+            "valid_points": 1630,
+            "invalid_points": 51,
+            "significant_points": 194,
+            "stable_points": 1436,
+            "policy": {
+              "profile_id": "m3c2-geometric-research-v1",
+              "method": "native_cloudcompare_m3c2",
+              "calibration_status": "experimental",
+              "normal_mode": "vertical_positive_z",
+              "normal_diameter_m": 1.0,
+              "projection_diameter_m": 0.6,
+              "search_half_length_m": 1.0,
+              "min_points": 5,
+              "max_threads": 2
+            },
+            "policy_sha256": "a3c8e82241250a74f03f70053bef70ed6170dcc3dcc2484544f9bfe8a878686e",
+            "normal_convention": "vertical_positive_z",
+            "positive_distance": "cloud2 minus cloud1 along oriented normal",
+            "registration_error_m": 0.01,
+            "native_coordinate_tolerance_m": 2e-06,
+            "native_origin_shift": [
+              500001.0,
+              4200002.0,
+              100.0
+            ]
+          }
+        }
+      ],
+      "input_files_unchanged": true,
+      "repeat_outputs_identical_on_this_fixture": true,
+      "report": "protocol_primary.json"
+    },
+    "anychange": {
+      "status": "passed",
+      "successful_calls": 3,
+      "expected_error_calls": 3,
+      "cases": [
+        {
+          "case": "valid_analysis_1",
+          "elapsed_seconds": 2.2496020999969915,
+          "diagnostics": {
+            "mode": "automatic",
+            "candidate_count": 3,
+            "candidate_pixels": 4221,
+            "valid_pixels": 65536,
+            "invalid_pixels": 0,
+            "point": null,
+            "point_original_coordinates_preserved": true,
+            "matching_score_kind": "negative_cosine_similarity",
+            "calibrated_confidence": false,
+            "policy": {
+              "profile_id": "anychange-v1-vit-b-research-v1",
+              "method": "official_anychange_v1_bitemporal_latent_matching",
+              "calibration_status": "experimental",
+              "points_per_side": 8,
+              "points_per_batch": 8,
+              "pred_iou_thresh": 0.5,
+              "stability_score_thresh": 0.95,
+              "box_nms_thresh": 0.7,
+              "area_thresh": 0.8,
+              "change_confidence_threshold_degrees": 145,
+              "object_similarity_threshold_degrees": 60,
+              "description": "Resource-limited research configuration, not a reproduction of the paper evaluation grid or a calibrated scene policy. Scores are negative cosine similarity, not correctness probability."
+            },
+            "policy_sha256": "6d4af5d8cbab2f2e5a74c26f9cc9d356e666b74922262fb774046bfb1418d818",
+            "internal_sam_encoder_size": [
+              1024,
+              1024
+            ],
+            "original_input_size": [
+              256,
+              256
+            ],
+            "semantic_classification": false
+          }
+        },
+        {
+          "case": "valid_analysis_2",
+          "elapsed_seconds": 1.0982533999922452,
+          "diagnostics": {
+            "mode": "automatic",
+            "candidate_count": 3,
+            "candidate_pixels": 4221,
+            "valid_pixels": 65536,
+            "invalid_pixels": 0,
+            "point": null,
+            "point_original_coordinates_preserved": true,
+            "matching_score_kind": "negative_cosine_similarity",
+            "calibrated_confidence": false,
+            "policy": {
+              "profile_id": "anychange-v1-vit-b-research-v1",
+              "method": "official_anychange_v1_bitemporal_latent_matching",
+              "calibration_status": "experimental",
+              "points_per_side": 8,
+              "points_per_batch": 8,
+              "pred_iou_thresh": 0.5,
+              "stability_score_thresh": 0.95,
+              "box_nms_thresh": 0.7,
+              "area_thresh": 0.8,
+              "change_confidence_threshold_degrees": 145,
+              "object_similarity_threshold_degrees": 60,
+              "description": "Resource-limited research configuration, not a reproduction of the paper evaluation grid or a calibrated scene policy. Scores are negative cosine similarity, not correctness probability."
+            },
+            "policy_sha256": "6d4af5d8cbab2f2e5a74c26f9cc9d356e666b74922262fb774046bfb1418d818",
+            "internal_sam_encoder_size": [
+              1024,
+              1024
+            ],
+            "original_input_size": [
+              256,
+              256
+            ],
+            "semantic_classification": false
+          }
+        },
+        {
+          "case": "valid_single_point_query",
+          "elapsed_seconds": 1.4536122999998042,
+          "diagnostics": {
+            "mode": "single_point",
+            "candidate_count": 0,
+            "candidate_pixels": 0,
+            "valid_pixels": 65536,
+            "invalid_pixels": 0,
+            "point": {
+              "x": 172,
+              "y": 132,
+              "temporal": "after",
+              "coordinate_system": "pixel_xy_zero_based"
+            },
+            "point_original_coordinates_preserved": true,
+            "matching_score_kind": "negative_cosine_similarity",
+            "calibrated_confidence": false,
+            "policy": {
+              "profile_id": "anychange-v1-vit-b-research-v1",
+              "method": "official_anychange_v1_bitemporal_latent_matching",
+              "calibration_status": "experimental",
+              "points_per_side": 8,
+              "points_per_batch": 8,
+              "pred_iou_thresh": 0.5,
+              "stability_score_thresh": 0.95,
+              "box_nms_thresh": 0.7,
+              "area_thresh": 0.8,
+              "change_confidence_threshold_degrees": 145,
+              "object_similarity_threshold_degrees": 60,
+              "description": "Resource-limited research configuration, not a reproduction of the paper evaluation grid or a calibrated scene policy. Scores are negative cosine similarity, not correctness probability."
+            },
+            "policy_sha256": "6d4af5d8cbab2f2e5a74c26f9cc9d356e666b74922262fb774046bfb1418d818",
+            "internal_sam_encoder_size": [
+              1024,
+              1024
+            ],
+            "original_input_size": [
+              256,
+              256
+            ],
+            "semantic_classification": false
+          }
+        }
+      ],
+      "input_files_unchanged": true,
+      "repeat_outputs_identical_on_this_fixture": true,
+      "report": "protocol_primary.json"
+    }
+  },
+  "real_anychange_cpu_mcp": {
+    "anychange": {
+      "status": "passed",
+      "successful_calls": 3,
+      "expected_error_calls": 3,
+      "cases": [
+        {
+          "case": "valid_analysis_1",
+          "elapsed_seconds": 53.397710699995514,
+          "diagnostics": {
+            "mode": "automatic",
+            "candidate_count": 3,
+            "candidate_pixels": 4221,
+            "valid_pixels": 65536,
+            "invalid_pixels": 0,
+            "point": null,
+            "point_original_coordinates_preserved": true,
+            "matching_score_kind": "negative_cosine_similarity",
+            "calibrated_confidence": false,
+            "policy": {
+              "profile_id": "anychange-v1-vit-b-research-v1",
+              "method": "official_anychange_v1_bitemporal_latent_matching",
+              "calibration_status": "experimental",
+              "points_per_side": 8,
+              "points_per_batch": 8,
+              "pred_iou_thresh": 0.5,
+              "stability_score_thresh": 0.95,
+              "box_nms_thresh": 0.7,
+              "area_thresh": 0.8,
+              "change_confidence_threshold_degrees": 145,
+              "object_similarity_threshold_degrees": 60,
+              "description": "Resource-limited research configuration, not a reproduction of the paper evaluation grid or a calibrated scene policy. Scores are negative cosine similarity, not correctness probability."
+            },
+            "policy_sha256": "6d4af5d8cbab2f2e5a74c26f9cc9d356e666b74922262fb774046bfb1418d818",
+            "internal_sam_encoder_size": [
+              1024,
+              1024
+            ],
+            "original_input_size": [
+              256,
+              256
+            ],
+            "semantic_classification": false
+          }
+        },
+        {
+          "case": "valid_analysis_2",
+          "elapsed_seconds": 53.12698519999685,
+          "diagnostics": {
+            "mode": "automatic",
+            "candidate_count": 3,
+            "candidate_pixels": 4221,
+            "valid_pixels": 65536,
+            "invalid_pixels": 0,
+            "point": null,
+            "point_original_coordinates_preserved": true,
+            "matching_score_kind": "negative_cosine_similarity",
+            "calibrated_confidence": false,
+            "policy": {
+              "profile_id": "anychange-v1-vit-b-research-v1",
+              "method": "official_anychange_v1_bitemporal_latent_matching",
+              "calibration_status": "experimental",
+              "points_per_side": 8,
+              "points_per_batch": 8,
+              "pred_iou_thresh": 0.5,
+              "stability_score_thresh": 0.95,
+              "box_nms_thresh": 0.7,
+              "area_thresh": 0.8,
+              "change_confidence_threshold_degrees": 145,
+              "object_similarity_threshold_degrees": 60,
+              "description": "Resource-limited research configuration, not a reproduction of the paper evaluation grid or a calibrated scene policy. Scores are negative cosine similarity, not correctness probability."
+            },
+            "policy_sha256": "6d4af5d8cbab2f2e5a74c26f9cc9d356e666b74922262fb774046bfb1418d818",
+            "internal_sam_encoder_size": [
+              1024,
+              1024
+            ],
+            "original_input_size": [
+              256,
+              256
+            ],
+            "semantic_classification": false
+          }
+        },
+        {
+          "case": "valid_single_point_query",
+          "elapsed_seconds": 64.56637020000198,
+          "diagnostics": {
+            "mode": "single_point",
+            "candidate_count": 0,
+            "candidate_pixels": 0,
+            "valid_pixels": 65536,
+            "invalid_pixels": 0,
+            "point": {
+              "x": 172,
+              "y": 132,
+              "temporal": "after",
+              "coordinate_system": "pixel_xy_zero_based"
+            },
+            "point_original_coordinates_preserved": true,
+            "matching_score_kind": "negative_cosine_similarity",
+            "calibrated_confidence": false,
+            "policy": {
+              "profile_id": "anychange-v1-vit-b-research-v1",
+              "method": "official_anychange_v1_bitemporal_latent_matching",
+              "calibration_status": "experimental",
+              "points_per_side": 8,
+              "points_per_batch": 8,
+              "pred_iou_thresh": 0.5,
+              "stability_score_thresh": 0.95,
+              "box_nms_thresh": 0.7,
+              "area_thresh": 0.8,
+              "change_confidence_threshold_degrees": 145,
+              "object_similarity_threshold_degrees": 60,
+              "description": "Resource-limited research configuration, not a reproduction of the paper evaluation grid or a calibrated scene policy. Scores are negative cosine similarity, not correctness probability."
+            },
+            "policy_sha256": "6d4af5d8cbab2f2e5a74c26f9cc9d356e666b74922262fb774046bfb1418d818",
+            "internal_sam_encoder_size": [
+              1024,
+              1024
+            ],
+            "original_input_size": [
+              256,
+              256
+            ],
+            "semantic_classification": false
+          }
+        }
+      ],
+      "input_files_unchanged": true,
+      "repeat_outputs_identical_on_this_fixture": true,
+      "report": "protocol_anychange_cpu.json"
+    }
+  },
+  "successful_mcp_calls": 12,
+  "expected_error_calls": 12,
+  "anychange_cpu_cuda_comparison": {
+    "automatic": {
+      "mask_differing_pixels": 0,
+      "cuda_candidate_count": 3,
+      "cpu_candidate_count": 3,
+      "scope": "This synthetic fixture only; not scene accuracy or universal device equivalence"
+    },
+    "single_point": {
+      "mask_differing_pixels": 0,
+      "cuda_candidate_count": 0,
+      "cpu_candidate_count": 0,
+      "scope": "This synthetic fixture only; not scene accuracy or universal device equivalence"
+    }
+  },
+  "inspector": [
+    {
+      "file": "inspector_rs-anychange.json",
+      "tools": [
+        "rs_anychange_detect_candidates",
+        "rs_anychange_query_point"
+      ]
+    },
+    {
+      "file": "inspector_rs-cold-monitor.json",
+      "tools": [
+        "rs_cold_detect_historical_breaks"
+      ]
+    },
+    {
+      "file": "inspector_rs-hyperspectral-cva.json",
+      "tools": [
+        "rs_cva_detect_hyperspectral_changes"
+      ]
+    },
+    {
+      "file": "inspector_rs-m3c2.json",
+      "tools": [
+        "rs_m3c2_detect_geometric_changes"
+      ]
+    }
+  ],
+  "manifest_discovery_regression": "13 services passed metadata/schema/error-input checks; no old inference repeated",
+  "independent_environments": [
+    {
+      "executable": "D:\\AIProjects\\Change-Agent\\mcp_services\\hyperspectral_cva\\.venv\\Scripts\\python.exe",
+      "prefix": "D:\\AIProjects\\Change-Agent\\mcp_services\\hyperspectral_cva\\.venv",
+      "base_prefix": "D:\\AIProjects\\Change-Agent\\work\\uv-python\\cpython-3.11-windows-x86_64-none",
+      "user_site": false,
+      "packages": {
+        "mcp": "1.30.0",
+        "numpy": "1.26.4",
+        "rasterio": "1.4.4",
+        "pyxccd": null,
+        "torch": null,
+        "torchvision": null
+      },
+      "service": "hyperspectral_cva",
+      "isolated": true
+    },
+    {
+      "executable": "D:\\AIProjects\\Change-Agent\\mcp_services\\cold_monitor\\.venv\\Scripts\\python.exe",
+      "prefix": "D:\\AIProjects\\Change-Agent\\mcp_services\\cold_monitor\\.venv",
+      "base_prefix": "D:\\AIProjects\\Change-Agent\\work\\uv-python\\cpython-3.11-windows-x86_64-none",
+      "user_site": false,
+      "packages": {
+        "mcp": "1.30.0",
+        "numpy": "2.0.2",
+        "rasterio": "1.4.4",
+        "pyxccd": "1.1.1",
+        "torch": null,
+        "torchvision": null
+      },
+      "service": "cold_monitor",
+      "isolated": true
+    },
+    {
+      "executable": "D:\\AIProjects\\Change-Agent\\mcp_services\\m3c2\\.venv\\Scripts\\python.exe",
+      "prefix": "D:\\AIProjects\\Change-Agent\\mcp_services\\m3c2\\.venv",
+      "base_prefix": "D:\\AIProjects\\Change-Agent\\work\\uv-python\\cpython-3.11-windows-x86_64-none",
+      "user_site": false,
+      "packages": {
+        "mcp": "1.30.0",
+        "numpy": "1.26.4",
+        "rasterio": null,
+        "pyxccd": null,
+        "torch": null,
+        "torchvision": null
+      },
+      "service": "m3c2",
+      "isolated": true
+    },
+    {
+      "executable": "D:\\AIProjects\\Change-Agent\\mcp_services\\anychange\\.venv\\Scripts\\python.exe",
+      "prefix": "D:\\AIProjects\\Change-Agent\\mcp_services\\anychange\\.venv",
+      "base_prefix": "D:\\AIProjects\\Change-Agent\\work\\uv-python\\cpython-3.11-windows-x86_64-none",
+      "user_site": false,
+      "packages": {
+        "mcp": "1.30.0",
+        "numpy": "1.26.4",
+        "rasterio": "1.4.4",
+        "pyxccd": null,
+        "torch": "2.1.2+cu121",
+        "torchvision": "0.16.2+cu121"
+      },
+      "service": "anychange",
+      "isolated": true
+    }
+  ],
+  "original_conda_key_packages_unchanged": true,
+  "syntax_checked_python_files": 41,
+  "readonly_metadata_evaluation_candidates": 10,
+  "llm_dispatch_evaluation_executed": false,
+  "anychange_initialization": "Main-thread lazy dependency preload and Torch thread-pool setup precede AnyIO worker inference; resolved the observed first CPU initialization stall.",
+  "data_scope": "Default protocol fixtures are explicitly synthetic/controlled. T16 also ran author public point history separately, without event GT.",
+  "coverage_limits": {
+    "T15": "300..2600nm matched reflective spectra; CVA/Otsu only, no semantic class or HyperSIGMA task fine-tuning.",
+    "T16": "One dense optical point history, retrospective COLD flex; no whole raster, annual LandTrendr/GEE or confirmed forest cause/recovery.",
+    "T17": "Original M3C2 significant geometry and native LOD95 on aligned metre XYZ; no semantic/object classes or reliable volume.",
+    "T18": "AnyChange v1 SAM ViT-B automatic/single-point on fully valid 256 optical RGB; raw negative cosine scores, no semantic labels, calibrated confidence or object counts. ViT-H comparison and ChangeStar training absent."
+  },
+  "remaining_validation": [
+    "Real-scene held-out GT and accuracy",
+    "Operational threshold/parameter calibration",
+    "Conditional enhancement/annual/3D-semantic branches",
+    "Client hot reload and autonomous Agent dispatch"
+  ]
+}

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Read-only resource-discovery candidates; no LLM routing evaluation executed. -->
+<evaluation>
+  <qa_pair><question>查看T06–T09能力资源。已有多期Dynamic World九概率产品，需要作物覆盖转建设覆盖候选，应使用哪个工具？只返回工具名。</question><answer>rs_dynamicworld_detect_crop_conversions</answer></qa_pair>
+  <qa_pair><question>查看四服务输入类型。只有两张普通RGB PNG时，可以直接执行其中几个完整分析？只返回整数。</question><answer>0</answer></qa_pair>
+  <qa_pair><question>查看波段和单位要求。已有前后NIR/SWIR2与质量掩膜，应使用哪个光谱变化工具？只返回工具名。</question><answer>rs_dnbr_detect_burn_changes</answer></qa_pair>
+  <qa_pair><question>查看dNBR工具的指数约定。阈值应是乘1000后的整数，还是未乘1000的指数？只返回“缩放整数”或“未缩放指数”。</question><answer>未缩放指数</answer></qa_pair>
+  <qa_pair><question>查看S-CCD状态输入输出。已有初始化状态及严格更新的同一像素新观测，应使用哪个工具？只返回工具名。</question><answer>rs_sccd_update_monitor</answer></qa_pair>
+  <qa_pair><question>查看洪水工具必需辅助信息。缺少灾前水体和永久水体时，首版是否会静默跳过过滤并输出确认新增淹没？只返回“是”或“否”。</question><answer>否</answer></qa_pair>
+  <qa_pair><question>查看T06服务边界。本次是否已经运行Dynamic World TensorFlow神经网络？只返回“是”或“否”。</question><answer>否</answer></qa_pair>
+  <qa_pair><question>查看S-CCD输入和输出范围。出现光谱异常能否直接确认干旱或病虫害的病因？只返回“能”或“不能”。</question><answer>不能</answer></qa_pair>
+  <qa_pair><question>查看四服务在线能力。本次是否已经连接并认证Earth Engine完成在线导出？只返回“是”或“否”。</question><answer>否</answer></qa_pair>
+  <qa_pair><question>查看四个新服务的设备要求。其中有几个必须有GPU才能运行？只返回整数。</question><answer>0</answer></qa_pair>
+</evaluation>

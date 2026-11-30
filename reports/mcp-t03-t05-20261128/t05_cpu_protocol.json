@@ -1,0 +1,688 @@
+{
+  "started_at": "2026-11-28T07:03:09.908546+00:00",
+  "client_python": "3.11.18 (main, Nov 24 2026, 16:57:14) [MSC v.1944 64 bit (AMD64)]",
+  "mcp_sdk_version": "1.30.0",
+  "scope": "stdio interface and inference artifact contract; not model accuracy or autonomous routing",
+  "services": [
+    {
+      "server": "forest_change",
+      "command": [
+        "D:\\AIProjects\\Change-Agent\\work\\mcp-tooling\\bin\\uv.exe",
+        "--directory",
+        "D:\\AIProjects\\Change-Agent\\mcp_services\\forest_change",
+        "run",
+        "--frozen",
+        "--no-sync",
+        "python",
+        "server.py"
+      ],
+      "requested_device": "cpu",
+      "inference_requested": true,
+      "stderr_log": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T070309Z-fbb7b1cf\\forest_change\\server_stderr.log",
+      "calls": [
+        {
+          "case": "missing_before",
+          "wall_seconds": 0.0019147999992128462,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_forestchat_detect_forest_changes: image_before: image file does not exist: D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T070309Z-fbb7b1cf\\forest_change\\fixtures\\missing_image.png"
+          ]
+        },
+        {
+          "case": "missing_after",
+          "wall_seconds": 0.03360439999960363,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_forestchat_detect_forest_changes: image_after: image file does not exist: D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T070309Z-fbb7b1cf\\forest_change\\fixtures\\missing_image.png"
+          ]
+        },
+        {
+          "case": "grayscale_before",
+          "wall_seconds": 0.0032520000022486784,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_forestchat_detect_forest_changes: image_before: expected RGB PNG/JPEG, exactly 256x256; no automatic resizing or channel conversion"
+          ]
+        },
+        {
+          "case": "grayscale_after",
+          "wall_seconds": 0.0033500999998068437,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_forestchat_detect_forest_changes: image_after: expected RGB PNG/JPEG, exactly 256x256; no automatic resizing or channel conversion"
+          ]
+        },
+        {
+          "case": "wrong_size",
+          "wall_seconds": 0.0027288999990560114,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_forestchat_detect_forest_changes: image_before: expected RGB PNG/JPEG, exactly 256x256; no automatic resizing or channel conversion"
+          ]
+        },
+        {
+          "case": "corrupt_image",
+          "wall_seconds": 0.2545544000022346,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_forestchat_detect_forest_changes: image_after: cannot decode image: D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T070309Z-fbb7b1cf\\forest_change\\fixtures\\invalid_bytes.png"
+          ]
+        },
+        {
+          "case": "missing_required_argument",
+          "wall_seconds": 0.0010094000026583672,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_forestchat_detect_forest_changes: 1 validation error for detectArguments\nimage_after\n  Field required [type=missing, input_value={'image_before': 'D:\\\\AIP...\\\\invalid_call_outputs'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+          ]
+        },
+        {
+          "case": "valid_inference_1",
+          "wall_seconds": 8.970246400000178,
+          "result": {
+            "schema_version": "0.1",
+            "run_id": "forestchat_990dc3a8384a480dbc922c19867c0bd4",
+            "summary": "ForestChat: 4797 predicted forest_change pixels; not an object count or a quality guarantee.",
+            "artifacts": [
+              {
+                "kind": "mask_label",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T070309Z-fbb7b1cf\\forest_change\\inference\\forestchat_990dc3a8384a480dbc922c19867c0bd4\\mask_label.png",
+                "encoding": "uint8",
+                "labels": {
+                  "0": "unchanged_or_other",
+                  "1": "forest_change"
+                },
+                "shape": [
+                  256,
+                  256
+                ],
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t05\\A.png",
+                "coordinate_system": "pixel",
+                "origin": "top_left",
+                "x_direction": "right",
+                "y_direction": "down",
+                "valid_region": [
+                  0,
+                  0,
+                  256,
+                  256
+                ],
+                "alignment_verified": false,
+                "georeferencing": null
+              },
+              {
+                "kind": "mask_viz",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T070309Z-fbb7b1cf\\forest_change\\inference\\forestchat_990dc3a8384a480dbc922c19867c0bd4\\mask_viz.png",
+                "encoding": "RGB",
+                "foreground_color": [
+                  0,
+                  200,
+                  80
+                ],
+                "shape": [
+                  256,
+                  256
+                ],
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t05\\A.png",
+                "coordinate_system": "pixel",
+                "origin": "top_left",
+                "x_direction": "right",
+                "y_direction": "down",
+                "valid_region": [
+                  0,
+                  0,
+                  256,
+                  256
+                ],
+                "alignment_verified": false,
+                "georeferencing": null
+              },
+              {
+                "kind": "run_record",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T070309Z-fbb7b1cf\\forest_change\\inference\\forestchat_990dc3a8384a480dbc922c19867c0bd4\\result.json"
+              }
+            ],
+            "diagnostics": {
+              "changed_pixels": 4797,
+              "total_pixels": 65536,
+              "changed_fraction": 0.0731964111328125,
+              "area_unit": "pixel",
+              "model_loaded_this_call": true,
+              "elapsed_includes_first_load_when_needed": true,
+              "elapsed_includes_weight_hash_and_image_writes": true,
+              "elapsed_excludes_final_record_write": true
+            },
+            "warnings": [
+              "Inputs must already share a spatial grid; this tool does not check or correct alignment.",
+              "Binary change does not distinguish construction from demolition; no calibrated confidence or square-metre area is returned."
+            ],
+            "elapsed_seconds": 8.940053000005719,
+            "provenance": {
+              "algorithm": "ForestChat",
+              "task": "forest_change",
+              "device": "cpu",
+              "weight_path": "D:\\AIProjects\\Change-Agent\\RS-Weight\\forest_change\\Forest-Change_model.pth",
+              "weight_sha256": "15e9b59706654d93990479078f5a1f2243617efa8891022643436856814c849c",
+              "python_executable": "D:\\AIProjects\\Change-Agent\\mcp_services\\forest_change\\.venv\\Scripts\\python.exe",
+              "inputs": {
+                "image_before": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t05\\A.png",
+                "image_after": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t05\\B.png"
+              },
+              "algorithm_details": {
+                "implementation": "Forest-Chat FC-Supervised original numerical modules",
+                "upstream_repository": "https://github.com/JamesBrockUoB/ForestChat",
+                "upstream_revision": "9df0cd3b13ab281e6db292947e4499b9c26f11b8",
+                "training_dataset": "Forest-Change",
+                "num_classes": 2,
+                "labels": {
+                  "0": "no_change",
+                  "1": "forest_cover_change"
+                },
+                "target_definition": "Forest-Change source primarily labels tropical/subtropical forest-cover loss; recovery and arbitrary forest change types are not independently validated",
+                "preprocessing": {
+                  "mean": [
+                    57.8085,
+                    76.4541,
+                    56.2479
+                  ],
+                  "std": [
+                    23.536499999999997,
+                    16.9779,
+                    14.48655
+                  ],
+                  "method": "imageio RGB -> float32 CHW -> in-place channel subtract/divide; no resize"
+                },
+                "torch": "2.1.2+cu121",
+                "cuda_runtime": "12.1",
+                "weight_sha256": "15e9b59706654d93990479078f5a1f2243617efa8891022643436856814c849c",
+                "checkpoint_loading": {
+                  "encoder": {
+                    "current_tensor_count": 176,
+                    "loaded_tensor_count": 176,
+                    "missing_keys": [],
+                    "ignored_checkpoint_tensor_count": 0,
+                    "ignored_checkpoint_key_roots": {},
+                    "ignored_checkpoint_keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                  },
+                  "encoder_trans": {
+                    "current_tensor_count": 966,
+                    "loaded_tensor_count": 966,
+                    "missing_keys": [],
+                    "ignored_checkpoint_tensor_count": 0,
+                    "ignored_checkpoint_key_roots": {},
+                    "ignored_checkpoint_keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                  },
+                  "decoder": {
+                    "current_tensor_count": 52,
+                    "loaded_tensor_count": 52,
+                    "missing_keys": [],
+                    "ignored_checkpoint_tensor_count": 0,
+                    "ignored_checkpoint_key_roots": {},
+                    "ignored_checkpoint_keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                  }
+                },
+                "checkpoint_deserialization": "full official checkpoint accepted only after exact SHA256 verification; optimizer/scheduler/metric objects not used or exposed",
+                "unused_checkpoint_metadata_keys": [
+                  "best_bleu4",
+                  "best_mIoU",
+                  "best_sum_metric",
+                  "decoder_optimizer",
+                  "decoder_scheduler",
+                  "encoder_optimizer",
+                  "encoder_scheduler",
+                  "encoder_trans_optimizer",
+                  "encoder_trans_scheduler",
+                  "epoch"
+                ],
+                "prediction": "argmax over two original task logits",
+                "num_threads": 4,
+                "resident_modules": [
+                  "encoder",
+                  "encoder_trans",
+                  "caption_decoder"
+                ],
+                "caption_inference": false,
+                "decoder_metadata": {
+                  "vocab_size": 276,
+                  "max_length": 42,
+                  "word_index_mapping": "not required or supplied; caption inference disabled"
+                },
+                "compatibility_adaptations": [
+                  "Device-safe positional indices bound only to this neck instance",
+                  "Redundant ImageNet initialization skipped because every current encoder tensor is strictly replaced by full task weights",
+                  "Only two unused OpenMMLab initialization imports removed from loaded AST; unavailable helpers raise if called; numerical source files preserved",
+                  "Caption decoder shape inferred from its checkpoint solely for strict validation/residency; no word-index map invented"
+                ],
+                "spatial_scope": "Source RGB around 30 m/pixel, 480 crops resized by publisher to 256; no sub-metre single-tree claim",
+                "source_sha256": {
+                  "model_decoder.py": "0af0d7c1dab7dd7de4a0034fd333d291389b5de1f97f1a57da41f14115938647",
+                  "model_encoder_att.py": "1af5e96e6e78d90ad8b766242f327435b83b06ed3edb3a16eb92d12cbe072830",
+                  "segformer.py": "fbce88ef9274fd88a70e2e73251bf7e6d0b9883cbd7bd04c4337441f03b74030"
+                }
+              }
+            }
+          },
+          "artifacts_verified": [
+            {
+              "kind": "mask_label",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T070309Z-fbb7b1cf\\forest_change\\inference\\forestchat_990dc3a8384a480dbc922c19867c0bd4\\mask_label.png",
+              "sha256": "c2bf97a8815e1df5b2fe6a4391f7e687626897bb75c34f49467f7e56f1566687",
+              "size_bytes": 1101
+            },
+            {
+              "kind": "mask_viz",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T070309Z-fbb7b1cf\\forest_change\\inference\\forestchat_990dc3a8384a480dbc922c19867c0bd4\\mask_viz.png",
+              "sha256": "007dbc0fbe406edfa4ab6d0ac83d1d17851f8f5eb88fe6e3cb25b6b5c41404c7",
+              "size_bytes": 1406
+            },
+            {
+              "kind": "run_record",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T070309Z-fbb7b1cf\\forest_change\\inference\\forestchat_990dc3a8384a480dbc922c19867c0bd4\\result.json",
+              "sha256": "437cd0e0b37c6d04b4ac8a9d0ab007e9a895e68c3eb6bea74b9244c3e94b014a",
+              "size_bytes": 7328
+            }
+          ],
+          "mask_verified": {
+            "mode": "L",
+            "size": [
+              256,
+              256
+            ],
+            "values": [
+              0,
+              1
+            ],
+            "foreground_pixels": 4797
+          }
+        },
+        {
+          "case": "valid_inference_2",
+          "wall_seconds": 0.25878190000366885,
+          "result": {
+            "schema_version": "0.1",
+            "run_id": "forestchat_46a34454d199430e91e3350cdedd1034",
+            "summary": "ForestChat: 4797 predicted forest_change pixels; not an object count or a quality guarantee.",
+            "artifacts": [
+              {
+                "kind": "mask_label",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T070309Z-fbb7b1cf\\forest_change\\inference\\forestchat_46a34454d199430e91e3350cdedd1034\\mask_label.png",
+                "encoding": "uint8",
+                "labels": {
+                  "0": "unchanged_or_other",
+                  "1": "forest_change"
+                },
+                "shape": [
+                  256,
+                  256
+                ],
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t05\\A.png",
+                "coordinate_system": "pixel",
+                "origin": "top_left",
+                "x_direction": "right",
+                "y_direction": "down",
+                "valid_region": [
+                  0,
+                  0,
+                  256,
+                  256
+                ],
+                "alignment_verified": false,
+                "georeferencing": null
+              },
+              {
+                "kind": "mask_viz",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T070309Z-fbb7b1cf\\forest_change\\inference\\forestchat_46a34454d199430e91e3350cdedd1034\\mask_viz.png",
+                "encoding": "RGB",
+                "foreground_color": [
+                  0,
+                  200,
+                  80
+                ],
+                "shape": [
+                  256,
+                  256
+                ],
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t05\\A.png",
+                "coordinate_system": "pixel",
+                "origin": "top_left",
+                "x_direction": "right",
+                "y_direction": "down",
+                "valid_region": [
+                  0,
+                  0,
+                  256,
+                  256
+                ],
+                "alignment_verified": false,
+                "georeferencing": null
+              },
+              {
+                "kind": "run_record",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T070309Z-fbb7b1cf\\forest_change\\inference\\forestchat_46a34454d199430e91e3350cdedd1034\\result.json"
+              }
+            ],
+            "diagnostics": {
+              "changed_pixels": 4797,
+              "total_pixels": 65536,
+              "changed_fraction": 0.0731964111328125,
+              "area_unit": "pixel",
+              "model_loaded_this_call": false,
+              "elapsed_includes_first_load_when_needed": true,
+              "elapsed_includes_weight_hash_and_image_writes": true,
+              "elapsed_excludes_final_record_write": true
+            },
+            "warnings": [
+              "Inputs must already share a spatial grid; this tool does not check or correct alignment.",
+              "Binary change does not distinguish construction from demolition; no calibrated confidence or square-metre area is returned."
+            ],
+            "elapsed_seconds": 0.2280012999981409,
+            "provenance": {
+              "algorithm": "ForestChat",
+              "task": "forest_change",
+              "device": "cpu",
+              "weight_path": "D:\\AIProjects\\Change-Agent\\RS-Weight\\forest_change\\Forest-Change_model.pth",
+              "weight_sha256": "15e9b59706654d93990479078f5a1f2243617efa8891022643436856814c849c",
+              "python_executable": "D:\\AIProjects\\Change-Agent\\mcp_services\\forest_change\\.venv\\Scripts\\python.exe",
+              "inputs": {
+                "image_before": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t05\\A.png",
+                "image_after": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t05\\B.png"
+              },
+              "algorithm_details": {
+                "implementation": "Forest-Chat FC-Supervised original numerical modules",
+                "upstream_repository": "https://github.com/JamesBrockUoB/ForestChat",
+                "upstream_revision": "9df0cd3b13ab281e6db292947e4499b9c26f11b8",
+                "training_dataset": "Forest-Change",
+                "num_classes": 2,
+                "labels": {
+                  "0": "no_change",
+                  "1": "forest_cover_change"
+                },
+                "target_definition": "Forest-Change source primarily labels tropical/subtropical forest-cover loss; recovery and arbitrary forest change types are not independently validated",
+                "preprocessing": {
+                  "mean": [
+                    57.8085,
+                    76.4541,
+                    56.2479
+                  ],
+                  "std": [
+                    23.536499999999997,
+                    16.9779,
+                    14.48655
+                  ],
+                  "method": "imageio RGB -> float32 CHW -> in-place channel subtract/divide; no resize"
+                },
+                "torch": "2.1.2+cu121",
+                "cuda_runtime": "12.1",
+                "weight_sha256": "15e9b59706654d93990479078f5a1f2243617efa8891022643436856814c849c",
+                "checkpoint_loading": {
+                  "encoder": {
+                    "current_tensor_count": 176,
+                    "loaded_tensor_count": 176,
+                    "missing_keys": [],
+                    "ignored_checkpoint_tensor_count": 0,
+                    "ignored_checkpoint_key_roots": {},
+                    "ignored_checkpoint_keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                  },
+                  "encoder_trans": {
+                    "current_tensor_count": 966,
+                    "loaded_tensor_count": 966,
+                    "missing_keys": [],
+                    "ignored_checkpoint_tensor_count": 0,
+                    "ignored_checkpoint_key_roots": {},
+                    "ignored_checkpoint_keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                  },
+                  "decoder": {
+                    "current_tensor_count": 52,
+                    "loaded_tensor_count": 52,
+                    "missing_keys": [],
+                    "ignored_checkpoint_tensor_count": 0,
+                    "ignored_checkpoint_key_roots": {},
+                    "ignored_checkpoint_keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                  }
+                },
+                "checkpoint_deserialization": "full official checkpoint accepted only after exact SHA256 verification; optimizer/scheduler/metric objects not used or exposed",
+                "unused_checkpoint_metadata_keys": [
+                  "best_bleu4",
+                  "best_mIoU",
+                  "best_sum_metric",
+                  "decoder_optimizer",
+                  "decoder_scheduler",
+                  "encoder_optimizer",
+                  "encoder_scheduler",
+                  "encoder_trans_optimizer",
+                  "encoder_trans_scheduler",
+                  "epoch"
+                ],
+                "prediction": "argmax over two original task logits",
+                "num_threads": 4,
+                "resident_modules": [
+                  "encoder",
+                  "encoder_trans",
+                  "caption_decoder"
+                ],
+                "caption_inference": false,
+                "decoder_metadata": {
+                  "vocab_size": 276,
+                  "max_length": 42,
+                  "word_index_mapping": "not required or supplied; caption inference disabled"
+                },
+                "compatibility_adaptations": [
+                  "Device-safe positional indices bound only to this neck instance",
+                  "Redundant ImageNet initialization skipped because every current encoder tensor is strictly replaced by full task weights",
+                  "Only two unused OpenMMLab initialization imports removed from loaded AST; unavailable helpers raise if called; numerical source files preserved",
+                  "Caption decoder shape inferred from its checkpoint solely for strict validation/residency; no word-index map invented"
+                ],
+                "spatial_scope": "Source RGB around 30 m/pixel, 480 crops resized by publisher to 256; no sub-metre single-tree claim",
+                "source_sha256": {
+                  "model_decoder.py": "0af0d7c1dab7dd7de4a0034fd333d291389b5de1f97f1a57da41f14115938647",
+                  "model_encoder_att.py": "1af5e96e6e78d90ad8b766242f327435b83b06ed3edb3a16eb92d12cbe072830",
+                  "segformer.py": "fbce88ef9274fd88a70e2e73251bf7e6d0b9883cbd7bd04c4337441f03b74030"
+                }
+              }
+            }
+          },
+          "artifacts_verified": [
+            {
+              "kind": "mask_label",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T070309Z-fbb7b1cf\\forest_change\\inference\\forestchat_46a34454d199430e91e3350cdedd1034\\mask_label.png",
+              "sha256": "c2bf97a8815e1df5b2fe6a4391f7e687626897bb75c34f49467f7e56f1566687",
+              "size_bytes": 1101
+            },
+            {
+              "kind": "mask_viz",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T070309Z-fbb7b1cf\\forest_change\\inference\\forestchat_46a34454d199430e91e3350cdedd1034\\mask_viz.png",
+              "sha256": "007dbc0fbe406edfa4ab6d0ac83d1d17851f8f5eb88fe6e3cb25b6b5c41404c7",
+              "size_bytes": 1406
+            },
+            {
+              "kind": "run_record",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T070309Z-fbb7b1cf\\forest_change\\inference\\forestchat_46a34454d199430e91e3350cdedd1034\\result.json",
+              "sha256": "860fb87b42d15ac6e3cae4af6f96f0e4f043a07607e5db3b9a1b9a1d1f4ef6e6",
+              "size_bytes": 7330
+            }
+          ],
+          "mask_verified": {
+            "mode": "L",
+            "size": [
+              256,
+              256
+            ],
+            "values": [
+              0,
+              1
+            ],
+            "foreground_pixels": 4797
+          }
+        }
+      ],
+      "status": "passed",
+      "initialize": {
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "experimental": {},
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "subscribe": false,
+            "listChanged": false
+          },
+          "tools": {
+            "listChanged": false
+          }
+        },
+        "serverInfo": {
+          "name": "rs_forestchat_mcp",
+          "version": "1.30.0"
+        },
+        "instructions": "Local inference only. Inputs must be aligned RGB 256x256 PNG/JPEG files. No training or testing tools are exposed."
+      },
+      "tool": {
+        "name": "rs_forestchat_detect_forest_changes",
+        "description": "Detect binary forest-cover changes using Forest-Chat FC-Supervised Forest-Change weights. Requires aligned native RGB 256x256 PNG/JPEG files; no automatic resizing. Returns a 0/1 label mask, separate preview, pixel statistics and provenance. Source data primarily covers tropical/subtropical forest loss at medium resolution. Does not infer single-tree counts, causes, species, recovery or arbitrary land-cover transitions; no square-metre area without georeferencing.",
+        "inputSchema": {
+          "properties": {
+            "image_before": {
+              "description": "Absolute local path of T1, before-change RGB PNG/JPEG, exactly 256x256.",
+              "title": "Image Before",
+              "type": "string"
+            },
+            "image_after": {
+              "description": "Absolute local path of T2, after-change RGB PNG/JPEG, exactly 256x256, aligned with T1.",
+              "title": "Image After",
+              "type": "string"
+            },
+            "output_dir": {
+              "description": "Absolute local output directory; a unique child directory is created, without modifying inputs.",
+              "title": "Output Dir",
+              "type": "string"
+            }
+          },
+          "required": [
+            "image_before",
+            "image_after",
+            "output_dir"
+          ],
+          "title": "detectArguments",
+          "type": "object"
+        },
+        "outputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "schema_version": {
+              "default": "0.1",
+              "title": "Schema Version",
+              "type": "string"
+            },
+            "run_id": {
+              "title": "Run Id",
+              "type": "string"
+            },
+            "summary": {
+              "title": "Summary",
+              "type": "string"
+            },
+            "artifacts": {
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "title": "Artifacts",
+              "type": "array"
+            },
+            "diagnostics": {
+              "additionalProperties": true,
+              "title": "Diagnostics",
+              "type": "object"
+            },
+            "warnings": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Warnings",
+              "type": "array"
+            },
+            "elapsed_seconds": {
+              "title": "Elapsed Seconds",
+              "type": "number"
+            },
+            "provenance": {
+              "additionalProperties": true,
+              "title": "Provenance",
+              "type": "object"
+            }
+          },
+          "required": [
+            "run_id",
+            "summary",
+            "artifacts",
+            "diagnostics",
+            "warnings",
+            "elapsed_seconds",
+            "provenance"
+          ],
+          "title": "InferenceResult",
+          "type": "object"
+        },
+        "annotations": {
+          "title": "Detect binary forest-cover changes using Forest-Chat FC-Supervised Forest-Change weights",
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "idempotentHint": false,
+          "openWorldHint": false
+        }
+      },
+      "capability_profile": {
+        "schema_version": "0.1",
+        "algorithm": "ForestChat",
+        "tool_name": "rs_forestchat_detect_forest_changes",
+        "task": "forest_change",
+        "input_modality": "RGB optical",
+        "input_formats": [
+          "PNG",
+          "JPEG"
+        ],
+        "input_size": [
+          256,
+          256
+        ],
+        "input_paths": "absolute paths on the MCP server computer",
+        "alignment": "inputs must already be aligned; not checked or corrected here",
+        "automatic_resize": false,
+        "supported_devices": [
+          "cpu",
+          "cuda:0"
+        ],
+        "device_selection": "server environment RS_DEVICE; auto prefers CUDA when available",
+        "training_dataset": "Forest-Change",
+        "output_labels": {
+          "0": "unchanged_or_other",
+          "1": "forest_change"
+        },
+        "original_target_class": null,
+        "output_artifacts": [
+          "mask_label",
+          "mask_viz",
+          "run_record"
+        ],
+        "area_unit": "pixel",
+        "reports_construction_or_demolition": false,
+        "reports_calibrated_confidence": false,
+        "training_tool_exposed": false,
+        "model_loading": "lazy, cached within this service process",
+        "integration_validation_scope": "protocol and sample numerical compatibility; not autonomous scheduling or cross-dataset accuracy",
+        "task_id": "T05",
+        "independent_domain_accuracy_validated": false,
+        "target_definition": "Primarily tropical/subtropical forest-cover loss in the Forest-Change label domain",
+        "spatial_scope": "Source around 30 m/pixel, publisher's 480 crops resized to 256; no single-tree guarantee",
+        "recovery_validation": "not established",
+        "caption_inference": false,
+        "semantic_land_cover_transition": false,
+        "requires_independent_domain_validation": true
+      },
+      "input_files_unchanged": true,
+      "wall_seconds": 12.090122099994915
+    }
+  ],
+  "status": "passed"
+}

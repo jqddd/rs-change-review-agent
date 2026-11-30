@@ -1,0 +1,743 @@
+{
+  "started_at": "2026-11-28T17:39:49.217655+00:00",
+  "mcp_sdk": "1.30.0",
+  "scope": "Real stdio execution and file/metadata contract only; fixture source declarations do not establish real-scene accuracy or autonomous dispatch",
+  "services": [
+    {
+      "service": "changeos",
+      "task_id": "T11",
+      "status": "passed",
+      "calls": [
+        {
+          "case": "missing_manifest",
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_changeos_assess_building_damage: ChangeOS T11: ValueError: analysis_manifest file does not exist: D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t11\\not_existing_manifest.json"
+          ]
+        },
+        {
+          "case": "missing_required_argument",
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_changeos_assess_building_damage: 1 validation error for assessArguments\nanalysis_manifest\n  Field required [type=missing, input_value={'output_dir': 'D:\\\\AIPro...3da\\\\changeos\\\\outputs'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+          ]
+        },
+        {
+          "case": "valid_analysis_1",
+          "isError": false,
+          "result": {
+            "schema_version": "0.1",
+            "run_id": "changeos_a938d80d59e24f0d804744de4c568aed",
+            "summary": "Building localization and object-voted damage labels saved; 25118 localized building pixels. Scene accuracy unvalidated.",
+            "artifacts": [
+              {
+                "kind": "building_mask",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T173949Z-bf9343da\\changeos\\outputs\\changeos_a938d80d59e24f0d804744de4c568aed\\building_mask.tif",
+                "encoding": "uint8",
+                "nodata": 255,
+                "shape": [
+                  1024,
+                  1024
+                ],
+                "crs": "EPSG:32650",
+                "transform": [
+                  0.5,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -0.5,
+                  3200000.0
+                ],
+                "labels": {
+                  "0": "background",
+                  "1": "building",
+                  "255": "invalid"
+                }
+              },
+              {
+                "kind": "damage_class",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T173949Z-bf9343da\\changeos\\outputs\\changeos_a938d80d59e24f0d804744de4c568aed\\damage_class.tif",
+                "encoding": "uint8",
+                "nodata": 255,
+                "shape": [
+                  1024,
+                  1024
+                ],
+                "crs": "EPSG:32650",
+                "transform": [
+                  0.5,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -0.5,
+                  3200000.0
+                ],
+                "labels": {
+                  "0": "background",
+                  "1": "no_damage",
+                  "2": "minor_damage",
+                  "3": "major_damage",
+                  "4": "destroyed",
+                  "255": "invalid"
+                }
+              },
+              {
+                "kind": "valid_mask",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T173949Z-bf9343da\\changeos\\outputs\\changeos_a938d80d59e24f0d804744de4c568aed\\valid_mask.tif",
+                "encoding": "uint8",
+                "nodata": null,
+                "shape": [
+                  1024,
+                  1024
+                ],
+                "crs": "EPSG:32650",
+                "transform": [
+                  0.5,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -0.5,
+                  3200000.0
+                ],
+                "labels": {
+                  "0": "invalid",
+                  "1": "valid"
+                }
+              },
+              {
+                "kind": "run_record",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T173949Z-bf9343da\\changeos\\outputs\\changeos_a938d80d59e24f0d804744de4c568aed\\result.json"
+              }
+            ],
+            "diagnostics": {
+              "building_pixels": 25118,
+              "damage_pixels": {
+                "no_damage": 25118,
+                "minor_damage": 0,
+                "major_damage": 0,
+                "destroyed": 0
+              },
+              "valid_pixels": 1048448,
+              "invalid_pixels": 128,
+              "policy": {
+                "profile_id": "changeos-r18-author-object-vote-v1",
+                "method": "official_changeos_object_vote",
+                "localization_logit_threshold": 0.0,
+                "damage_class_weights": [
+                  8.0,
+                  38.0,
+                  25.0,
+                  11.0
+                ],
+                "connectivity": 8,
+                "calibration_status": "unvalidated_local_scene",
+                "description": "Fixed author postprocessing reproduced locally; no new scene calibration. Invalid pixels are removed before connected-component voting."
+              },
+              "policy_sha256": "bd71573ccbfa5fe44c66a11c64a3c325f15a19ae74b419e20b8d7458903761da",
+              "object_voting": "8-connected author weighted vote; invalid excluded before components",
+              "threshold_calibrated_for_scene": false,
+              "grid_alignment": "metadata only, not an estimated registration"
+            },
+            "warnings": [
+              "Real task weights; no independent disaster event accuracy validated.",
+              "Object-voted damage classes are categorical outputs, not calibrated probabilities.",
+              "Invalid RGB inputs are filled with 0 before normalization and removed before component voting; CNN receptive fields may affect adjacent valid pixels.",
+              "Building localization is not a building-change Mask or instance count. No automatic tiling/registration/quality detection."
+            ],
+            "elapsed_seconds": 3.0142430999985663,
+            "provenance": {
+              "algorithm": "ChangeOS-r18",
+              "device": "cuda:0",
+              "parameters": 25247350,
+              "checkpoint_path": "D:\\AIProjects\\Change-Agent\\RS-Weight\\changeos\\changeos_r18.pt",
+              "checkpoint_sha256": "bc7154bc630b18a1995a28a5c4778279cb4e0088195ae403cab6285047a85752",
+              "checkpoint_format": "official_torchscript",
+              "release": "v0.2",
+              "source_commit": "7936b84aceb9c4b89e959690f3da28749b38d10c",
+              "online_download": false,
+              "normalization": "RGB uint8 0..255; subtract [123.675,116.28,103.53] twice, divide [58.395,57.12,57.375] twice",
+              "source": {
+                "kind": "synthetic",
+                "real_event": false,
+                "ground_truth": null,
+                "description": "Constructed RGB blocks and pixel values on an assigned 0.5m projected grid, not real imagery, structures or damage annotations."
+              },
+              "inputs": [
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t11\\after.tif",
+                  "sha256": "e96cd80c86fc61d0ec61bc5542660bf9887cc510ea9df256bb41df71bfe773ff"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t11\\after_valid.tif",
+                  "sha256": "aacfc24c76a370d57599045cb43b45683696501aedbf5eb65cccc510d1c4c2f5"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t11\\analysis_manifest.json",
+                  "sha256": "e15849efe684602b7b9ec722f86e6a8a9b8281bbec47650a4d87429c411eebbf"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t11\\before.tif",
+                  "sha256": "10dd436f2db7803643fbfbca912f3c15da41ad787ad4e42da97fb090be556f0e"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t11\\before_valid.tif",
+                  "sha256": "c0c7f6b8322cd063c17b4b5c74417d843d544a2f330eef44da3c865116b64f36"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t11\\policy.json",
+                  "sha256": "bd71573ccbfa5fe44c66a11c64a3c325f15a19ae74b419e20b8d7458903761da"
+                }
+              ]
+            }
+          },
+          "artifacts_verified": [
+            {
+              "kind": "building_mask",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T173949Z-bf9343da\\changeos\\outputs\\changeos_a938d80d59e24f0d804744de4c568aed\\building_mask.tif",
+              "size_bytes": 6285,
+              "sha256": "2e44ee75fca49681766b2683b7ee02c8143a21c3af0a429011e813664d322047",
+              "raster": {
+                "shape": [
+                  1024,
+                  1024
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  0.5,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -0.5,
+                  3200000.0
+                ],
+                "dtype": [
+                  "uint8"
+                ],
+                "nodata": 255.0,
+                "valid_value_min": 0.0,
+                "valid_value_max": 1.0
+              }
+            },
+            {
+              "kind": "damage_class",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T173949Z-bf9343da\\changeos\\outputs\\changeos_a938d80d59e24f0d804744de4c568aed\\damage_class.tif",
+              "size_bytes": 6285,
+              "sha256": "2e44ee75fca49681766b2683b7ee02c8143a21c3af0a429011e813664d322047",
+              "raster": {
+                "shape": [
+                  1024,
+                  1024
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  0.5,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -0.5,
+                  3200000.0
+                ],
+                "dtype": [
+                  "uint8"
+                ],
+                "nodata": 255.0,
+                "valid_value_min": 0.0,
+                "valid_value_max": 1.0
+              }
+            },
+            {
+              "kind": "valid_mask",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T173949Z-bf9343da\\changeos\\outputs\\changeos_a938d80d59e24f0d804744de4c568aed\\valid_mask.tif",
+              "size_bytes": 5403,
+              "sha256": "eebaa2380dfb6647266af863bca1daa10f536dc30a4f745b5a61c89f48cc2557",
+              "raster": {
+                "shape": [
+                  1024,
+                  1024
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  0.5,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -0.5,
+                  3200000.0
+                ],
+                "dtype": [
+                  "uint8"
+                ],
+                "nodata": null,
+                "valid_value_min": 0.0,
+                "valid_value_max": 1.0
+              }
+            },
+            {
+              "kind": "run_record",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T173949Z-bf9343da\\changeos\\outputs\\changeos_a938d80d59e24f0d804744de4c568aed\\result.json",
+              "size_bytes": 5948,
+              "sha256": "89035f9a87f916d8dc1b8bd5cbbc7ee34e1f5b528e6f5b0cabf4fe27e34178c1"
+            }
+          ]
+        },
+        {
+          "case": "valid_analysis_2",
+          "isError": false,
+          "result": {
+            "schema_version": "0.1",
+            "run_id": "changeos_e63a1bc052164cf4bb6da0e7ad491ca1",
+            "summary": "Building localization and object-voted damage labels saved; 25118 localized building pixels. Scene accuracy unvalidated.",
+            "artifacts": [
+              {
+                "kind": "building_mask",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T173949Z-bf9343da\\changeos\\outputs\\changeos_e63a1bc052164cf4bb6da0e7ad491ca1\\building_mask.tif",
+                "encoding": "uint8",
+                "nodata": 255,
+                "shape": [
+                  1024,
+                  1024
+                ],
+                "crs": "EPSG:32650",
+                "transform": [
+                  0.5,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -0.5,
+                  3200000.0
+                ],
+                "labels": {
+                  "0": "background",
+                  "1": "building",
+                  "255": "invalid"
+                }
+              },
+              {
+                "kind": "damage_class",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T173949Z-bf9343da\\changeos\\outputs\\changeos_e63a1bc052164cf4bb6da0e7ad491ca1\\damage_class.tif",
+                "encoding": "uint8",
+                "nodata": 255,
+                "shape": [
+                  1024,
+                  1024
+                ],
+                "crs": "EPSG:32650",
+                "transform": [
+                  0.5,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -0.5,
+                  3200000.0
+                ],
+                "labels": {
+                  "0": "background",
+                  "1": "no_damage",
+                  "2": "minor_damage",
+                  "3": "major_damage",
+                  "4": "destroyed",
+                  "255": "invalid"
+                }
+              },
+              {
+                "kind": "valid_mask",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T173949Z-bf9343da\\changeos\\outputs\\changeos_e63a1bc052164cf4bb6da0e7ad491ca1\\valid_mask.tif",
+                "encoding": "uint8",
+                "nodata": null,
+                "shape": [
+                  1024,
+                  1024
+                ],
+                "crs": "EPSG:32650",
+                "transform": [
+                  0.5,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -0.5,
+                  3200000.0
+                ],
+                "labels": {
+                  "0": "invalid",
+                  "1": "valid"
+                }
+              },
+              {
+                "kind": "run_record",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T173949Z-bf9343da\\changeos\\outputs\\changeos_e63a1bc052164cf4bb6da0e7ad491ca1\\result.json"
+              }
+            ],
+            "diagnostics": {
+              "building_pixels": 25118,
+              "damage_pixels": {
+                "no_damage": 25118,
+                "minor_damage": 0,
+                "major_damage": 0,
+                "destroyed": 0
+              },
+              "valid_pixels": 1048448,
+              "invalid_pixels": 128,
+              "policy": {
+                "profile_id": "changeos-r18-author-object-vote-v1",
+                "method": "official_changeos_object_vote",
+                "localization_logit_threshold": 0.0,
+                "damage_class_weights": [
+                  8.0,
+                  38.0,
+                  25.0,
+                  11.0
+                ],
+                "connectivity": 8,
+                "calibration_status": "unvalidated_local_scene",
+                "description": "Fixed author postprocessing reproduced locally; no new scene calibration. Invalid pixels are removed before connected-component voting."
+              },
+              "policy_sha256": "bd71573ccbfa5fe44c66a11c64a3c325f15a19ae74b419e20b8d7458903761da",
+              "object_voting": "8-connected author weighted vote; invalid excluded before components",
+              "threshold_calibrated_for_scene": false,
+              "grid_alignment": "metadata only, not an estimated registration"
+            },
+            "warnings": [
+              "Real task weights; no independent disaster event accuracy validated.",
+              "Object-voted damage classes are categorical outputs, not calibrated probabilities.",
+              "Invalid RGB inputs are filled with 0 before normalization and removed before component voting; CNN receptive fields may affect adjacent valid pixels.",
+              "Building localization is not a building-change Mask or instance count. No automatic tiling/registration/quality detection."
+            ],
+            "elapsed_seconds": 0.9016407000017352,
+            "provenance": {
+              "algorithm": "ChangeOS-r18",
+              "device": "cuda:0",
+              "parameters": 25247350,
+              "checkpoint_path": "D:\\AIProjects\\Change-Agent\\RS-Weight\\changeos\\changeos_r18.pt",
+              "checkpoint_sha256": "bc7154bc630b18a1995a28a5c4778279cb4e0088195ae403cab6285047a85752",
+              "checkpoint_format": "official_torchscript",
+              "release": "v0.2",
+              "source_commit": "7936b84aceb9c4b89e959690f3da28749b38d10c",
+              "online_download": false,
+              "normalization": "RGB uint8 0..255; subtract [123.675,116.28,103.53] twice, divide [58.395,57.12,57.375] twice",
+              "source": {
+                "kind": "synthetic",
+                "real_event": false,
+                "ground_truth": null,
+                "description": "Constructed RGB blocks and pixel values on an assigned 0.5m projected grid, not real imagery, structures or damage annotations."
+              },
+              "inputs": [
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t11\\after.tif",
+                  "sha256": "e96cd80c86fc61d0ec61bc5542660bf9887cc510ea9df256bb41df71bfe773ff"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t11\\after_valid.tif",
+                  "sha256": "aacfc24c76a370d57599045cb43b45683696501aedbf5eb65cccc510d1c4c2f5"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t11\\analysis_manifest.json",
+                  "sha256": "e15849efe684602b7b9ec722f86e6a8a9b8281bbec47650a4d87429c411eebbf"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t11\\before.tif",
+                  "sha256": "10dd436f2db7803643fbfbca912f3c15da41ad787ad4e42da97fb090be556f0e"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t11\\before_valid.tif",
+                  "sha256": "c0c7f6b8322cd063c17b4b5c74417d843d544a2f330eef44da3c865116b64f36"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t11\\policy.json",
+                  "sha256": "bd71573ccbfa5fe44c66a11c64a3c325f15a19ae74b419e20b8d7458903761da"
+                }
+              ]
+            }
+          },
+          "artifacts_verified": [
+            {
+              "kind": "building_mask",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T173949Z-bf9343da\\changeos\\outputs\\changeos_e63a1bc052164cf4bb6da0e7ad491ca1\\building_mask.tif",
+              "size_bytes": 6285,
+              "sha256": "2e44ee75fca49681766b2683b7ee02c8143a21c3af0a429011e813664d322047",
+              "raster": {
+                "shape": [
+                  1024,
+                  1024
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  0.5,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -0.5,
+                  3200000.0
+                ],
+                "dtype": [
+                  "uint8"
+                ],
+                "nodata": 255.0,
+                "valid_value_min": 0.0,
+                "valid_value_max": 1.0
+              }
+            },
+            {
+              "kind": "damage_class",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T173949Z-bf9343da\\changeos\\outputs\\changeos_e63a1bc052164cf4bb6da0e7ad491ca1\\damage_class.tif",
+              "size_bytes": 6285,
+              "sha256": "2e44ee75fca49681766b2683b7ee02c8143a21c3af0a429011e813664d322047",
+              "raster": {
+                "shape": [
+                  1024,
+                  1024
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  0.5,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -0.5,
+                  3200000.0
+                ],
+                "dtype": [
+                  "uint8"
+                ],
+                "nodata": 255.0,
+                "valid_value_min": 0.0,
+                "valid_value_max": 1.0
+              }
+            },
+            {
+              "kind": "valid_mask",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T173949Z-bf9343da\\changeos\\outputs\\changeos_e63a1bc052164cf4bb6da0e7ad491ca1\\valid_mask.tif",
+              "size_bytes": 5403,
+              "sha256": "eebaa2380dfb6647266af863bca1daa10f536dc30a4f745b5a61c89f48cc2557",
+              "raster": {
+                "shape": [
+                  1024,
+                  1024
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  0.5,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -0.5,
+                  3200000.0
+                ],
+                "dtype": [
+                  "uint8"
+                ],
+                "nodata": null,
+                "valid_value_min": 0.0,
+                "valid_value_max": 1.0
+              }
+            },
+            {
+              "kind": "run_record",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T173949Z-bf9343da\\changeos\\outputs\\changeos_e63a1bc052164cf4bb6da0e7ad491ca1\\result.json",
+              "size_bytes": 5948,
+              "sha256": "b978596a1f5f9e4de2ec2219fe1ed14bede86543b38c4614cf9533e754ec308d"
+            }
+          ]
+        }
+      ],
+      "command": [
+        "D:\\AIProjects\\Change-Agent\\work\\mcp-tooling\\bin\\uv.exe",
+        "--directory",
+        "D:\\AIProjects\\Change-Agent\\mcp_services\\changeos",
+        "run",
+        "--frozen",
+        "--no-sync",
+        "python",
+        "server.py"
+      ],
+      "stderr_log": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T173949Z-bf9343da\\changeos\\server_stderr.log",
+      "initialize": {
+        "_meta": null,
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "experimental": {},
+          "logging": null,
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "subscribe": false,
+            "listChanged": false
+          },
+          "tools": {
+            "listChanged": false
+          },
+          "completions": null,
+          "tasks": null
+        },
+        "serverInfo": {
+          "name": "rs_changeos_mcp",
+          "title": null,
+          "version": "1.30.0",
+          "websiteUrl": null,
+          "icons": null
+        },
+        "instructions": "Offline official ChangeOS-r18 disaster building localization and damage classes. Requires paired aligned 1024x1024 RGB uint8 GeoTIFFs, explicit quality masks and event dates. No ordinary building-change or SAR inference, training or downloads."
+      },
+      "tools": [
+        {
+          "name": "rs_changeos_assess_building_damage",
+          "title": null,
+          "description": "Run pinned official ChangeOS-r18 TorchScript, apply author object voting, and save georeferenced building/damage/valid Masks. Damage classes1..4;255invalid. No inference accuracy guarantee or automatic resampling.",
+          "inputSchema": {
+            "properties": {
+              "analysis_manifest": {
+                "description": "Absolute local JSON manifest: task=building_damage_changeos, before/after RGB paths, dates, band_order, 0..255 units, quality masks, event_date and fixed author policy_path.",
+                "title": "Analysis Manifest",
+                "type": "string"
+              },
+              "output_dir": {
+                "description": "Absolute local directory; each call creates a unique run subdirectory.",
+                "title": "Output Dir",
+                "type": "string"
+              }
+            },
+            "required": [
+              "analysis_manifest",
+              "output_dir"
+            ],
+            "title": "assessArguments",
+            "type": "object"
+          },
+          "outputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "schema_version": {
+                "default": "0.1",
+                "title": "Schema Version",
+                "type": "string"
+              },
+              "run_id": {
+                "title": "Run Id",
+                "type": "string"
+              },
+              "summary": {
+                "title": "Summary",
+                "type": "string"
+              },
+              "artifacts": {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "title": "Artifacts",
+                "type": "array"
+              },
+              "diagnostics": {
+                "additionalProperties": true,
+                "title": "Diagnostics",
+                "type": "object"
+              },
+              "warnings": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Warnings",
+                "type": "array"
+              },
+              "elapsed_seconds": {
+                "title": "Elapsed Seconds",
+                "type": "number"
+              },
+              "provenance": {
+                "additionalProperties": true,
+                "title": "Provenance",
+                "type": "object"
+              }
+            },
+            "required": [
+              "run_id",
+              "summary",
+              "artifacts",
+              "diagnostics",
+              "warnings",
+              "elapsed_seconds",
+              "provenance"
+            ],
+            "title": "InferenceResult",
+            "type": "object"
+          },
+          "icons": null,
+          "annotations": {
+            "title": "Assess building damage with ChangeOS-r18",
+            "readOnlyHint": false,
+            "destructiveHint": false,
+            "idempotentHint": false,
+            "openWorldHint": false
+          },
+          "_meta": null,
+          "execution": null
+        }
+      ],
+      "capability_profile": {
+        "schema_version": "0.1",
+        "task_id": "T11",
+        "algorithm": "ChangeOS-r18",
+        "tool_name": "rs_changeos_assess_building_damage",
+        "input_kind": "georeferenced_RGB_disaster_manifest",
+        "input_size": [
+          1024,
+          1024
+        ],
+        "channels": [
+          "R",
+          "G",
+          "B"
+        ],
+        "pixel_units": "uint8 DN 0..255",
+        "required_inputs": [
+          "before/after aligned georeferenced RGB",
+          "pre/post/event dates",
+          "explicit 0/1 valid masks",
+          "named author policy"
+        ],
+        "supported_devices": [
+          "cpu",
+          "cuda"
+        ],
+        "checkpoint_available": true,
+        "checkpoint_sha256": "bc7154bc630b18a1995a28a5c4778279cb4e0088195ae403cab6285047a85752",
+        "output_artifacts": [
+          "building_mask",
+          "damage_class",
+          "valid_mask",
+          "run_record"
+        ],
+        "building_labels": {
+          "0": "background",
+          "1": "building",
+          "255": "invalid"
+        },
+        "damage_labels": {
+          "0": "background",
+          "1": "no_damage",
+          "2": "minor_damage",
+          "3": "major_damage",
+          "4": "destroyed",
+          "255": "invalid"
+        },
+        "postprocessing": "8-connected object vote weights [8,38,25,11]; invalid excluded first",
+        "independent_domain_accuracy_validated": false,
+        "outputs_calibrated_probabilities": false,
+        "automatic_registration_or_resampling": false,
+        "whole_scene_tiling": false,
+        "online_data_access": false,
+        "training_tool_exposed": false,
+        "accepts_SAR": false,
+        "reports_building_change_mask": false
+      },
+      "inputs_unchanged": true
+    }
+  ],
+  "status": "passed"
+}

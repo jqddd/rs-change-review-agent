@@ -1,0 +1,86 @@
+{
+  "task": "T03",
+  "device": "cuda:0",
+  "status": "passed",
+  "scope": "single published demo diagnostic; not held-out accuracy or generalization",
+  "source_sample": "wgcban/ChangeFormer samples_DSIFN/0_2.png",
+  "preprocessing_equal_to_official_eval": true,
+  "input_sha256": {
+    "A.png": "4770c6a69420279de4c91d81699551a80b651ebfcc1c7282af16e52166d4ab97",
+    "B.png": "dcce5bda15be11459c37fe98e869816f46a304b2275913a07d03d7759c375b35",
+    "label.png": "ef3666e623d6b3a5df223845eb1c29cab306693baf393594e89f085f79050d02"
+  },
+  "mask_shape": [
+    256,
+    256
+  ],
+  "mask_dtype": "uint8",
+  "mask_labels": [
+    0,
+    1
+  ],
+  "changed_pixels": 4646,
+  "load_seconds": 2.3777966999987257,
+  "first_infer_seconds": 0.35595849999663187,
+  "demo_only_metrics": {
+    "tp": 3608,
+    "fp": 1038,
+    "fn": 2483,
+    "change_iou": 0.5061018375648758,
+    "change_f1": 0.6720685480115488
+  },
+  "published_prediction_mismatch_pixels": 1,
+  "provenance": {
+    "implementation": "unchanged algorithms/changeformer/models/ChangeFormer.py:ChangeFormerV6",
+    "upstream_repository": "https://github.com/wgcban/ChangeFormer",
+    "upstream_commit": "afd1b7ed640aa265a2c730de958416ae7356a2f9",
+    "weight_release": "v0.1.0 DSIFN task best_ckpt.pt",
+    "verified_weight_sha256": "df2bc1e3e48980c6d6f5dfd226eaea38a0a950f62f117b0a0f903f2c9b491330",
+    "training_dataset": "DSIFN-CD",
+    "task": "mixed_landcover_change",
+    "target_class": 1,
+    "labels": {
+      "0": "no_change",
+      "1": "DSIFN_defined_change"
+    },
+    "network": {
+      "name": "ChangeFormerV6",
+      "embed_dim": 256,
+      "input_channels": 3,
+      "output_classes": 2
+    },
+    "preprocessing": "native RGB256; torchvision ToTensor; mean=std=[0.5,0.5,0.5]; no resize/augmentation",
+    "prediction": "last decoder output, then argmax over two logits",
+    "checkpoint_loading": {
+      "strict": true,
+      "loaded_tensor_count": 373,
+      "missing_keys": [],
+      "unexpected_keys": [],
+      "shape_mismatches": [],
+      "unused_checkpoint_fields": [
+        "best_epoch_id",
+        "best_val_acc",
+        "epoch_id",
+        "exp_lr_scheduler_G_state_dict",
+        "optimizer_G_state_dict"
+      ]
+    },
+    "checkpoint_deserialization": "fixed verified official-asset SHA256 before torch.load(weights_only=False); legacy NumPy scalar metadata requires full-checkpoint decoding on torch 2.1",
+    "torch": "2.1.2+cu121",
+    "timm": "0.9.12",
+    "cuda_runtime": "12.1",
+    "num_threads": 4,
+    "calibrated_confidence": false,
+    "scope_limits": [
+      "Binary DSIFN-defined change; no semantic class labels or land-cover transition types",
+      "No independent mixed-domain accuracy claim from smoke tests"
+    ],
+    "source_sha256": {
+      "models/ChangeFormer.py": "5b0fcf51d2d4fb2cbd790b76646dcc7c7da37a07b2296043fa14111ee61fb074",
+      "models/ChangeFormerBaseNetworks.py": "c16e6d9032a6ae542863f5576471a840aae101649716f29ae9a9d50a587935ed",
+      "models/help_funcs.py": "2ff8a572d3aeea8e35228d3f2d7b4b2e4fc94aba09a6dacb3895bd42d4a23f08",
+      "models/pixel_shuffel_up.py": "47fc13599ff5b288e09a37608980c17cda76ecaf081d4b0bcddc5d2669b1bd82"
+    }
+  },
+  "cpu_gpu_mask_mismatch_pixels": 1
+}

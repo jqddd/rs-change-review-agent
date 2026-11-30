@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Read-only capability-discovery candidates; no LLM routing evaluation executed. -->
+<evaluation>
+  <qa_pair><question>发现四个新工具并比较能力资源。双期1024 RGB需建筑定位和灾害损毁等级，应选哪个工具？只返回工具名。</question><answer>rs_changeos_assess_building_damage</answer></qa_pair>
+  <qa_pair><question>查看四工具输出标签和差异语义。T11损毁图的class4代表什么？只返回英文标签名。</question><answer>destroyed</answer></qa_pair>
+  <qa_pair><question>比较T08与T12能力资源。已标定SAR要同时寻找增强与减弱变化，不要求洪水分类，应选哪个新工具？只返回工具名。</question><answer>rs_sar_detect_general_changes</answer></qa_pair>
+  <qa_pair><question>查看T12输入物理单位与差分约定。数据已经是dB时，应做灾后减灾前还是直接对dB数值求功率比？只返回“相减”或“求比”。</question><answer>相减</answer></qa_pair>
+  <qa_pair><question>比较四工具运行条件。需要原MATLAB工具箱和图割MEX的算法名称是什么？只返回算法名。</question><answer>IRG-McS</answer></qa_pair>
+  <qa_pair><question>发现T13工具并查看缺测约束。带有QA无效像素的裁片，首版是否静默填洞并推理？只返回“是”或“否”。</question><answer>否</answer></qa_pair>
+  <qa_pair><question>比较T10与T14输入波段和处理级别。T14已接入配置每期有多少个波段？只返回整数。</question><answer>13</answer></qa_pair>
+  <qa_pair><question>查看T14能力资源和输入约束。L2A缺少B10时能否填0后冒充当前权重输入？只返回“能”或“不能”。</question><answer>不能</answer></qa_pair>
+  <qa_pair><question>查看T14输出与融合边界。当前是否已实现两期Sentinel-1与Sentinel-2的融合网络？只返回“是”或“否”。</question><answer>否</answer></qa_pair>
+  <qa_pair><question>发现T14工具并查看归一化定义。标量均值标准差应在裁窗前的各期完整场景还是分别在每个96裁片计算？只返回“完整场景”或“每个裁片”。</question><answer>完整场景</answer></qa_pair>
+</evaluation>

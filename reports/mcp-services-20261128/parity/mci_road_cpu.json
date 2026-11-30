@@ -1,0 +1,96 @@
+{
+  "python": "3.11.18 (main, Nov 24 2026, 16:57:14) [MSC v.1944 64 bit (AMD64)]",
+  "torch": "2.1.2+cu121",
+  "device": "cpu",
+  "inputs_sha256": {
+    "before": "8daa481c2b006e5e57cc995c29cf26418e2a731956f834a74604926d617a4890",
+    "after": "2c8812020691a0960bac4620fd4051fe1cd96f4172cff07501f533c426a6ca1f"
+  },
+  "logits_max_absolute_difference": 0.011220932006835938,
+  "logits_mean_absolute_difference": 0.0013534892350435257,
+  "all_three_class_argmax_mismatch_pixels": 1,
+  "cpu_vs_original_cuda_allclose": false,
+  "mismatch_pixels": 1,
+  "comparison_reference_device": "cuda",
+  "foreground_pixels": 11935,
+  "status": "cross_device_difference",
+  "validation_scope": "CPU execution against a CUDA-only original reference; measured differences are reported, not asserted to be exact equivalence",
+  "mask_agreement_fraction": 0.9999847412109375,
+  "provenance": {
+    "implementation": "original MCI networks with inference-only construction adapter",
+    "torch": "2.1.2+cu121",
+    "cuda_runtime": "12.1",
+    "training_dataset": "LEVIR-MCI",
+    "target_class": 1,
+    "original_classes": {
+      "0": "background",
+      "1": "road",
+      "2": "building"
+    },
+    "prediction": "numpy argmax over all three original logits, then class==1",
+    "preprocessing": {
+      "mean": [
+        99.63615,
+        98.48865,
+        84.12195
+      ],
+      "std": [
+        39.088950000000004,
+        37.3014,
+        34.8024
+      ],
+      "method": "imageio RGB -> float32 CHW -> in-place channel subtract/divide; no resize"
+    },
+    "resident_modules": [
+      "encoder",
+      "encoder_trans",
+      "caption_decoder"
+    ],
+    "caption_inference": false,
+    "num_threads": 4,
+    "checkpoint_loading": {
+      "encoder": {
+        "current_tensor_count": 176,
+        "loaded_tensor_count": 176,
+        "missing_keys": [],
+        "ignored_checkpoint_tensor_count": 0,
+        "ignored_checkpoint_key_roots": {}
+      },
+      "encoder_trans": {
+        "current_tensor_count": 966,
+        "loaded_tensor_count": 966,
+        "missing_keys": [],
+        "ignored_checkpoint_tensor_count": 942,
+        "ignored_checkpoint_key_roots": {
+          "BI_fus_cap": 12,
+          "Dynamic_DIF_aware_TR": 90,
+          "Q_transformer_CC": 188,
+          "Q_transformer_CD": 188,
+          "Transformer_aug_CC": 12,
+          "Transformer_aug_CD": 84,
+          "Transformer_aug_CD2": 24,
+          "Transformer_fused": 340,
+          "linear_fus": 4
+        }
+      },
+      "decoder": {
+        "current_tensor_count": 52,
+        "loaded_tensor_count": 52,
+        "missing_keys": [],
+        "ignored_checkpoint_tensor_count": 0,
+        "ignored_checkpoint_key_roots": {}
+      }
+    },
+    "compatibility_adaptations": [
+      "Instance-only positional index placement uses input device, preserving original embedding arithmetic",
+      "Skipped redundant ImageNet initialization; every current encoder tensor strictly loaded from MCI weight",
+      "Exactly two unused OpenMMLab initialization imports removed from loaded AST; unavailable helper names raise if called; network code unchanged"
+    ],
+    "source_sha256": {
+      "Multi_change/model/model_encoder_att.py": "a93c1d2d4516a565684cf8a9711f98a6860b55ba58a5b4c67462b66286a5dc10",
+      "Multi_change/model/model_decoder.py": "b9a23acd40ddbbcda39ccdaf5d97277a2369f46951c0452fc85da87cf9d3d4f7",
+      "Multi_change/model/segformer.py": "661dad3a812d3a69aee25ef38877c0d5fd63a9982dd78c0bbbcbe59ac11a2d27",
+      "Multi_change/data/LEVIR_MCI/vocab.json": "c9323565663797aac437e1ad4cd5f0f0a7da8b08d8d438bcfa70708ddcca8fc5"
+    }
+  }
+}

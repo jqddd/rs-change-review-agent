@@ -1,0 +1,1004 @@
+{
+  "started_at": "2026-11-28T16:46:25.610952+00:00",
+  "mcp_sdk": "1.30.0",
+  "scope": "Real stdio execution and file/metadata contract only; fixture source declarations do not establish real-scene accuracy or autonomous dispatch",
+  "services": [
+    {
+      "service": "bbunet",
+      "task_id": "T10",
+      "status": "passed",
+      "calls": [
+        {
+          "case": "missing_manifest",
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_bbunet_detect_new_landslides: BBUnet T10: ValueError: analysis_manifest file does not exist: D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t10\\not_existing_manifest.json"
+          ]
+        },
+        {
+          "case": "missing_required_argument",
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_bbunet_detect_new_landslides: 1 validation error for detectArguments\nanalysis_manifest\n  Field required [type=missing, input_value={'output_dir': 'D:\\\\AIPro...b3c3f\\\\bbunet\\\\outputs'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+          ]
+        },
+        {
+          "case": "valid_analysis_1",
+          "isError": false,
+          "result": {
+            "schema_version": "0.1",
+            "run_id": "bbunet_a248dfbec10f456db73c568880739e06",
+            "summary": "1091 provisional new-landslide candidate pixels; independent event accuracy is unvalidated.",
+            "artifacts": [
+              {
+                "kind": "landslide_probability",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T164625Z-3c8b3c3f\\bbunet\\outputs\\bbunet_a248dfbec10f456db73c568880739e06\\landslide_probability.tif",
+                "encoding": "float32",
+                "nodata": -9999.0,
+                "shape": [
+                  256,
+                  256
+                ],
+                "crs": "EPSG:32650",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3200000.0
+                ]
+              },
+              {
+                "kind": "mask_label",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T164625Z-3c8b3c3f\\bbunet\\outputs\\bbunet_a248dfbec10f456db73c568880739e06\\mask_label.tif",
+                "encoding": "uint8",
+                "nodata": 255,
+                "shape": [
+                  256,
+                  256
+                ],
+                "crs": "EPSG:32650",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3200000.0
+                ],
+                "labels": {
+                  "0": "below_threshold",
+                  "1": "new_landslide_candidate",
+                  "255": "invalid"
+                }
+              },
+              {
+                "kind": "valid_mask",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T164625Z-3c8b3c3f\\bbunet\\outputs\\bbunet_a248dfbec10f456db73c568880739e06\\valid_mask.tif",
+                "encoding": "uint8",
+                "nodata": null,
+                "shape": [
+                  256,
+                  256
+                ],
+                "crs": "EPSG:32650",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3200000.0
+                ],
+                "labels": {
+                  "0": "invalid",
+                  "1": "valid"
+                }
+              },
+              {
+                "kind": "run_record",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T164625Z-3c8b3c3f\\bbunet\\outputs\\bbunet_a248dfbec10f456db73c568880739e06\\result.json"
+              }
+            ],
+            "diagnostics": {
+              "candidate_pixels": 1091,
+              "valid_pixels": 65338,
+              "invalid_pixels": 198,
+              "policy": {
+                "profile_id": "bbunet-research-v1",
+                "method": "official_bbunet_sigmoid_threshold",
+                "probability_threshold": 0.5,
+                "calibration_status": "experimental",
+                "description": "Uncalibrated engineering policy for local plumbing checks. No event accuracy or operational threshold claim."
+              },
+              "policy_sha256": "a19d172d7fe2a66a6a2aca2175ff5f95d10cea5132adcffbcb2e4b3925dd1495",
+              "threshold_calibrated": false,
+              "threshold_comparison": "strict_greater_than",
+              "grid_alignment": "metadata match only; no registration estimated",
+              "terrain_model_channels": [
+                "elevation/3000",
+                "slope/90",
+                "(sin(aspect*pi/360)+1)/2",
+                "(cos(aspect*pi/360)+1)/2"
+              ],
+              "aspect_degrees_modulo_360": true,
+              "whole_scene_tiling": false
+            },
+            "warnings": [
+              "Research task-model output; threshold and independent real-scene accuracy have not been validated.",
+              "Invalid pixels are filled with zero after normalization before CNN inference and masked out in output; they may influence nearby valid pixels through the receptive field.",
+              "Uses author-specific half-angle terrain encoding pi/360, not conventional aspect sine/cosine pi/180.",
+              "Requires prepared cloud/quality masks and terrain. No automatic acquisition, registration, resampling or DEM derivation."
+            ],
+            "elapsed_seconds": 1.120699399994919,
+            "provenance": {
+              "algorithm": "BBUnet",
+              "device": "cuda:0",
+              "parameters": 35167128,
+              "checkpoint_path": "D:\\AIProjects\\Change-Agent\\RS-Weight\\bbunet\\bbunet_r18_state_dict.pt",
+              "checkpoint_sha256": "c59a3902b021ba66470fc046868790fa9a377201fa7222767fd5bd65415911a6",
+              "state_dict_strict": true,
+              "random_weight_fallback": false,
+              "upstream": {
+                "repo": "https://github.com/links-ads/igarss-landslide-delineation",
+                "commit": "ce34d3ac02b80d4db7e542203b7e534649a46352",
+                "checkpoint_directory": "https://drive.google.com/drive/folders/1351hEZeY2T67aGhD-ONNyLN8Cq0cAfzX",
+                "file_id": "1VIMgcq_5SyLWjo2jpMElvvWbkY9TbiLq",
+                "original_filename": "bbunet_r18.pt",
+                "original_size_bytes": 140937574,
+                "original_sha256": "a5f2b9ec72d920daf5254d1eddafa8ee3a0bebd0430078cb00b943a73f669152",
+                "download_url": "https://drive.usercontent.google.com/download?id=1VIMgcq_5SyLWjo2jpMElvvWbkY9TbiLq&export=download&confirm=t",
+                "converted_without_tensor_changes": true,
+                "metadata_source": "actual official task checkpoint hparams, not YAML defaults",
+                "checked_at": "2026-11-28"
+              },
+              "model_hparams": {
+                "IMAGE_SIZE": 256,
+                "STRIDE": 128,
+                "PREFETCH": true,
+                "N_POSTPRE_PAIRS": 0.05,
+                "N_POSTPOST_PAIRS": 0.05,
+                "N_PREPRE_PAIRS": 0.05,
+                "REGEN_ARTIF_PAIRS": true,
+                "CLOUD_COVER_TO_MASK": [
+                  1,
+                  -1,
+                  -1,
+                  1
+                ],
+                "BANDS": [
+                  "B01",
+                  "B02",
+                  "B03",
+                  "B04",
+                  "B05",
+                  "B06",
+                  "B07",
+                  "B08",
+                  "B8A",
+                  "B09",
+                  "B11",
+                  "B12"
+                ],
+                "MIN_LANDSLIDE_PIXELS": 200,
+                "MAX_CLOUD_COVER": 0.2,
+                "MODEL": "bbunet",
+                "ENCODER": "resnet18",
+                "FUSION_MODULE": "diff_features",
+                "ADD_DEM": null,
+                "PRETRAINED_ENCODER_WEIGHTS": "pretrained_encoders/B13_rn18_moco_0099_ckpt.pth",
+                "THRESHOLD": 0.5,
+                "EPOCHS": 100,
+                "BATCH_SIZE": 64,
+                "TRAIN_ON_SUBSET": true,
+                "LR": 0.001,
+                "WEIGHT_DECAY": 0.0001,
+                "CUSTOM_LR": "{}",
+                "CUSTOM_WEIGHT_DECAY": "{}",
+                "N_CLASSES": 1,
+                "MULTILABEL": false,
+                "EARLY_STOPPING": false,
+                "CHECKPOINT_DIR": "checkpoints",
+                "GPU_ID": 0,
+                "NUM_WORKERS": 4,
+                "VERBOSE": false,
+                "LOSS_WEIGHTS": [
+                  1.0
+                ],
+                "CE_LABEL_SMOOTHING": 0.0,
+                "DICE_SMOOTH_FACTOR": 0.0,
+                "FOCAL_ALPHA": null,
+                "FOCAL_GAMMA": 2,
+                "FOCAL_NORMALIZED": false,
+                "FOCAL_TVERSKY_ALPHA": 0.7,
+                "FOCAL_TVERSKY_BETA": 0.3,
+                "FOCAL_TVERSKY_GAMMA": 2,
+                "FOCAL_TVERSKY_SMOOTH_FACTOR": 0.0,
+                "LOVASZ_PER_IMAGE": false,
+                "OPTIMIZER": "adamw",
+                "MOMENTUM": 0.9,
+                "DAMPENING": 0.0,
+                "NESTEROV": false,
+                "AMSGRAD": true,
+                "EPSILON": 1e-08,
+                "BETAS": [
+                  0.9,
+                  0.999
+                ],
+                "SCHEDULER": "exp",
+                "LR_SCHED_PLATEAU_PATIENCE": 5,
+                "LR_SCHED_PLATEAU_FACTOR": 0.1,
+                "LR_SCHED_PLATEAU_MIN_LR": 1e-07,
+                "LR_SCHED_PLATEAU_THRESHOLD": 0.0001,
+                "LR_SCHED_PLATEAU_THRESHOLD_MODE": "rel",
+                "LR_SCHED_PLATEAU_COOLDOWN": 0,
+                "LR_SCHED_CYCLIC_BASE_LR": 1e-05,
+                "LR_SCHED_CYCLIC_MAX_LR": 0.1,
+                "LR_SCHED_CYCLIC_STEP_SIZE_UP": 2000,
+                "LR_SCHED_CYCLIC_STEP_SIZE_DOWN": null,
+                "LR_SCHED_CYCLIC_MODE": "triangular",
+                "LR_SCHED_CYCLIC_GAMMA": 1.0,
+                "LR_SCHED_CYCLIC_SCALE_FN": "cos",
+                "LR_SCHED_CYCLIC_SCALE_MODE": "cycle",
+                "LR_SCHED_CYCLIC_CYCLE_MOMENTUM": true,
+                "LR_SCHED_CYCLIC_BASE_MOMENTUM": 0.8,
+                "LR_SCHED_CYCLIC_MAX_MOMENTUM": 0.9,
+                "LR_SCHED_EXP_GAMMA": 0.99,
+                "LR_SCHED_EXP_LAST_EPOCH": -1,
+                "LOSS": [
+                  "cross_entropy"
+                ],
+                "BCE_POS_WEIGHT": 5,
+                "MODEL_NAME": "bbunet_r18_20898",
+                "YAML": "configs/bbunet.yaml",
+                "CE_CLASS_WEIGHTS": [
+                  5.0
+                ]
+              },
+              "source": {
+                "kind": "synthetic",
+                "real_event": false,
+                "ground_truth": null,
+                "description": "Constructed 256x256 10m projected S2-like spectral/terrain arrays. No real Sentinel-2 observation, event labels or landslide accuracy."
+              },
+              "bands": [
+                "B01",
+                "B02",
+                "B03",
+                "B04",
+                "B05",
+                "B06",
+                "B07",
+                "B08",
+                "B8A",
+                "B09",
+                "B11",
+                "B12"
+              ],
+              "spectral_preprocessing": "explicit storage scale/offset to reflectance, then author clip [0,1]",
+              "inputs": [
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t10\\after.tif",
+                  "sha256": "d653383e5e3df4a2da981cad5507ccf033dc98581b8369dfa3a486261b05574f"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t10\\after_valid.tif",
+                  "sha256": "77bceaafeb0c4bb247d600a4417c39edf35140929d52bf788d6cb59fb3a9998a"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t10\\analysis_manifest.json",
+                  "sha256": "ce406888be6637ba77a258572b14e4e304a50e54aa283ba6164eab95448d7a38"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t10\\before.tif",
+                  "sha256": "37a69e0aa7d5b05e3391d13c2d6301b979e8f370d3e25d47e05bb2941ca21049"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t10\\before_valid.tif",
+                  "sha256": "319a26fd31cb39115d192f192a4f619c75f1ee4ba0605d7dbad64432f5429cfe"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t10\\policy.json",
+                  "sha256": "a19d172d7fe2a66a6a2aca2175ff5f95d10cea5132adcffbcb2e4b3925dd1495"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t10\\terrain.tif",
+                  "sha256": "c986e6b51ddef96c55260b601cd2ae6da119f340c54993f5809cc5c1922edf38"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t10\\terrain_valid.tif",
+                  "sha256": "a1c599bf16114eec100425988bb7eb3052b360cf0dd362fa06a8dde96e9578af"
+                }
+              ]
+            }
+          },
+          "artifacts_verified": [
+            {
+              "kind": "landslide_probability",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T164625Z-3c8b3c3f\\bbunet\\outputs\\bbunet_a248dfbec10f456db73c568880739e06\\landslide_probability.tif",
+              "size_bytes": 229659,
+              "sha256": "c66f4147512753d002bb316de30385f8a221b3d8b9e7785286c8ee2134b4b4ca",
+              "raster": {
+                "shape": [
+                  256,
+                  256
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3200000.0
+                ],
+                "dtype": [
+                  "float32"
+                ],
+                "nodata": -9999.0,
+                "valid_value_min": 0.00018121614994015545,
+                "valid_value_max": 0.894001841545105
+              }
+            },
+            {
+              "kind": "mask_label",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T164625Z-3c8b3c3f\\bbunet\\outputs\\bbunet_a248dfbec10f456db73c568880739e06\\mask_label.tif",
+              "size_bytes": 955,
+              "sha256": "ac9c798353138a34ec0885f1f84bc43716d882980089e8e2848c20b8c698c3cc",
+              "raster": {
+                "shape": [
+                  256,
+                  256
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3200000.0
+                ],
+                "dtype": [
+                  "uint8"
+                ],
+                "nodata": 255.0,
+                "valid_value_min": 0.0,
+                "valid_value_max": 1.0
+              }
+            },
+            {
+              "kind": "valid_mask",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T164625Z-3c8b3c3f\\bbunet\\outputs\\bbunet_a248dfbec10f456db73c568880739e06\\valid_mask.tif",
+              "size_bytes": 740,
+              "sha256": "a9c011f5d356d6cf6460ea178e213c04c14c7ff9bc0dd10cac5ee95e4d658950",
+              "raster": {
+                "shape": [
+                  256,
+                  256
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3200000.0
+                ],
+                "dtype": [
+                  "uint8"
+                ],
+                "nodata": null,
+                "valid_value_min": 0.0,
+                "valid_value_max": 1.0
+              }
+            },
+            {
+              "kind": "run_record",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T164625Z-3c8b3c3f\\bbunet\\outputs\\bbunet_a248dfbec10f456db73c568880739e06\\result.json",
+              "size_bytes": 9820,
+              "sha256": "97cc14c1747354af4a5878be3191c832c76aab7ae1e008b0b7bb12561bea9550"
+            }
+          ]
+        },
+        {
+          "case": "valid_analysis_2",
+          "isError": false,
+          "result": {
+            "schema_version": "0.1",
+            "run_id": "bbunet_1bbb3cc449a544acb0160bbdc2fb6a27",
+            "summary": "1091 provisional new-landslide candidate pixels; independent event accuracy is unvalidated.",
+            "artifacts": [
+              {
+                "kind": "landslide_probability",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T164625Z-3c8b3c3f\\bbunet\\outputs\\bbunet_1bbb3cc449a544acb0160bbdc2fb6a27\\landslide_probability.tif",
+                "encoding": "float32",
+                "nodata": -9999.0,
+                "shape": [
+                  256,
+                  256
+                ],
+                "crs": "EPSG:32650",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3200000.0
+                ]
+              },
+              {
+                "kind": "mask_label",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T164625Z-3c8b3c3f\\bbunet\\outputs\\bbunet_1bbb3cc449a544acb0160bbdc2fb6a27\\mask_label.tif",
+                "encoding": "uint8",
+                "nodata": 255,
+                "shape": [
+                  256,
+                  256
+                ],
+                "crs": "EPSG:32650",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3200000.0
+                ],
+                "labels": {
+                  "0": "below_threshold",
+                  "1": "new_landslide_candidate",
+                  "255": "invalid"
+                }
+              },
+              {
+                "kind": "valid_mask",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T164625Z-3c8b3c3f\\bbunet\\outputs\\bbunet_1bbb3cc449a544acb0160bbdc2fb6a27\\valid_mask.tif",
+                "encoding": "uint8",
+                "nodata": null,
+                "shape": [
+                  256,
+                  256
+                ],
+                "crs": "EPSG:32650",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3200000.0
+                ],
+                "labels": {
+                  "0": "invalid",
+                  "1": "valid"
+                }
+              },
+              {
+                "kind": "run_record",
+                "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T164625Z-3c8b3c3f\\bbunet\\outputs\\bbunet_1bbb3cc449a544acb0160bbdc2fb6a27\\result.json"
+              }
+            ],
+            "diagnostics": {
+              "candidate_pixels": 1091,
+              "valid_pixels": 65338,
+              "invalid_pixels": 198,
+              "policy": {
+                "profile_id": "bbunet-research-v1",
+                "method": "official_bbunet_sigmoid_threshold",
+                "probability_threshold": 0.5,
+                "calibration_status": "experimental",
+                "description": "Uncalibrated engineering policy for local plumbing checks. No event accuracy or operational threshold claim."
+              },
+              "policy_sha256": "a19d172d7fe2a66a6a2aca2175ff5f95d10cea5132adcffbcb2e4b3925dd1495",
+              "threshold_calibrated": false,
+              "threshold_comparison": "strict_greater_than",
+              "grid_alignment": "metadata match only; no registration estimated",
+              "terrain_model_channels": [
+                "elevation/3000",
+                "slope/90",
+                "(sin(aspect*pi/360)+1)/2",
+                "(cos(aspect*pi/360)+1)/2"
+              ],
+              "aspect_degrees_modulo_360": true,
+              "whole_scene_tiling": false
+            },
+            "warnings": [
+              "Research task-model output; threshold and independent real-scene accuracy have not been validated.",
+              "Invalid pixels are filled with zero after normalization before CNN inference and masked out in output; they may influence nearby valid pixels through the receptive field.",
+              "Uses author-specific half-angle terrain encoding pi/360, not conventional aspect sine/cosine pi/180.",
+              "Requires prepared cloud/quality masks and terrain. No automatic acquisition, registration, resampling or DEM derivation."
+            ],
+            "elapsed_seconds": 0.3829152999969665,
+            "provenance": {
+              "algorithm": "BBUnet",
+              "device": "cuda:0",
+              "parameters": 35167128,
+              "checkpoint_path": "D:\\AIProjects\\Change-Agent\\RS-Weight\\bbunet\\bbunet_r18_state_dict.pt",
+              "checkpoint_sha256": "c59a3902b021ba66470fc046868790fa9a377201fa7222767fd5bd65415911a6",
+              "state_dict_strict": true,
+              "random_weight_fallback": false,
+              "upstream": {
+                "repo": "https://github.com/links-ads/igarss-landslide-delineation",
+                "commit": "ce34d3ac02b80d4db7e542203b7e534649a46352",
+                "checkpoint_directory": "https://drive.google.com/drive/folders/1351hEZeY2T67aGhD-ONNyLN8Cq0cAfzX",
+                "file_id": "1VIMgcq_5SyLWjo2jpMElvvWbkY9TbiLq",
+                "original_filename": "bbunet_r18.pt",
+                "original_size_bytes": 140937574,
+                "original_sha256": "a5f2b9ec72d920daf5254d1eddafa8ee3a0bebd0430078cb00b943a73f669152",
+                "download_url": "https://drive.usercontent.google.com/download?id=1VIMgcq_5SyLWjo2jpMElvvWbkY9TbiLq&export=download&confirm=t",
+                "converted_without_tensor_changes": true,
+                "metadata_source": "actual official task checkpoint hparams, not YAML defaults",
+                "checked_at": "2026-11-28"
+              },
+              "model_hparams": {
+                "IMAGE_SIZE": 256,
+                "STRIDE": 128,
+                "PREFETCH": true,
+                "N_POSTPRE_PAIRS": 0.05,
+                "N_POSTPOST_PAIRS": 0.05,
+                "N_PREPRE_PAIRS": 0.05,
+                "REGEN_ARTIF_PAIRS": true,
+                "CLOUD_COVER_TO_MASK": [
+                  1,
+                  -1,
+                  -1,
+                  1
+                ],
+                "BANDS": [
+                  "B01",
+                  "B02",
+                  "B03",
+                  "B04",
+                  "B05",
+                  "B06",
+                  "B07",
+                  "B08",
+                  "B8A",
+                  "B09",
+                  "B11",
+                  "B12"
+                ],
+                "MIN_LANDSLIDE_PIXELS": 200,
+                "MAX_CLOUD_COVER": 0.2,
+                "MODEL": "bbunet",
+                "ENCODER": "resnet18",
+                "FUSION_MODULE": "diff_features",
+                "ADD_DEM": null,
+                "PRETRAINED_ENCODER_WEIGHTS": "pretrained_encoders/B13_rn18_moco_0099_ckpt.pth",
+                "THRESHOLD": 0.5,
+                "EPOCHS": 100,
+                "BATCH_SIZE": 64,
+                "TRAIN_ON_SUBSET": true,
+                "LR": 0.001,
+                "WEIGHT_DECAY": 0.0001,
+                "CUSTOM_LR": "{}",
+                "CUSTOM_WEIGHT_DECAY": "{}",
+                "N_CLASSES": 1,
+                "MULTILABEL": false,
+                "EARLY_STOPPING": false,
+                "CHECKPOINT_DIR": "checkpoints",
+                "GPU_ID": 0,
+                "NUM_WORKERS": 4,
+                "VERBOSE": false,
+                "LOSS_WEIGHTS": [
+                  1.0
+                ],
+                "CE_LABEL_SMOOTHING": 0.0,
+                "DICE_SMOOTH_FACTOR": 0.0,
+                "FOCAL_ALPHA": null,
+                "FOCAL_GAMMA": 2,
+                "FOCAL_NORMALIZED": false,
+                "FOCAL_TVERSKY_ALPHA": 0.7,
+                "FOCAL_TVERSKY_BETA": 0.3,
+                "FOCAL_TVERSKY_GAMMA": 2,
+                "FOCAL_TVERSKY_SMOOTH_FACTOR": 0.0,
+                "LOVASZ_PER_IMAGE": false,
+                "OPTIMIZER": "adamw",
+                "MOMENTUM": 0.9,
+                "DAMPENING": 0.0,
+                "NESTEROV": false,
+                "AMSGRAD": true,
+                "EPSILON": 1e-08,
+                "BETAS": [
+                  0.9,
+                  0.999
+                ],
+                "SCHEDULER": "exp",
+                "LR_SCHED_PLATEAU_PATIENCE": 5,
+                "LR_SCHED_PLATEAU_FACTOR": 0.1,
+                "LR_SCHED_PLATEAU_MIN_LR": 1e-07,
+                "LR_SCHED_PLATEAU_THRESHOLD": 0.0001,
+                "LR_SCHED_PLATEAU_THRESHOLD_MODE": "rel",
+                "LR_SCHED_PLATEAU_COOLDOWN": 0,
+                "LR_SCHED_CYCLIC_BASE_LR": 1e-05,
+                "LR_SCHED_CYCLIC_MAX_LR": 0.1,
+                "LR_SCHED_CYCLIC_STEP_SIZE_UP": 2000,
+                "LR_SCHED_CYCLIC_STEP_SIZE_DOWN": null,
+                "LR_SCHED_CYCLIC_MODE": "triangular",
+                "LR_SCHED_CYCLIC_GAMMA": 1.0,
+                "LR_SCHED_CYCLIC_SCALE_FN": "cos",
+                "LR_SCHED_CYCLIC_SCALE_MODE": "cycle",
+                "LR_SCHED_CYCLIC_CYCLE_MOMENTUM": true,
+                "LR_SCHED_CYCLIC_BASE_MOMENTUM": 0.8,
+                "LR_SCHED_CYCLIC_MAX_MOMENTUM": 0.9,
+                "LR_SCHED_EXP_GAMMA": 0.99,
+                "LR_SCHED_EXP_LAST_EPOCH": -1,
+                "LOSS": [
+                  "cross_entropy"
+                ],
+                "BCE_POS_WEIGHT": 5,
+                "MODEL_NAME": "bbunet_r18_20898",
+                "YAML": "configs/bbunet.yaml",
+                "CE_CLASS_WEIGHTS": [
+                  5.0
+                ]
+              },
+              "source": {
+                "kind": "synthetic",
+                "real_event": false,
+                "ground_truth": null,
+                "description": "Constructed 256x256 10m projected S2-like spectral/terrain arrays. No real Sentinel-2 observation, event labels or landslide accuracy."
+              },
+              "bands": [
+                "B01",
+                "B02",
+                "B03",
+                "B04",
+                "B05",
+                "B06",
+                "B07",
+                "B08",
+                "B8A",
+                "B09",
+                "B11",
+                "B12"
+              ],
+              "spectral_preprocessing": "explicit storage scale/offset to reflectance, then author clip [0,1]",
+              "inputs": [
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t10\\after.tif",
+                  "sha256": "d653383e5e3df4a2da981cad5507ccf033dc98581b8369dfa3a486261b05574f"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t10\\after_valid.tif",
+                  "sha256": "77bceaafeb0c4bb247d600a4417c39edf35140929d52bf788d6cb59fb3a9998a"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t10\\analysis_manifest.json",
+                  "sha256": "ce406888be6637ba77a258572b14e4e304a50e54aa283ba6164eab95448d7a38"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t10\\before.tif",
+                  "sha256": "37a69e0aa7d5b05e3391d13c2d6301b979e8f370d3e25d47e05bb2941ca21049"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t10\\before_valid.tif",
+                  "sha256": "319a26fd31cb39115d192f192a4f619c75f1ee4ba0605d7dbad64432f5429cfe"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t10\\policy.json",
+                  "sha256": "a19d172d7fe2a66a6a2aca2175ff5f95d10cea5132adcffbcb2e4b3925dd1495"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t10\\terrain.tif",
+                  "sha256": "c986e6b51ddef96c55260b601cd2ae6da119f340c54993f5809cc5c1922edf38"
+                },
+                {
+                  "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t10\\terrain_valid.tif",
+                  "sha256": "a1c599bf16114eec100425988bb7eb3052b360cf0dd362fa06a8dde96e9578af"
+                }
+              ]
+            }
+          },
+          "artifacts_verified": [
+            {
+              "kind": "landslide_probability",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T164625Z-3c8b3c3f\\bbunet\\outputs\\bbunet_1bbb3cc449a544acb0160bbdc2fb6a27\\landslide_probability.tif",
+              "size_bytes": 229659,
+              "sha256": "c66f4147512753d002bb316de30385f8a221b3d8b9e7785286c8ee2134b4b4ca",
+              "raster": {
+                "shape": [
+                  256,
+                  256
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3200000.0
+                ],
+                "dtype": [
+                  "float32"
+                ],
+                "nodata": -9999.0,
+                "valid_value_min": 0.00018121614994015545,
+                "valid_value_max": 0.894001841545105
+              }
+            },
+            {
+              "kind": "mask_label",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T164625Z-3c8b3c3f\\bbunet\\outputs\\bbunet_1bbb3cc449a544acb0160bbdc2fb6a27\\mask_label.tif",
+              "size_bytes": 955,
+              "sha256": "ac9c798353138a34ec0885f1f84bc43716d882980089e8e2848c20b8c698c3cc",
+              "raster": {
+                "shape": [
+                  256,
+                  256
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3200000.0
+                ],
+                "dtype": [
+                  "uint8"
+                ],
+                "nodata": 255.0,
+                "valid_value_min": 0.0,
+                "valid_value_max": 1.0
+              }
+            },
+            {
+              "kind": "valid_mask",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T164625Z-3c8b3c3f\\bbunet\\outputs\\bbunet_1bbb3cc449a544acb0160bbdc2fb6a27\\valid_mask.tif",
+              "size_bytes": 740,
+              "sha256": "a9c011f5d356d6cf6460ea178e213c04c14c7ff9bc0dd10cac5ee95e4d658950",
+              "raster": {
+                "shape": [
+                  256,
+                  256
+                ],
+                "bands": 1,
+                "crs": "EPSG:32650",
+                "transform": [
+                  10.0,
+                  0.0,
+                  500000.0,
+                  0.0,
+                  -10.0,
+                  3200000.0
+                ],
+                "dtype": [
+                  "uint8"
+                ],
+                "nodata": null,
+                "valid_value_min": 0.0,
+                "valid_value_max": 1.0
+              }
+            },
+            {
+              "kind": "run_record",
+              "path": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T164625Z-3c8b3c3f\\bbunet\\outputs\\bbunet_1bbb3cc449a544acb0160bbdc2fb6a27\\result.json",
+              "size_bytes": 9821,
+              "sha256": "15801aad04906593bcb242e471000a3f88f21cac264546acf24e9f73bcbd851e"
+            }
+          ]
+        }
+      ],
+      "command": [
+        "D:\\AIProjects\\Change-Agent\\work\\mcp-tooling\\bin\\uv.exe",
+        "--directory",
+        "D:\\AIProjects\\Change-Agent\\mcp_services\\bbunet",
+        "run",
+        "--frozen",
+        "--no-sync",
+        "python",
+        "server.py"
+      ],
+      "stderr_log": "D:\\AIProjects\\Change-Agent\\work\\mcp-validation\\20261128T164625Z-3c8b3c3f\\bbunet\\server_stderr.log",
+      "initialize": {
+        "_meta": null,
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "experimental": {},
+          "logging": null,
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "subscribe": false,
+            "listChanged": false
+          },
+          "tools": {
+            "listChanged": false
+          },
+          "completions": null,
+          "tasks": null
+        },
+        "serverInfo": {
+          "name": "rs_bbunet_mcp",
+          "title": null,
+          "version": "1.30.0",
+          "websiteUrl": null,
+          "icons": null
+        },
+        "instructions": "Offline new-landslide inference using an official task checkpoint. Requires aligned Sentinel-2 L2A spectral bands plus elevation/slope/aspect, encoded into four model channels, dates and explicit valid masks. Ordinary RGB pairs, missing terrain, susceptibility prediction and building damage are unsupported."
+      },
+      "tools": [
+        {
+          "name": "rs_bbunet_detect_new_landslides",
+          "title": null,
+          "description": "Run the pinned BBUnet landslide checkpoint, preserve GeoTIFF grid and NoData, and return probability and threshold Mask. No RGB fallback, training, download, resampling or guaranteed real-scene accuracy.",
+          "inputSchema": {
+            "properties": {
+              "analysis_manifest": {
+                "description": "Absolute path to a local T10 JSON manifest with before/after Sentinel-2 L2A bands, dates, scale/offset, prepared elevation/slope/aspect layers, valid masks and experimental policy.",
+                "title": "Analysis Manifest",
+                "type": "string"
+              },
+              "output_dir": {
+                "description": "Absolute local output directory; each call creates a unique child directory.",
+                "title": "Output Dir",
+                "type": "string"
+              }
+            },
+            "required": [
+              "analysis_manifest",
+              "output_dir"
+            ],
+            "title": "detectArguments",
+            "type": "object"
+          },
+          "outputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "schema_version": {
+                "default": "0.1",
+                "title": "Schema Version",
+                "type": "string"
+              },
+              "run_id": {
+                "title": "Run Id",
+                "type": "string"
+              },
+              "summary": {
+                "title": "Summary",
+                "type": "string"
+              },
+              "artifacts": {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "title": "Artifacts",
+                "type": "array"
+              },
+              "diagnostics": {
+                "additionalProperties": true,
+                "title": "Diagnostics",
+                "type": "object"
+              },
+              "warnings": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Warnings",
+                "type": "array"
+              },
+              "elapsed_seconds": {
+                "title": "Elapsed Seconds",
+                "type": "number"
+              },
+              "provenance": {
+                "additionalProperties": true,
+                "title": "Provenance",
+                "type": "object"
+              }
+            },
+            "required": [
+              "run_id",
+              "summary",
+              "artifacts",
+              "diagnostics",
+              "warnings",
+              "elapsed_seconds",
+              "provenance"
+            ],
+            "title": "InferenceResult",
+            "type": "object"
+          },
+          "icons": null,
+          "annotations": {
+            "title": "Detect new landslide candidates with BBUnet",
+            "readOnlyHint": false,
+            "destructiveHint": false,
+            "idempotentHint": false,
+            "openWorldHint": false
+          },
+          "_meta": null,
+          "execution": null
+        }
+      ],
+      "capability_profile": {
+        "schema_version": "0.1",
+        "task_id": "T10",
+        "algorithm": "BBUnet",
+        "tool_name": "rs_bbunet_detect_new_landslides",
+        "input_kind": "georeferenced_multispectral_terrain_manifest",
+        "sensor": "Sentinel-2 L2A",
+        "supported_devices": [
+          "cpu",
+          "cuda"
+        ],
+        "input_bands": [
+          "B01",
+          "B02",
+          "B03",
+          "B04",
+          "B05",
+          "B06",
+          "B07",
+          "B08",
+          "B8A",
+          "B09",
+          "B11",
+          "B12"
+        ],
+        "input_size": [
+          256,
+          256
+        ],
+        "terrain_inputs": [
+          "elevation_metre",
+          "slope_degree",
+          "aspect_degree_clockwise_from_north"
+        ],
+        "terrain_model_channels": [
+          "elevation/3000",
+          "slope/90",
+          "(sin(aspect*pi/360)+1)/2",
+          "(cos(aspect*pi/360)+1)/2"
+        ],
+        "required_inputs": [
+          "pre/post event dates",
+          "same projected 10m grid",
+          "explicit quality masks",
+          "per-band scale/offset",
+          "all terrain layers",
+          "named experimental policy"
+        ],
+        "output_artifacts": [
+          "landslide_probability",
+          "mask_label",
+          "valid_mask",
+          "run_record"
+        ],
+        "mask_labels": {
+          "0": "below_threshold",
+          "1": "new_landslide_candidate",
+          "255": "invalid"
+        },
+        "checkpoint_available": true,
+        "checkpoint_sha256": "c59a3902b021ba66470fc046868790fa9a377201fa7222767fd5bd65415911a6",
+        "threshold_calibrated": false,
+        "threshold_comparison": "probability_strictly_greater_than_policy_threshold",
+        "independent_domain_accuracy_validated": false,
+        "automatic_registration_or_resampling": false,
+        "automatic_dem_derivation": false,
+        "training_tool_exposed": false,
+        "online_data_access": false,
+        "reports_landslide_susceptibility": false,
+        "reports_building_damage": false,
+        "reports_landslide_cause": false
+      },
+      "inputs_unchanged": true
+    }
+  ],
+  "status": "passed"
+}

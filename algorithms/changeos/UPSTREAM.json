@@ -1,0 +1,34 @@
+{
+  "repository": "https://github.com/Z-Zheng/ChangeOS",
+  "commit": "7936b84aceb9c4b89e959690f3da28749b38d10c",
+  "source_file": "changeos/__init__.py",
+  "source_url": "https://github.com/Z-Zheng/ChangeOS/blob/7936b84aceb9c4b89e959690f3da28749b38d10c/changeos/__init__.py",
+  "weight_release": "v0.2",
+  "weight_url": "https://github.com/Z-Zheng/ChangeOS/releases/download/v0.2/changeos_r18.pt",
+  "license_evidence": {
+    "repository_license_file_found": false,
+    "setup_classifier": "License :: OSI Approved :: Apache Software License",
+    "setup_license_field": "",
+    "status": "No explicit license text in the audited repository tree; no license grant inferred for the task asset. Original source is not vendored here. Local implementation independently reproduces published preprocessing and voting, retaining attribution."
+  },
+  "model": "Official complete TorchScript ChangeOS-r18, 25247350 parameters",
+  "normalization": {
+    "input": "pre/post uint8 RGB digital numbers 0..255, channels concatenated pre then post",
+    "mean": [123.675, 116.28, 103.53, 123.675, 116.28, 103.53],
+    "std": [58.395, 57.12, 57.375, 58.395, 57.12, 57.375]
+  },
+  "postprocessing": {
+    "building": "pre-logit > 0, no sigmoid needed for threshold0",
+    "raw_damage": "argmax over 5 logits channels, classes0..4",
+    "objects": "8-connected components on building localization",
+    "vote": "counts of raw class1..4 weighted by [8,38,25,11], argmax+1; class0 contributes no votes; first class wins ties",
+    "optimization": "Weighted bincount per component replaces full-raster scans; tested exactly equal to author _object_vote on12 randomized masks",
+    "validity_extension": "Wrapper explicitly excludes joint NoData/QA-invalid pixels before building components and damage voting; original demo has no explicit QA mask contract. Invalid outputs use255."
+  },
+  "limitations": [
+    "Only official ChangeOS-r18 RGB branch; no MMBDA/BRIGHT or SAR branch implemented",
+    "Strict1024x1024 already aligned georeferenced uint8 RGB inputs; no resizing or scene tiling",
+    "No independent disaster-event ground truth or performance claim",
+    "Object-voted classes are not calibrated probabilities or building-change masks"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "task_id": "T12",
+  "checked_at": "2026-11-29",
+  "algorithm": "prepared SAR log-power-ratio / dB difference",
+  "primary_source": "https://asfopensarlab.github.io/NISAR_Cookbook/nisar-gcov-sarchangedetectionmethods/",
+  "source_owner": "Alaska Satellite Facility",
+  "source_section": "8. Pair-Wise SAR Change Detection",
+  "source_formula": "10*log10(after_power/before_power), equivalent to after_db-before_db",
+  "implementation": "Independently written local array/GeoTIFF wrapper; no source-code file vendored",
+  "source_pipeline_equivalence": false,
+  "adaptation": [
+    "Consumes prepared single-polarization georeferenced backscatter files, not NISAR GCOV HDF data or isce3 products.",
+    "Adds explicit sigma0/gamma0, power/dB, scales, dates, orbit/geometry and quality validation.",
+    "Otsu with a named minimum dB floor and explicit degenerate fallback is this project's experimental policy, not the original tutorial's manual threshold configuration.",
+    "No learned weights, raw SAR processor, speckle filter, object-class semantics or validated operational thresholds."
+  ]
+}

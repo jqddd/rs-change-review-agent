@@ -1,0 +1,55 @@
+{
+  "weight_sha256": "836065516ceef09689fd3180d7aba8b8777523cb9c41b4e7ff982551d989ee4a",
+  "device": "cpu",
+  "load_seconds": 2.4090513000046485,
+  "provenance": {
+    "model": "MambaSCD-Tiny",
+    "dataset": "SECOND",
+    "torch": "2.1.2+cu121",
+    "source_commit": "9ce9cec13f9ea14bc0ad91f071577ec9b3a97983",
+    "checkpoint_loading": {
+      "current_tensors": 802,
+      "checkpoint_tensors": 802,
+      "loaded_tensors": 802,
+      "missing_keys": [],
+      "unexpected_keys": [],
+      "shape_mismatches": [],
+      "official_legacy_key_mapping_count": 590,
+      "official_legacy_key_mapping_sha256": "21f48c3891d3a7bba0bf9de1bbd75654935982e352d66026e04908b9866a97d4"
+    },
+    "checkpoint_md5": "d1c1d50267da8063b9caa56b63ff1396",
+    "scan_backend": "inference-only pure PyTorch chunked affine prefix; not native selective_scan CUDA",
+    "scan_reference": "state-spaces/mamba selective_scan_ref; retained source and mathematical tests",
+    "scan_chunk_size": 256,
+    "configuration": "official vssm_tiny_224_0229flex, forward_type=v3noz, d_state=1",
+    "semantic_head_channels": 7,
+    "semantic_labels": {
+      "0": "background_or_unassigned",
+      "1": "low_vegetation",
+      "2": "non_vegetated_surface",
+      "3": "tree",
+      "4": "water",
+      "5": "building",
+      "6": "playground"
+    },
+    "semantic_postprocessing": "argmax head IDs preserved, then zero outside binary-change mask; changed class0 remains unassigned",
+    "preprocessing": {
+      "size": [
+        512,
+        512
+      ],
+      "mean": [
+        123.675,
+        116.28,
+        103.53
+      ],
+      "std": [
+        58.395,
+        57.12,
+        57.375
+      ],
+      "resizing": false
+    },
+    "validation_boundary": "portable scan verified against official PyTorch reference; whole-model native-CUDA equivalence not established"
+  }
+}

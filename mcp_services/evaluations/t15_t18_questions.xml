@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Read-only capability question candidates. No LLM routing evaluation executed. -->
+<evaluation>
+  <qa_pair><question>发现本批服务并比较输入类型。已有同波长、同尺度双期高光谱反射率，要类无关光谱差异候选，应选哪个工具？只返回工具名。</question><answer>rs_cva_detect_hyperspectral_changes</answer></qa_pair>
+  <qa_pair><question>查看T15与T18输入边界。把SAR或高光谱显示成RGB色图能否使其成为T18兼容的光学观测？只返回“能”或“不能”。</question><answer>不能</answer></qa_pair>
+  <qa_pair><question>比较T07和T16能力资源。要对一段密集历史作回顾断点检测，应选哪个新工具？只返回工具名。</question><answer>rs_cold_detect_historical_breaks</answer></qa_pair>
+  <qa_pair><question>查看T16原生支持与经验解释说明。原change_prob能否直接解释为经独立校准的毁林正确概率？只返回“能”或“不能”。</question><answer>不能</answer></qa_pair>
+  <qa_pair><question>查看T16历史/年度输入边界。当前是否已连接GEE并部署年度LandTrendr分支？只返回“是”或“否”。</question><answer>否</answer></qa_pair>
+  <qa_pair><question>比较本批输出类型。需要原点云索引、XYZ、距离和LOD95，应使用哪个工具？只返回工具名。</question><answer>rs_m3c2_detect_geometric_changes</answer></qa_pair>
+  <qa_pair><question>查看T17标签及无对应点说明。支持不足时的change_label是多少？只返回整数。</question><answer>255</answer></qa_pair>
+  <qa_pair><question>比较T17任务范围和T18语义边界。当前M3C2是否已经给出点级建筑新增/拆除等语义类别？只返回“是”或“否”。</question><answer>否</answer></qa_pair>
+  <qa_pair><question>发现T18两个工具并查看点查询参数。需使用原图xy坐标和before/after时相进行查询，应选哪个工具？只返回工具名。</question><answer>rs_anychange_query_point</answer></qa_pair>
+  <qa_pair><question>查看T18候选集合及分数定义。原matching_score是哪种量？只返回英文score_kind。</question><answer>negative_cosine_similarity</answer></qa_pair>
+</evaluation>

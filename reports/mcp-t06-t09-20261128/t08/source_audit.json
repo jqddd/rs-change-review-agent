@@ -1,0 +1,16 @@
+{
+  "task_id": "T08",
+  "algorithm": "UN-SPIDER-inspired local linear-power ratio flood candidate baseline",
+  "primary_source": "https://un-spider.org/advisory-support/recommended-practices/recommended-practice-google-earth-engine-flood-mapping/step-by-step",
+  "mirror": "https://commons.un-spider.org/advisory-support/recommended-practices/recommended-practice-google-earth-engine-flood-mapping/step-by-step",
+  "original_tutorial_rule": "GEE sigma0 already in dB; smoothed after/before dB-number quotient > empirical 1.25",
+  "local_variant": "convert sigma0 dB to linear power; same-valid-support power smoothing; after/before linear power ratio < independent policy threshold plus post-event water dB gate",
+  "original_script_numeric_equivalence_claimed": false,
+  "neural_weights_required": false,
+  "calibration_status": "unvalidated_research",
+  "source_code_hashes": {
+    "algorithms\\sar_flood\\inference.py": "4d857dba4a5de352705277bbace8c2f49e188aba2d0ac5242f29331750e8909a",
+    "mcp_services\\sar_flood\\server.py": "9a052574ced6917ddd59b9471f78236642e1deb1fe2278c1f6c6c131ac9bc659",
+    "tests\\mcp\\test_sar_flood.py": "7ec7472991b8c5e4585fb007f457c6cd7c7be480a246bda1254930fa0f01132c"
+  }
+}

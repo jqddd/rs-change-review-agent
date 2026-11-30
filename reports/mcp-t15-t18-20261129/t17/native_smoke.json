@@ -1,0 +1,576 @@
+{
+  "status": "passed",
+  "scope": "Actual original M3C2 on synthetic points; no scene GT",
+  "default_repeated_runs": [
+    {
+      "schema_version": "0.1",
+      "run_id": "m3c2_4c473ca4bac840328ece41541afcf937",
+      "summary": "194 statistically significant geometric-change candidates, 51 points without reliable support; no semantic classes.",
+      "artifacts": [
+        {
+          "kind": "point_changes",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t17-native\\m3c2_4c473ca4bac840328ece41541afcf937\\point_changes.csv",
+          "format": "CSV",
+          "coordinate_system": {
+            "type": "projected",
+            "id": "EPSG:32650",
+            "unit": "metre",
+            "vertical_reference": "synthetic common datum, not surveyed"
+          },
+          "point_index_reference": "zero-based row index in before CSV",
+          "labels": {
+            "0": "not_significant",
+            "1": "significant_geometry_change",
+            "255": "invalid_or_insufficient_support"
+          }
+        },
+        {
+          "kind": "native_output",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t17-native\\m3c2_4c473ca4bac840328ece41541afcf937\\before_M3C2.asc",
+          "format": "original CloudCompare ASCII"
+        },
+        {
+          "kind": "native_parameters",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t17-native\\m3c2_4c473ca4bac840328ece41541afcf937\\m3c2_parameters.ini"
+        },
+        {
+          "kind": "native_log",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t17-native\\m3c2_4c473ca4bac840328ece41541afcf937\\cloudcompare.log"
+        },
+        {
+          "kind": "run_record",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t17-native\\m3c2_4c473ca4bac840328ece41541afcf937\\result.json"
+        }
+      ],
+      "diagnostics": {
+        "reference_points": 1681,
+        "valid_points": 1630,
+        "invalid_points": 51,
+        "significant_points": 194,
+        "stable_points": 1436,
+        "policy": {
+          "profile_id": "m3c2-geometric-research-v1",
+          "method": "native_cloudcompare_m3c2",
+          "calibration_status": "experimental",
+          "normal_mode": "vertical_positive_z",
+          "normal_diameter_m": 1.0,
+          "projection_diameter_m": 0.6,
+          "search_half_length_m": 1.0,
+          "min_points": 5,
+          "max_threads": 2
+        },
+        "policy_sha256": "a3c8e82241250a74f03f70053bef70ed6170dcc3dcc2484544f9bfe8a878686e",
+        "normal_convention": "vertical_positive_z",
+        "positive_distance": "cloud2 minus cloud1 along oriented normal",
+        "registration_error_m": 0.01,
+        "native_coordinate_tolerance_m": 2e-06,
+        "native_origin_shift": [
+          500001.0,
+          4200002.0,
+          100.0
+        ]
+      },
+      "warnings": [
+        "Original M3C2 geometric evidence only; no object/semantic change class, cause or reliable volume measurement.",
+        "NaN/unsupported native distances are retained and labeled255, never treated as unchanged or changed.",
+        "Registration, CRS and metre units are declared input prerequisites; no registration or transformation is performed.",
+        "Local coordinate shift bounds native single-precision coordinate error. Original before XYZ is restored exactly in output CSV.",
+        "Experimental parameters have not been calibrated on independent real point clouds."
+      ],
+      "elapsed_seconds": 1.8545848000067053,
+      "provenance": {
+        "algorithm": "original CloudCompare M3C2",
+        "device": "cpu",
+        "native_runtime": {
+          "available": true,
+          "executable": "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\CloudCompare\\CloudCompare_v2.13.2.preview_bin_x64\\CloudCompare.exe",
+          "m3c2_plugin": "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\CloudCompare\\CloudCompare_v2.13.2.preview_bin_x64\\plugins\\QM3C2_PLUGIN.dll",
+          "historically_verified_binary": true,
+          "requires_native_runtime": true,
+          "native_smoke_passed": true,
+          "verification": {
+            "version": "2.13.2",
+            "source": "https://www.cloudcompare.org/release/CloudCompare_v2.13.2_bin_x64.7z",
+            "official_md5": "55f90e46bd9565907e50b49a2f5f9490",
+            "archive_sha256": "b5c534443eb58a80b54cef23c525d1c92534400e76fe068bb45ad13cb0a1ff29",
+            "executable_relative": "work/t17-implementation/CloudCompare/CloudCompare_v2.13.2.preview_bin_x64/CloudCompare.exe",
+            "executable_sha256": "4695abc490711abd824714157d5258d3c16646ab107a86422bfd6cda17d7caf1",
+            "plugin_relative": "work/t17-implementation/CloudCompare/CloudCompare_v2.13.2.preview_bin_x64/plugins/QM3C2_PLUGIN.dll",
+            "plugin_sha256": "3f8d4b8e1556253471cfd82152a3815a5bb1dc6cba2b013907ff8513a19ce77d",
+            "license": "GPL-2.0-or-later; original archive and bundled licenses retained in local work directory",
+            "system_install": false,
+            "automatic_license_acceptance": false,
+            "verified_client_date": "2026-11-29",
+            "native_smoke_passed": true,
+            "native_command": [
+              "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\CloudCompare\\CloudCompare_v2.13.2.preview_bin_x64\\CloudCompare.exe",
+              "-SILENT",
+              "-C_EXPORT_FMT",
+              "ASC",
+              "-EXT",
+              "asc",
+              "-PREC",
+              "12",
+              "-SEP",
+              "COMMA",
+              "-ADD_HEADER",
+              "-NO_TIMESTAMP",
+              "-AUTO_SAVE",
+              "ON",
+              "-O",
+              "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\bootstrap-e01594bfc6d2453aa3096d081b38baf6\\output\\before.xyz",
+              "-O",
+              "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\bootstrap-e01594bfc6d2453aa3096d081b38baf6\\output\\after.xyz",
+              "-M3C2",
+              "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\bootstrap-e01594bfc6d2453aa3096d081b38baf6\\output\\m3c2_parameters.ini"
+            ],
+            "bootstrap_native_output": "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\bootstrap-e01594bfc6d2453aa3096d081b38baf6\\output\\before_M3C2.asc",
+            "coordinate_tolerance_m": 2e-06,
+            "synthetic": {
+              "reference_points": 1681,
+              "valid_points": 1630,
+              "invalid_points": 51,
+              "significant_points": 194,
+              "positive_distance_median_m": 0.299999982119,
+              "negative_distance_median_m": -0.189532019198
+            },
+            "scope": "Known package plus actual original CLI/M3C2 on constructed surfaces; no real-scene accuracy or semantic/volume claim"
+          }
+        },
+        "command": [
+          "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\CloudCompare\\CloudCompare_v2.13.2.preview_bin_x64\\CloudCompare.exe",
+          "-SILENT",
+          "-C_EXPORT_FMT",
+          "ASC",
+          "-EXT",
+          "asc",
+          "-PREC",
+          "12",
+          "-SEP",
+          "COMMA",
+          "-ADD_HEADER",
+          "-NO_TIMESTAMP",
+          "-AUTO_SAVE",
+          "ON",
+          "-O",
+          "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t17-native\\m3c2_4c473ca4bac840328ece41541afcf937\\before.xyz",
+          "-O",
+          "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t17-native\\m3c2_4c473ca4bac840328ece41541afcf937\\after.xyz",
+          "-M3C2",
+          "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t17-native\\m3c2_4c473ca4bac840328ece41541afcf937\\m3c2_parameters.ini"
+        ],
+        "source": {
+          "kind": "synthetic",
+          "real_scene": false,
+          "ground_truth": null,
+          "description": "41x41 plane with constructed local up0.3m/down0.2m and missing-after patch; no real structure labels or scene accuracy."
+        },
+        "coordinate_system": {
+          "type": "projected",
+          "id": "EPSG:32650",
+          "unit": "metre",
+          "vertical_reference": "synthetic common datum, not surveyed"
+        },
+        "inputs": [
+          {
+            "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t17\\after.csv",
+            "sha256": "1878853bf4c472e5d66848678cd3f0469a6ef487bf64948e753a8c30ca4f068a"
+          },
+          {
+            "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t17\\analysis_manifest.json",
+            "sha256": "5e0c350becfb02c8ccb64c69f7282affd59d10f296f00f5554b71f65f9734ce9"
+          },
+          {
+            "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t17\\before.csv",
+            "sha256": "81a0d9695545819c5b74b1196884e9506ff5990d82a611cec220b99c182a5b50"
+          },
+          {
+            "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t17\\policy.json",
+            "sha256": "a3c8e82241250a74f03f70053bef70ed6170dcc3dcc2484544f9bfe8a878686e"
+          }
+        ]
+      }
+    },
+    {
+      "schema_version": "0.1",
+      "run_id": "m3c2_08174a6a0d8949e0bde2f539f4253b71",
+      "summary": "194 statistically significant geometric-change candidates, 51 points without reliable support; no semantic classes.",
+      "artifacts": [
+        {
+          "kind": "point_changes",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t17-native\\m3c2_08174a6a0d8949e0bde2f539f4253b71\\point_changes.csv",
+          "format": "CSV",
+          "coordinate_system": {
+            "type": "projected",
+            "id": "EPSG:32650",
+            "unit": "metre",
+            "vertical_reference": "synthetic common datum, not surveyed"
+          },
+          "point_index_reference": "zero-based row index in before CSV",
+          "labels": {
+            "0": "not_significant",
+            "1": "significant_geometry_change",
+            "255": "invalid_or_insufficient_support"
+          }
+        },
+        {
+          "kind": "native_output",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t17-native\\m3c2_08174a6a0d8949e0bde2f539f4253b71\\before_M3C2.asc",
+          "format": "original CloudCompare ASCII"
+        },
+        {
+          "kind": "native_parameters",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t17-native\\m3c2_08174a6a0d8949e0bde2f539f4253b71\\m3c2_parameters.ini"
+        },
+        {
+          "kind": "native_log",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t17-native\\m3c2_08174a6a0d8949e0bde2f539f4253b71\\cloudcompare.log"
+        },
+        {
+          "kind": "run_record",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t17-native\\m3c2_08174a6a0d8949e0bde2f539f4253b71\\result.json"
+        }
+      ],
+      "diagnostics": {
+        "reference_points": 1681,
+        "valid_points": 1630,
+        "invalid_points": 51,
+        "significant_points": 194,
+        "stable_points": 1436,
+        "policy": {
+          "profile_id": "m3c2-geometric-research-v1",
+          "method": "native_cloudcompare_m3c2",
+          "calibration_status": "experimental",
+          "normal_mode": "vertical_positive_z",
+          "normal_diameter_m": 1.0,
+          "projection_diameter_m": 0.6,
+          "search_half_length_m": 1.0,
+          "min_points": 5,
+          "max_threads": 2
+        },
+        "policy_sha256": "a3c8e82241250a74f03f70053bef70ed6170dcc3dcc2484544f9bfe8a878686e",
+        "normal_convention": "vertical_positive_z",
+        "positive_distance": "cloud2 minus cloud1 along oriented normal",
+        "registration_error_m": 0.01,
+        "native_coordinate_tolerance_m": 2e-06,
+        "native_origin_shift": [
+          500001.0,
+          4200002.0,
+          100.0
+        ]
+      },
+      "warnings": [
+        "Original M3C2 geometric evidence only; no object/semantic change class, cause or reliable volume measurement.",
+        "NaN/unsupported native distances are retained and labeled255, never treated as unchanged or changed.",
+        "Registration, CRS and metre units are declared input prerequisites; no registration or transformation is performed.",
+        "Local coordinate shift bounds native single-precision coordinate error. Original before XYZ is restored exactly in output CSV.",
+        "Experimental parameters have not been calibrated on independent real point clouds."
+      ],
+      "elapsed_seconds": 1.7081059999909485,
+      "provenance": {
+        "algorithm": "original CloudCompare M3C2",
+        "device": "cpu",
+        "native_runtime": {
+          "available": true,
+          "executable": "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\CloudCompare\\CloudCompare_v2.13.2.preview_bin_x64\\CloudCompare.exe",
+          "m3c2_plugin": "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\CloudCompare\\CloudCompare_v2.13.2.preview_bin_x64\\plugins\\QM3C2_PLUGIN.dll",
+          "historically_verified_binary": true,
+          "requires_native_runtime": true,
+          "native_smoke_passed": true,
+          "verification": {
+            "version": "2.13.2",
+            "source": "https://www.cloudcompare.org/release/CloudCompare_v2.13.2_bin_x64.7z",
+            "official_md5": "55f90e46bd9565907e50b49a2f5f9490",
+            "archive_sha256": "b5c534443eb58a80b54cef23c525d1c92534400e76fe068bb45ad13cb0a1ff29",
+            "executable_relative": "work/t17-implementation/CloudCompare/CloudCompare_v2.13.2.preview_bin_x64/CloudCompare.exe",
+            "executable_sha256": "4695abc490711abd824714157d5258d3c16646ab107a86422bfd6cda17d7caf1",
+            "plugin_relative": "work/t17-implementation/CloudCompare/CloudCompare_v2.13.2.preview_bin_x64/plugins/QM3C2_PLUGIN.dll",
+            "plugin_sha256": "3f8d4b8e1556253471cfd82152a3815a5bb1dc6cba2b013907ff8513a19ce77d",
+            "license": "GPL-2.0-or-later; original archive and bundled licenses retained in local work directory",
+            "system_install": false,
+            "automatic_license_acceptance": false,
+            "verified_client_date": "2026-11-29",
+            "native_smoke_passed": true,
+            "native_command": [
+              "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\CloudCompare\\CloudCompare_v2.13.2.preview_bin_x64\\CloudCompare.exe",
+              "-SILENT",
+              "-C_EXPORT_FMT",
+              "ASC",
+              "-EXT",
+              "asc",
+              "-PREC",
+              "12",
+              "-SEP",
+              "COMMA",
+              "-ADD_HEADER",
+              "-NO_TIMESTAMP",
+              "-AUTO_SAVE",
+              "ON",
+              "-O",
+              "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\bootstrap-e01594bfc6d2453aa3096d081b38baf6\\output\\before.xyz",
+              "-O",
+              "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\bootstrap-e01594bfc6d2453aa3096d081b38baf6\\output\\after.xyz",
+              "-M3C2",
+              "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\bootstrap-e01594bfc6d2453aa3096d081b38baf6\\output\\m3c2_parameters.ini"
+            ],
+            "bootstrap_native_output": "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\bootstrap-e01594bfc6d2453aa3096d081b38baf6\\output\\before_M3C2.asc",
+            "coordinate_tolerance_m": 2e-06,
+            "synthetic": {
+              "reference_points": 1681,
+              "valid_points": 1630,
+              "invalid_points": 51,
+              "significant_points": 194,
+              "positive_distance_median_m": 0.299999982119,
+              "negative_distance_median_m": -0.189532019198
+            },
+            "scope": "Known package plus actual original CLI/M3C2 on constructed surfaces; no real-scene accuracy or semantic/volume claim"
+          }
+        },
+        "command": [
+          "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\CloudCompare\\CloudCompare_v2.13.2.preview_bin_x64\\CloudCompare.exe",
+          "-SILENT",
+          "-C_EXPORT_FMT",
+          "ASC",
+          "-EXT",
+          "asc",
+          "-PREC",
+          "12",
+          "-SEP",
+          "COMMA",
+          "-ADD_HEADER",
+          "-NO_TIMESTAMP",
+          "-AUTO_SAVE",
+          "ON",
+          "-O",
+          "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t17-native\\m3c2_08174a6a0d8949e0bde2f539f4253b71\\before.xyz",
+          "-O",
+          "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t17-native\\m3c2_08174a6a0d8949e0bde2f539f4253b71\\after.xyz",
+          "-M3C2",
+          "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t17-native\\m3c2_08174a6a0d8949e0bde2f539f4253b71\\m3c2_parameters.ini"
+        ],
+        "source": {
+          "kind": "synthetic",
+          "real_scene": false,
+          "ground_truth": null,
+          "description": "41x41 plane with constructed local up0.3m/down0.2m and missing-after patch; no real structure labels or scene accuracy."
+        },
+        "coordinate_system": {
+          "type": "projected",
+          "id": "EPSG:32650",
+          "unit": "metre",
+          "vertical_reference": "synthetic common datum, not surveyed"
+        },
+        "inputs": [
+          {
+            "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t17\\after.csv",
+            "sha256": "1878853bf4c472e5d66848678cd3f0469a6ef487bf64948e753a8c30ca4f068a"
+          },
+          {
+            "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t17\\analysis_manifest.json",
+            "sha256": "5e0c350becfb02c8ccb64c69f7282affd59d10f296f00f5554b71f65f9734ce9"
+          },
+          {
+            "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t17\\before.csv",
+            "sha256": "81a0d9695545819c5b74b1196884e9506ff5990d82a611cec220b99c182a5b50"
+          },
+          {
+            "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t17\\policy.json",
+            "sha256": "a3c8e82241250a74f03f70053bef70ed6170dcc3dcc2484544f9bfe8a878686e"
+          }
+        ]
+      }
+    }
+  ],
+  "estimated_normal_run": {
+    "schema_version": "0.1",
+    "run_id": "m3c2_5f22baa00f4e4495a715f84406620ca7",
+    "summary": "210 statistically significant geometric-change candidates, 51 points without reliable support; no semantic classes.",
+    "artifacts": [
+      {
+        "kind": "point_changes",
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t17-native\\m3c2_5f22baa00f4e4495a715f84406620ca7\\point_changes.csv",
+        "format": "CSV",
+        "coordinate_system": {
+          "type": "projected",
+          "id": "EPSG:32650",
+          "unit": "metre",
+          "vertical_reference": "synthetic common datum, not surveyed"
+        },
+        "point_index_reference": "zero-based row index in before CSV",
+        "labels": {
+          "0": "not_significant",
+          "1": "significant_geometry_change",
+          "255": "invalid_or_insufficient_support"
+        }
+      },
+      {
+        "kind": "native_output",
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t17-native\\m3c2_5f22baa00f4e4495a715f84406620ca7\\before_M3C2.asc",
+        "format": "original CloudCompare ASCII"
+      },
+      {
+        "kind": "native_parameters",
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t17-native\\m3c2_5f22baa00f4e4495a715f84406620ca7\\m3c2_parameters.ini"
+      },
+      {
+        "kind": "native_log",
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t17-native\\m3c2_5f22baa00f4e4495a715f84406620ca7\\cloudcompare.log"
+      },
+      {
+        "kind": "run_record",
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t17-native\\m3c2_5f22baa00f4e4495a715f84406620ca7\\result.json"
+      }
+    ],
+    "diagnostics": {
+      "reference_points": 1681,
+      "valid_points": 1630,
+      "invalid_points": 51,
+      "significant_points": 210,
+      "stable_points": 1420,
+      "policy": {
+        "profile_id": "m3c2-geometric-research-v1",
+        "method": "native_cloudcompare_m3c2",
+        "calibration_status": "experimental",
+        "normal_mode": "estimated_preferred_positive_z",
+        "normal_diameter_m": 1.0,
+        "projection_diameter_m": 0.6,
+        "search_half_length_m": 1.0,
+        "min_points": 5,
+        "max_threads": 2
+      },
+      "policy_sha256": "270feaab185392fdad9f495a86f754ad736ee469e6396cc8c022c2901f58ef8f",
+      "normal_convention": "estimated_preferred_positive_z",
+      "positive_distance": "cloud2 minus cloud1 along oriented normal",
+      "registration_error_m": 0.01,
+      "native_coordinate_tolerance_m": 2e-06,
+      "native_origin_shift": [
+        500001.0,
+        4200002.0,
+        100.0
+      ]
+    },
+    "warnings": [
+      "Original M3C2 geometric evidence only; no object/semantic change class, cause or reliable volume measurement.",
+      "NaN/unsupported native distances are retained and labeled255, never treated as unchanged or changed.",
+      "Registration, CRS and metre units are declared input prerequisites; no registration or transformation is performed.",
+      "Local coordinate shift bounds native single-precision coordinate error. Original before XYZ is restored exactly in output CSV.",
+      "Experimental parameters have not been calibrated on independent real point clouds."
+    ],
+    "elapsed_seconds": 1.9950604000041494,
+    "provenance": {
+      "algorithm": "original CloudCompare M3C2",
+      "device": "cpu",
+      "native_runtime": {
+        "available": true,
+        "executable": "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\CloudCompare\\CloudCompare_v2.13.2.preview_bin_x64\\CloudCompare.exe",
+        "m3c2_plugin": "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\CloudCompare\\CloudCompare_v2.13.2.preview_bin_x64\\plugins\\QM3C2_PLUGIN.dll",
+        "historically_verified_binary": true,
+        "requires_native_runtime": true,
+        "native_smoke_passed": true,
+        "verification": {
+          "version": "2.13.2",
+          "source": "https://www.cloudcompare.org/release/CloudCompare_v2.13.2_bin_x64.7z",
+          "official_md5": "55f90e46bd9565907e50b49a2f5f9490",
+          "archive_sha256": "b5c534443eb58a80b54cef23c525d1c92534400e76fe068bb45ad13cb0a1ff29",
+          "executable_relative": "work/t17-implementation/CloudCompare/CloudCompare_v2.13.2.preview_bin_x64/CloudCompare.exe",
+          "executable_sha256": "4695abc490711abd824714157d5258d3c16646ab107a86422bfd6cda17d7caf1",
+          "plugin_relative": "work/t17-implementation/CloudCompare/CloudCompare_v2.13.2.preview_bin_x64/plugins/QM3C2_PLUGIN.dll",
+          "plugin_sha256": "3f8d4b8e1556253471cfd82152a3815a5bb1dc6cba2b013907ff8513a19ce77d",
+          "license": "GPL-2.0-or-later; original archive and bundled licenses retained in local work directory",
+          "system_install": false,
+          "automatic_license_acceptance": false,
+          "verified_client_date": "2026-11-29",
+          "native_smoke_passed": true,
+          "native_command": [
+            "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\CloudCompare\\CloudCompare_v2.13.2.preview_bin_x64\\CloudCompare.exe",
+            "-SILENT",
+            "-C_EXPORT_FMT",
+            "ASC",
+            "-EXT",
+            "asc",
+            "-PREC",
+            "12",
+            "-SEP",
+            "COMMA",
+            "-ADD_HEADER",
+            "-NO_TIMESTAMP",
+            "-AUTO_SAVE",
+            "ON",
+            "-O",
+            "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\bootstrap-e01594bfc6d2453aa3096d081b38baf6\\output\\before.xyz",
+            "-O",
+            "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\bootstrap-e01594bfc6d2453aa3096d081b38baf6\\output\\after.xyz",
+            "-M3C2",
+            "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\bootstrap-e01594bfc6d2453aa3096d081b38baf6\\output\\m3c2_parameters.ini"
+          ],
+          "bootstrap_native_output": "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\bootstrap-e01594bfc6d2453aa3096d081b38baf6\\output\\before_M3C2.asc",
+          "coordinate_tolerance_m": 2e-06,
+          "synthetic": {
+            "reference_points": 1681,
+            "valid_points": 1630,
+            "invalid_points": 51,
+            "significant_points": 194,
+            "positive_distance_median_m": 0.299999982119,
+            "negative_distance_median_m": -0.189532019198
+          },
+          "scope": "Known package plus actual original CLI/M3C2 on constructed surfaces; no real-scene accuracy or semantic/volume claim"
+        }
+      },
+      "command": [
+        "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\CloudCompare\\CloudCompare_v2.13.2.preview_bin_x64\\CloudCompare.exe",
+        "-SILENT",
+        "-C_EXPORT_FMT",
+        "ASC",
+        "-EXT",
+        "asc",
+        "-PREC",
+        "12",
+        "-SEP",
+        "COMMA",
+        "-ADD_HEADER",
+        "-NO_TIMESTAMP",
+        "-AUTO_SAVE",
+        "ON",
+        "-O",
+        "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t17-native\\m3c2_5f22baa00f4e4495a715f84406620ca7\\before.xyz",
+        "-O",
+        "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t17-native\\m3c2_5f22baa00f4e4495a715f84406620ca7\\after.xyz",
+        "-M3C2",
+        "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t17-native\\m3c2_5f22baa00f4e4495a715f84406620ca7\\m3c2_parameters.ini"
+      ],
+      "source": {
+        "kind": "synthetic",
+        "real_scene": false,
+        "ground_truth": null,
+        "description": "41x41 plane with constructed local up0.3m/down0.2m and missing-after patch; no real structure labels or scene accuracy."
+      },
+      "coordinate_system": {
+        "type": "projected",
+        "id": "EPSG:32650",
+        "unit": "metre",
+        "vertical_reference": "synthetic common datum, not surveyed"
+      },
+      "inputs": [
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\estimated_fixture\\after.csv",
+          "sha256": "1878853bf4c472e5d66848678cd3f0469a6ef487bf64948e753a8c30ca4f068a"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\estimated_fixture\\analysis_manifest.json",
+          "sha256": "5e0c350becfb02c8ccb64c69f7282affd59d10f296f00f5554b71f65f9734ce9"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\estimated_fixture\\before.csv",
+          "sha256": "81a0d9695545819c5b74b1196884e9506ff5990d82a611cec220b99c182a5b50"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\estimated_fixture\\policy.json",
+          "sha256": "270feaab185392fdad9f495a86f754ad736ee469e6396cc8c022c2901f58ef8f"
+        }
+      ]
+    }
+  },
+  "repeat_mask_identical": true,
+  "repeat_distances_identical_including_nan": true,
+  "input_files_unchanged": true
+}
