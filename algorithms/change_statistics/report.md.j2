@@ -1,6 +1,10 @@
 # 变化统计报告
 {% for scene, r in results.items() %}
 ## {{ {"building":"建筑","forest":"森林"}.get(scene, scene) }}变化
+{% if "review_decision" in r %}复核决定：{{ r.review_decision.disposition }}。{{ r.review_decision.reason }}
+所选掩膜：{{ r.review_decision.selected.path }}。复核记录：{{ r.review_decision.review }}。
+{% if r.review_decision.disposition == "pending" %}待人工复核，变化结论不确定。
+{% endif %}{% endif %}
 {% if r.status == "ok" %}
 统计来源为 {{ r.scheme }} 的 `{{ r.mask }}`。
 {% if "pixels" in r %}变化像素 {{ r.pixels.changed }}，有效像素 {{ r.pixels.valid }}，占比 {{ "%.2f%%"|format(100*r.pixels.share) }}。
