@@ -1,12 +1,14 @@
 """Evidence-bound transitions for a requested single-tile building review."""
+import hashlib
 import json
+import math
 from pathlib import Path
 import re
 from uuid import uuid4
 
 
 SCOPE = """仅当用户要求两期建筑影像的检测、复核和统计报告，并适用于单块建筑检测时启用。
-本流程支持变化像素占比和区域统计。独立统计、需要其他指标、别的场景、多算法或拼接需求返回 null。"""
+本流程支持变化像素占比、区域数和平方米面积。独立统计、需要其他指标、别的场景或拼接需求返回 null。"""
 INTENT = """提取本轮的处理授权。本机已收到双期输入路径，影像是否可用由后续工具检查。
 返回 JSON，字段和类型示例为 {"repair":"inspect","mask_policy":"retain","alignment_quote":"","policy_quote":"","size":16}。
 alignment_quote 为数据提供方明确确认本次影像已经对齐的原文，否则为空字符串；
@@ -22,12 +24,28 @@ BACKENDS = {"tinycd": "detect_building_change", "bit": "bit_detect_building_chan
 
 def task_contract(llm, question, context, tools, required=False, backend=None):
     named = re.findall(r"(?<![a-z0-9])(tinycd|bit|snunet)(?![a-z0-9])", question, re.I)
-    if named and "建筑" in question:
+    models = list(dict.fromkeys(name.lower() for name in named))
+    clauses = re.split(r"[，,。；;！？\n]", question)
+    comparison = any(re.search(r"分别|各自|对照|对比|比较|并列|各跑|各算|各做|逐个", clause)
+                     and not re.search(r"(不需要|不要|无需|禁止|不做)(?:进行)?(?:对照|对比|比较|并列)", clause)
+                     for clause in clauses)
+    compare = models if len(models) > 1 and comparison else []
+    if compare and re.search(r"(?:不要|禁止|不用|不使用)\s*(?:使用|用)?\s*(?:tinycd|bit|snunet)", question, re.I):
+        raise ValueError("模型比较清单中含有禁用指令，请明确允许的后端。")
+    manual = any(
+        re.search(r"(没有授权|未授权|不授权|不要|禁止|不得|不允许)(?:进行|做|跑)?(?:自动检测|变化检测|模型推理)|(?:仅|只)(?:做|供|限)?人工(?:判读|复核)|(?:仅|只)(?:做|进行|需要)?(?:输入)?(?:质量检查|质检)", clause)
+        and not re.search(r"如果|若|失败|异常时|才转", clause)
+        for clause in clauses
+    )
+    if compare and backend:
+        raise ValueError("并列比较与单后端参数冲突。")
+    if named and "建筑" in question and not compare and not manual:
         directives = re.findall(r"(不要|禁止|不得|不能|勿|不)?\s*(?:指定|使用|选用|选择|改用|用)\s*(tinycd|bit|snunet)(?![a-z0-9])", question, re.I)
         excluded = {name.lower() for neg, name in directives if neg}
         choices = {name.lower() for neg, name in directives if not neg}
         mentioned = {name.lower() for name in named}
-        if not directives and mentioned == {"tinycd"}:
+        if not directives and len(mentioned) == 1 and not re.search(r"不|禁|勿", "".join(
+                clause for clause in clauses if re.search(r"tinycd|bit|snunet", clause, re.I))):
             choices = mentioned
         if len(choices) != 1 or choices & excluded or mentioned != choices | excluded:
             raise ValueError("请明确指定单个建筑检测后端。")
@@ -35,12 +53,13 @@ def task_contract(llm, question, context, tools, required=False, backend=None):
         if backend and backend != selected:
             raise ValueError("请求与命令行指定的检测后端不一致。")
         backend = selected
-    required = required or backend is not None
+    required = required or backend is not None or bool(compare) or manual
     backend = backend or "tinycd"
     requested_review = all(word in question for word in ("单块", "建筑", "复核", "报告"))
     required = required or (requested_review and "tinycd" in question.lower()
                             and not any(word in question for word in ("森林", "多算法", "多模型", "拼接")))
-    missing = {BACKENDS[backend], "review_candidates", "stats_report"}.difference(tools)
+    missing = ({"grid_inspect", "quality_inspect"} if manual or compare else
+               {BACKENDS[backend], "review_candidates", "stats_report"}).difference(tools)
     if required and missing:
         raise ValueError("建筑复核缺少工具：" + ", ".join(sorted(missing)))
     if not context or missing:
@@ -100,6 +119,19 @@ def task_contract(llm, question, context, tools, required=False, backend=None):
                 for clause in re.split(r"[，,。；;！？\n]", question)
             )
             data["backend"] = backend
+            data["manual_only"] = manual
+            data["compare"] = compare
+            data["available_backends"] = [name for name in compare if BACKENDS[name] in tools]
+            data["area_requested"] = bool(re.search(r"平方米|面积|m[²2]", question, re.I))
+            for clause in clauses:
+                if not re.search(r"像元|像素|分辨率", clause) or re.search(r"无法|未确认|未知|未能|假设|如果|不确定|是否|可能", clause):
+                    continue
+                scale = re.search(r"(\d+(?:\.\d+)?)\s*(?:米|m)\s*(?:乘|×|x|\*)\s*(\d+(?:\.\d+)?)\s*(?:米|m)", clause, re.I)
+                if scale:
+                    area = math.prod(map(float, scale.groups()))
+                    if not math.isfinite(area) or area <= 0 or data.get("provided_area", area) != area:
+                        raise ValueError("请确认一致、有效的像元尺寸。")
+                    data["provided_area"] = area
             return data, dict(before=paths["image_before"], after=paths["image_after"])
         except (KeyError, TypeError, ValueError) as exc:
             last_error = str(exc)
@@ -125,6 +157,12 @@ class BuildingReview:
             self.summary += "\n初始变化掩膜：" + self.facts["initial_mask"]
         if self.facts.get("review_decision"):
             self.summary += "\n复核记录：" + self.facts["review_decision"]
+        if self.contract.get("compare"):
+            rows = self.facts.get("comparison", {})
+            for name in self.contract["compare"]:
+                row = rows.get(name, {})
+                self.summary += (f"\n{name}：{row['changed']}/{row['valid']}，{row['mask']}" if "mask" in row
+                                 else f"\n{name}：缺少本次可核验的预测。")
 
     def observe(self, result):
         try:
@@ -134,6 +172,11 @@ class BuildingReview:
 
     def route(self, pair):
         grid = yield "grid_inspect", pair
+        if self.contract.get("manual_only"):
+            quality = yield "quality_inspect", pair
+            self.facts.update(inputs=pair, quality=quality)
+            self.stop("已完成质量检查。告警：" + str(quality["heuristic_flags"]) + "。两期输入已记录，供人工判读。")
+            return
         if not grid["same_grid_metadata"] or any(
             (grid[i]["width"], grid[i]["height"], grid[i]["bands"]) != (256,256,3)
             for i in ("before","after")
@@ -145,6 +188,39 @@ class BuildingReview:
             self.stop(f"T1 为 {sizes[0]}，T2 为 {sizes[1]}。本入口要求同网格、整块有效的 256×256 RGB。"
                       "请用模块一核对网格并准备带位置记录的图块。")
             return
+        pixel_area = self.contract.get("provided_area")
+        reference = pair["before"]
+        if "nodata" in grid["before"]:
+            import rasterio
+            common_valid = None
+            for path in pair.values():
+                with rasterio.open(path) as ds:
+                    valid = ds.read_masks().all(axis=0)
+                    common_valid = valid if common_valid is None else common_valid & valid
+                    if ds.crs and ds.crs.is_projected:
+                        t = ds.transform
+                        derived = abs(t.a*t.e - t.b*t.d) * ds.crs.linear_units_factor[1] ** 2
+                        if pixel_area is not None and not math.isclose(pixel_area, derived, rel_tol=1e-6):
+                            self.stop("提供的像元尺度与投影格网不一致，请核对。")
+                            return
+                        pixel_area = derived
+            if not common_valid.all():
+                self.facts["common_valid_pixels"] = int(common_valid.sum())
+                self.facts["inferred_pixels"] = 0
+                self.stop(f"共同有效范围为 {common_valid.sum()}/{common_valid.size} 像元。请核对部分有效区后重新提交。")
+                return
+        if any(Path(path).suffix.lower() in (".tif", ".tiff") for path in pair.values()):
+            tile_dir = self.directory / uuid4().hex
+            tile = yield "grid_tile", dict(**pair, out=str(tile_dir), size=256, pixel_aligned=True)
+            manifest = json.loads(Path(tile["manifest"]).read_text(encoding="utf-8"))
+            windows = manifest["tiles"]
+            if (manifest["sources"] != [str(Path(pair[k]).resolve()) for k in ("before", "after")]
+                    or len(windows) != 1 or windows[0]["padded"] or windows[0]["valid_pixels"] != 65536):
+                self.stop("模块一未确认整块有效覆盖。")
+                return
+            self.facts["grid_manifest"] = tile["manifest"]
+            pair = {k: str(tile_dir / f"{windows[0]['id']}_{role}.png")
+                    for k, role in (("before", "A"), ("after", "B"))}
         quality = yield "quality_inspect", pair
         if quality["heuristic_flags"]:
             exposure_flag = any(flag in ("after.low_mean_brightness", "after.high_mean_brightness")
@@ -178,6 +254,27 @@ class BuildingReview:
         ):
             self.stop("对齐检查为 " + aligned["status"] + "。" + str(aligned.get("reason","")))
             return
+        if self.contract.get("compare"):
+            import rasterio
+            rows = self.facts["comparison"] = {}
+            for name in self.contract["compare"]:
+                if name not in self.contract["available_backends"]:
+                    rows[name] = {"missing": "服务未注册"}
+                    continue
+                prediction = yield BACKENDS[name], dict(image_before=pair["before"], image_after=pair["after"])
+                path = prediction["mask_path"]
+                with rasterio.open(path) as ds:
+                    values = ds.read(1)
+                    if values.shape != (256, 256) or not ((values == 0) | (values == 1)).all():
+                        rows[name] = {"missing": "预测掩膜尺寸或标签与输入不匹配"}
+                        continue
+                    rows[name] = dict(mask=path, changed=int(values.sum()), valid=int(values.size))
+            self.outcome = "compared" if all("mask" in row for row in rows.values()) else "needs_review"
+            self.summary = "同一有效范围下分别运行，保留各自结果。\n" + "\n".join(
+                f"{name}: " + (row["missing"] if "missing" in row else
+                  f"{row['changed']}/{row['valid']} ({row['changed']/row['valid']:.2%}) {row['mask']}")
+                for name, row in rows.items())
+            return
         backend = self.contract.get("backend", "tinycd")
         self.facts["backend"] = backend
         result = yield BACKENDS[backend], dict(image_before=pair["before"], image_after=pair["after"])
@@ -208,13 +305,35 @@ class BuildingReview:
                     reason="同模型翻转证据仍需独立人工复核。")
         self.facts["review_decision"] = review["decision"]
         self.facts["selected_mask"] = selected
-        files = yield "stats_report", dict(request=dict(questions={"building":["pixels","regions"]},
-            inputs={"building":dict(mask=selected, scheme="tinycd", fully_valid=True, decision=review["decision"])}))
+        metrics = ["pixels", "regions"]
+        source = dict(mask=selected, scheme="tinycd", fully_valid=True, decision=review["decision"])
+        if self.contract.get("area_requested"):
+            metrics.append("area_m2")
+            if pixel_area is not None:
+                source["pixel_area_m2"] = pixel_area
+                self.facts["pixel_scale"] = dict(pixel_area_m2=pixel_area, reference=reference,
+                                                source="projected_grid" if grid["before"].get("crs") else "user")
+        files = yield "stats_report", dict(request=dict(questions={"building":metrics}, inputs={"building":source}))
         self.facts["report_files"] = files
         row = json.loads(Path(files["json"]).read_text(encoding="utf-8"))["building"]
         decision = json.loads(Path(review["decision"]).read_text(encoding="utf-8"))
         if row.get("review_decision") != decision or Path(row["mask"]) != Path(selected):
             raise ValueError("报告与本轮复核决定或所选 mask 不一致")
+        mask_bytes = Path(selected).read_bytes()
+        digest = hashlib.sha256(mask_bytes).hexdigest()
+        if digest != decision["selected"]["sha256"]:
+            raise ValueError("复核后的 mask 文件指纹已改变")
+        handoff_dir = self.directory / uuid4().hex
+        handoff_dir.mkdir()
+        archived = handoff_dir / ("mask" + Path(selected).suffix)
+        archived.write_bytes(mask_bytes)
+        handoff = dict(detector=backend, label_scheme=row["scheme"], mask=archived.name, mask_sha256=digest,
+                       reviewed_source=selected, decision=review["decision"], reports={
+                           key: dict(path=files[key], sha256=hashlib.sha256(Path(files[key]).read_bytes()).hexdigest())
+                           for key in ("json", "markdown")})
+        handoff_path = handoff_dir / "handoff.json"
+        handoff_path.write_text(json.dumps(handoff, ensure_ascii=False, indent=2), encoding="utf-8")
+        self.facts["handoff"] = str(handoff_path)
         if row["review_decision"]["disposition"] == "pending":
             self.stop("已记录可疑区域，统计文件标记为待人工复核。")
         else:
@@ -223,6 +342,10 @@ class BuildingReview:
                             f"占 {row['pixels']['share']:.2%}，共 {row['regions']['count']} 片。")
         if row.get("interpretation"):
             self.summary += "\n" + row["interpretation"]
+        if "area_m2" in row:
+            area = row["area_m2"]
+            self.summary += (f"\n变化面积为 {area['value']:g} 平方米，每像元 {area['pixel_area']:g} 平方米。"
+                             if area["status"] == "ok" else "\n缺少可靠的像元尺度，无法换算平方米。")
         self.summary += f"\n对齐检查：{aligned['status']}。独立依据：{self.contract['alignment_quote'] or '无'}。"
         self.summary += f"\n实际检测后端：{backend}。统计报告的 tinycd 字段表示 0/1 标签编码。"
-        self.summary += f"\nMarkdown: {files['markdown']}\nJSON: {files['json']}"
+        self.summary += f"\nMarkdown: {files['markdown']}\nJSON: {files['json']}\n检测来源与掩膜归档：{handoff_path}"

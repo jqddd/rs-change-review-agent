@@ -14,7 +14,49 @@ from algorithms.change_review.decision import checked_decision, record_decision
 
 class BuildingContractTests(unittest.TestCase):
     pair = {"image_before": "A.png", "image_after": "B.png"}
-    tools = {"detect_building_change", "review_candidates", "stats_report"}
+    tools = {"detect_building_change", "review_candidates", "stats_report", "grid_inspect", "quality_inspect"}
+
+    def test_manual_preparation_ends_after_input_checks(self):
+        for text in ("仅人工判读，请检查质量。", "请检查输入。我没有授权自动检测。"):
+            flow = BuildingReview(self.parse(text), self.pair, Path("."))
+            self.assertEqual(flow.next[0], "grid_inspect")
+            flow.observe({})
+            self.assertEqual(flow.next[0], "quality_inspect")
+            flow.observe({"heuristic_flags": []})
+            self.assertIsNone(flow.next)
+            self.assertEqual(flow.outcome, "needs_review")
+        self.assertFalse(self.parse("请复核建筑变化，检查失败才转人工。")["manual_only"])
+
+    def test_confirmed_pixel_area_and_unscaled_request(self):
+        contract = self.parse("确认像元是 0.5 米乘 0.5 米，请统计平方米。")
+        self.assertTrue(contract["area_requested"])
+        self.assertEqual(contract["provided_area"], 0.25)
+        self.assertNotIn("provided_area", self.parse("未确认像元是 0.5 米乘 0.5 米。"))
+
+    def test_compare_preserves_requested_order_and_explicit_absences(self):
+        contract = self.parse("BIT 和 TinyCD 的预测各跑一遍，把两个面积占比并列给我。")
+        self.assertEqual(contract["compare"], ["bit", "tinycd"])
+        self.assertEqual(contract["available_backends"], ["tinycd"])
+
+    def test_partial_valid_geotiff_stops_before_detection(self):
+        import numpy as np
+        import rasterio
+        from rasterio.transform import from_origin
+
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "partial.tif"
+            bands = np.ones((3, 256, 256), dtype="uint8")
+            bands[1, 0, 0] = 0
+            with rasterio.open(path, "w", driver="GTiff", width=256, height=256,
+                               count=3, dtype="uint8", nodata=0, crs="EPSG:32650",
+                               transform=from_origin(500000, 3000000, 2, 3)) as ds:
+                ds.write(bands)
+            flow = BuildingReview(self.parse("建筑变化平方米"), dict(before=str(path), after=str(path)), Path(temp))
+            tile = dict(width=256, height=256, bands=3, nodata=[0]*3)
+            flow.observe(dict(before=tile, after=tile, same_grid_metadata=True))
+            self.assertIsNone(flow.next)
+            self.assertEqual(flow.facts["common_valid_pixels"], 65535)
+            self.assertEqual(flow.facts["inferred_pixels"], 0)
 
     def parse(self, question, alignment="", **overrides):
         contract = dict(mask_policy="retain", repair="inspect", size=16, policy_quote="", alignment_quote=alignment)
