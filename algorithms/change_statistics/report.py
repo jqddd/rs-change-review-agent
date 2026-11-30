@@ -50,7 +50,8 @@ def describe(source, root, shape, fully_valid):
     python = Path(os.environ.get("MCI_PYTHON", runtime / ".venv/Scripts/python.exe"))
     args = [python, Path(__file__).with_name("mci_caption.py"),
             runtime, root / cfg["before"], root / cfg["after"]]
-    run = subprocess.run(args, capture_output=True, encoding="utf-8", errors="replace")
+    run = subprocess.run(args, stdin=subprocess.DEVNULL, capture_output=True,
+                         encoding="utf-8", errors="replace", timeout=300)
     if run.returncode:
         return {"status": "error", "detail": run.stderr.strip()[-1200:]}
     return {"status": "ok", "model": "MCI", "scope": "whole_image_pair",
@@ -101,7 +102,7 @@ def measure(scene, wanted, source, root):
     if "description" in wanted:
         try:
             result["description"] = describe(source, root, values.shape, valid.all())
-        except (KeyError, ValueError, OSError) as exc:
+        except (KeyError, ValueError, OSError, subprocess.TimeoutExpired) as exc:
             result["description"] = {"status": "error", "detail": str(exc)}
     return result
 
