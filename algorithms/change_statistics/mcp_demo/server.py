@@ -4,7 +4,7 @@ import sys
 
 from mcp.server.fastmcp import FastMCP
 from typing import Annotated, Any
-from pydantic import AfterValidator
+from pydantic import AfterValidator, Field
 
 
 def absolute(path: Path) -> Path:
@@ -28,7 +28,8 @@ mcp = FastMCP("change_statistics")
 
 
 @mcp.tool()
-def stats_measure(scene: str, scheme: Literal["tinycd","mci"], mask: AbsolutePath,
+def stats_measure(scene: Annotated[str, Field(description="Target class: building or road. Use building for TinyCD. This is not an image ID.")],
+                  scheme: Literal["tinycd","mci"], mask: AbsolutePath,
                   metrics: list[Literal["pixels","regions","area_m2"]],
                   fully_valid: bool=False, valid_mask: AbsolutePath|None=None,
                   pixel_area_m2: float|None=None) -> dict[str, Any]:
@@ -43,14 +44,27 @@ def stats_measure(scene: str, scheme: Literal["tinycd","mci"], mask: AbsolutePat
 
 
 @mcp.tool()
-def stats_report(request_file: AbsolutePath) -> dict[str, Any]:
-    """Run module 7 request JSON (questions and inputs keyed by scene); writes UTF-8 Markdown
-    and JSON alongside request. Supports roi, comparison, vectors, zones and optional MCI description.
-    Relative source paths resolve from request directory; results preserve per-scene statuses."""
-    req=json.loads(request_file.read_text(encoding="utf-8-sig"))
-    results=analyze(req,request_file.parent)
+def stats_report(request_file: AbsolutePath | None = None, request: dict[str, Any] | None = None,
+                 output_dir: AbsolutePath | None = None) -> dict[str, Any]:
+    """Write Markdown and JSON. Pass either an existing request_file or an inline request
+    with questions and inputs keyed by scene. Inline requests require output_dir and should
+    use absolute input paths. Example request: {"questions":{"building":["pixels","regions"]},
+    "inputs":{"building":{"mask":"<actual mask path>","scheme":"tinycd","fully_valid":true}}}.
+    Use fully_valid only with independent evidence. JSON and Markdown include the statistics."""
+    if (request_file is None) == (request is None):
+        raise ValueError("Supply exactly one of request_file and request")
+    if request_file is not None:
+        request = json.loads(request_file.read_text(encoding="utf-8-sig"))
+        root = request_file.parent
+    elif output_dir is not None:
+        root = output_dir
+    else:
+        raise ValueError("Inline requests require output_dir")
+    destination = output_dir or root
+    destination.mkdir(parents=True, exist_ok=True)
+    results=analyze(request,root)
     template=Environment(undefined=StrictUndefined).from_string((MODULE/"report.md.j2").read_text(encoding="utf-8"))
-    stem=request_file.parent / uuid4().hex
+    stem=destination / uuid4().hex
     md, data=stem.with_suffix(".md"),stem.with_suffix(".json")
     md.write_text(template.render(results=results),encoding="utf-8")
     data.write_text(json.dumps(results,ensure_ascii=False,indent=2,allow_nan=False),encoding="utf-8")

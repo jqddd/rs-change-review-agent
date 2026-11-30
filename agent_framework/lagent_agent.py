@@ -28,9 +28,18 @@ SYSTEM_RULES = """你是遥感变化复核 Agent。只能使用已注册工具�
 输出目录由执行器固定。结果只报告工具实际提供的含义：像素不等于栋数，不自动换算平方米，
 变化不自动等于新增或拆除；未经验证的候选不等于确定事实。没有可比证据时不盲目调用第二模型。
 只有发现并实际成功调用相应工具后，才能声称完成质量检查、配准或后处理；不得假称已执行。
+场景 C 联调时，先检查网格、影像质量及对齐证据。修复后用派生影像重检。
+配准为 unknown/refused 且无独立对齐依据时停下并说明原因。配准返回的有效区须保留，
+部分有效的图块不能交给只接受全有效 RGB 的检测器。服务返回的业务 status 也要检查。
+复核候选默认未应用。比较后记录采用哪张 mask 和理由，统计时传该 mask 和对应有效区。
+已满足后端条件的单个 256×256 RGB 图块可直接检测，切块和回填用于需要坐标或分块的输入。
+模块七的 scene 是目标类别（如 building），scheme 取自实际检测器的输出编码。请求报告时，
+可向 stats_report 直接传 request 对象一次生成统计及文件，只有工具返回了文件路径才算交付。
+证据不足、处理失败或预算耗尽时报告不确定区域及已有证据。相同模型的两个封装不算独立证据。
 用中文回答，附实际生成文件的绝对路径和关键限制。工具调用次数有上限，失败重试也计入预算。
 {context}
 使用以下协议；Thought仅写简短行动说明，不展开推理过程：
+每轮只输出一次调用，或一条以英文标记 Final Answer: 开头的最终答复。JSON 对象后立即结束本轮。
 {tool_description}
 调用：
 Action: 从[{action_names}]选择一个工具名
@@ -76,27 +85,55 @@ class MCPAction(BaseAction):
 
 
 class MCPActionExecutor(ActionExecutor):
-    def __init__(self, bridge, output_dir: Path, max_calls: int = 6):
+    def __init__(self, bridge, output_dir: Path, max_calls: int = 6, require_report=False):
         if type(max_calls) is not int or not 1 <= max_calls <= 20:
             raise ValueError("max_calls must be 1..20")
         super().__init__([MCPAction(entry, bridge, output_dir) for entry in bridge.tools.values()])
         self.bridge, self.max_calls, self.calls = bridge, max_calls, 0
         self.events: list[dict] = []
+        self.require_report = require_report
+        self.report_files = None
+        self.output_dir = output_dir.resolve()
+
+    def verify_report(self, payload):
+        files = {key: Path(payload[key]).resolve() for key in ("markdown", "json")}
+        for path in files.values():
+            if not path.is_relative_to(self.output_dir) or not path.is_file() or not path.stat().st_size:
+                raise ValueError("Report file missing, empty, or outside the run artifacts directory")
+        if (files["json"].suffix != ".json" or files["markdown"].suffix != ".md"
+                or not files["markdown"].read_text(encoding="utf-8").strip()):
+            raise ValueError("Expected a Markdown report and a separate JSON report")
+        rows = json.loads(files["json"].read_text(encoding="utf-8"))
+        if not rows or any(row["status"] != "ok" for row in rows.values()):
+            raise ValueError("Report contains an unsuccessful scene")
+        return {key: str(path) for key, path in files.items()}
 
     def __call__(self, name: str, command: str):
         if name == self.finish_action.name:
+            if self.require_report and not self.report_files:
+                return ActionReturn(type="report_verification", state=ActionStatusCode.API_ERROR,
+                    errmsg="This run requires real Markdown and JSON files. Call stats_report with the requested mask and inline request before Final Answer. Review candidates are not automatically adopted.")
             return super().__call__(name, command)
         # Includes unknown tools and malformed calls, not just successful invocations.
         if self.calls >= self.max_calls:
             result = ActionReturn(type=name, state=ActionStatusCode.API_ERROR,
-                errmsg="Tool-call budget exhausted; summarize evidence or request human review")
+                errmsg="Tool-call budget exhausted. Reply with 'Final Answer: ' followed by the evidenced result or reason for human review.")
         else:
             self.calls += 1
-            if name not in self.actions or "." in name:
+            if name == self.no_action.name:
+                result = ActionReturn(type=name, state=ActionStatusCode.ARGS_ERROR,
+                    errmsg="Unrecognized ReAct format. To finish, resend the answer starting exactly with 'Final Answer: '. To call a tool, emit one Action and one Action Input JSON object.")
+            elif name not in self.actions or "." in name:
                 result = ActionReturn(type=name, state=ActionStatusCode.ARGS_ERROR,
                     errmsg="Unknown action. Use an exact registered MCP tool name.")
             else:
                 result = super().__call__(name, command)
+                if self.require_report and name == "stats_report" and result.state == ActionStatusCode.SUCCESS:
+                    self.report_files = None
+                    try:
+                        self.report_files = self.verify_report(self.bridge.invocations[-1]["result"])
+                    except (KeyError, ValueError, TypeError, OSError, AttributeError) as exc:
+                        result = ActionReturn(type=name, state=ActionStatusCode.API_ERROR, errmsg=str(exc))
         self.events.append({"tool": name, "state": result.state.name,
                             "arguments": result.args, "error": result.errmsg})
         print(f"[工具] {name}: {result.state.name}", flush=True)
@@ -137,13 +174,14 @@ class DeepSeekChat:
 
 
 def run_agent(question: str, llm, bridge, *, context: str = "", max_calls=6,
-              max_turns=10, history: list[dict] | None = None, require_tool=False) -> dict[str, Any]:
+              max_turns=10, history: list[dict] | None = None, require_tool=False,
+              require_report=False) -> dict[str, Any]:
     if not bridge.tools:
         raise ValueError("No MCP tools discovered; inspect catalog.json and service stderr logs")
     if not 2 <= max_turns <= 30:
         raise ValueError("max_turns must be 2..30")
     output_dir = bridge.run_dir / "artifacts"
-    executor = MCPActionExecutor(bridge, output_dir, max_calls)
+    executor = MCPActionExecutor(bridge, output_dir, max_calls, require_report)
     protocol = ReActProtocol(call_protocol=SYSTEM_RULES.replace("{context}", context.replace("{", "{{").replace("}", "}}")))
     agent = ReAct(llm=llm, action_executor=executor, protocol=protocol, max_turn=max_turns)
     before = len(bridge.invocations)
@@ -155,7 +193,13 @@ def run_agent(question: str, llm, bridge, *, context: str = "", max_calls=6,
         status = "completed" if completed else "turn_limit"
         if require_tool and not successful:
             status = "unverified_no_successful_tool"
-        report = {"status": status, "response": result.response,
+        response = result.response
+        if require_report and not executor.report_files:
+            status = "missing_verified_report"
+            response = "本轮没有生成并验证所需的统计报告。已执行的步骤记录在调用日志中。"
+        elif require_report:
+            response += "\nMarkdown: " + executor.report_files["markdown"] + "\nJSON: " + executor.report_files["json"]
+        report = {"status": status, "response": response, "verified_report": executor.report_files,
             "completed": completed, "successful_tool_calls": len(successful),
             "tool_attempts": executor.calls, "events": executor.events,
             "invocations": evidence, "actions": [asdict(action) for action in result.actions],

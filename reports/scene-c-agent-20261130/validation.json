@@ -1,0 +1,78 @@
+{
+  "date": "2026-11-30",
+  "platform": "Windows CPU",
+  "agent_behavior_tests_passed": 16,
+  "discovery": {
+    "services": 29,
+    "tools": 41,
+    "errors": 0
+  },
+  "scripted_lagent_real_mcp": {
+    "baseline": "completed",
+    "grid_roundtrip": "completed",
+    "repair": "completed",
+    "registration": "completed",
+    "insufficient": "completed",
+    "refused": "completed",
+    "failure": "completed",
+    "budget": "completed",
+    "accept": "completed",
+    "alternative": "completed",
+    "library_delivery": "completed",
+    "repair_failure": "completed",
+    "partial_coverage": "completed"
+  },
+  "legacy_detectors_with_observed_masks": [
+    "TinyCD",
+    "BIT",
+    "ChangeFormer",
+    "SNUNet",
+    "DDPM-CD",
+    "MCI"
+  ],
+  "live_deepseek_building": {
+    "fixture": "BIT samples/test_77_0512_0256.png (A,B)",
+    "catalog_scope": "six building workflow services",
+    "status": "completed",
+    "successful_tools": [
+      "grid_inspect",
+      "quality_inspect",
+      "alignment_inspect",
+      "detect_building_change",
+      "review_candidates",
+      "stats_report"
+    ],
+    "alignment_status": "unknown",
+    "mask_sha256": "a98cbe04094693d967c9193bb6681d1e112b11fb2f50ff54027f6bf166bab241",
+    "report_uses_initial_mask": true,
+    "pixels": {
+      "changed": 11916,
+      "valid": 65536,
+      "share": 0.18182373046875
+    },
+    "region_sizes": [
+      11860,
+      43,
+      13
+    ],
+    "file_sha256": {
+      "markdown": "626389081a2c1116af4ae399023ef3e07a21df16a700bbb8bf0948c15658efd5",
+      "json": "957442f64aa80f4480fc43686703603cc8c40937b078ea9ad20a602e08663e32"
+    }
+  },
+  "live_deepseek_stop": {
+    "fixture": "same constant RGB file for both periods",
+    "status": "completed",
+    "successful_tools": [
+      "grid_inspect",
+      "quality_inspect"
+    ],
+    "detector_called": false
+  },
+  "observed_prior_failures": [
+    "scene argument received a sample ID",
+    "unmarked final response exhausted turns",
+    "model claimed delivery before calling stats_report"
+  ],
+  "scope": "Sample-level interoperability and controlled branch coverage. Not autonomous routing accuracy across all scenarios or inference certification for all T01-T18 weights and native dependencies."
+}

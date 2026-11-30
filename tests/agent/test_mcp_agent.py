@@ -106,6 +106,20 @@ class AgentTests(unittest.TestCase):
         self.assertEqual(result["status"], "turn_limit")
         self.assertEqual(llm.prompts[0][1:3], history)
 
+    def test_plain_answer_receives_finish_protocol_hint(self):
+        llm = SequenceLLM(["Ready to deliver", "Final Answer: report ready"])
+        result = run_agent("Return the report", llm, self.bridge, max_turns=3)
+        self.assertEqual(result["status"], "completed")
+        self.assertIn("Final Answer:", llm.prompts[1][-1]["content"])
+        self.assertEqual(result["tool_attempts"], 1)
+
+    def test_unexecuted_report_cannot_finish(self):
+        llm = SequenceLLM(["Final Answer: reports ready"] * 2)
+        report = run_agent("Deliver a report", llm, self.bridge, max_turns=2, require_report=True)
+        self.assertEqual(report["status"], "missing_verified_report")
+        self.assertFalse(report["completed"])
+        self.assertIsNone(report["verified_report"])
+
     def test_nested_context_does_not_break_protocol_format(self):
         result = run_agent("问答", SequenceLLM(['Final Answer: 请提供影像。']), self.bridge,
                            context=json.dumps({"inputs": {"image": "x"}}))

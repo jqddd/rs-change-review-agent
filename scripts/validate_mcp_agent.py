@@ -69,8 +69,9 @@ def main():
           "PASS real discovery: 18 services, 20 tools", flush=True)
     bad_image = run_dir / "wrong-size.png"
     write_rgb_png(bad_image)
-    good_a = str(ROOT / "Multi_change/demo_images/A.png")
-    good_b = str(ROOT / "Multi_change/demo_images/B.png")
+    sample = ROOT / "algorithms/bit/samples"
+    good_a = str(sample / "A/test_77_0512_0256.png")
+    good_b = str(sample / "B/test_77_0512_0256.png")
     tests = [
         ("rgb_error_then_correction", [
             ("rs_tinycd_detect_buildings", {"image_before": str(bad_image), "image_after": str(bad_image)}),
