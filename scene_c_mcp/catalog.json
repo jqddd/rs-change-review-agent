@@ -1,0 +1,172 @@
+[
+  {
+    "id": "pair_grid",
+    "modules": [
+      1
+    ],
+    "branch": "feat/module1-pair-grid",
+    "dir": "algorithms/pair_grid/mcp_demo",
+    "tools": [
+      "grid_inspect",
+      "grid_tile",
+      "grid_predict_tiles",
+      "grid_restore"
+    ],
+    "env": {
+      "TINYCD_DIR": [
+        "tinycd",
+        "module"
+      ],
+      "TINYCD_PYTHON": [
+        "tinycd",
+        "python"
+      ]
+    }
+  },
+  {
+    "id": "quality_registration",
+    "modules": [
+      2,
+      3
+    ],
+    "branch": "feat/quality-registration-tools",
+    "dir": "algorithms/quality_registration_mcp",
+    "tools": [
+      "quality_inspect",
+      "alignment_inspect",
+      "alignment_register"
+    ],
+    "env": {}
+  },
+  {
+    "id": "preprocess",
+    "modules": [
+      4
+    ],
+    "branch": "feat/preprocess-tools",
+    "dir": "algorithms/preprocess/mcp_demo",
+    "tools": [
+      "repair_match",
+      "repair_denoise",
+      "repair_sharpen"
+    ],
+    "env": {}
+  },
+  {
+    "id": "tinycd",
+    "modules": [
+      5
+    ],
+    "branch": "feat/tinycd-tool",
+    "dir": "algorithms/tinycd/mcp_demo",
+    "tools": [
+      "detect_building_change"
+    ],
+    "env": {}
+  },
+  {
+    "id": "bit",
+    "modules": [
+      5
+    ],
+    "branch": "feat/bit-tool",
+    "dir": "algorithms/bit/mcp_demo",
+    "tools": [
+      "bit_detect_building_change"
+    ],
+    "env": {}
+  },
+  {
+    "id": "changeformer",
+    "modules": [
+      5
+    ],
+    "branch": "feat/changeformer-tool",
+    "dir": "algorithms/changeformer/mcp_demo",
+    "tools": [
+      "changeformer_detect_building_change"
+    ],
+    "env": {}
+  },
+  {
+    "id": "snunet",
+    "modules": [
+      5
+    ],
+    "branch": "feat/snunet-tool",
+    "dir": "algorithms/snunet/mcp_demo",
+    "tools": [
+      "snunet_detect_building_change"
+    ],
+    "env": {}
+  },
+  {
+    "id": "ddpm_cd",
+    "modules": [
+      5
+    ],
+    "branch": "feat/ddpm-cd-tool",
+    "dir": "algorithms/ddpm_cd/mcp_demo",
+    "tools": [
+      "ddpm_cd_detect_building_change"
+    ],
+    "env": {}
+  },
+  {
+    "id": "mci",
+    "modules": [
+      5
+    ],
+    "branch": "feat/mci-tool",
+    "dir": "Multi_change/mcp_demo",
+    "tools": [
+      "mci_detect_changes",
+      "mci_describe_changes"
+    ],
+    "env": {}
+  },
+  {
+    "id": "change_review",
+    "modules": [
+      6
+    ],
+    "branch": "feat/module6-review",
+    "dir": "algorithms/change_review/mcp_demo",
+    "tools": [
+      "review_candidates",
+      "review_flip_evidence"
+    ],
+    "env": {
+      "TINYCD_DIR": [
+        "tinycd",
+        "module"
+      ],
+      "TINYCD_PYTHON": [
+        "tinycd",
+        "python"
+      ]
+    }
+  },
+  {
+    "id": "change_statistics",
+    "modules": [
+      7
+    ],
+    "branch": "feat/module7-stats",
+    "dir": "algorithms/change_statistics/mcp_demo",
+    "tools": [
+      "stats_measure",
+      "stats_report"
+    ],
+    "env": {
+      "MCI_RUNTIME_DIR": [
+        "mci",
+        "directory"
+      ],
+      "MCI_PYTHON": [
+        "mci",
+        "python"
+      ]
+    }
+  }
+]
