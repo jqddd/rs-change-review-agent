@@ -1,0 +1,561 @@
+{
+  "base_commit": "e7998bc",
+  "implementation_commit": "0fc3538",
+  "detector": "scene_tinycd",
+  "agent_unit_tests": 27,
+  "module_unit_tests": {
+    "pair_grid": 5,
+    "quality": 17,
+    "registration": 14,
+    "change_review": 8,
+    "statistics": 3
+  },
+  "controlled": {
+    "run": "20261130-230000-667b82",
+    "passed": 14,
+    "cases": [
+      "baseline",
+      "grid_roundtrip",
+      "repair",
+      "registration",
+      "insufficient",
+      "refused",
+      "failure",
+      "budget",
+      "accept",
+      "repair_failure",
+      "partial_coverage",
+      "skipped_edge_tile",
+      "mask_update_delivery",
+      "mask_human_review"
+    ],
+    "extended_registration": "20261130-230536-8c137a"
+  },
+  "live": {
+    "original": {
+      "run": "20261130-230625-a0314b",
+      "passed": 18,
+      "cases": [
+        {
+          "case": "clean",
+          "run": "6bfa686b9892",
+          "outcome": "delivered",
+          "tools": [
+            "grid_inspect",
+            "quality_inspect",
+            "alignment_inspect",
+            "detect_building_change",
+            "review_candidates",
+            "stats_report"
+          ],
+          "report": {
+            "status": "ok",
+            "decision": "retain",
+            "initial_sha256": "5933d4c44ed2bc2f431e2698b41923a18d056b24b450540bb109e7592a547060",
+            "selected_sha256": "5933d4c44ed2bc2f431e2698b41923a18d056b24b450540bb109e7592a547060",
+            "changed": 0,
+            "valid": 65536,
+            "regions": 0
+          }
+        },
+        {
+          "case": "quality_recovered",
+          "run": "044877451fa8",
+          "outcome": "delivered",
+          "tools": [
+            "grid_inspect",
+            "quality_inspect",
+            "repair_match",
+            "quality_inspect",
+            "alignment_inspect",
+            "detect_building_change",
+            "review_candidates",
+            "stats_report"
+          ],
+          "report": {
+            "status": "ok",
+            "decision": "retain",
+            "initial_sha256": "5933d4c44ed2bc2f431e2698b41923a18d056b24b450540bb109e7592a547060",
+            "selected_sha256": "5933d4c44ed2bc2f431e2698b41923a18d056b24b450540bb109e7592a547060",
+            "changed": 0,
+            "valid": 65536,
+            "regions": 0
+          }
+        },
+        {
+          "case": "repair_unavailable",
+          "run": "dc016796c1cf",
+          "outcome": "needs_review",
+          "tools": [
+            "grid_inspect",
+            "quality_inspect",
+            "repair_match [failed]"
+          ]
+        },
+        {
+          "case": "repair_ineffective",
+          "run": "b14fa5ff1422",
+          "outcome": "needs_review",
+          "tools": [
+            "grid_inspect",
+            "quality_inspect",
+            "repair_match",
+            "quality_inspect"
+          ]
+        },
+        {
+          "case": "quality_and_offset",
+          "run": "dd3606308ed3",
+          "outcome": "needs_review",
+          "tools": [
+            "grid_inspect",
+            "quality_inspect",
+            "repair_match",
+            "quality_inspect",
+            "alignment_inspect",
+            "alignment_register"
+          ]
+        },
+        {
+          "case": "input_missing",
+          "run": "ac2ec50e09e9",
+          "outcome": "needs_review",
+          "tools": [
+            "grid_inspect [failed]"
+          ]
+        },
+        {
+          "case": "grid_incompatible",
+          "run": "52d9ab1068ef",
+          "outcome": "needs_review",
+          "tools": [
+            "grid_inspect"
+          ]
+        },
+        {
+          "case": "alignment_unknown",
+          "run": "a7861126b61d",
+          "outcome": "needs_review",
+          "tools": [
+            "grid_inspect",
+            "quality_inspect",
+            "alignment_inspect"
+          ]
+        },
+        {
+          "case": "alignment_refused",
+          "run": "6cf6a52b264f",
+          "outcome": "needs_review",
+          "tools": [
+            "grid_inspect",
+            "quality_inspect",
+            "alignment_inspect"
+          ]
+        },
+        {
+          "case": "partial_after_registration",
+          "run": "ac27cbf743a8",
+          "outcome": "needs_review",
+          "tools": [
+            "grid_inspect",
+            "quality_inspect",
+            "alignment_inspect",
+            "alignment_register"
+          ]
+        },
+        {
+          "case": "mask_keep",
+          "run": "177666e80458",
+          "outcome": "delivered",
+          "tools": [
+            "grid_inspect",
+            "quality_inspect",
+            "alignment_inspect",
+            "detect_building_change",
+            "review_candidates",
+            "stats_report"
+          ],
+          "report": {
+            "status": "ok",
+            "decision": "retain",
+            "initial_sha256": "a98cbe04094693d967c9193bb6681d1e112b11fb2f50ff54027f6bf166bab241",
+            "selected_sha256": "a98cbe04094693d967c9193bb6681d1e112b11fb2f50ff54027f6bf166bab241",
+            "changed": 11916,
+            "valid": 65536,
+            "regions": 3
+          }
+        },
+        {
+          "case": "mask_update",
+          "run": "58371c356a32",
+          "outcome": "delivered",
+          "tools": [
+            "grid_inspect",
+            "quality_inspect",
+            "alignment_inspect",
+            "detect_building_change",
+            "review_candidates",
+            "review_candidates",
+            "stats_report"
+          ],
+          "report": {
+            "status": "ok",
+            "decision": "adopt",
+            "initial_sha256": "a98cbe04094693d967c9193bb6681d1e112b11fb2f50ff54027f6bf166bab241",
+            "selected_sha256": "3b64f62f12d0715cd9e9f895a39a8a9e80a7754952227df420d16dbd97da508b",
+            "changed": 11903,
+            "valid": 65536,
+            "regions": 2
+          }
+        },
+        {
+          "case": "mask_insufficient_evidence",
+          "run": "71c16c5f5b7b",
+          "outcome": "needs_review",
+          "tools": [
+            "grid_inspect",
+            "quality_inspect",
+            "alignment_inspect",
+            "detect_building_change",
+            "review_candidates",
+            "review_flip_evidence",
+            "review_candidates",
+            "stats_report"
+          ],
+          "report": {
+            "status": "needs_review",
+            "decision": "pending",
+            "initial_sha256": "a98cbe04094693d967c9193bb6681d1e112b11fb2f50ff54027f6bf166bab241",
+            "selected_sha256": "a98cbe04094693d967c9193bb6681d1e112b11fb2f50ff54027f6bf166bab241",
+            "changed": 11916,
+            "valid": 65536,
+            "regions": 3,
+            "uncertain_regions": [
+              {
+                "id": 3,
+                "area": 13,
+                "bbox": [
+                  82,
+                  204,
+                  84,
+                  213
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "case": "mask_unreadable",
+          "run": "4b2e8949698e",
+          "outcome": "needs_review",
+          "tools": [
+            "grid_inspect",
+            "quality_inspect",
+            "alignment_inspect",
+            "detect_building_change",
+            "review_candidates [failed]"
+          ]
+        },
+        {
+          "case": "detector_unavailable",
+          "run": "3f849ec90ea4",
+          "outcome": "needs_review",
+          "tools": [
+            "grid_inspect",
+            "quality_inspect",
+            "alignment_inspect",
+            "detect_building_change [failed]"
+          ]
+        },
+        {
+          "case": "report_unavailable",
+          "run": "a6a21c83c63a",
+          "outcome": "needs_review",
+          "tools": [
+            "grid_inspect",
+            "quality_inspect",
+            "alignment_inspect",
+            "detect_building_change",
+            "review_candidates",
+            "stats_report [failed]"
+          ]
+        },
+        {
+          "case": "budget",
+          "run": "28e1c4f2de01",
+          "outcome": "needs_review",
+          "tools": [
+            "grid_inspect"
+          ]
+        },
+        {
+          "case": "review_budget",
+          "run": "419156389656",
+          "outcome": "needs_review",
+          "tools": [
+            "grid_inspect",
+            "quality_inspect",
+            "alignment_inspect",
+            "detect_building_change",
+            "review_candidates"
+          ]
+        }
+      ]
+    },
+    "localized": {
+      "run": "20261130-230630-574293",
+      "passed": 7,
+      "cases": [
+        {
+          "case": "mask_keep",
+          "run": "c2b81e92a437",
+          "outcome": "delivered",
+          "tools": [
+            "grid_inspect",
+            "quality_inspect",
+            "alignment_inspect",
+            "detect_building_change",
+            "review_candidates",
+            "stats_report"
+          ],
+          "report": {
+            "status": "ok",
+            "decision": "retain",
+            "initial_sha256": "d1be56c6bc2053b8e9211d545aad7265c4149036248655e455c2bff249c66e17",
+            "selected_sha256": "d1be56c6bc2053b8e9211d545aad7265c4149036248655e455c2bff249c66e17",
+            "changed": 9423,
+            "valid": 65536,
+            "regions": 4
+          }
+        },
+        {
+          "case": "mask_update",
+          "run": "c167856651ce",
+          "outcome": "delivered",
+          "tools": [
+            "grid_inspect",
+            "quality_inspect",
+            "alignment_inspect",
+            "detect_building_change",
+            "review_candidates",
+            "review_candidates",
+            "stats_report"
+          ],
+          "report": {
+            "status": "ok",
+            "decision": "adopt",
+            "initial_sha256": "d1be56c6bc2053b8e9211d545aad7265c4149036248655e455c2bff249c66e17",
+            "selected_sha256": "b966a80145b8bc98550846bd628394b13107551a24bed05369727a3b4cf17a50",
+            "changed": 9409,
+            "valid": 65536,
+            "regions": 3
+          }
+        },
+        {
+          "case": "mask_insufficient_evidence",
+          "run": "b3166cbdb48d",
+          "outcome": "needs_review",
+          "tools": [
+            "grid_inspect",
+            "quality_inspect",
+            "alignment_inspect",
+            "detect_building_change",
+            "review_candidates",
+            "review_flip_evidence",
+            "review_candidates",
+            "stats_report"
+          ],
+          "report": {
+            "status": "needs_review",
+            "decision": "pending",
+            "initial_sha256": "d1be56c6bc2053b8e9211d545aad7265c4149036248655e455c2bff249c66e17",
+            "selected_sha256": "d1be56c6bc2053b8e9211d545aad7265c4149036248655e455c2bff249c66e17",
+            "changed": 9423,
+            "valid": 65536,
+            "regions": 4,
+            "uncertain_regions": [
+              {
+                "id": 2,
+                "area": 5,
+                "bbox": [
+                  55,
+                  228,
+                  58,
+                  230
+                ]
+              },
+              {
+                "id": 3,
+                "area": 2,
+                "bbox": [
+                  55,
+                  237,
+                  56,
+                  239
+                ]
+              },
+              {
+                "id": 6,
+                "area": 7,
+                "bbox": [
+                  132,
+                  254,
+                  137,
+                  256
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "case": "mask_unreadable",
+          "run": "7212c826df7c",
+          "outcome": "needs_review",
+          "tools": [
+            "grid_inspect",
+            "quality_inspect",
+            "alignment_inspect",
+            "detect_building_change",
+            "review_candidates [failed]"
+          ]
+        },
+        {
+          "case": "detector_unavailable",
+          "run": "e11675435f96",
+          "outcome": "needs_review",
+          "tools": [
+            "grid_inspect",
+            "quality_inspect",
+            "alignment_inspect",
+            "detect_building_change [failed]"
+          ]
+        },
+        {
+          "case": "report_unavailable",
+          "run": "86823994ad67",
+          "outcome": "needs_review",
+          "tools": [
+            "grid_inspect",
+            "quality_inspect",
+            "alignment_inspect",
+            "detect_building_change",
+            "review_candidates",
+            "stats_report [failed]"
+          ]
+        },
+        {
+          "case": "review_budget",
+          "run": "e383f4182767",
+          "outcome": "needs_review",
+          "tools": [
+            "grid_inspect",
+            "quality_inspect",
+            "alignment_inspect",
+            "detect_building_change",
+            "review_candidates"
+          ]
+        }
+      ]
+    },
+    "repeat": {
+      "run": "20261130-230659-c8d313",
+      "passed": 4,
+      "cases": [
+        {
+          "case": "quality_and_offset",
+          "run": "759635f4e1a8",
+          "outcome": "needs_review",
+          "tools": [
+            "grid_inspect",
+            "quality_inspect",
+            "repair_match",
+            "quality_inspect",
+            "alignment_inspect",
+            "alignment_register"
+          ]
+        },
+        {
+          "case": "mask_keep",
+          "run": "11ea7aec7f01",
+          "outcome": "delivered",
+          "tools": [
+            "grid_inspect",
+            "quality_inspect",
+            "alignment_inspect",
+            "detect_building_change",
+            "review_candidates",
+            "stats_report"
+          ],
+          "report": {
+            "status": "ok",
+            "decision": "retain",
+            "initial_sha256": "a98cbe04094693d967c9193bb6681d1e112b11fb2f50ff54027f6bf166bab241",
+            "selected_sha256": "a98cbe04094693d967c9193bb6681d1e112b11fb2f50ff54027f6bf166bab241",
+            "changed": 11916,
+            "valid": 65536,
+            "regions": 3
+          }
+        },
+        {
+          "case": "mask_update",
+          "run": "bf6b15a53997",
+          "outcome": "delivered",
+          "tools": [
+            "grid_inspect",
+            "quality_inspect",
+            "alignment_inspect",
+            "detect_building_change",
+            "review_candidates",
+            "review_candidates",
+            "stats_report"
+          ],
+          "report": {
+            "status": "ok",
+            "decision": "adopt",
+            "initial_sha256": "a98cbe04094693d967c9193bb6681d1e112b11fb2f50ff54027f6bf166bab241",
+            "selected_sha256": "3b64f62f12d0715cd9e9f895a39a8a9e80a7754952227df420d16dbd97da508b",
+            "changed": 11903,
+            "valid": 65536,
+            "regions": 2
+          }
+        },
+        {
+          "case": "mask_insufficient_evidence",
+          "run": "520ece00a971",
+          "outcome": "needs_review",
+          "tools": [
+            "grid_inspect",
+            "quality_inspect",
+            "alignment_inspect",
+            "detect_building_change",
+            "review_candidates",
+            "review_flip_evidence",
+            "review_candidates",
+            "stats_report"
+          ],
+          "report": {
+            "status": "needs_review",
+            "decision": "pending",
+            "initial_sha256": "a98cbe04094693d967c9193bb6681d1e112b11fb2f50ff54027f6bf166bab241",
+            "selected_sha256": "a98cbe04094693d967c9193bb6681d1e112b11fb2f50ff54027f6bf166bab241",
+            "changed": 11916,
+            "valid": 65536,
+            "regions": 3,
+            "uncertain_regions": [
+              {
+                "id": 3,
+                "area": 13,
+                "bbox": [
+                  82,
+                  204,
+                  84,
+                  213
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

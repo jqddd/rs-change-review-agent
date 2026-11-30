@@ -62,6 +62,44 @@ class BuildingContractTests(unittest.TestCase):
             task_contract(llm, "单块 TinyCD 建筑变化复核报告", json.dumps(self.pair), self.tools - {"review_candidates"})
         llm.chat.assert_not_called()
 
+    def test_registration_result_and_recheck_control_detector_input(self):
+        for status, fully_valid, recheck, proceeds in (
+            ("refused", False, None, False),
+            ("registered", True, "unknown", False),
+            ("noop", True, "aligned", True),
+        ):
+            with self.subTest(status=status, recheck=recheck):
+                flow = BuildingReview(self.parse("建筑复核"), dict(before="a", after="b"), Path("."))
+                tile = dict(width=256, height=256, bands=3)
+                flow.observe(dict(same_grid_metadata=True, before=tile, after=tile))
+                flow.observe(dict(heuristic_flags=[]))
+                flow.observe(dict(status="misaligned"))
+                self.assertEqual(flow.next[0], "alignment_register")
+                flow.observe(dict(status=status, coverage=dict(fully_valid=fully_valid),
+                                  valid_mask="valid", aligned_image="registered"))
+                if recheck:
+                    self.assertEqual(flow.next, ("alignment_inspect", dict(before="a", after="registered")))
+                    flow.observe(dict(status=recheck))
+                if proceeds:
+                    self.assertEqual(flow.next, ("detect_building_change", dict(image_before="a", image_after="registered")))
+                else:
+                    self.assertIsNone(flow.next)
+
+    def test_supplement_policy_retains_mask_when_review_finds_no_specks(self):
+        text = "小于16像素的斑块需要翻转补证。"
+        contract = self.parse(text, mask_policy="supplement", policy_quote=text)
+        flow = BuildingReview(contract, dict(before="a", after="b"), Path("."))
+        tile = dict(width=256, height=256, bands=3)
+        flow.observe(dict(same_grid_metadata=True, before=tile, after=tile))
+        flow.observe(dict(heuristic_flags=[]))
+        flow.observe(dict(status="aligned"))
+        flow.observe(dict(mask_path="initial"))
+        self.assertEqual(flow.next[0], "review_candidates")
+        flow.observe(dict(candidates=dict(remove_specks=dict(removed=0)), decision="review"))
+        tool, args = flow.next
+        self.assertEqual(tool, "stats_report")
+        self.assertEqual(args["request"]["inputs"]["building"]["mask"], "initial")
+
 
 class DecisionHandoffTests(unittest.TestCase):
     def setUp(self):
