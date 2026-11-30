@@ -6,11 +6,15 @@ import sys
 import numpy as np
 from PIL import Image
 import torch
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from registered_coverage import require_full_registration_coverage
 
 
 def export(repo, before, after, out):
     for path in (before, after):
         with Image.open(path) as image:
+            image.load()
+            require_full_registration_coverage(path, image)
             if image.size != (256, 256) or image.mode != "RGB":
                 raise ValueError("Expected aligned 256x256 RGB tiles")
     sys.path.insert(0, str(repo.resolve()))

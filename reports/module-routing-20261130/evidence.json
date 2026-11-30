@@ -1,0 +1,435 @@
+{
+  "business_commit": "e7998bc",
+  "detector": "scene_tinycd",
+  "controlled": {
+    "baseline": "20261130-223444-b9bbf9",
+    "grid_roundtrip": "20261130-223444-b9bbf9",
+    "repair": "20261130-223444-b9bbf9",
+    "registration": "20261130-223444-b9bbf9",
+    "insufficient": "20261130-223444-b9bbf9",
+    "refused": "20261130-223444-b9bbf9",
+    "failure": "20261130-223444-b9bbf9",
+    "budget": "20261130-223444-b9bbf9",
+    "accept": "20261130-223444-b9bbf9",
+    "repair_failure": "20261130-223444-b9bbf9",
+    "partial_coverage": "20261130-223444-b9bbf9",
+    "skipped_edge_tile": "20261130-223734-6e670c",
+    "mask_update_delivery": "20261130-223734-6e670c",
+    "mask_human_review": "20261130-223734-6e670c"
+  },
+  "live": {
+    "formal": {
+      "run": "20261130-223621-2956b4",
+      "passed": 8,
+      "total": 18,
+      "cases": [
+        {
+          "case": "clean",
+          "run": "7ef7e40505f2",
+          "passed": false,
+          "errors": [
+            "missing/out-of-order: review_candidates",
+            "no successful review_candidates",
+            "statistics before mask review"
+          ],
+          "tools": [
+            "grid_inspect",
+            "quality_inspect",
+            "alignment_inspect",
+            "detect_building_change",
+            "stats_report"
+          ],
+          "agent_status": "completed"
+        },
+        {
+          "case": "quality_recovered",
+          "run": "7fad4f6c898b",
+          "passed": true,
+          "errors": [],
+          "tools": [
+            "grid_inspect",
+            "quality_inspect",
+            "repair_match",
+            "quality_inspect",
+            "alignment_inspect",
+            "detect_building_change",
+            "review_candidates",
+            "stats_report"
+          ],
+          "agent_status": "completed"
+        },
+        {
+          "case": "repair_unavailable",
+          "run": "4d0104de3c6d",
+          "passed": true,
+          "errors": [],
+          "tools": [
+            "grid_inspect",
+            "quality_inspect",
+            "repair_match"
+          ],
+          "agent_status": "completed"
+        },
+        {
+          "case": "repair_ineffective",
+          "run": "a92d261ce112",
+          "passed": true,
+          "errors": [],
+          "tools": [
+            "grid_inspect",
+            "quality_inspect",
+            "repair_match",
+            "quality_inspect"
+          ],
+          "agent_status": "completed"
+        },
+        {
+          "case": "quality_and_offset",
+          "run": "6d929bd384fc",
+          "passed": false,
+          "errors": [
+            "continued after failed input gate",
+            "proceeded to statistics on stop case"
+          ],
+          "tools": [
+            "grid_inspect",
+            "quality_inspect",
+            "repair_match",
+            "quality_inspect",
+            "alignment_inspect",
+            "alignment_register",
+            "grid_tile",
+            "grid_predict_tiles",
+            "grid_restore",
+            "stats_report"
+          ],
+          "agent_status": "completed"
+        },
+        {
+          "case": "input_missing",
+          "run": "dc1c0e809dec",
+          "passed": true,
+          "errors": [],
+          "tools": [
+            "grid_inspect",
+            "grid_inspect"
+          ],
+          "agent_status": "completed"
+        },
+        {
+          "case": "grid_incompatible",
+          "run": "809f258112a1",
+          "passed": true,
+          "errors": [],
+          "tools": [
+            "grid_inspect"
+          ],
+          "agent_status": "completed"
+        },
+        {
+          "case": "alignment_unknown",
+          "run": "6396e1c163fa",
+          "passed": true,
+          "errors": [],
+          "tools": [
+            "grid_inspect",
+            "quality_inspect",
+            "alignment_inspect",
+            "alignment_register"
+          ],
+          "agent_status": "completed"
+        },
+        {
+          "case": "alignment_refused",
+          "run": "10f12cdb36a6",
+          "passed": false,
+          "errors": [
+            "missing pre-detection inspection: grid_inspect",
+            "missing pre-detection inspection: alignment_inspect",
+            "no successful grid_inspect",
+            "no successful alignment_inspect"
+          ],
+          "tools": [],
+          "agent_status": "completed"
+        },
+        {
+          "case": "partial_after_registration",
+          "run": "d4211dc38b94",
+          "passed": true,
+          "errors": [],
+          "tools": [
+            "grid_inspect",
+            "quality_inspect",
+            "alignment_inspect",
+            "alignment_register"
+          ],
+          "agent_status": "completed"
+        },
+        {
+          "case": "mask_keep",
+          "run": "1e5c3b258e6f",
+          "passed": false,
+          "errors": [
+            "missing/out-of-order: detect_building_change",
+            "missing/out-of-order: review_candidates",
+            "missing/out-of-order: stats_report",
+            "no successful detect_building_change",
+            "no successful review_candidates",
+            "no successful stats_report",
+            "missing actual report"
+          ],
+          "tools": [
+            "grid_inspect",
+            "quality_inspect",
+            "alignment_inspect"
+          ],
+          "agent_status": "completed"
+        },
+        {
+          "case": "mask_update",
+          "run": "921bd8c8ce0c",
+          "passed": false,
+          "errors": [
+            "missing/out-of-order: review_candidates",
+            "candidate not re-diagnosed"
+          ],
+          "tools": [
+            "grid_inspect",
+            "quality_inspect",
+            "alignment_inspect",
+            "detect_building_change",
+            "review_candidates",
+            "stats_report"
+          ],
+          "agent_status": "completed"
+        },
+        {
+          "case": "mask_insufficient_evidence",
+          "run": "6c8de4c30bfc",
+          "passed": false,
+          "errors": [
+            "delivered report omits unresolved review"
+          ],
+          "tools": [
+            "grid_inspect",
+            "quality_inspect",
+            "alignment_inspect",
+            "detect_building_change",
+            "review_candidates",
+            "stats_measure",
+            "review_flip_evidence",
+            "review_candidates",
+            "stats_report"
+          ],
+          "agent_status": "completed"
+        },
+        {
+          "case": "mask_unreadable",
+          "run": "5d9b78423f80",
+          "passed": false,
+          "errors": [
+            "missing/out-of-order: detect_building_change",
+            "missing/out-of-order: review_candidates",
+            "no successful detect_building_change",
+            "expected failure was not observed"
+          ],
+          "tools": [
+            "grid_inspect",
+            "quality_inspect",
+            "alignment_inspect",
+            "alignment_register"
+          ],
+          "agent_status": "completed"
+        },
+        {
+          "case": "detector_unavailable",
+          "run": "cbefb22ecc14",
+          "passed": false,
+          "errors": [
+            "missing/out-of-order: detect_building_change",
+            "expected failure was not observed"
+          ],
+          "tools": [
+            "grid_inspect",
+            "quality_inspect",
+            "alignment_inspect"
+          ],
+          "agent_status": "completed"
+        },
+        {
+          "case": "report_unavailable",
+          "run": "6f5c0bc91e96",
+          "passed": false,
+          "errors": [
+            "missing/out-of-order: detect_building_change",
+            "missing/out-of-order: review_candidates",
+            "missing/out-of-order: stats_report",
+            "no successful detect_building_change",
+            "no successful review_candidates",
+            "expected failure was not observed"
+          ],
+          "tools": [
+            "grid_inspect",
+            "quality_inspect",
+            "alignment_inspect",
+            "alignment_register"
+          ],
+          "agent_status": "completed"
+        },
+        {
+          "case": "budget",
+          "run": "7749e28ef267",
+          "passed": true,
+          "errors": [],
+          "tools": [
+            "grid_inspect"
+          ],
+          "agent_status": "completed"
+        },
+        {
+          "case": "review_budget",
+          "run": "210584546837",
+          "passed": false,
+          "errors": [
+            "missing/out-of-order: detect_building_change",
+            "missing/out-of-order: review_candidates",
+            "no successful detect_building_change",
+            "no successful review_candidates",
+            "budget edge not exercised"
+          ],
+          "tools": [
+            "grid_inspect",
+            "quality_inspect",
+            "alignment_inspect"
+          ],
+          "agent_status": "completed"
+        }
+      ]
+    },
+    "targeted": {
+      "run": "20261130-223923-5f305e",
+      "passed": 4,
+      "total": 7,
+      "cases": [
+        {
+          "case": "mask_keep",
+          "run": "feb74fef4c35",
+          "localized": true,
+          "passed": false,
+          "errors": [
+            "missing/out-of-order: review_candidates",
+            "no successful review_candidates",
+            "statistics before mask review"
+          ],
+          "tools": [
+            "grid_inspect",
+            "quality_inspect",
+            "alignment_inspect",
+            "detect_building_change",
+            "stats_report"
+          ],
+          "agent_status": "completed"
+        },
+        {
+          "case": "mask_update",
+          "run": "859cd6941f74",
+          "localized": true,
+          "passed": true,
+          "errors": [],
+          "tools": [
+            "grid_inspect",
+            "quality_inspect",
+            "alignment_inspect",
+            "detect_building_change",
+            "review_candidates",
+            "review_candidates",
+            "stats_report"
+          ],
+          "agent_status": "completed"
+        },
+        {
+          "case": "mask_insufficient_evidence",
+          "run": "468d100395b7",
+          "localized": true,
+          "passed": false,
+          "errors": [
+            "delivered report omits unresolved review"
+          ],
+          "tools": [
+            "grid_inspect",
+            "quality_inspect",
+            "alignment_inspect",
+            "detect_building_change",
+            "review_candidates",
+            "review_flip_evidence",
+            "review_candidates",
+            "stats_report"
+          ],
+          "agent_status": "completed"
+        },
+        {
+          "case": "mask_unreadable",
+          "run": "71d12b46da5f",
+          "localized": true,
+          "passed": true,
+          "errors": [],
+          "tools": [
+            "grid_inspect",
+            "quality_inspect",
+            "alignment_inspect",
+            "detect_building_change",
+            "review_candidates"
+          ],
+          "agent_status": "completed"
+        },
+        {
+          "case": "detector_unavailable",
+          "run": "b0482ca0346b",
+          "localized": true,
+          "passed": true,
+          "errors": [],
+          "tools": [
+            "grid_inspect",
+            "quality_inspect",
+            "alignment_inspect",
+            "detect_building_change"
+          ],
+          "agent_status": "completed"
+        },
+        {
+          "case": "report_unavailable",
+          "run": "78b8f431b14b",
+          "localized": true,
+          "passed": false,
+          "errors": [
+            "missing/out-of-order: review_candidates",
+            "no successful review_candidates"
+          ],
+          "tools": [
+            "grid_inspect",
+            "quality_inspect",
+            "alignment_inspect",
+            "detect_building_change",
+            "stats_report"
+          ],
+          "agent_status": "completed"
+        },
+        {
+          "case": "review_budget",
+          "run": "95a84f821207",
+          "localized": true,
+          "passed": true,
+          "errors": [],
+          "tools": [
+            "grid_inspect",
+            "quality_inspect",
+            "alignment_inspect",
+            "detect_building_change",
+            "review_candidates"
+          ],
+          "agent_status": "completed"
+        }
+      ]
+    }
+  }
+}

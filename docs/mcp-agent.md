@@ -124,6 +124,6 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\setup_mcp_agent.ps
 
 脚本发现全部 18 个服务/20 个工具；通过 TinyCD 验证错误输入返回及修正后实际推理，通过 dNBR 验证清单式算法；另用明确标注的测试服务检查搭档类工具不输出 Mask 时的兼容性。该测试不请求 DeepSeek，不证明大模型自主选择正确，也不代表全部 18 个算法在本次重新推理。各算法原有验证记录仍适用。
 
-真实 DeepSeek 自主选择与多步任务需使用你本机的 Key 另行验收。本次不包含完整质量闭环的调度策略、场景精度、模型择优收益和固定流程对照结论。
+单块建筑复核已有真实 DeepSeek、Lagent 和本机 MCP 的联合验收。模型提取任务授权，运行时根据实际工具结果约束可执行的下一步。七个模块的工具清单、固定样本与现场演示的区别、可复跑的命令见[跨数据集验收](../reports/building-dataset-acceptance/README.md)。原有分支及修复前后的对照见[链路回归报告](../reports/module-routing-repair/README.md)。
 
 协议与模型调用参考：[MCP Python SDK v1 客户端](https://github.com/modelcontextprotocol/python-sdk/blob/v1.30.0/README.md)、[DeepSeek 工具调用说明](https://api-docs.deepseek.com/guides/tool_calls/)。本入口沿用原 Lagent 文本协议，未使用该页面的原生函数调用示例。

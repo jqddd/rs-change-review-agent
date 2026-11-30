@@ -24,6 +24,7 @@ import subprocess
 from typing import Literal
 from pydantic import BaseModel
 from review import run
+from decision import record_decision
 
 mcp = FastMCP("change_review")
 
@@ -39,7 +40,10 @@ def review_candidates(mask: Mask, output_dir: AbsolutePath,
                       fully_valid: bool=False, valid: Mask|None=None,
                       peer: Mask|None=None, reference: Mask|None=None,
                       probability: AbsolutePath|None=None, size: int=16,
-                      connectivity: Literal[4,8]=8) -> dict[str, Any]:
+                      connectivity: Literal[4,8]=8,
+                      disposition: Literal["retain","adopt","pending"]="retain",
+                      reason: str="保留本次复核的输入掩膜",
+                      parent_decision: AbsolutePath|None=None) -> dict[str, Any]:
     """Inspect aligned binary PNGs; generate independent candidates in a new run folder.
     Supply valid coverage or confirm fully_valid. Optional float NPY probability, peer and
     ground truth yield entropy, disagreement and offline quality. Original mask is preserved."""
@@ -51,7 +55,8 @@ def review_candidates(mask: Mask, output_dir: AbsolutePath,
         req["probability"]=str(probability)
     folder=run(req, MODULE, output_dir)
     report=json.loads((folder/"report.json").read_text(encoding="utf-8"))
-    return dict(report=str(folder/"report.json"),folder=str(folder),valid_pixels=report["valid_pixels"],
+    decision = record_decision(folder, report, disposition, reason, parent_decision)
+    return dict(report=str(folder/"report.json"),decision=decision,folder=str(folder),valid_pixels=report["valid_pixels"],
                 region_count=len(report["regions"]),candidates=report["candidates"],applied=report["applied"])
 
 

@@ -98,6 +98,11 @@ class AgentTests(unittest.TestCase):
         self.assertEqual(result["successful_tool_calls"], 0)
         self.assertIn('wrong sensor', json.dumps(llm.prompts[1]))
 
+    def test_backend_refusal_explains_zero_calls_in_client_response(self):
+        result = run_agent("禁止运行 TinyCD 和 BIT 检测建筑变化。", SequenceLLM([]), self.bridge)
+        self.assertEqual((result["response"], result["successful_tool_calls"], result["status"]),
+                         ("TinyCD、BIT 均未运行。请明确指定允许使用的建筑检测后端。", 0, "failed"))
+
     def test_turn_limit_and_history_preserved(self):
         llm = SequenceLLM(['Unparseable', 'Unparseable'])
         history = [{"role": "user", "content": "previous question"},
@@ -113,12 +118,36 @@ class AgentTests(unittest.TestCase):
         self.assertIn("Final Answer:", llm.prompts[1][-1]["content"])
         self.assertEqual(result["tool_attempts"], 1)
 
+    def test_guarded_flow_stops_after_repeated_unknown_actions(self):
+        for name in ("detect_building_change", "review_candidates", "stats_report"):
+            self.bridge.tools[name] = {**ENTRY, "name": name}
+        policy = json.dumps(dict(repair="inspect", mask_policy="retain", alignment_quote="", policy_quote="", size=16))
+        llm = SequenceLLM([policy, "early_finish", "invented_action", "FINISH"])
+        report = run_agent("建筑复核", llm, self.bridge, require_building_review=True,
+                           context=json.dumps(dict(image_before="a.png", image_after="b.png")))
+        self.assertEqual(report["status"], "routing_error")
+        self.assertEqual(report["tool_attempts"], 2)
+        self.assertFalse(self.bridge.invocations)
+
     def test_unexecuted_report_cannot_finish(self):
         llm = SequenceLLM(["Final Answer: reports ready"] * 2)
         report = run_agent("Deliver a report", llm, self.bridge, max_turns=2, require_report=True)
         self.assertEqual(report["status"], "missing_verified_report")
         self.assertFalse(report["completed"])
         self.assertIsNone(report["verified_report"])
+
+    def test_required_step_missing_from_discovery_stops_on_first_attempt(self):
+        for name in ("detect_building_change", "review_candidates", "stats_report"):
+            self.bridge.tools[name] = {**ENTRY, "name": name}
+        policy = json.dumps(dict(repair="inspect", mask_policy="retain", alignment_quote="", policy_quote="", size=16))
+        model = SequenceLLM([policy, "grid_inspect", "FINISH"])
+        result = run_agent("复核建筑变化", model, self.bridge, require_building_review=True,
+                           context=json.dumps(dict(image_before="a", image_after="b")))
+        self.assertEqual(result["status"], "completed")
+        self.assertEqual(result["review"]["outcome"], "needs_review")
+        self.assertEqual(result["tool_attempts"], 1)
+        self.assertIn("grid_inspect", result["response"])
+        self.assertFalse(self.bridge.invocations)
 
     def test_nested_context_does_not_break_protocol_format(self):
         result = run_agent("问答", SequenceLLM(['Final Answer: 请提供影像。']), self.bridge,

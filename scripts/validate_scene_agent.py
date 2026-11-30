@@ -3,6 +3,7 @@ import argparse
 from datetime import datetime
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 from uuid import uuid4
@@ -87,6 +88,57 @@ def grid_roundtrip(folder):
     return final
 
 
+def skipped_edge_tile(folder):
+    # The 320x256 fixture contains one full tile and one 64px-wide padded tile.
+    source = str(folder.parent/"wide.png")
+    inputs = dict(before=source, after=source)
+    grid = yield "grid_inspect", inputs
+    assert grid["same_grid_metadata"] and grid["before"]["width"] == 320
+    tiled = yield "grid_tile", dict(**inputs, out=str(folder/"tiles"), pixel_aligned=True)
+    predictions = yield "grid_predict_tiles", dict(manifest=tiled["manifest"], out=str(folder/"pred"))
+    restored = yield "grid_restore", dict(manifest=tiled["manifest"], predictions=predictions["predictions"],
+                                          out=str(folder/"restored.tif"))
+    final = (yield measure(restored["mask"]))["building"]
+    assert final["pixels"] == dict(changed=0, valid=65536, share=0.0)
+    coverage = json.loads(Path(predictions["coverage"]).read_text())
+    assert [(t["status"], t["reason"]) for t in coverage["tiles"]] == [("detected", None), ("skipped", "padding")]
+    return dict(coverage=coverage, result=final)
+
+
+def mask_update_delivery(folder):
+    # Explicit user policy in this fixture excludes regions below 16 pixels.
+    result = yield "detect_building_change", dict(image_before=A, image_after=B)
+    original = result["mask_path"]
+    request = dict(mask=dict(path=original, foreground=1), fully_valid=True,
+                   methods=["remove_specks"], size=16)
+    review = yield "review_candidates", request
+    candidate = review["candidates"]["remove_specks"]
+    assert candidate["removed"] == 13 and not review["applied"]
+    selected = str(Path(review["folder"])/candidate["mask"])
+    repeated = yield "review_candidates", {**request, "mask": dict(path=selected, foreground=1)}
+    assert repeated["region_count"] == 2 and repeated["candidates"]["remove_specks"]["edits"] == 0
+    files = yield "stats_report", dict(request=dict(questions={"building":["pixels","regions"]},
+        inputs={"building":dict(mask=selected, scheme="tinycd", fully_valid=True)}))
+    row = json.loads(Path(files["json"]).read_text(encoding="utf-8"))["building"]
+    assert row["mask"] == selected and row["pixels"]["changed"] == 11903
+    assert row["regions"]["sizes"] == [11860,43]
+    return dict(original=original, review=review["report"], second_review=repeated["report"], final=files)
+
+
+def mask_human_review(folder):
+    result = yield "detect_building_change", dict(image_before=A, image_after=B)
+    request = dict(mask=dict(path=result["mask_path"], foreground=1), fully_valid=True, methods=["remove_specks"])
+    first = yield "review_candidates", request
+    assert first["candidates"]["remove_specks"]["edits"] > 0
+    evidence = yield "review_flip_evidence", dict(**pair(), out=str(folder/"supplemental"))
+    second = yield "review_candidates", dict(**request, probability=evidence["probability"],
+                                              peer=dict(path=evidence["peer"], foreground=1))
+    assert not second["applied"] and second["candidates"]["remove_specks"]["quality"] == "unverified"
+    diagnostics = json.loads(Path(second["report"]).read_text(encoding="utf-8"))
+    assert "peer_agreement" in diagnostics and diagnostics["regions"]
+    return dict(outcome="human_review", retained=result["mask_path"], uncertain_regions=second["report"])
+
+
 def repair(folder):
     dim = str(folder.parent/"dark.png")
     quality = yield "quality_inspect", pair(dim)
@@ -108,7 +160,23 @@ def registration(folder):
     assert issue["status"] == "misaligned"
     fixed = yield "alignment_register", inputs
     assert fixed["status"] == "registered" and Path(fixed["valid_mask"]).is_file()
-    # Registration produces a partial-valid tile. Fully-valid-only RGB tools cannot consume it.
+    assert 0 < fixed["coverage"]["valid_pixels"] < fixed["coverage"]["total_pixels"]
+    aligned = fixed["aligned_image"]
+    rejected = yield "detect_building_change", dict(image_before=A, image_after=aligned)
+    assert isinstance(rejected, str) and "Partially valid registration" in rejected
+    rejected = yield "grid_tile", dict(**pair(aligned), out=str(folder/"tiles"), pixel_aligned=True)
+    assert isinstance(rejected, str) and "Partially valid registration" in rejected
+    # A byte-for-byte copy keeps the marker even without its sidecar.
+    copy = str(folder/"renamed.png")
+    shutil.copyfile(aligned, copy)
+    rejected = yield "repair_match", dict(reference=A, source=copy)
+    assert isinstance(rejected, str) and "Partially valid registration" in rejected
+    # Historical output had only the sibling valid.png, no embedded marker.
+    legacy = str(folder/"aligned.png")
+    shutil.copyfile(A, legacy)
+    shutil.copyfile(fixed["valid_mask"], folder/"valid.png")
+    rejected = yield "detect_building_change", dict(image_before=A, image_after=legacy)
+    assert isinstance(rejected, str) and "does not establish full tile coverage" in rejected
     return dict(outcome="partial_valid_requires_retile_or_review", valid=fixed["valid_mask"])
 
 
@@ -204,14 +272,26 @@ def library_delivery(folder):
 
 CASES = (baseline, grid_roundtrip, repair, registration, insufficient, refused, failure, budget,
          accept, alternative, library_delivery, repair_failure, partial_coverage)
+ROUTE_EXTRAS = (skipped_edge_tile, mask_update_delivery, mask_human_review)
+MODULE_CASES = tuple(case for case in CASES if case not in (alternative, library_delivery)) + ROUTE_EXTRAS
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, required=True)
-    parser.add_argument("--cases", nargs="+", choices=[case.__name__ for case in CASES])
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--cases", nargs="+", choices=[case.__name__ for case in (*CASES, *ROUTE_EXTRAS)])
+    selection.add_argument("--module-routes", action="store_true", help="Fixed TinyCD, module handoffs only")
     args = parser.parse_args()
-    services = load_services(args.config, SCENE + ",bit,tinycd")
+    cases = MODULE_CASES if args.module_routes else CASES
+    if args.cases:
+        cases = [case for case in (*CASES, *ROUTE_EXTRAS) if case.__name__ in args.cases]
+    selection = SCENE
+    if alternative in cases:
+        selection += ",bit"
+    if library_delivery in cases:
+        selection += ",tinycd"
+    services = load_services(args.config, selection)
     folder = ROOT/"outputs/mcp-scene-tests"/(datetime.now().strftime("%Y%m%d-%H%M%S-")+uuid4().hex[:6])
     discovery = MCPBridge(services, folder)
     catalog = discovery.discover()
@@ -223,6 +303,10 @@ from pathlib import Path
 import sys
 a = Image.open(sys.argv[1])
 d = Path(sys.argv[2])
+wide = Image.new('RGB', (320, 256))
+wide.paste(a)
+wide.paste(a.crop((0,0,64,256)), (256,0))
+wide.save(d/'wide.png')
 ImageChops.offset(a, 4, 2).save(d/'shift.png')
 ImageChops.offset(a, 32, 0).save(d/'large_shift.png')
 ImageEnhance.Brightness(a).enhance(0.22).save(d/'dark.png')
@@ -234,13 +318,11 @@ Image.new('L', a.size, 1).save(d/'positive.png')
 """
     subprocess.run([services["pair_grid"]["command"], "-c", fixture, A, str(folder)], check=True)
     summary = {}
-    for case in CASES:
-        if args.cases and case.__name__ not in args.cases:
-            continue
+    for case in cases:
         bridge = MCPBridge(services, folder/case.__name__)
         bridge.tools = catalog
         report = run_agent(case.__name__, Replay(case(bridge.run_dir)), bridge,
-            max_calls=1 if case is budget else 16, max_turns=20, require_report=case is library_delivery)
+            max_calls=1 if case is budget else 16, max_turns=20, require_report=case in (library_delivery, mask_update_delivery))
         summary[case.__name__] = {"status": report["status"], "error": report.get("error"),
                                   "answer": report["response"]}
         print(case.__name__, report["status"], report.get("error", ""), flush=True)

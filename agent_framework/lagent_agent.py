@@ -19,6 +19,7 @@ from lagent.actions import ActionExecutor, BaseAction
 from lagent.agents import ReAct
 from lagent.agents.react import ReActProtocol
 from lagent.schema import ActionReturn, ActionStatusCode
+from agent_framework.building_review import BackendSelectionError, BuildingReview, task_contract
 
 SYSTEM_RULES = """你是遥感变化复核 Agent。只能使用已注册工具，按其实际适用范围选择。
 先确认用户的任务和数据模态；不得用两张RGB代替SAR、多光谱、时序或点云清单。
@@ -94,8 +95,10 @@ class MCPActionExecutor(ActionExecutor):
         self.require_report = require_report
         self.report_files = None
         self.output_dir = output_dir.resolve()
+        self.review = None
+        self.format_errors = 0
 
-    def verify_report(self, payload):
+    def verify_report(self, payload, allowed_status=("ok",)):
         files = {key: Path(payload[key]).resolve() for key in ("markdown", "json")}
         for path in files.values():
             if not path.is_relative_to(self.output_dir) or not path.is_file() or not path.stat().st_size:
@@ -104,40 +107,86 @@ class MCPActionExecutor(ActionExecutor):
                 or not files["markdown"].read_text(encoding="utf-8").strip()):
             raise ValueError("Expected a Markdown report and a separate JSON report")
         rows = json.loads(files["json"].read_text(encoding="utf-8"))
-        if not rows or any(row["status"] != "ok" for row in rows.values()):
+        if not rows or any(row["status"] not in allowed_status for row in rows.values()):
             raise ValueError("Report contains an unsuccessful scene")
         return {key: str(path) for key, path in files.items()}
 
     def __call__(self, name: str, command: str):
+        review = self.review
+        if review and review.next is None:
+            return super().__call__(self.finish_action.name, review.summary)
         if name == self.finish_action.name:
-            if self.require_report and not self.report_files:
+            if not review and self.require_report and not self.report_files:
                 return ActionReturn(type="report_verification", state=ActionStatusCode.API_ERROR,
                     errmsg="This run requires real Markdown and JSON files. Call stats_report with the requested mask and inline request before Final Answer. Review candidates are not automatically adopted.")
-            return super().__call__(name, command)
+            if not review:
+                return super().__call__(name, command)
         # Includes unknown tools and malformed calls, not just successful invocations.
         if self.calls >= self.max_calls:
+            if review:
+                review.stop("工具调用预算耗尽，保留已取得的证据。")
             result = ActionReturn(type=name, state=ActionStatusCode.API_ERROR,
                 errmsg="Tool-call budget exhausted. Reply with 'Final Answer: ' followed by the evidenced result or reason for human review.")
         else:
             self.calls += 1
-            if name == self.no_action.name:
+            if review and name != review.next[0]:
+                self.format_errors += 1
+                result = ActionReturn(type=name, state=ActionStatusCode.ARGS_ERROR,
+                    errmsg=f"Expected exact action {review.next[0]}.")
+                if self.format_errors >= 2:
+                    review.stop("工具路由格式连续两次错误。")
+                    review.outcome = "routing_error"
+            elif name == self.no_action.name:
                 result = ActionReturn(type=name, state=ActionStatusCode.ARGS_ERROR,
                     errmsg="Unrecognized ReAct format. To finish, resend the answer starting exactly with 'Final Answer: '. To call a tool, emit one Action and one Action Input JSON object.")
             elif name not in self.actions or "." in name:
-                result = ActionReturn(type=name, state=ActionStatusCode.ARGS_ERROR,
-                    errmsg="Unknown action. Use an exact registered MCP tool name.")
+                if review:
+                    message = f"当前步骤所需的 MCP 工具 {name} 未注册或发现失败。请检查相应服务。"
+                    review.stop(message)
+                    result = ActionReturn(type=name, state=ActionStatusCode.API_ERROR, errmsg=message)
+                else:
+                    result = ActionReturn(type=name, state=ActionStatusCode.ARGS_ERROR,
+                        errmsg="Unknown action. Use an exact registered MCP tool name.")
             else:
+                if review:
+                    self.format_errors = 0
+                    command = json.dumps(review.next[1], ensure_ascii=False)
                 result = super().__call__(name, command)
-                if self.require_report and name == "stats_report" and result.state == ActionStatusCode.SUCCESS:
+                if (self.require_report or review) and name == "stats_report" and result.state == ActionStatusCode.SUCCESS:
                     self.report_files = None
                     try:
-                        self.report_files = self.verify_report(self.bridge.invocations[-1]["result"])
+                        self.report_files = self.verify_report(self.bridge.invocations[-1]["result"],
+                            ("ok","needs_review") if review else ("ok",))
                     except (KeyError, ValueError, TypeError, OSError, AttributeError) as exc:
                         result = ActionReturn(type=name, state=ActionStatusCode.API_ERROR, errmsg=str(exc))
+                if review:
+                    if result.state != ActionStatusCode.SUCCESS:
+                        review.stop(f"{name} 执行失败：{result.errmsg}")
+                    else:
+                        review.observe(self.bridge.invocations[-1]["result"])
         self.events.append({"tool": name, "state": result.state.name,
                             "arguments": result.args, "error": result.errmsg})
         print(f"[工具] {name}: {result.state.name}", flush=True)
         return result
+
+
+class ReviewProtocol(ReActProtocol):
+    """Only offer transitions supported by this turn's artifacts and task contract."""
+    def format(self, chat_history, inner_step, action_executor, force_stop=False):
+        review = action_executor.review
+        if review.next is None:
+            return [dict(role="system", content="已到终点，回复 FINISH。")]
+        name, _ = review.next
+        return [dict(role="system", content="返回本轮获准执行的 MCP 工具英文名称。运行时已按合同和工具观测检查前置条件。"),
+                dict(role="user", content=json.dumps(dict(allowed=[name], mask_policy=review.contract["mask_policy"],
+                                                         alignment=review.facts.get("alignment")), ensure_ascii=False))]
+
+    def parse(self, message, action_executor):
+        if action_executor.review.next is None:
+            return "", action_executor.finish_action.name, ""
+        lines = message.strip().removeprefix("Action:").strip().splitlines()
+        name = lines[0].strip(" `") if lines else ""
+        return "", name, "{}"
 
 
 class DeepSeekChat:
@@ -173,9 +222,9 @@ class DeepSeekChat:
             raise RuntimeError("Invalid or truncated DeepSeek response") from exc
 
 
-def run_agent(question: str, llm, bridge, *, context: str = "", max_calls=6,
-              max_turns=10, history: list[dict] | None = None, require_tool=False,
-              require_report=False) -> dict[str, Any]:
+def run_agent(question: str, llm, bridge, *, context: str = "", max_calls=12,
+              max_turns=14, history: list[dict] | None = None, require_tool=False,
+              require_report=False, require_building_review=False, building_backend=None) -> dict[str, Any]:
     if not bridge.tools:
         raise ValueError("No MCP tools discovered; inspect catalog.json and service stderr logs")
     if not 2 <= max_turns <= 30:
@@ -186,6 +235,14 @@ def run_agent(question: str, llm, bridge, *, context: str = "", max_calls=6,
     agent = ReAct(llm=llm, action_executor=executor, protocol=protocol, max_turn=max_turns)
     before = len(bridge.invocations)
     try:
+        contract = task_contract(llm, question, context, bridge.tools, required=require_building_review or building_backend is not None,
+                                 backend=building_backend)
+        if require_building_review and contract is None:
+            raise ValueError("本任务需要明确单块建筑复核请求、双期输入和模块五、六、七的工具。")
+        if contract:
+            contract[0]["grid_budget"] = min(max_calls, max_turns - 1)
+            executor.review = BuildingReview(*contract, output_dir)
+            agent = ReAct(llm=llm, action_executor=executor, protocol=ReviewProtocol(), max_turn=max_turns)
         result = agent.chat([*(history or []), {"role": "user", "content": question}])
         completed = bool(result.actions and result.actions[-1].type == executor.finish_action.name)
         evidence = bridge.invocations[before:]
@@ -194,19 +251,29 @@ def run_agent(question: str, llm, bridge, *, context: str = "", max_calls=6,
         if require_tool and not successful:
             status = "unverified_no_successful_tool"
         response = result.response
+        if executor.review and executor.review.next is not None and not completed:
+            executor.review.stop("已达到本轮最大交互次数，尚未完成复核链路。")
+        if executor.review and executor.review.next is None:
+            response = executor.review.summary
+            if executor.review.outcome == "routing_error":
+                status = "routing_error"
         if require_report and not executor.report_files:
             status = "missing_verified_report"
-            response = "本轮没有生成并验证所需的统计报告。已执行的步骤记录在调用日志中。"
-        elif require_report:
+            if not executor.review:
+                response = "本轮没有生成并验证所需的统计报告。已执行的步骤记录在调用日志中。"
+        elif require_report and not executor.review:
             response += "\nMarkdown: " + executor.report_files["markdown"] + "\nJSON: " + executor.report_files["json"]
         report = {"status": status, "response": response, "verified_report": executor.report_files,
             "completed": completed, "successful_tool_calls": len(successful),
             "tool_attempts": executor.calls, "events": executor.events,
             "invocations": evidence, "actions": [asdict(action) for action in result.actions],
             "history": [*(history or []), {"role": "user", "content": question}, *result.inner_steps]}
+        if executor.review:
+            report["review"] = dict(contract=executor.review.contract, outcome=executor.review.outcome,
+                                    evidence=executor.review.facts)
     except Exception as exc:
         evidence = bridge.invocations[before:]
-        report = {"status": "failed", "response": "Agent execution failed; see error and existing tool evidence.",
+        report = {"status": "failed", "response": str(exc) if isinstance(exc, BackendSelectionError) else "Agent execution failed; see error and existing tool evidence.",
             "error": f"{type(exc).__name__}: {exc}", "events": executor.events,
             "invocations": evidence, "successful_tool_calls": sum(item["ok"] for item in evidence)}
     (bridge.run_dir / "agent_result.json").write_text(json.dumps(report,

@@ -23,6 +23,7 @@ from typing import Literal
 from uuid import uuid4
 from jinja2 import Environment, StrictUndefined
 from report import analyze
+sys.path.insert(0, str(MODULE.parent))
 
 mcp = FastMCP("change_statistics")
 
@@ -62,7 +63,21 @@ def stats_report(request_file: AbsolutePath | None = None, request: dict[str, An
         raise ValueError("Inline requests require output_dir")
     destination = output_dir or root
     destination.mkdir(parents=True, exist_ok=True)
+    decisions = {}
+    for scene, source in request["inputs"].items():
+        if "decision" in source:
+            from change_review.decision import checked_decision
+            decisions[scene] = checked_decision(source["decision"], source, root)
     results=analyze(request,root)
+    for scene, decision in decisions.items():
+        if scene in results:
+            results[scene]["review_decision"] = decision
+            if (scene == "building" and results[scene].get("scheme") == "tinycd"
+                    and results[scene].get("pixels", {}).get("changed") == 0):
+                results[scene]["interpretation"] = (
+                    "本次所选的建筑变化预测掩膜在有效区内为零。判断是否漏检，需要核对双期原图或独立标注。")
+            if decision["disposition"] == "pending" and results[scene]["status"] == "ok":
+                results[scene]["status"] = "needs_review"
     template=Environment(undefined=StrictUndefined).from_string((MODULE/"report.md.j2").read_text(encoding="utf-8"))
     stem=destination / uuid4().hex
     md, data=stem.with_suffix(".md"),stem.with_suffix(".json")

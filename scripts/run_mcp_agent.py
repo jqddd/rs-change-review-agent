@@ -29,12 +29,14 @@ def main():
     parser.add_argument("--output-dir", type=Path, default=ROOT / "outputs/mcp-agent")
     parser.add_argument("--device", choices=("auto", "cpu", "cuda"), default="auto")
     parser.add_argument("--model", default="deepseek-flash")
-    parser.add_argument("--max-calls", type=int, default=6)
-    parser.add_argument("--max-turns", type=int, default=10)
+    parser.add_argument("--max-calls", type=int, default=12)
+    parser.add_argument("--max-turns", type=int, default=14)
     parser.add_argument("--tool-timeout", type=float, default=600)
     parser.add_argument("--startup-timeout", type=float, default=180)
     parser.add_argument("--require-tool", action="store_true", help="Fail verification if no successful real MCP call")
     parser.add_argument("--require-report", action="store_true", help="Require successful module 7 Markdown and JSON artifacts in this run")
+    parser.add_argument("--require-building-review", action="store_true", help="Require the single-tile reviewed-building contract for this task")
+    parser.add_argument("--building-backend", choices=("tinycd", "bit", "snunet"), help="Explicit detector for the reviewed building workflow")
     args = parser.parse_args()
     run_dir = args.output_dir.resolve() / (datetime.now().strftime("%Y%m%d-%H%M%S-") + uuid4().hex[:8])
     services = merge_services([args.config, *args.extra_config], args.services)
@@ -68,7 +70,8 @@ def main():
             return 0
         result = run_agent(question, llm, bridge, context=json.dumps(context, ensure_ascii=False),
             max_calls=args.max_calls, max_turns=args.max_turns,
-            history=history, require_tool=args.require_tool, require_report=args.require_report)
+            history=history, require_tool=args.require_tool, require_report=args.require_report,
+            require_building_review=args.require_building_review, building_backend=args.building_backend)
         print("\nChange-Agent：" + result["response"])
         print(f"状态：{result['status']}；真实成功调用：{result['successful_tool_calls']}；记录：{run_dir}")
         if result.get("error"):
