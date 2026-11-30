@@ -61,6 +61,12 @@ class BuildingContractTests(unittest.TestCase):
         only = self.parse("只准用 TinyCD，不要拿 BIT 来比较建筑变化。")
         self.assertEqual(only["backend"], "tinycd")
         self.assertFalse(only["compare"])
+        reject_switch = self.parse("建筑变化只准用 TinyCD。不要擅自改用 BIT。")
+        self.assertEqual(reject_switch["backend"], "tinycd")
+        with self.assertRaisesRegex(ValueError, "bit_detect_building_change"):
+            self.parse("建筑变化只准用 TinyCD。现在改用 BIT。")
+        with self.assertRaisesRegex(ValueError, "明确指定"):
+            self.parse("不要运行 TinyCD 和 BIT 检测建筑变化。")
 
     def test_second_unreadable_prediction_keeps_the_measured_first_row(self):
         import numpy as np

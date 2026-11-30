@@ -24,20 +24,41 @@ BACKENDS = {"tinycd": "detect_building_change", "bit": "bit_detect_building_chan
             "snunet": "snunet_detect_building_change"}
 
 
+def authorized_model_text(question):
+    selected = None
+    excluded = set()
+    model = r"(?<![a-z0-9])(tinycd|bit|snunet)(?![a-z0-9])"
+    switch = r"改用|改为|更正为|切换(?:至|到|为)"
+    for part in re.findall(r"[^，,。；;！？?\n]+[？?]?", question):
+        names = {name.lower() for name in re.findall(model, part, re.I)}
+        if not names:
+            continue
+        exclusive = re.search(r"(?:只|仅)(?:准|允许|授权)?(?:使?用|选用|运行|跑)", part)
+        change = re.search(switch, part)
+        if not (exclusive or change or re.search(r"用|运行|推理|检测|对比|比较|跑", part)):
+            continue
+        if re.search(r"未授权|禁止|勿|不准|不要|不能|不允许|不得|不用|不使用|(?<!分)别", part):
+            if not re.search(r"小斑块|去斑|修复", part) or change:
+                excluded.update(names)
+            continue
+        if not (exclusive or change):
+            continue
+        if len(names) != 1 or re.search(r"不|未|禁|勿|如果|是否|假如|可能|考虑|能否|吗|[？?]", part):
+            raise ValueError("请明确指定单个建筑检测后端。")
+        operation = change or exclusive
+        tail = part[operation.end():].strip()
+        if not re.match(r"(?:使用|选用|用)?\s*" + model, tail, re.I):
+            raise ValueError("请明确指出更正后的建筑检测后端。")
+        selected = next(iter(names))
+        excluded.discard(selected)
+    if selected in excluded or (selected is None and excluded and
+                                set(n.lower() for n in re.findall(model, question, re.I)) <= excluded):
+        raise ValueError("请明确指定允许使用的建筑检测后端。")
+    return "使用 " + selected if selected else question
+
+
 def task_contract(llm, question, context, tools, required=False, backend=None):
-    model_question = question
-    exclusive = list(re.finditer(r"(?:只|仅)(?:准|允许|授权)?(?:使?用|选用|运行|跑)\s*(tinycd|bit|snunet)(?![a-z0-9])", question, re.I))
-    if exclusive:
-        last = exclusive[-1]
-        clause_prefix = re.split(r"[，,。；;！？\n]", question[:last.start()])[-1]
-        if not re.search(r"不|禁|勿|如果|是否", clause_prefix) and not re.search(r"吗|是否|[?？]", question[last.end():].split("。")[0]):
-            tail = question[last.end():]
-            if re.search(r"(?:改用|改为|更正为)\s*(tinycd|bit|snunet)", tail, re.I):
-                model_question = tail
-            elif re.search(r"(?:不要|禁止|不用|不得)(?:再|使?用|拿|运行|跑|拿来)*\s*" + last[1], tail, re.I):
-                raise ValueError("独占后端授权与后文禁用要求冲突。")
-            else:
-                model_question = "使用 " + last[1]
+    model_question = authorized_model_text(question)
     named = re.findall(r"(?<![a-z0-9])(tinycd|bit|snunet)(?![a-z0-9])", model_question, re.I)
     models = list(dict.fromkeys(name.lower() for name in named))
     clauses = re.split(r"[，,。；;！？\n]", question)
