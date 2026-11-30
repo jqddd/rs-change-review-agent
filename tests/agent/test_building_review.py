@@ -17,7 +17,8 @@ class BuildingContractTests(unittest.TestCase):
     tools = {"detect_building_change", "review_candidates", "stats_report", "grid_inspect", "quality_inspect"}
 
     def test_manual_preparation_ends_after_input_checks(self):
-        for text in ("仅人工判读，请检查质量。", "请检查输入。我没有授权自动检测。"):
+        for text in ("仅人工判读，请检查质量。", "请检查输入。我没有授权自动检测。", "只检查建筑影像质量，然后交给人工，别运行检测。",
+                     "两个时相都留给判读员，变化分析先别跑。"):
             flow = BuildingReview(self.parse(text), self.pair, Path("."))
             self.assertEqual(flow.next[0], "grid_inspect")
             flow.observe({})
@@ -32,11 +33,41 @@ class BuildingContractTests(unittest.TestCase):
         self.assertTrue(contract["area_requested"])
         self.assertEqual(contract["provided_area"], 0.25)
         self.assertNotIn("provided_area", self.parse("未确认像元是 0.5 米乘 0.5 米。"))
+        for text in ("不能确认像元为2米乘3米。", "像元是2米乘3米吗？", "像元是2米乘3米。这个尺度有误。"):
+            self.assertNotIn("provided_area", self.parse(text))
+        self.assertEqual(self.parse("像元是2米乘3米。更正，实际像元是1米乘2米。")["provided_area"], 2)
+        self.assertEqual(self.parse("已确认像元东西向和南北向都是半米。")["provided_area"], 0.25)
 
     def test_compare_preserves_requested_order_and_explicit_absences(self):
         contract = self.parse("BIT 和 TinyCD 的预测各跑一遍，把两个面积占比并列给我。")
         self.assertEqual(contract["compare"], ["bit", "tinycd"])
         self.assertEqual(contract["available_backends"], ["tinycd"])
+        exclusive = self.parse("不要分别用 TinyCD 和 BIT 检测建筑变化，只用 TinyCD。")
+        self.assertEqual(exclusive["backend"], "tinycd")
+        self.assertFalse(exclusive["compare"])
+
+    def test_second_unreadable_prediction_keeps_the_measured_first_row(self):
+        import numpy as np
+        import rasterio
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "first.png"
+            with rasterio.open(path, "w", driver="PNG", width=256, height=256,
+                               count=1, dtype="uint8") as ds:
+                ds.write(np.ones((256, 256), dtype="uint8"), 1)
+            contract = self.parse("TinyCD 和 BIT 分别运行，比较建筑变化。")
+            contract["available_backends"] = ["tinycd", "bit"]
+            flow = BuildingReview(contract, dict(before="a", after="b"), Path(temp))
+            meta = dict(width=256, height=256, bands=3)
+            flow.observe(dict(same_grid_metadata=True, before=meta, after=meta))
+            flow.observe(dict(heuristic_flags=[]))
+            flow.observe(dict(status="aligned"))
+            flow.observe(dict(mask_path=str(path)))
+            self.assertEqual(flow.next[0], "stats_measure")
+            flow.observe(dict(building=dict(status="ok", mask=str(path), pixels=dict(changed=65536, valid=65536, share=1))))
+            flow.observe(dict(mask_path=str(Path(temp)/"missing.png")))
+            self.assertEqual(flow.outcome, "needs_review")
+            self.assertEqual(flow.facts["comparison"]["tinycd"]["changed"], 65536)
+            self.assertIn("missing", flow.facts["comparison"]["bit"])
 
     def test_partial_valid_geotiff_stops_before_detection(self):
         import numpy as np

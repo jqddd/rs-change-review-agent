@@ -222,8 +222,8 @@ class DeepSeekChat:
             raise RuntimeError("Invalid or truncated DeepSeek response") from exc
 
 
-def run_agent(question: str, llm, bridge, *, context: str = "", max_calls=6,
-              max_turns=10, history: list[dict] | None = None, require_tool=False,
+def run_agent(question: str, llm, bridge, *, context: str = "", max_calls=12,
+              max_turns=14, history: list[dict] | None = None, require_tool=False,
               require_report=False, require_building_review=False, building_backend=None) -> dict[str, Any]:
     if not bridge.tools:
         raise ValueError("No MCP tools discovered; inspect catalog.json and service stderr logs")
