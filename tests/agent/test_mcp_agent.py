@@ -98,6 +98,11 @@ class AgentTests(unittest.TestCase):
         self.assertEqual(result["successful_tool_calls"], 0)
         self.assertIn('wrong sensor', json.dumps(llm.prompts[1]))
 
+    def test_backend_refusal_explains_zero_calls_in_client_response(self):
+        result = run_agent("禁止运行 TinyCD 和 BIT 检测建筑变化。", SequenceLLM([]), self.bridge)
+        self.assertEqual((result["response"], result["successful_tool_calls"], result["status"]),
+                         ("TinyCD、BIT 均未运行。请明确指定允许使用的建筑检测后端。", 0, "failed"))
+
     def test_turn_limit_and_history_preserved(self):
         llm = SequenceLLM(['Unparseable', 'Unparseable'])
         history = [{"role": "user", "content": "previous question"},

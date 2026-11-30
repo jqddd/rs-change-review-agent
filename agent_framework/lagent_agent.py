@@ -19,7 +19,7 @@ from lagent.actions import ActionExecutor, BaseAction
 from lagent.agents import ReAct
 from lagent.agents.react import ReActProtocol
 from lagent.schema import ActionReturn, ActionStatusCode
-from agent_framework.building_review import BuildingReview, task_contract
+from agent_framework.building_review import BackendSelectionError, BuildingReview, task_contract
 
 SYSTEM_RULES = """你是遥感变化复核 Agent。只能使用已注册工具，按其实际适用范围选择。
 先确认用户的任务和数据模态；不得用两张RGB代替SAR、多光谱、时序或点云清单。
@@ -273,7 +273,7 @@ def run_agent(question: str, llm, bridge, *, context: str = "", max_calls=12,
                                     evidence=executor.review.facts)
     except Exception as exc:
         evidence = bridge.invocations[before:]
-        report = {"status": "failed", "response": "Agent execution failed; see error and existing tool evidence.",
+        report = {"status": "failed", "response": str(exc) if isinstance(exc, BackendSelectionError) else "Agent execution failed; see error and existing tool evidence.",
             "error": f"{type(exc).__name__}: {exc}", "events": executor.events,
             "invocations": evidence, "successful_tool_calls": sum(item["ok"] for item in evidence)}
     (bridge.run_dir / "agent_result.json").write_text(json.dumps(report,

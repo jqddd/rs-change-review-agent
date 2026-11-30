@@ -24,6 +24,10 @@ BACKENDS = {"tinycd": "detect_building_change", "bit": "bit_detect_building_chan
             "snunet": "snunet_detect_building_change"}
 
 
+class BackendSelectionError(ValueError):
+    """The request does not authorize a unique backend or a compatible comparison."""
+
+
 def authorized_model_text(question):
     selected = None
     excluded = set()
@@ -44,16 +48,17 @@ def authorized_model_text(question):
         if not (exclusive or change):
             continue
         if len(names) != 1 or re.search(r"不|未|禁|勿|如果|是否|假如|可能|考虑|能否|吗|[？?]", part):
-            raise ValueError("请明确指定单个建筑检测后端。")
+            raise BackendSelectionError("请明确指定单个建筑检测后端。")
         operation = change or exclusive
         tail = part[operation.end():].strip()
         if not re.match(r"(?:使用|选用|用)?\s*" + model, tail, re.I):
-            raise ValueError("请明确指出更正后的建筑检测后端。")
+            raise BackendSelectionError("请明确指出更正后的建筑检测后端。")
         selected = next(iter(names))
         excluded.discard(selected)
     if selected in excluded or (selected is None and excluded and
                                 set(n.lower() for n in re.findall(model, question, re.I)) <= excluded):
-        raise ValueError("请明确指定允许使用的建筑检测后端。")
+        names = "、".join(name for name in ("TinyCD", "BIT", "SNUNet") if name.lower() in excluded)
+        raise BackendSelectionError(f"{names} 均未运行。请明确指定允许使用的建筑检测后端。")
     return "使用 " + selected if selected else question
 
 
@@ -67,14 +72,14 @@ def task_contract(llm, question, context, tools, required=False, backend=None):
                      for clause in clauses)
     compare = models if len(models) > 1 and comparison else []
     if compare and re.search(r"(?:不要|禁止|不用|不使用)\s*(?:使用|用)?\s*(?:tinycd|bit|snunet)", question, re.I):
-        raise ValueError("模型比较清单中含有禁用指令，请明确允许的后端。")
+        raise BackendSelectionError("模型比较清单中含有禁用指令，请明确允许的后端。")
     manual = any(
         re.search(r"(没有授权|未授权|不授权|不要|禁止|不得|不允许|别)(?:进行|运行|做|跑)?(?:自动检测|变化检测|模型推理|检测)|(?:仅|只)(?:做|供|限)?人工(?:判读|复核)|(?:仅|只)(?:做|进行|需要)?(?:输入)?(?:质量检查|质检)|(?:只|仅)检查.{0,12}质量|(?:变化分析|推理|检测).{0,5}(?:先别|暂缓|先不|别跑|不做)", clause)
         and not re.search(r"如果|若|失败|异常时|才转", clause)
         for clause in clauses
     )
     if compare and backend:
-        raise ValueError("并列比较与单后端参数冲突。")
+        raise BackendSelectionError("并列比较与单后端参数冲突。")
     if named and "建筑" in question and not compare and not manual:
         directives = re.findall(r"(不要|禁止|不得|不能|勿|不)?\s*(?:指定|使用|选用|选择|改用|用)\s*(tinycd|bit|snunet)(?![a-z0-9])", model_question, re.I)
         excluded = {name.lower() for neg, name in directives if neg}
@@ -84,10 +89,10 @@ def task_contract(llm, question, context, tools, required=False, backend=None):
                 clause for clause in clauses if re.search(r"tinycd|bit|snunet", clause, re.I))):
             choices = mentioned
         if len(choices) != 1 or choices & excluded or mentioned != choices | excluded:
-            raise ValueError("请明确指定单个建筑检测后端。")
+            raise BackendSelectionError("请明确指定单个建筑检测后端。")
         selected = choices.pop()
         if backend and backend != selected:
-            raise ValueError("请求与命令行指定的检测后端不一致。")
+            raise BackendSelectionError("请求与命令行指定的检测后端不一致。")
         backend = selected
     multi = grid_review.requested(question)
     required = required or multi or backend is not None or bool(compare) or manual
