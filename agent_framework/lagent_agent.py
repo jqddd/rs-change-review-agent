@@ -224,7 +224,7 @@ class DeepSeekChat:
 
 def run_agent(question: str, llm, bridge, *, context: str = "", max_calls=6,
               max_turns=10, history: list[dict] | None = None, require_tool=False,
-              require_report=False, require_building_review=False) -> dict[str, Any]:
+              require_report=False, require_building_review=False, building_backend=None) -> dict[str, Any]:
     if not bridge.tools:
         raise ValueError("No MCP tools discovered; inspect catalog.json and service stderr logs")
     if not 2 <= max_turns <= 30:
@@ -235,7 +235,8 @@ def run_agent(question: str, llm, bridge, *, context: str = "", max_calls=6,
     agent = ReAct(llm=llm, action_executor=executor, protocol=protocol, max_turn=max_turns)
     before = len(bridge.invocations)
     try:
-        contract = task_contract(llm, question, context, bridge.tools, required=require_building_review)
+        contract = task_contract(llm, question, context, bridge.tools, required=require_building_review or building_backend is not None,
+                                 backend=building_backend)
         if require_building_review and contract is None:
             raise ValueError("本任务需要明确单块建筑复核请求、双期输入和模块五、六、七的工具。")
         if contract:

@@ -1,5 +1,20 @@
 # 场景 C 验收：工具体系、MCP 和 Agent 实跑
 
+## 指定检测后端的集成复测（2026-12-01）
+
+建筑复核入口现支持明确指定 TinyCD、BIT 或 SNUNet，也可由调用方传入 `--building-backend`。下表的模块五固定 TinyCD 描述对应初版验收。三种后端沿用同一套网格、质量和对齐检查，复核与统计接收本次实际生成的 mask。运行记录的 `review.evidence.backend` 标识模型，原版统计工具中的 `scheme=tinycd` 表示背景为 0、建筑变化为 1 的编码。每次调用选择一个后端，多模型同时请求需要明确选择。
+
+同一 S2Looking 图块有 65,536 个有效像素，独立标注有 3,354 个变化像素。真实 DeepSeek 与原版 MCP 完成三条链路，逐文件复核均通过。BIT 预测 749 个变化像素、4 片，SNUNet 预测 0 个、0 片，TinyCD 预测 1,873 个、2 片。SNUNet 在该例漏掉了全部标注变化。19 个固定样本另行复跑，2 例在网格检查、9 例在质量检查、8 例在对齐检查后停止，独立审计错误 0。单块入口在整景上转人工。
+
+在文末准备好的 PowerShell 环境中，选择已配置的 BIT 服务，即可从客户请求复跑至交付，并独立核对模块五、六、七的文件路径、决策指纹和像素数。
+
+```powershell
+$tile = 'outputs/mcp-dataset-demo-fixtures/000'
+& $py scripts/run_mcp_agent.py --config $cfg --services pair_grid,quality_registration,bit,change_review,change_statistics --output-dir outputs/mcp-backend-final/bit --max-calls 14 --max-turns 18 --image-before "$tile/A.png" --image-after "$tile/B.png" --question '请用 BIT 复核这两张影像里的建筑变化。不要去除小斑块，按原始预测告诉我变化占比和片数，给我一份报告。'
+$run = Get-ChildItem outputs/mcp-backend-final/bit -Directory | Sort-Object Name | Select-Object -Last 1
+python scripts/audit_backend_handoff.py (Join-Path $run.FullName agent_result.json) bit
+```
+
 **验收判断。** 团队可现场展示“用户提出建筑变化问题 → 自有 Lagent 发现并调用 MCP → 检测与复核 → 输出可复查的统计报告”。这次也直接测到了业务边界：固定的 19 个输入均在检测前转人工，筛选的 3 个演示图块完成交付，其中一个图块的真实变化被模型全部漏掉。
 
 ## 按模块讲解

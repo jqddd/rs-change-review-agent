@@ -5,7 +5,7 @@ import re
 from uuid import uuid4
 
 
-SCOPE = """仅当用户要求两期建筑影像的检测、复核和统计报告，并适用于单块 TinyCD 时启用。
+SCOPE = """仅当用户要求两期建筑影像的检测、复核和统计报告，并适用于单块建筑检测时启用。
 本流程支持变化像素占比和区域统计。独立统计、需要其他指标、别的场景、多算法或拼接需求返回 null。"""
 INTENT = """提取本轮的处理授权。本机已收到双期输入路径，影像是否可用由后续工具检查。
 返回 JSON，字段和类型示例为 {"repair":"inspect","mask_policy":"retain","alignment_quote":"","policy_quote":"","size":16}。
@@ -16,11 +16,31 @@ mask_policy 为 retain（默认保留）、adopt（明确授权排除小斑块�
 retain 使用空 policy_quote 和 size=16。不要把条件式转人工解释为一律禁止报告。"""
 
 
-def task_contract(llm, question, context, tools, required=False):
+BACKENDS = {"tinycd": "detect_building_change", "bit": "bit_detect_building_change",
+            "snunet": "snunet_detect_building_change"}
+
+
+def task_contract(llm, question, context, tools, required=False, backend=None):
+    named = re.findall(r"(?<![a-z0-9])(tinycd|bit|snunet)(?![a-z0-9])", question, re.I)
+    if named and "建筑" in question:
+        directives = re.findall(r"(不要|禁止|不得|不能|勿|不)?\s*(?:指定|使用|选用|选择|改用|用)\s*(tinycd|bit|snunet)(?![a-z0-9])", question, re.I)
+        excluded = {name.lower() for neg, name in directives if neg}
+        choices = {name.lower() for neg, name in directives if not neg}
+        mentioned = {name.lower() for name in named}
+        if not directives and mentioned == {"tinycd"}:
+            choices = mentioned
+        if len(choices) != 1 or choices & excluded or mentioned != choices | excluded:
+            raise ValueError("请明确指定单个建筑检测后端。")
+        selected = choices.pop()
+        if backend and backend != selected:
+            raise ValueError("请求与命令行指定的检测后端不一致。")
+        backend = selected
+    required = required or backend is not None
+    backend = backend or "tinycd"
     requested_review = all(word in question for word in ("单块", "建筑", "复核", "报告"))
     required = required or (requested_review and "tinycd" in question.lower()
                             and not any(word in question for word in ("森林", "多算法", "多模型", "拼接")))
-    missing = {"detect_building_change", "review_candidates", "stats_report"}.difference(tools)
+    missing = {BACKENDS[backend], "review_candidates", "stats_report"}.difference(tools)
     if required and missing:
         raise ValueError("建筑复核缺少工具：" + ", ".join(sorted(missing)))
     if not context or missing:
@@ -79,6 +99,7 @@ def task_contract(llm, question, context, tools, required=False):
                 and not re.search(r"没有|未发现|并无|如果|假设|若|如有|是否", clause)
                 for clause in re.split(r"[，,。；;！？\n]", question)
             )
+            data["backend"] = backend
             return data, dict(before=paths["image_before"], after=paths["image_after"])
         except (KeyError, TypeError, ValueError) as exc:
             last_error = str(exc)
@@ -117,6 +138,9 @@ class BuildingReview:
             (grid[i]["width"], grid[i]["height"], grid[i]["bands"]) != (256,256,3)
             for i in ("before","after")
         ):
+            self.facts["grid"] = {k: {field: grid[k][field] for field in ("width", "height", "bands")}
+                                  for k in ("before", "after")}
+            self.facts["inferred_pixels"] = 0
             sizes = [f"{grid[k]['width']}×{grid[k]['height']}，{grid[k]['bands']} 波段" for k in ("before", "after")]
             self.stop(f"T1 为 {sizes[0]}，T2 为 {sizes[1]}。本入口要求同网格、整块有效的 256×256 RGB。"
                       "请用模块一核对网格并准备带位置记录的图块。")
@@ -154,7 +178,9 @@ class BuildingReview:
         ):
             self.stop("对齐检查为 " + aligned["status"] + "。" + str(aligned.get("reason","")))
             return
-        result = yield "detect_building_change", dict(image_before=pair["before"], image_after=pair["after"])
+        backend = self.contract.get("backend", "tinycd")
+        self.facts["backend"] = backend
+        result = yield BACKENDS[backend], dict(image_before=pair["before"], image_after=pair["after"])
         selected = result["mask_path"]
         self.facts["initial_mask"] = selected
         policy = self.contract["mask_policy"]
@@ -173,6 +199,9 @@ class BuildingReview:
                     self.stop("候选复验尚有未解决的小斑块。")
                     return
             elif policy == "supplement":
+                if backend != "tinycd":
+                    self.stop("当前翻转补证工具仅支持 TinyCD。请人工复核所选后端的初始掩膜。")
+                    return
                 evidence = yield "review_flip_evidence", dict(**pair, out=str(self.directory/uuid4().hex))
                 review = yield "review_candidates", dict(**args, probability=evidence["probability"],
                     peer={"path":evidence["peer"],"foreground":1}, disposition="pending",
@@ -195,4 +224,5 @@ class BuildingReview:
         if row.get("interpretation"):
             self.summary += "\n" + row["interpretation"]
         self.summary += f"\n对齐检查：{aligned['status']}。独立依据：{self.contract['alignment_quote'] or '无'}。"
+        self.summary += f"\n实际检测后端：{backend}。统计报告的 tinycd 字段表示 0/1 标签编码。"
         self.summary += f"\nMarkdown: {files['markdown']}\nJSON: {files['json']}"

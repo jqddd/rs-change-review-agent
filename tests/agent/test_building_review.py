@@ -33,6 +33,17 @@ class BuildingContractTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.parse("请先检查。", "确认已对齐")
 
+    def test_explicit_detector_is_required_and_cannot_silently_fall_back(self):
+        for text in ("请用 BIT 复核建筑变化，不要去除小斑块", "不用 TinyCD，改用 BIT 复核建筑变化"):
+            with self.subTest(text=text), self.assertRaisesRegex(ValueError, "bit_detect_building_change"):
+                task_contract(Mock(), text, json.dumps(self.pair), self.tools)
+        with self.assertRaisesRegex(ValueError, "明确指定"):
+            task_contract(Mock(), "不要用 BIT 复核建筑变化", json.dumps(self.pair), self.tools)
+        with self.assertRaisesRegex(ValueError, "bit_detect_building_change"):
+            task_contract(Mock(), "请使用 BIT 复核建筑变化", json.dumps(self.pair), self.tools)
+        with self.assertRaisesRegex(ValueError, "不一致"):
+            task_contract(Mock(), "请使用 TinyCD 复核建筑变化", json.dumps(self.pair), self.tools, backend="bit")
+
     def test_candidate_policy_must_quote_the_threshold_and_authorization(self):
         for text, quote in (("排除小斑块。", "排除小斑块"), ("不要排除小于16像素的斑块。", "排除小于16像素的斑块")):
             with self.subTest(text=text), self.assertRaises(ValueError):
@@ -133,7 +144,7 @@ class DecisionHandoffTests(unittest.TestCase):
             self.record(self.mask, "adopt", parent=parent)
         adopted = self.record(self.candidate, "adopt", parent=parent)
         source = dict(mask=str(self.candidate), valid_mask=str(self.valid))
-        self.assertEqual(checked_decision(adopted, source, self.root)["initial"]["path"], str(self.mask))
+        self.assertEqual(Path(checked_decision(adopted, source, self.root)["initial"]["path"]), self.mask)
         self.valid.write_bytes(b"changed coverage")
         with self.assertRaisesRegex(ValueError, "coverage"):
             self.record(self.candidate, "adopt", parent=parent)
