@@ -1,0 +1,20 @@
+name: Module 6 quality
+on:
+  push:
+    branches: [feat/module6-review]
+    paths: ['algorithms/change_review/**', '.github/workflows/module6-quality.yml']
+  pull_request:
+    paths: ['algorithms/change_review/**', '.github/workflows/module6-quality.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r algorithms/change_review/requirements.txt
+      - run: python algorithms/change_review/test_review.py -v
+      - run: python algorithms/change_review/review.py algorithms/change_review/example/request.json --out predict_result/review
