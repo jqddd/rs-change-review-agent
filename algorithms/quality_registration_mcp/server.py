@@ -39,7 +39,13 @@ def quality_inspect(before: Path, after: Path) -> dict[str, Any]:
 @mcp.tool()
 def alignment_inspect(before: Path, after: Path) -> dict[str, Any]:
     """Inspect relative translation on fully valid 256x256 RGB tiles. May return unknown/refused."""
-    result = AlignmentInspector().inspect(full_input(before), full_input(after))
+    return AlignmentInspector().inspect(full_input(before), full_input(after))
+
+
+@mcp.tool()
+def alignment_inspect_with_local_motion(before: Path, after: Path) -> dict[str, Any]:
+    """Inspect relative translation and measure local motion on aligned or uncertain tiles."""
+    result = alignment_inspect(before, after)
     if result["status"] in {"aligned", "unknown"}:
         result["local_motion_check"] = inspect_local_motion(before, after)
     return result

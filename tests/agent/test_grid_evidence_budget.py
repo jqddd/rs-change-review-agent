@@ -17,6 +17,7 @@ class GridEvidenceBudgetTests(unittest.TestCase):
                     for name in pair}
             grid["same_grid_metadata"] = True
             contract = dict(grid_supported=True, backend="tinycd", mask_policy="retain",
+                            alignment_tool="alignment_inspect_with_local_motion",
                             grid_budget=14, alignment_quote="已确认原始网格", rigid_verifier_available=True)
             review = SimpleNamespace(facts={}, contract=contract, directory=root, stop=Mock())
             run = grid_review.run(review, grid, pair)
@@ -30,8 +31,9 @@ class GridEvidenceBudgetTests(unittest.TestCase):
             manifest.write_text(json.dumps(dict(sources=list(pair.values()), size=256, tiles=windows)),
                                 encoding="utf-8")
             self.assertEqual(run.send({"manifest": str(manifest)})[0], "quality_inspect")
-            self.assertEqual(run.send({"heuristic_flags": []})[0], "alignment_inspect")
+            self.assertEqual(run.send({"heuristic_flags": []})[0], "alignment_inspect_with_local_motion")
             with self.assertRaises(StopIteration):
-                run.send({"status": "unknown", "reason": "weak_or_ambiguous_phase_peak"})
+                run.send({"status": "unknown", "reason": "weak_or_ambiguous_phase_peak",
+                          "local_motion_check": {"status":"no_verified_displacement","method":"reciprocal_local_motion_v1"}})
             self.assertIn("预算", review.stop.call_args.args[0])
             self.assertEqual(review.facts["inferred_pixels"], 0)

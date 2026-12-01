@@ -8,6 +8,8 @@ from uuid import uuid4
 from agent_framework import building_backends, grid_review, view_review
 from agent_framework.evidence_gates import gradient_evidence, resolve_alignment
 from agent_framework.building_backends import BACKENDS, MODEL, NAMES
+from agent_framework.exposure_authorization import repair_quote
+from agent_framework.review_handoff import digest
 
 CONTRACT_RETRY = "\n上次合同无效，请按原文重试；未指定小斑块阈值时保留原掩膜。"
 
@@ -167,31 +169,16 @@ def task_contract(llm, question, context, tools, required=False, backend=None):
                 if (not re.search(r"已.{0,8}(对齐|配准)|像素一一对应|\b(aligned|co-registered)\b", alignment, re.I)
                         or not statement or re.search(r"未|无法|不能|没有|尚待|未经|如果|假设|若|是否|只有|请检查|[?？]|\b(not|if|unconfirmed)\b", statement, re.I)):
                     data["alignment_quote"] = ""
-            data["exposure_reported"] = any(
-                re.search(r"(曝光|亮度)(设置)?(异常|有问题)|过曝|欠曝", clause)
-                and not re.search(r"没有|未发现|并无|如果|假设|若|如有|是否|前期|前时相|T1", clause, re.I)
-                for clause in re.split(r"[，,。；;！？\n]", question)
-            )
-            repair_quote = ""
-            for clause in re.split(r"[，,。；;！？\n]", question):
-                if not re.search(r"修复|校正|匹配|纠正|预处理", clause):
-                    continue
-                if re.search(r"不要|禁止|不允许|不授权|未授权|不得|不准|暂缓|先不|别做|未经授权|不(?:做|修复|校正|匹配)", clause):
-                    repair_quote = ""
-                elif (re.search(r"(?:请|先|允许|同意|授权|可以|执行|做|采用|进行).{0,14}(修复|匹配|校正|纠正|预处理)", clause)
-                      and (re.search(r"曝光|亮度|直方图|辐射", clause)
-                           or re.search(r"(允许|同意|授权|可以)(?:必要时|适当|一次|做|进行|针对异常)*[的]?(?:修复|预处理)", clause))
-                      and not re.search(r"是否|能否|可否|吗|么", clause)):
-                    repair_quote = clause.strip()
-            data["repair_quote"] = repair_quote
-            if not repair_quote:
-                data["repair"] = "inspect"
+            data["repair_quote"] = repair_quote(question)
+            data["repair"] = "match" if data["repair_quote"] else "inspect"
             data["backend"] = backend
             data["view_correction"] = building_backends.allows_view_correction(question)
             data["supplement_on_specks_only"] = bool(mode == "supplement" and re.search(
                 r"(?:仅当|只有|如果发现|若发现)[^。；;]{0,20}小斑块[^。；;]{0,18}(?:才|则|再)[^。；;]{0,12}翻转",
                 question))
             data["grid_requested"] = multi
+            data["alignment_tool"] = ("alignment_inspect_with_local_motion"
+                                      if "alignment_inspect_with_local_motion" in tools else "alignment_inspect")
             data["rigid_verifier_available"] = "alignment_verify_rigid" in tools
             data["grid_supported"] = multi and not compare and grid_review.supported(question, data)
             quote_manual = data.get("manual_quote")
@@ -333,22 +320,20 @@ class BuildingReview:
                     for k, role in (("before", "A"), ("after", "B"))}
         quality = yield "quality_inspect", pair
         support = gradient_evidence(quality)
-        exposure_requested = self.contract["repair"] == "match" and self.contract.get("exposure_reported")
-        if quality["heuristic_flags"] and (support is None or exposure_requested):
+        if quality["heuristic_flags"] and support is None:
             exposure_flag = any(flag in ("after.low_mean_brightness", "after.high_mean_brightness")
                                 for flag in quality["heuristic_flags"])
             unusable = any(flag.startswith("before.") or flag in {
                 "after.low_texture_or_constant", "after.many_zero_channels", "after.many_255_channels"}
                 for flag in quality["heuristic_flags"])
-            if (unusable or self.contract["repair"] != "match"
-                    or not (exposure_flag or self.contract["exposure_reported"])):
+            if unusable or self.contract["repair"] != "match" or not exposure_flag:
                 self.stop("影像质量筛查触发 " + "、".join(quality["heuristic_flags"]) +
                           "。请核对对应时相的原图，再决定是否需要修复。")
                 return
             fixed = yield "repair_match", dict(reference=pair["before"], source=pair["after"])
             self.facts["exposure_repair"] = dict(authorization=self.contract.get("repair_quote"),
                 original_pair=pair, original_flags=quality["heuristic_flags"], repaired_image=fixed["image"],
-                trigger="after_brightness_flag" if exposure_flag else "reported_exposure_problem")
+                trigger="after_brightness_flag")
             pair = dict(before=pair["before"], after=fixed["image"])
             quality = yield "quality_inspect", pair
             self.facts["exposure_repair"]["recheck_flags"] = quality["heuristic_flags"]
@@ -358,7 +343,7 @@ class BuildingReview:
                 return
         if support is not None:
             self.facts["relative_gradient_evidence"] = support
-        inspected = yield "alignment_inspect", pair
+        inspected = yield self.contract.get("alignment_tool", "alignment_inspect"), pair
         aligned = yield from resolve_alignment(pair, inspected, self.contract)
         self.facts["alignment"] = dict(aligned, observed=inspected["status"])
         if aligned["status"] == "misaligned":
@@ -366,17 +351,23 @@ class BuildingReview:
                 self.stop("独立几何复核检测到错位。请核对原图后重新配准。")
                 return
             fixed = yield "alignment_register", pair
-            self.facts["registration"] = fixed
+            self.facts["registration"] = dict(fixed)
+            if fixed.get("status") in ("registered","noop"):
+                try:
+                    self.facts["registration"]["valid_mask_sha256"] = digest(fixed["valid_mask"])
+                except (OSError, TypeError, KeyError) as exc:
+                    self.stop(f"配准返回后未能核验有效区原件：{exc}。请使用原始双期影像重新运行配准并提供有效区文件。")
+                    return
             if fixed.get("status") not in ("registered","noop") or not fixed.get("coverage",{}).get("fully_valid"):
                 self.stop("配准未得到全有效影像。有效区文件：" + str(fixed.get("valid_mask")))
                 return
             pair = dict(before=pair["before"], after=fixed["aligned_image"])
-            recheck = yield "alignment_inspect", pair
+            recheck = yield self.contract.get("alignment_tool", "alignment_inspect"), pair
             recheck = yield from resolve_alignment(pair, recheck, self.contract)
-            if recheck["status"] != "aligned":
-                self.stop("校正图的内容对齐重检未通过。")
-                return
             self.facts["alignment"]["registered_recheck"] = recheck
+            if recheck["status"] != "aligned":
+                self.stop("校正图的内容对齐重检未通过。" + str(recheck.get("reason", "")))
+                return
             aligned = recheck
         elif aligned["status"] != "aligned":
             self.stop("对齐检查为 " + aligned["status"] + "。" + str(aligned.get("reason","")))
@@ -422,6 +413,7 @@ class BuildingReview:
 
     def finish_prediction(self, selected, backend, pair, grid, pixel_area, reference, aligned, scale_source="projected_grid"):
         self.facts["initial_mask"] = selected
+        self.facts["initial_mask_sha256"] = hashlib.sha256(Path(selected).read_bytes()).hexdigest()
         policy = self.contract["mask_policy"]
         args = dict(mask={"path":selected, "foreground":1}, fully_valid=True,
                     methods=[] if policy == "retain" else ["remove_specks"], size=self.contract["size"])
@@ -493,10 +485,9 @@ class BuildingReview:
                            key: dict(path=files[key], sha256=hashlib.sha256(Path(files[key]).read_bytes()).hexdigest())
                            for key in ("json", "markdown")})
         handoff_path = handoff_dir / "handoff.json"
-        handoff_path.write_text(json.dumps(handoff, ensure_ascii=False, indent=2), encoding="utf-8")
-        self.facts["handoff"] = str(handoff_path)
+        self.facts["handoff_draft"] = dict(path=str(handoff_path), manifest=handoff)
         if row["review_decision"]["disposition"] == "pending":
-            self.stop("已记录可疑区域，统计文件标记为待人工复核。")
+            self.stop("已记录本轮补证结果，统计文件标记为待人工复核。")
         else:
             self.outcome = "delivered"
             self.summary = (f"复核后的预测掩膜中，建筑变化 {row['pixels']['changed']} / {row['pixels']['valid']} 像素，"

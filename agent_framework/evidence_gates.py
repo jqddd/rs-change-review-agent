@@ -47,7 +47,13 @@ def gradient_evidence(quality):
 def resolve_alignment(pair, original, contract):
     """Yield a read-only landmark check only for unresolved image similarity."""
     result = dict(original, original_status=original["status"], method=original.get("method", "alignment_inspect"))
-    if original.get("local_motion_check", {}).get("status") == "conflict":
+    local = original.get("local_motion_check") or {}
+    if (contract.get("alignment_tool") and original["status"] in {"aligned", "unknown"}
+            and (contract["alignment_tool"] == "alignment_inspect" or
+                 local.get("method") != "reciprocal_local_motion_v1" or
+                 local.get("status") not in {"no_verified_displacement", "conflict"})):
+        return dict(result, status="unknown", reason="local_motion_evidence_unavailable")
+    if local.get("status") == "conflict":
         return dict(result, status="unknown", reason="conflicting_local_displacement")
     if (original["status"] != "unknown" or original.get("reason") not in RECHECK_REASONS
             or not contract.get("rigid_verifier_available")):

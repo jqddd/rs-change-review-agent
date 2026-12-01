@@ -139,6 +139,33 @@ class AgentTests(unittest.TestCase):
         self.assertEqual(report["tool_attempts"], 2)
         self.assertFalse(self.bridge.invocations)
 
+    def test_two_turns_keep_their_own_handoff_run_records(self):
+        pair_schema = {"type":"object","properties":{"before":{"type":"string"},"after":{"type":"string"}},
+                       "required":["before","after"]}
+        for name in ("grid_inspect","quality_inspect"):
+            self.bridge.tools[name] = {**ENTRY,"name":name,"input_schema":pair_schema}
+        def inspect(name,arguments):
+            payload = {"before":{"width":256,"height":256}} if name=="grid_inspect" else {"heuristic_flags":[]}
+            call = dict(tool=name,ok=True,arguments=arguments,result=payload)
+            self.bridge.invocations.append(call)
+            return call
+        self.bridge.invoke = inspect
+        policy = json.dumps(dict(repair="inspect",mask_policy="retain",policy_quote="",alignment_quote="",size=16))
+        records = []
+        for question in ("第一轮建筑只做质量检查。","第二轮建筑只做质量检查。"):
+            response = run_agent(question,SequenceLLM([policy,"grid_inspect","quality_inspect","FINISH"]),self.bridge,
+                require_building_review=True,context=json.dumps(dict(image_before="a",image_after="b")))
+            self.assertEqual(response["status"],"completed")
+            self.assertEqual(response["successful_tool_calls"],2)
+            hand = Path(response["review"]["evidence"]["manual_handoff"])
+            record = Path(json.loads(hand.read_text(encoding="utf8"))["run_record"])
+            self.assertEqual(record,Path(response["run_record"]))
+            self.assertEqual(json.loads(record.read_text(encoding="utf8")),response)
+            records.append((record,record.read_bytes()))
+        self.assertNotEqual(records[0][0],records[1][0])
+        self.assertEqual(records[0][0].read_bytes(),records[0][1])
+        self.assertEqual((self.bridge.run_dir/"agent_result.json").read_bytes(),records[1][1])
+
     def test_unexecuted_report_cannot_finish(self):
         llm = SequenceLLM(["Final Answer: reports ready"] * 2)
         report = run_agent("Deliver a report", llm, self.bridge, max_turns=2, require_report=True)

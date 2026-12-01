@@ -40,7 +40,23 @@ class FixedBackendTests(unittest.TestCase):
         self.assertNotEqual(ReviewProtocol().parse(reply,executor)[1],executor.review.next[0])
 
     def test_same_model_corrective_authorization(self):
+        for question in ("请用同一模型复核，如有误报，请修正初始掩膜。",
+                         "请用同一模型复核，请对原始预测掩膜加以修正，保留初始掩膜供核对。"):
+            self.assertTrue(self.parse(question,"fotbcd")["view_correction"])
+        for question in ("请用同一模型复核，请对误报进行修改说明，保持掩膜不变。",
+                         "请用同一模型复核，请对误报进行修改说明。",
+                         "请用同一模型复核，请对掩膜进行修改记录。",
+                         "请用同一模型复核，有证据可以修正误报；但掩膜保持原样。"):
+            self.assertFalse(self.parse(question,"fotbcd")["view_correction"])
         self.assertTrue(allows_view_correction("同一模型复核，有证据时可以修正误报和漏报，保留初始掩膜供核对。"))
+        self.assertTrue(allows_view_correction("使用同模型复验，请对掩膜进行修正。"))
+        self.assertTrue(allows_view_correction("同权重多视图复核，有证据时可采用候选掩膜。"))
+        for question in ("请用同一模型多视图复核建筑变化，保留初始掩膜，请修正报告中的错别字。",
+                         "同一模型复核，请修正预测结果中的文字。",
+                         "同一模型复核，请修正候选掩膜文件名。",
+                         "同一模型复核，请修正误报和漏报的文字描述。",
+                         "允许同模型复核并据此修正误报漏报，但以原始掩膜交付。"):
+            self.assertFalse(allows_view_correction(question))
         for clause in ("不可以修正预测。","能否修正预测？","可以修正，但最终报告用初始掩膜。",
                        "人工确认后才可以修正。","只观察，不要改。","保留原掩膜。"):
             self.assertFalse(allows_view_correction("同一模型复核，"+clause))

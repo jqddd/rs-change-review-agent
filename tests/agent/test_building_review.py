@@ -14,7 +14,9 @@ from algorithms.change_review.decision import checked_decision, record_decision
 
 class BuildingContractTests(unittest.TestCase):
     pair = {"image_before": "A.png", "image_after": "B.png"}
-    tools = {"detect_building_change", "review_candidates", "stats_report", "grid_inspect", "quality_inspect"}
+    tools = {"detect_building_change", "review_candidates", "stats_report", "grid_inspect", "quality_inspect",
+             "alignment_inspect", "alignment_inspect_with_local_motion"}
+    local = dict(method="reciprocal_local_motion_v1", status="no_verified_displacement")
 
     def test_grid_quotes_and_negative_authorization(self):
         from agent_framework import grid_review
@@ -82,7 +84,7 @@ class BuildingContractTests(unittest.TestCase):
             meta = dict(width=256, height=256, bands=3)
             flow.observe(dict(same_grid_metadata=True, before=meta, after=meta))
             flow.observe(dict(heuristic_flags=[]))
-            flow.observe(dict(status="aligned"))
+            flow.observe(dict(status="aligned", local_motion_check=self.local))
             flow.observe(dict(mask_path=str(path)))
             self.assertEqual(flow.next[0], "stats_measure")
             flow.observe(dict(building=dict(status="ok", mask=str(path), pixels=dict(changed=65536, valid=65536, share=1))))
@@ -177,7 +179,33 @@ class BuildingContractTests(unittest.TestCase):
             task_contract(llm, "单块 TinyCD 建筑变化复核报告", json.dumps(self.pair), self.tools - {"review_candidates"})
         llm.chat.assert_not_called()
 
+    def test_discovered_geometry_route_requires_observed_local_evidence(self):
+        combined = "alignment_inspect_with_local_motion"
+        llm = Mock()
+        llm.chat.return_value = json.dumps(dict(repair="inspect", mask_policy="retain"))
+        for tools, name, local, outcome in (
+            (self.tools, combined, self.local, "detect_building_change"),
+            (self.tools, combined, dict(self.local, status="conflict"), None),
+            (self.tools, combined, {}, None),
+            (self.tools - {combined}, "alignment_inspect", {}, None),
+        ):
+            with self.subTest(name=name, local=local):
+                contract, pair = task_contract(llm, "建筑复核", json.dumps(self.pair), tools, required=True)
+                flow = BuildingReview(contract, pair, Path("."))
+                tile = dict(width=256, height=256, bands=3)
+                flow.observe(dict(same_grid_metadata=True, before=tile, after=tile))
+                flow.observe(dict(heuristic_flags=[]))
+                self.assertEqual(flow.next, (name, pair))
+                flow.observe(dict(status="aligned", local_motion_check=local))
+                self.assertEqual(flow.next[0] if flow.next else None, outcome)
+                if not outcome:
+                    self.assertEqual(flow.outcome, "needs_review")
+
     def test_registration_result_and_recheck_control_detector_input(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        valid = Path(tmp.name)/"valid.png"
+        valid.write_bytes(b"registered coverage")
         for status, fully_valid, recheck, proceeds in (
             ("refused", False, None, False),
             ("registered", True, "unknown", False),
@@ -191,10 +219,10 @@ class BuildingContractTests(unittest.TestCase):
                 flow.observe(dict(status="misaligned"))
                 self.assertEqual(flow.next[0], "alignment_register")
                 flow.observe(dict(status=status, coverage=dict(fully_valid=fully_valid),
-                                  valid_mask="valid", aligned_image="registered"))
+                                  valid_mask=str(valid), aligned_image="registered"))
                 if recheck:
-                    self.assertEqual(flow.next, ("alignment_inspect", dict(before="a", after="registered")))
-                    flow.observe(dict(status=recheck))
+                    self.assertEqual(flow.next, ("alignment_inspect_with_local_motion", dict(before="a", after="registered")))
+                    flow.observe(dict(status=recheck, local_motion_check=self.local))
                 if proceeds:
                     self.assertEqual(flow.next, ("detect_building_change", dict(image_before="a", image_after="registered")))
                 else:
@@ -207,8 +235,12 @@ class BuildingContractTests(unittest.TestCase):
         tile = dict(width=256, height=256, bands=3)
         flow.observe(dict(same_grid_metadata=True, before=tile, after=tile))
         flow.observe(dict(heuristic_flags=[]))
-        flow.observe(dict(status="aligned"))
-        flow.observe(dict(mask_path="initial"))
+        flow.observe(dict(status="aligned", local_motion_check=self.local))
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        initial = Path(tmp.name) / "initial.png"
+        initial.write_bytes(b"fixture mask")
+        flow.observe(dict(mask_path=str(initial)))
         self.assertEqual(flow.next[0], "review_candidates")
         flow.observe(dict(candidates=dict(remove_specks=dict(removed=0)), decision="review"))
         self.assertEqual(flow.next[0], "review_flip_evidence")
@@ -218,7 +250,7 @@ class BuildingContractTests(unittest.TestCase):
         flow.observe(dict(candidates={},decision="pending_review"))
         tool, args = flow.next
         self.assertEqual(tool, "stats_report")
-        self.assertEqual(args["request"]["inputs"]["building"]["mask"], "initial")
+        self.assertEqual(args["request"]["inputs"]["building"]["mask"], str(initial))
 
 
 class DecisionHandoffTests(unittest.TestCase):

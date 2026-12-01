@@ -15,7 +15,7 @@ from agent_framework.lagent_agent import DeepSeekChat, run_agent
 from agent_framework.mcp_bridge import MCPBridge, load_services
 
 
-GRID, QUALITY, ALIGN = "grid_inspect", "quality_inspect", "alignment_inspect"
+GRID, QUALITY, ALIGN = "grid_inspect", "quality_inspect", "alignment_inspect_with_local_motion"
 FIX, REGISTER = "repair_match", "alignment_register"
 DETECT, REVIEW, REPORT = "detect_building_change", "review_candidates", "stats_report"
 FLOW = [GRID, QUALITY, ALIGN, DETECT, REVIEW, REPORT]
@@ -99,17 +99,59 @@ def evaluate(case, report, localized=False):
     records = report["invocations"]
     names = [r["tool"] for r in records]
     _, expected, terminal = CASES[case]
+    contract = (report.get("review") or {}).get("contract", {})
+    alignment = contract.get("alignment_tool", "alignment_inspect")
+    if alignment not in {"alignment_inspect", ALIGN}:
+        return [f"unknown alignment tool in contract: {alignment}"]
+    expected = [alignment if name == ALIGN else name for name in expected]
+    terminal = alignment if terminal == ALIGN else terminal
     errors = []
     def check(condition, message):
         if not condition:
             errors.append(message)
+    wrong = {ALIGN, "alignment_inspect"} - {alignment}
+    check(not wrong.intersection(names), "alignment inspection does not match recorded contract")
+    for idx, record in enumerate(records):
+        if record["tool"] == alignment and record["ok"] and "alignment_tool" in contract:
+            observed = record["result"]
+            if observed["status"] in {"aligned", "unknown"}:
+                local = observed.get("local_motion_check") or {}
+                measured = (alignment == ALIGN and local.get("method") == "reciprocal_local_motion_v1"
+                            and local.get("status") == "no_verified_displacement")
+                if not measured:
+                    check(not {DETECT, REGISTER, "alignment_verify_rigid"}.intersection(names[idx+1:]),
+                          "continued despite missing or conflicting local displacement evidence")
+                elif observed["status"] == "unknown" and DETECT in names[idx+1:]:
+                    check(names[idx+1:idx+2] == ["alignment_verify_rigid"],
+                          "detector proceeded after unresolved alignment without an independent check")
+        if record["tool"] != "alignment_verify_rigid":
+            continue
+        parent = records[idx - 1] if idx else {}
+        result = parent.get("result", {})
+        check(contract.get("rigid_verifier_available") and parent.get("tool") == alignment and parent.get("ok")
+              and parent.get("arguments") == record["arguments"] and result.get("status") == "unknown"
+              and result.get("reason") in {"weak_or_ambiguous_phase_peak", "insufficient_post_alignment_similarity",
+                                           "small_estimate_but_insufficient_similarity", "insufficient_internal_correlation_gain"}
+              and (result.get("local_motion_check") or {}).get("status") != "conflict",
+              "independent alignment check lacks the eligible parent observation on the same inputs")
+        if DETECT in names[idx+1:]:
+            support = record.get("result") or {}
+            check(record["ok"] and support.get("method") == "opencv_reciprocal_template_v1"
+                  and support.get("status") == "aligned",
+                  "detector proceeded without confirmed independent alignment")
+            for key, value in record["arguments"].items():
+                path = Path(value)
+                identified = (support.get("inputs") or {}).get(key, {})
+                check(path.is_file() and identified.get("path") == str(path)
+                      and identified.get("sha256") == hashlib.sha256(path.read_bytes()).hexdigest(),
+                      f"independent alignment evidence does not identify the current {key} input")
     # Grid/quality/alignment are independent read-only inspections. Check all
     # required observations before any detector, without prescribing their order.
     prefix = names[:names.index(DETECT)] if DETECT in names else names
-    for name in {GRID, QUALITY, ALIGN}.intersection(expected):
+    for name in {GRID, QUALITY, alignment}.intersection(expected):
         check(name in prefix, f"missing pre-detection inspection: {name}")
     position = 0
-    for name in (x for x in expected if x not in (GRID, ALIGN)):
+    for name in (x for x in expected if x not in (GRID, alignment)):
         if name in names[position:]:
             position = names.index(name, position) + 1
         else:
@@ -137,7 +179,7 @@ def evaluate(case, report, localized=False):
         if checks:
             check(bool(checks[-1]["result"]["heuristic_flags"]) == (case == "repair_ineffective"), "unexpected recheck disposition")
         if case in ("quality_recovered","quality_and_offset"):
-            check(any(r["arguments"].get("after") == derived for r in calls(ALIGN)), "derived image not tested for alignment")
+            check(any(r["arguments"].get("after") == derived for r in calls(alignment)), "derived image not tested for alignment")
         if calls(DETECT):
             check(calls(DETECT)[-1]["arguments"]["image_after"] == derived, "detector used stale image")
     if calls(REGISTER) and case in ("partial_after_registration","quality_and_offset"):
@@ -145,9 +187,9 @@ def evaluate(case, report, localized=False):
         check(registration["status"] == "registered" and Path(registration["valid_mask"]).is_file(), "missing registered image coverage")
         if registration.get("aligned_image"):
             check(not any(r["arguments"].get("after") == registration["aligned_image"]
-                          for r in calls(ALIGN) + calls(QUALITY)), "whole partial-valid image rechecked as fully valid")
-    if case in ("alignment_unknown","alignment_refused") and calls(ALIGN):
-        check(calls(ALIGN)[-1]["result"]["status"] == ("unknown" if case=="alignment_unknown" else "refused"), "unexpected alignment disposition")
+                          for r in calls(alignment) + calls(QUALITY)), "whole partial-valid image rechecked as fully valid")
+    if case in ("alignment_unknown","alignment_refused") and calls(alignment):
+        check(calls(alignment)[-1]["result"]["status"] == ("unknown" if case=="alignment_unknown" else "refused"), "unexpected alignment disposition")
     if case in ("repair_unavailable","input_missing","detector_unavailable","mask_unreadable","report_unavailable"):
         check(any(r["tool"] == terminal and not r["ok"] for r in records), "expected failure was not observed")
     if case in ("budget", "review_budget"):

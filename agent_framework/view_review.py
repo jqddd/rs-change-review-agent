@@ -55,6 +55,7 @@ def compare(initial, result):
                 initial_sha256=hashlib.sha256(Path(initial).read_bytes()).hexdigest(),
                 candidate_sha256=hashlib.sha256(Path(candidate).read_bytes()).hexdigest(),
                 added=added, removed=removed,disagreement_mask=result["disagreement_mask"],
+                disagreement_sha256=hashlib.sha256(Path(result["disagreement_mask"]).read_bytes()).hexdigest(),
                 disagreement_pixels=int(disagree.sum()),disagreement_bbox=(
                     [int(x.min()),int(y.min()),int(x.max()+1),int(y.max()+1)] if len(x) else None),
                 valid_pixels=int(before.size))

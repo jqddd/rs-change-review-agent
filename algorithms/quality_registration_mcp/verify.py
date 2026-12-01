@@ -7,13 +7,14 @@ from tempfile import TemporaryDirectory
 import numpy as np
 from PIL import Image
 from client import connect
+from rigid_evidence import inspect_local_motion
 from server import AlignmentInspector, ImageQualityInspector, PairRegistrar
 
 
 async def verify(a,b,root):
     async with connect() as session:
         tools=(await session.list_tools()).tools
-        assert {"quality_inspect","alignment_inspect","alignment_register","alignment_verify_rigid"} <= {t.name for t in tools}
+        assert {"quality_inspect","alignment_inspect","alignment_register","alignment_verify_rigid","alignment_inspect_with_local_motion"} <= {t.name for t in tools}
         assert all(t.outputSchema for t in tools)
         async def call(name, first, second, **kwargs):
             r=await session.call_tool(name,dict(before=str(first),after=str(second),**kwargs))
@@ -22,7 +23,6 @@ async def verify(a,b,root):
         quality=await call("quality_inspect",a,b)
         assert quality==ImageQualityInspector().inspect(str(a),str(b))
         observed=await call("alignment_inspect",a,b)
-        observed.pop("local_motion_check",None)
         assert observed==AlignmentInspector().inspect(a,b)
         shifted=root/"shift.png"
         Image.fromarray(np.roll(np.asarray(Image.open(a)),3,axis=1)).save(shifted)
@@ -35,7 +35,14 @@ async def verify(a,b,root):
             moved = np.array(original)
         moved[112:144,112:144] = moved[112:144,108:140].copy()
         Image.fromarray(moved).save(localized)
-        measured = await call("alignment_inspect",a,localized)
+        for sample in (b, a, shifted, localized):
+            parent = await call("alignment_inspect", a, sample)
+            assert parent == AlignmentInspector().inspect(a, sample)
+            expected = dict(parent)
+            if parent["status"] in {"aligned", "unknown"}:
+                expected["local_motion_check"] = inspect_local_motion(a, sample)
+            assert await call("alignment_inspect_with_local_motion", a, sample) == expected
+        measured = await call("alignment_inspect_with_local_motion",a,localized)
         assert measured["local_motion_check"]["status"] == "conflict"
         assert (await call("alignment_verify_rigid",a,localized))["status"] != "aligned"
         for other,status in ((a,"noop"),(shifted,"registered")):

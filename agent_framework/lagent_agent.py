@@ -8,6 +8,7 @@ from pathlib import Path
 import sys
 from typing import Any
 from urllib.parse import urlparse
+from uuid import uuid4
 
 import requests
 from jsonschema import Draft202012Validator, ValidationError
@@ -164,7 +165,10 @@ class MCPActionExecutor(ActionExecutor):
                     if result.state != ActionStatusCode.SUCCESS:
                         review.stop(f"{name} 执行失败：{result.errmsg}")
                     else:
-                        review.observe(self.bridge.invocations[-1]["result"])
+                        call = self.bridge.invocations[-1]
+                        if name == "review_candidates":
+                            call["review_hashes"] = review_handoff.review_hashes(call)
+                        review.observe(call["result"])
         self.events.append({"tool": name, "state": result.state.name,
                             "arguments": result.args, "error": result.errmsg})
         print(f"[工具] {name}: {result.state.name}", flush=True)
@@ -292,14 +296,21 @@ def run_agent(question: str, llm, bridge, *, context: str = "", max_calls=16,
             executor.review.stop(f"本轮未完成复核：{type(exc).__name__}: {exc}")
             report["response"] = executor.review.summary
             report["review"] = dict(contract=executor.review.contract,outcome=executor.review.outcome,evidence=executor.review.facts)
+    record_dir = bridge.run_dir / "turns" / uuid4().hex
+    record_dir.mkdir(parents=True)
+    record = record_dir / "agent_result.json"
+    report["run_record"] = str(record)
     if executor.review and executor.review.outcome != "compared":
         try:
-            report["response"] += review_handoff.finalize(executor.review, evidence, bridge.run_dir)
+            report["response"] += review_handoff.finalize(executor.review, evidence, record)
         except (OSError, KeyError, TypeError, ValueError) as exc:
             report.update(status="failed", completed=False, verified_report=None,
                           error=f"交付清单未完成核验：{exc}", response=f"交付清单未完成核验：{exc}")
             executor.review.facts["handoff_error"] = str(exc)
             report["review"]["outcome"] = "needs_review"
-    (bridge.run_dir / "agent_result.json").write_text(json.dumps(report,
-        ensure_ascii=False, indent=2), encoding="utf-8")
+    serialized = json.dumps(report, ensure_ascii=False, indent=2)
+    record.write_text(serialized, encoding="utf-8")
+    latest = record_dir / "latest.tmp"
+    latest.write_text(serialized, encoding="utf-8")
+    latest.replace(bridge.run_dir / "agent_result.json")
     return report

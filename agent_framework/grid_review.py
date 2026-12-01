@@ -86,7 +86,7 @@ def run(review, grid, pair):
             if not check["gradient_evidence"]:
                 review.stop(f"{key} 质量检查告警：{check['quality_flags']}。")
                 return
-        alignment = yield "alignment_inspect", paths
+        alignment = yield contract.get("alignment_tool", "alignment_inspect"), paths
         resolver = resolve_alignment(paths, alignment, contract)
         reply = None
         while True:
