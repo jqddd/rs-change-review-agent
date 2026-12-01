@@ -109,6 +109,17 @@ class ReviewHandoffTests(unittest.TestCase):
             self.assertNotIn("handoff",review.facts)
             self.assertIn("下一步",summary)
 
+    def test_unverified_source_before_alignment_has_an_auditable_handoff(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            review = Mock(directory=root, contract={"backend": "fotbcd"}, outcome="needs_review",
+                          facts={"stop_reason": "unverified source", "inputs": {"before": "A", "after": "B"},
+                                 "native_grid_verification": {"status": "not_verified"}})
+            finalize(review, [], root)
+            hand = json.loads(Path(review.facts["manual_handoff"]).read_text(encoding="utf8"))
+            self.assertEqual(hand["geometry_assessment"]["status"], "not_assessed")
+            self.assertEqual(hand["native_grid_verification"]["status"], "not_verified")
+
     def test_copies_v0_and_region_evidence_for_human_review(self):
         with TemporaryDirectory() as temp:
             root = Path(temp)

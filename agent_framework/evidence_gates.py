@@ -44,6 +44,87 @@ def gradient_evidence(quality):
         return None
 
 
+def gradient_warning_sides(flags):
+    """Identify the affected phases when every warning concerns gradients alone."""
+    sides = set()
+    for flag in flags:
+        if flag in RELATIVE_FLAGS:
+            sides.add("before" if ".before_" in flag else "after")
+            continue
+        side, _, measure = flag.partition(".")
+        if side not in {"before", "after"} or measure not in {
+            "low_laplacian_variance_screening", "low_tenengrad_energy_screening"
+        }:
+            return set()
+        sides.add(side)
+    return sides
+
+
+def corroborate_quality(pair, quality, contract, facts):
+    previous = gradient_evidence(quality)
+    if previous is not None or not contract.get("clarity_available"):
+        return previous
+    flags = quality.get("heuristic_flags", [])
+    sides = gradient_warning_sides(flags)
+    if not sides:
+        return None
+    evidence = yield "clarity_inspect", pair
+    try:
+        if evidence["method"] != "crete_blur_effect_11" or evidence["threshold"] != .35 or evidence["minimum_span"] != 16:
+            raise ValueError("unexpected clarity measurement")
+        for side, path in pair.items():
+            image = evidence["images"][side]
+            if image["path"] != path or image["sha256"] != hashlib.sha256(Path(path).read_bytes()).hexdigest():
+                raise ValueError("clarity observation belongs to a different image")
+        accepted = all(_supports_detail(evidence["images"][side]) for side in sides)
+    except (OSError, ValueError, KeyError, TypeError):
+        accepted = False
+    proof = dict(method="crete_blur_effect_11", flags=flags, phases=sorted(sides), accepted=accepted,
+                 observation=evidence, requires_verified_geometry=True)
+    facts["input_clarity"] = proof
+    return proof if accepted else None
+
+
+def _supports_detail(image):
+    quadrants = image["quadrants"]
+    return (image["supports_native_detail"] is True and image["p01_p99_span"] >= 16
+            and len(quadrants) == 4
+            and {(q["x"], q["y"]) for q in quadrants} == {(0, 0), (128, 0), (0, 128), (128, 128)}
+            and all(isinstance(q["blur"], (float, int)) and 0 <= q["blur"] < .35 for q in quadrants))
+
+
+def fits_native_clarity(proof):
+    """Apply reference limits calibrated on original optical products. Caller checks provenance."""
+    try:
+        sides = gradient_warning_sides(proof["flags"])
+        if not sides or proof["method"] != "crete_blur_effect_11" or set(proof["phases"]) != sides:
+            return False
+        original = proof["observation"]
+        if (original["method"] != "crete_blur_effect_11" or original["threshold"] != .35
+                or original["minimum_span"] != 16):
+            return False
+        images = original["images"]
+        for side in sides:
+            image = images[side]
+            cells = image["quadrants"]
+            span = image["p01_p99_span"]
+            if (not 16 <= span <= 255 or not 0 <= image["global_blur"] <= 1 or len(cells) != 4
+                    or {(q["x"], q["y"]) for q in cells} != {(0, 0), (128, 0), (0, 128), (128, 128)}
+                    or not all(0 <= q["blur"] <= 1 for q in cells)):
+                return False
+            worst = max(q["blur"] for q in cells)
+            # Low-contrast 8-bit images can create quantization contours under severe blur.
+            # Calibration uses the observed span of the image, never its dataset or filename.
+            bands = [(128, .45), (64, .50), (32, .375), (16, .35)]
+            strict_limit = next(limit for minimum, limit in bands if span >= minimum)
+            in_reference = image["global_blur"] <= .35956424830885775 and worst <= .4096424332260407
+            if not in_reference and worst >= strict_limit:
+                return False
+        return True
+    except (KeyError, TypeError, ValueError):
+        return False
+
+
 def resolve_alignment(pair, original, contract):
     """Yield a read-only landmark check only for unresolved image similarity."""
     result = dict(original, original_status=original["status"], method=original.get("method", "alignment_inspect"))

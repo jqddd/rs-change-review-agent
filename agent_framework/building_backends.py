@@ -52,7 +52,7 @@ def allows_view_correction(question):
     operation = r"(?:修正|纠正|更正|改正|调整|修订|采用|采纳|替换|更改|修改)"
     error = r"(?:误报|漏报|错检|漏检|伪变化|假阳性|假阴性)"
     errors = error + r"(?:(?:和|或|及|、|与)" + error + ")*"
-    target = r"(?:(?:核实|证实|确认)的)?(?:" + errors + "|" + mask_name + r"(?:中(?:的)?" + errors + ")?)"
+    target = r"(?:(?:已)?(?:核实|证实|确认)的)?(?:" + errors + "|" + mask_name + r"(?:中(?:的)?" + errors + ")?)"
     end = r"(?=$|[\s，,。；;、！!）)]|并|但|同时|然后)"
     modify = re.search(permission + r"\s*" + operation + r"\s*" + target + end, question, re.I)
     if not modify:

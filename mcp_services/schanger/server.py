@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import sys
+from typing import Annotated
 from uuid import uuid4
 
 from mcp.server.fastmcp import FastMCP
@@ -15,6 +16,8 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from mcp_services.building_tile import read_rgb_tile
+from mcp_services.levir_overlap import run_overlap
+from mcp_services.position_probe import MAX_PROBE_PAIRS, ProbePair, ProbeResult, run_probe
 
 
 CHECKPOINTS = {
@@ -60,7 +63,7 @@ def read_tile(path: str, stats: dict):
     return torch.from_numpy(np.ascontiguousarray(normalized.transpose(2, 0, 1))).unsqueeze(0)
 
 
-def detect(image_before: str, image_after: str, dataset: str) -> Detection:
+def predict_mask(image_before: str, image_after: str, dataset: str, path: Path) -> int:
     model, stats = load_backend(dataset)
     first, second = read_tile(image_before, stats["A"]), read_tile(image_after, stats["B"])
     with torch.inference_mode():
@@ -69,11 +72,15 @@ def detect(image_before: str, image_after: str, dataset: str) -> Detection:
             or probabilities.min() < 0 or probabilities.max() > 1):
         raise ValueError("SChanger returned an invalid probability map")
     mask = (probabilities[0, 0] > 0.5).numpy().astype(np.uint8)
+    Image.fromarray(mask).save(path)
+    return int(mask.sum())
+
+
+def detect(image_before: str, image_after: str, dataset: str) -> Detection:
     output = Path(os.environ["SCHANGER_OUTPUT"]).resolve() / uuid4().hex
     output.mkdir(parents=True)
     path = output / "mask_label.png"
-    Image.fromarray(mask).save(path)
-    return Detection(mask_path=str(path), changed_pixels=int(mask.sum()))
+    return Detection(mask_path=str(path), changed_pixels=predict_mask(image_before, image_after, dataset, path))
 
 
 @mcp.tool()
@@ -86,6 +93,43 @@ def schanger_detect_building_change(image_before: str, image_after: str) -> Dete
 def schanger_levirplus_detect_building_change(image_before: str, image_after: str) -> Detection:
     """Run fixed LEVIR-CD+ weights on two aligned chronological RGB tiles. Returns a 0/1 mask."""
     return detect(image_before, image_after, "levir-cd+")
+
+
+def position_probe(pairs, output_dir, dataset):
+    def predict(before, after, path):
+        predict_mask(before, after, dataset, path)
+
+    return run_probe(pairs, output_dir, predict, CHECKPOINTS[dataset][1])
+
+
+@mcp.tool()
+def schanger_position_probe(pairs: Annotated[list[ProbePair], Field(min_length=10, max_length=MAX_PROBE_PAIRS)],
+                            output_dir: str) -> ProbeResult:
+    """Run the fixed S2Looking checkpoint across prepared 256x256 RGB probe pairs."""
+    return position_probe(pairs, output_dir, "s2looking")
+
+
+@mcp.tool()
+def schanger_levirplus_position_probe(pairs: Annotated[list[ProbePair], Field(min_length=10, max_length=MAX_PROBE_PAIRS)],
+                                      output_dir: str) -> ProbeResult:
+    """Run the fixed LEVIR-CD+ checkpoint across prepared 256x256 RGB probe pairs."""
+    return position_probe(pairs, output_dir, "levir-cd+")
+
+
+@mcp.tool()
+def schanger_levirplus_review_overlap(image_before: str, image_after: str, source: dict,
+                                      initial_mask: str, initial_sha256: str) -> dict:
+    """Run the fixed LEVIR-CD+ checkpoint on overlapping windows bound to a native-grid receipt."""
+    pair = dict(before=image_before, after=image_after)
+    output = Path(os.environ["SCHANGER_OUTPUT"]).resolve() / uuid4().hex
+
+    def predict(before, after, path):
+        predict_mask(before, after, "levir-cd+", path)
+
+    try:
+        return run_overlap(pair, source, initial_mask, initial_sha256, output, predict)
+    except (OSError, ValueError, KeyError, TypeError, RuntimeError) as exc:
+        return dict(status="not_applied", reason=str(exc))
 
 
 if __name__ == "__main__":

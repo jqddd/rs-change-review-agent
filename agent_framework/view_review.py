@@ -2,6 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
+from uuid import uuid4
 
 import numpy as np
 import rasterio
@@ -59,3 +60,31 @@ def compare(initial, result):
                 disagreement_pixels=int(disagree.sum()),disagreement_bbox=(
                     [int(x.min()),int(y.min()),int(x.max()+1),int(y.max()+1)] if len(x) else None),
                 valid_pixels=int(before.size))
+
+
+def protect_initial_foreground(comparison, directory):
+    """Three transformed views may support additions. Keep the original foreground."""
+    original = Path(comparison["initial"])
+    proposal = Path(comparison["candidate"])
+    for path, key in ((original, "initial_sha256"), (proposal, "candidate_sha256")):
+        if hashlib.sha256(path.read_bytes()).hexdigest() != comparison[key]:
+            raise ValueError("复核掩膜在选择前已改变")
+    added = comparison["added"]
+    removed = comparison["removed"]
+    decision = "identical_to_initial"
+    selected = original
+    if added:
+        decision = "selected_supported_additions"
+        selected = proposal
+        if removed:
+            union = mask_pixels(original) | mask_pixels(proposal)
+            selected = directory / (uuid4().hex + "_retained_foreground.png")
+            with rasterio.open(selected, "w", driver="PNG", width=256, height=256,
+                               count=1, dtype="uint8") as target:
+                target.write(union.astype("uint8"), 1)
+            if not np.array_equal(mask_pixels(selected), union):
+                raise ValueError("复核归档与应交付的像素不一致")
+    elif removed:
+        decision = "retained_original_foreground"
+    return dict(path=str(selected), sha256=hashlib.sha256(selected.read_bytes()).hexdigest(),
+                decision=decision, added=added, removed=0, protected_pixels=removed)

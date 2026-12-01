@@ -22,6 +22,7 @@ from lagent.agents.react import ReActProtocol
 from lagent.schema import ActionReturn, ActionStatusCode
 from agent_framework.building_review import BackendSelectionError, BuildingReview, task_contract
 from agent_framework import review_handoff
+from agent_framework.position_review import PROBE_TOOLS
 
 SYSTEM_RULES = """你是遥感变化复核 Agent。只能使用已注册工具，按其实际适用范围选择。
 先确认用户的任务和数据模态；不得用两张RGB代替SAR、多光谱、时序或点云清单。
@@ -141,6 +142,9 @@ class MCPActionExecutor(ActionExecutor):
             elif name == self.no_action.name:
                 result = ActionReturn(type=name, state=ActionStatusCode.ARGS_ERROR,
                     errmsg="Unrecognized ReAct format. To finish, resend the answer starting exactly with 'Final Answer: '. To call a tool, emit one Action and one Action Input JSON object.")
+            elif not review and name in PROBE_TOOLS:
+                result = ActionReturn(type=name, state=ActionStatusCode.ARGS_ERROR,
+                    errmsg="Position probes require the verified native-grid building workflow.")
             elif name not in self.actions or "." in name:
                 if review:
                     message = f"当前步骤所需的 MCP 工具 {name} 未注册或发现失败。请检查相应服务。"
@@ -162,13 +166,17 @@ class MCPActionExecutor(ActionExecutor):
                     except (KeyError, ValueError, TypeError, OSError, AttributeError) as exc:
                         result = ActionReturn(type=name, state=ActionStatusCode.API_ERROR, errmsg=str(exc))
                 if review:
-                    if result.state != ActionStatusCode.SUCCESS:
+                    if result.state != ActionStatusCode.SUCCESS and name == review.optional_tool:
+                        review.observe(dict(status="not_applied", reason=result.errmsg))
+                    elif result.state != ActionStatusCode.SUCCESS:
                         review.stop(f"{name} 执行失败：{result.errmsg}")
                     else:
                         call = self.bridge.invocations[-1]
                         if name == "review_candidates":
                             call["review_hashes"] = review_handoff.review_hashes(call)
                         review.observe(call["result"])
+                        if name == "stats_report" and review.facts.get("native_grid_estimate"):
+                            self.report_files = self.verify_report(review.facts["report_files"], ("ok", "needs_review"))
         self.events.append({"tool": name, "state": result.state.name,
                             "arguments": result.args, "error": result.errmsg})
         print(f"[工具] {name}: {result.state.name}", flush=True)

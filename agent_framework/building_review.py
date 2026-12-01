@@ -5,11 +5,12 @@ import math
 from pathlib import Path
 import re
 from uuid import uuid4
-from agent_framework import building_backends, grid_review, view_review
-from agent_framework.evidence_gates import gradient_evidence, resolve_alignment
+from agent_framework import building_backends, grid_review, native_grid_review, overlap_review, position_review, view_review
+from agent_framework.evidence_gates import corroborate_quality, fits_native_clarity, resolve_alignment
 from agent_framework.building_backends import BACKENDS, MODEL, NAMES
 from agent_framework.exposure_authorization import repair_quote
 from agent_framework.review_handoff import digest
+from mcp_services.levir_overlap import TOOL as OVERLAP_TOOL
 
 CONTRACT_RETRY = "\n上次合同无效，请按原文重试；未指定小斑块阈值时保留原掩膜。"
 
@@ -173,13 +174,22 @@ def task_contract(llm, question, context, tools, required=False, backend=None):
             data["repair"] = "match" if data["repair_quote"] else "inspect"
             data["backend"] = backend
             data["view_correction"] = building_backends.allows_view_correction(question)
+            data["levir_overlap_available"] = OVERLAP_TOOL in tools and native_grid_review.TOOL in tools
             data["supplement_on_specks_only"] = bool(mode == "supplement" and re.search(
                 r"(?:仅当|只有|如果发现|若发现)[^。；;]{0,20}小斑块[^。；;]{0,18}(?:才|则|再)[^。；;]{0,12}翻转",
                 question))
             data["grid_requested"] = multi
+            data["clarity_available"] = "clarity_inspect" in tools
             data["alignment_tool"] = ("alignment_inspect_with_local_motion"
                                       if "alignment_inspect_with_local_motion" in tools else "alignment_inspect")
             data["rigid_verifier_available"] = "alignment_verify_rigid" in tools
+            data["native_grid_allowed"] = (native_grid_review.TOOL in tools and not multi and not compare
+                                           and native_grid_review.scope_allows_estimate(question))
+            data["position_tools"] = [
+                tool for name, (_, tool, _, _) in position_review.BACKENDS.items()
+                if tool in tools and BACKENDS[name] in tools
+                and (not isinstance(tools, dict) or tools[tool]["server"] == tools[BACKENDS[name]]["server"])
+            ]
             data["grid_supported"] = multi and not compare and grid_review.supported(question, data)
             quote_manual = data.get("manual_quote")
             data["manual_only"] = manual or bool(isinstance(quote_manual, str) and quote_manual and quote_manual in question
@@ -227,6 +237,7 @@ class BuildingReview:
         self.directory = directory
         self.summary = ""
         self.outcome = "running"
+        self.optional_tool = None
         self.facts = {"inputs": dict(pair)}
         self.steps = self.route(pair)
         self.next = next(self.steps)
@@ -256,6 +267,7 @@ class BuildingReview:
             self.next = None
 
     def route(self, pair):
+        original_pair = pair
         grid = yield "grid_inspect", pair
         if self.contract.get("manual_only"):
             if self.contract.get("grid_requested") and any(
@@ -318,8 +330,30 @@ class BuildingReview:
             self.facts["grid_manifest"] = tile["manifest"]
             pair = {k: str(tile_dir / f"{windows[0]['id']}_{role}.png")
                     for k, role in (("before", "A"), ("after", "B"))}
+        encoded_inputs = None
+        if self.contract.get("native_grid_allowed") and pair == original_pair:
+            try:
+                encoded_inputs = native_grid_review.fingerprints(pair)
+                if (self.contract.get("backend") == "schanger_levirplus"
+                        and self.contract.get("levir_overlap_available") and self.contract.get("view_correction")
+                        and self.contract["mask_policy"] == "retain"):
+                    self.facts["overlap_inputs"] = encoded_inputs
+            except (OSError, ValueError):
+                # The legacy path may still report the input failure using its normal tools.
+                pass
         quality = yield "quality_inspect", pair
-        support = gradient_evidence(quality)
+        support = yield from corroborate_quality(pair, quality, self.contract, self.facts)
+        clarity = self.facts.get("input_clarity")
+        if support is None and encoded_inputs and fits_native_clarity(clarity):
+            observations = clarity["observation"]["images"]
+            if all({k: observations[side].get(k) for k in ("path","sha256")} == receipt
+                   for side, receipt in encoded_inputs.items()):
+                source = yield native_grid_review.TOOL, pair
+                self.facts["native_grid_verification"] = source
+                if native_grid_review.verified_source(source, encoded_inputs) and native_grid_review.fingerprints(pair) == encoded_inputs:
+                    support = dict(clarity, accepted=True, basis="pinned_native_product_clarity_reference",
+                                   source_index_sha256=source["index_sha256"])
+                    self.facts["input_clarity"] = support
         if quality["heuristic_flags"] and support is None:
             exposure_flag = any(flag in ("after.low_mean_brightness", "after.high_mean_brightness")
                                 for flag in quality["heuristic_flags"])
@@ -337,16 +371,47 @@ class BuildingReview:
             pair = dict(before=pair["before"], after=fixed["image"])
             quality = yield "quality_inspect", pair
             self.facts["exposure_repair"]["recheck_flags"] = quality["heuristic_flags"]
-            support = gradient_evidence(quality)
+            support = yield from corroborate_quality(pair, quality, self.contract, self.facts)
             if quality["heuristic_flags"] and support is None:
                 self.stop("派生影像重检仍有质量告警：" + "、".join(quality["heuristic_flags"]) + "。")
                 return
-        if support is not None:
+        if support is not None and "supporting_cells" in support:
             self.facts["relative_gradient_evidence"] = support
         inspected = yield self.contract.get("alignment_tool", "alignment_inspect"), pair
         aligned = yield from resolve_alignment(pair, inspected, self.contract)
         self.facts["alignment"] = dict(aligned, observed=inspected["status"])
-        if aligned["status"] == "misaligned":
+        backend = self.contract.get("backend", "tinycd")
+        position = None
+        estimate = None
+        measured = None
+        probe = position_review.BACKENDS.get(backend)
+        if probe and probe[1] in self.contract.get("position_tools", []):
+            measured = position_review.measured_displacements(inspected, aligned)
+        usable = None
+        if (encoded_inputs and pair == original_pair
+                and (measured or native_grid_review.inconclusive_geometry(inspected, aligned))):
+            usable = native_grid_review.usable_quality(quality, support)
+        if usable:
+            provenance = self.facts.get("native_grid_verification")
+            if provenance is None:
+                provenance = yield native_grid_review.TOOL, pair
+            self.facts["native_grid_verification"] = provenance
+            if (not native_grid_review.verified_source(provenance, encoded_inputs)
+                    or encoded_inputs != native_grid_review.fingerprints(pair)):
+                self.stop("刊发原生网格未通过核验。" + str(provenance.get("reason", "核验字段或输入指纹不一致。")))
+                return
+            estimate = dict(mode=native_grid_review.MODE, title=native_grid_review.TITLE, detector=backend,
+                            limitations=position_review.LIMIT if measured else native_grid_review.LIMIT,
+                            quality_evidence=usable, source_verification=provenance, registration_accuracy_px=None,
+                            geometry_assessment=aligned)
+            if measured:
+                try:
+                    position = position_review.PositionReview(backend, provenance, encoded_inputs, measured, self.directory)
+                except (OSError, ValueError, TypeError, KeyError) as exc:
+                    self.facts["position_review"] = dict(accepted=False, reason=str(exc), measured_displacement=measured)
+                    self.stop(f"位置不确定性复核未开始。{exc}。")
+                    return
+        elif aligned["status"] == "misaligned":
             if inspected["status"] != "misaligned":
                 self.stop("独立几何复核检测到错位。请核对原图后重新配准。")
                 return
@@ -370,7 +435,7 @@ class BuildingReview:
                 return
             aligned = recheck
         elif aligned["status"] != "aligned":
-            self.stop("对齐检查为 " + aligned["status"] + "。" + str(aligned.get("reason","")))
+            self.stop("对齐检查为 " + aligned["status"] + "。" + str(aligned.get("reason", "")))
             return
         if self.contract.get("compare"):
             rows = self.facts["comparison"] = {}
@@ -402,18 +467,46 @@ class BuildingReview:
                 for name, row in rows.items())
             self.outcome = "compared" if complete else "needs_review"
             return
-        backend = self.contract.get("backend", "tinycd")
         self.facts["backend"] = backend
-        result = yield BACKENDS[backend], dict(image_before=pair["before"], image_after=pair["after"])
-        selected = building_backends.prediction_path(result)
+        if position:
+            self.facts["position_review"] = dict(accepted=False, reason="位置试验尚未完成", measured_displacement=measured)
+            result = yield position.tool, position.arguments()
+            try:
+                sensitivity = position.observe(result)
+            except (OSError, ValueError, TypeError, KeyError) as exc:
+                self.facts["position_review"]["reason"] = str(exc)
+                self.stop(f"位置不确定性复核无法验证。{exc}。")
+                return
+            self.facts["position_review"] = sensitivity
+            if not sensitivity["accepted"]:
+                self.stop("位置试验未达到全窗和前景稳定度要求。" + position_review.description(sensitivity))
+                return
+            selected = sensitivity["initial"]["mask"]
+            estimate["position_uncertainty"] = {key: value for key, value in sensitivity.items()
+                                                if key not in {"initial", "views", "uncertainty"}}
+            estimate["position_uncertainty"]["mask"] = "uncertainty.png"
+        else:
+            result = yield BACKENDS[backend], dict(image_before=pair["before"], image_after=pair["after"])
+            selected = building_backends.prediction_path(result)
+        native_receipt = (estimate or
+                          self.facts.get("input_clarity", {}).get("basis") == "pinned_native_product_clarity_reference")
+        if native_receipt and encoded_inputs != native_grid_review.fingerprints(pair):
+            self.stop("原生网格核验后输入已改变，请使用固定的双期文件重跑。")
+            return
         if not selected:
             self.stop(f"{backend} 未返回可核实的预测掩膜路径。")
             return
+        if estimate:
+            self.facts["native_grid_estimate"] = estimate
         yield from self.finish_prediction(selected, backend, pair, grid, pixel_area, reference, aligned, scale_source)
 
     def finish_prediction(self, selected, backend, pair, grid, pixel_area, reference, aligned, scale_source="projected_grid"):
-        self.facts["initial_mask"] = selected
-        self.facts["initial_mask_sha256"] = hashlib.sha256(Path(selected).read_bytes()).hexdigest()
+        initial_sha = digest(selected)
+        position = self.facts.get("position_review")
+        if position and initial_sha != position["initial"]["sha256"]:
+            self.stop("诊断预测指纹在进入模块六前改变，请重新复核。")
+            return
+        self.facts.update(initial_mask=selected, initial_mask_sha256=initial_sha)
         policy = self.contract["mask_policy"]
         args = dict(mask={"path":selected, "foreground":1}, fully_valid=True,
                     methods=[] if policy == "retain" else ["remove_specks"], size=self.contract["size"])
@@ -421,6 +514,9 @@ class BuildingReview:
         self.facts["review_decision"] = review["decision"]
         specks = review["candidates"].get("remove_specks", {})
         if specks.get("removed", 0) > 0 and policy == "adopt":
+            if position:
+                self.stop("模块六产生了去斑候选。位置试验只核验了初始预测，请复核候选及位置不确定图后再统计。")
+                return
             selected = str(Path(review["folder"])/specks["mask"])
             review = yield "review_candidates", dict(mask={"path":selected,"foreground":1}, fully_valid=True,
                 methods=["remove_specks"], size=args["size"], disposition="adopt",
@@ -428,26 +524,48 @@ class BuildingReview:
             if review["candidates"]["remove_specks"]["edits"] != 0:
                 self.stop("候选复验尚有未解决的小斑块。")
                 return
-        elif backend == "fotbcd" and policy == "retain" and self.contract.get("view_correction"):
+        elif (backend == "schanger_levirplus" and policy == "retain"
+              and self.contract.get("view_correction") and self.contract.get("levir_overlap_available")):
+            if self.facts.get("position_review"):
+                self.facts["overlap_review"] = dict(decision="retained_initial", reason="position_review_takes_precedence")
+            elif self.facts.get("overlap_inputs"):
+                first_decision = json.loads(Path(review["decision"]).read_text(encoding="utf8"))["selected"]
+                if first_decision["sha256"] != self.facts["initial_mask_sha256"]:
+                    self.stop("首次复核记录中的掩膜与初始预测指纹不一致。")
+                    return
+                candidate = yield from overlap_review.run(self, pair, selected, aligned)
+                if candidate != selected:
+                    selected = candidate
+                    review = yield "review_candidates", dict(mask={"path":selected,"foreground":1}, fully_valid=True,
+                        methods=[], size=args["size"], disposition="retain",
+                        reason="按客户授权采用同权重、原生父景重叠窗复核掩膜。")
+                    reviewed = json.loads(Path(review["decision"]).read_text(encoding="utf8"))["selected"]
+                    expected_sha = self.facts["overlap_review"]["candidate"]["sha256"]
+                    if reviewed["sha256"] != expected_sha or digest(selected) != expected_sha:
+                        self.stop("重叠复核候选与模块六复核记录的指纹不一致。")
+                        return
+        elif backend == "fotbcd" and policy == "retain" and self.contract.get("view_correction") and not position:
             candidate = yield "fotbcd_review_views", dict(image_before=pair["before"],image_after=pair["after"],initial_mask=selected)
             try:
                 comparison = view_review.compare(selected,candidate)
                 original = json.loads(Path(review["decision"]).read_text(encoding="utf8"))["selected"]
                 if original["sha256"] != comparison["initial_sha256"]:
                     raise ValueError("首次模块六归档与校验时的初始掩膜指纹不一致")
+                choice = view_review.protect_initial_foreground(comparison, self.directory)
             except (OSError, ValueError, KeyError, TypeError) as exc:
                 self.stop(f"同一模型多视图复核未通过：{exc}")
                 return
             self.facts["view_review"] = comparison
-            changed = comparison["added"] + comparison["removed"]
-            if changed:
-                selected = comparison["candidate"]
+            comparison.update(selection=choice, decision=choice["decision"])
+            if choice["added"]:
+                selected = choice["path"]
                 review = yield "review_candidates", dict(mask={"path":selected,"foreground":1},fully_valid=True,
                     methods=[],size=args["size"],disposition="retain",
-                    reason="客户授权按同一模型多视图复核修正预测，模块六复查并保留该次候选。")
-                comparison["decision"] = "selected_candidate"
-            else:
-                comparison["decision"] = "identical_to_initial"
+                    reason="保留初始前景，只补入三个翻转视图一致支持的新增像素。")
+                reviewed_sha = json.loads(Path(review["decision"]).read_text(encoding="utf8"))["selected"]["sha256"]
+                if reviewed_sha != choice["sha256"] or digest(selected) != choice["sha256"]:
+                    self.stop("模块六归档与所选的补充结果不一致。")
+                    return
         elif policy == "supplement" and (not self.contract.get("supplement_on_specks_only") or specks.get("removed",0)>0):
             if backend != "tinycd":
                 self.stop("当前翻转补证工具仅支持 TinyCD。请人工复核所选后端的初始掩膜。")
@@ -468,22 +586,36 @@ class BuildingReview:
                                                 source=scale_source)
         files = yield "stats_report", dict(request=dict(questions={"building":metrics}, inputs={"building":source}))
         self.facts["report_files"] = files
-        row = json.loads(Path(files["json"]).read_text(encoding="utf-8"))["building"]
+        results = json.loads(Path(files["json"]).read_text(encoding="utf-8"))
+        row = results["building"]
         decision = json.loads(Path(review["decision"]).read_text(encoding="utf-8"))
         if row.get("review_decision") != decision or Path(row["mask"]) != Path(selected):
             raise ValueError("报告与本轮复核决定或所选 mask 不一致")
+        if position and row.get("pixels", {}).get("valid") != position_review.FULL:
+            raise ValueError("位置不确定区不得从模块七的全窗统计分母中扣除")
         mask_bytes = Path(selected).read_bytes()
-        digest = hashlib.sha256(mask_bytes).hexdigest()
-        if digest != decision["selected"]["sha256"]:
+        mask_digest = hashlib.sha256(mask_bytes).hexdigest()
+        if mask_digest != decision["selected"]["sha256"]:
             raise ValueError("复核后的 mask 文件指纹已改变")
+        if position and mask_digest != position["initial"]["sha256"]:
+            raise ValueError("最终掩膜未经相同的位置稳定性核验")
         handoff_dir = self.directory / uuid4().hex
         handoff_dir.mkdir()
         archived = handoff_dir / ("mask" + Path(selected).suffix)
         archived.write_bytes(mask_bytes)
-        handoff = dict(detector=backend, label_scheme=row["scheme"], mask=archived.name, mask_sha256=digest,
+        estimate = self.facts.get("native_grid_estimate")
+        raw_reports = None
+        if estimate:
+            raw_reports = {key: dict(path=files[key], sha256=hashlib.sha256(Path(files[key]).read_bytes()).hexdigest())
+                           for key in ("json", "markdown")}
+            files = native_grid_review.label_reports(handoff_dir, files, results, estimate)
+            self.facts["report_files"] = files
+        handoff = dict(detector=backend, label_scheme=row["scheme"], mask=archived.name, mask_sha256=mask_digest,
                        reviewed_source=selected, decision=review["decision"], reports={
                            key: dict(path=files[key], sha256=hashlib.sha256(Path(files[key]).read_bytes()).hexdigest())
                            for key in ("json", "markdown")})
+        if raw_reports:
+            handoff["module7_reports"] = raw_reports
         handoff_path = handoff_dir / "handoff.json"
         self.facts["handoff_draft"] = dict(path=str(handoff_path), manifest=handoff)
         if row["review_decision"]["disposition"] == "pending":
@@ -498,13 +630,27 @@ class BuildingReview:
             area = row["area_m2"]
             self.summary += (f"\n变化面积为 {area['value']:g} 平方米，每像元 {area['pixel_area']:g} 平方米。"
                              if area["status"] == "ok" else "\n缺少可靠的像元尺度，无法换算平方米。")
-        self.summary += f"\n对齐检查：{aligned['status']}。依据：{aligned.get('method', 'alignment_inspect')}。"
+        if estimate:
+            self.summary += f"\n影像几何检查：{aligned['status']}。刊发来源及质量证据见交付清单。"
+            if position:
+                self.summary += ("\n" + position_review.description(position) + "\n位置不确定区 "
+                                 + str(handoff_dir / "uncertainty.png"))
+        else:
+            self.summary += f"\n对齐检查：{aligned['status']}。依据：{aligned.get('method', 'alignment_inspect')}。"
         if self.facts.get("relative_gradient_evidence"):
             support = self.facts["relative_gradient_evidence"]
             self.summary += f" 两期相对梯度有差异，{support['supporting_cells']}/16 个子区的对比度归一化梯度支持继续。"
+        if self.facts.get("input_clarity", {}).get("accepted"):
+            if self.facts["input_clarity"].get("basis") == "pinned_native_product_clarity_reference":
+                self.summary += " 原始梯度告警已保留。告警时相的清晰度落在原生影像实测参考范围内，已核对可信来源及原像素。"
+            else:
+                self.summary += " 原始梯度告警已保留。独立清晰度检查在告警时相的四个分区测得可用细节。"
         self.summary += f"\n实际检测后端：{backend}。统计报告的 tinycd 字段表示 0/1 标签编码。"
         if self.facts.get("view_review"):
             evidence = self.facts["view_review"]
-            self.summary += (f"\n同权重四视图相对初始掩膜新增 {evidence['added']} 个、移除 {evidence['removed']} 个预测像素。"
+            self.summary += (f"\n保留初始前景，补入三个翻转视图一致支持的 {evidence['selection']['added']} 个像素。"
                              f"共有 {evidence['disagreement_pixels']} 个像素的视图输出不一致，位置见交付清单。")
+        overlap = self.facts.get("overlap_review")
+        if overlap and overlap["decision"] == "selected_candidate":
+            self.summary += f"\n同权重原生重叠窗复核新增 {overlap['added']}、移除 {overlap['removed']} 个预测像素。"
         self.summary += f"\nMarkdown: {files['markdown']}\nJSON: {files['json']}\n检测来源与掩膜归档：{handoff_path}"

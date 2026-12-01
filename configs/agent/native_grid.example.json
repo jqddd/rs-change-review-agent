@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "native_grid": {
+      "command": "/absolute/path/to/native-grid-env/python",
+      "args": ["${PROJECT_ROOT}/mcp_services/native_grid/server.py"],
+      "env": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RS_NATIVE_GRID_INDEX": "/absolute/path/to/trusted-release-index.sqlite",
+        "RS_NATIVE_GRID_SHA256": "REPLACE_WITH_DEPLOYMENT_PINNED_SHA256",
+        "RS_NATIVE_GRID_PARENT_CACHE": "/absolute/path/to/release-parent-cache"
+      }
+    }
+  }
+}

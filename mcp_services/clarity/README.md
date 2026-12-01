@@ -1,0 +1,5 @@
+# Image clarity observation
+
+`clarity_inspect` reads the before and after RGB tiles and reports the Crété no-reference blur measurement for each image and its four quadrants. It also records the 1st–99th percentile luminance span in native 8-bit digital numbers and a hash of each input. Both files retain their original pixels. Install with `uv sync --locked` in this directory and add `configs/agent/clarity.example.json` to the Agent's service configuration. [scikit-image documentation](https://scikit-image.org/docs/stable/api/skimage.measure.html#skimage.measure.blur_effect)
+
+The Agent calls this observation for gradient-only screening flags. The independent image rule uses a luminance span of at least 16 levels and a blur score below 0.35 in all four quadrants of the affected phase. A separate reference rule applies only to a pixel-exact match to the configured native source product. Both paths preserve the original quality warning. A clear appearance supplies no evidence of geometric alignment.

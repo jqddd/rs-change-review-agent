@@ -4,10 +4,14 @@ import hashlib
 import os
 from pathlib import Path
 import sys
+from typing import Annotated
 from uuid import uuid4
 
 from mcp.server.fastmcp import FastMCP
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from mcp_services.position_probe import MAX_PROBE_PAIRS, ProbePair, ProbeResult, run_probe
 
 server = FastMCP("fotbcd-hybridsiam")
 SHA256 = "01fde316902691e7c97dfb468570611870f916de6e1e70aaf671caea10610eed"
@@ -67,12 +71,24 @@ def output_directory():
     return directory
 
 
+def predict_mask(image_before, image_after, output):
+    labels = predict(tensor(image_before), tensor(image_after))
+    save_mask(labels, output)
+    return int(labels.sum())
+
+
 @server.tool()
 def fotbcd_detect_building_change(image_before: str, image_after: str) -> dict:
     """Predict binary building change on aligned, fully valid 256x256 RGB tiles. Foreground is 1."""
-    labels = predict(tensor(image_before), tensor(image_after))
-    path = save_mask(labels, output_directory() / "mask_label.png")
-    return {"mask_path": path, "changed_pixels": int(labels.sum())}
+    path = output_directory() / "mask_label.png"
+    return {"mask_path": str(path), "changed_pixels": predict_mask(image_before, image_after, path)}
+
+
+@server.tool()
+def fotbcd_position_probe(pairs: Annotated[list[ProbePair], Field(min_length=10, max_length=MAX_PROBE_PAIRS)],
+                          output_dir: str) -> ProbeResult:
+    """Run the fixed FOTBCD checkpoint across prepared 256x256 RGB probe pairs."""
+    return run_probe(pairs, output_dir, predict_mask, SHA256)
 
 
 class ViewsReview(BaseModel):

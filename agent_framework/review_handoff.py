@@ -136,6 +136,9 @@ def finalize(review, calls, run_record):
             item = data["reports"][name]
             local = copy_artifact(path.parent,"statistics_"+name,item["path"],item["sha256"])
             item["local_path"] = local["path"]
+        for name, item in data.get("module7_reports", {}).items():
+            local = copy_artifact(path.parent, "module7_" + name, item["path"], item["sha256"])
+            item["local_path"] = local["path"]
     measured = regions["reviews"]
     flagged = [r for r in measured[-1]["regions"] if r["reasons"]] if measured else []
     reason = facts.get("stop_reason")
@@ -143,6 +146,8 @@ def finalize(review, calls, run_record):
     if review.outcome != "delivered":
         if coverage.get("error"):
             next_step = coverage["error"]
+        elif facts.get("position_review", {}).get("uncertainty"):
+            next_step = "请对照双期原图叠加 uncertainty.png，优先核查诊断前景内标为位置不确定的像素。"
         elif flagged:
             first = flagged[0]
             next_step = f"对照两期原图先核查像素框 {first['bbox']}，{'、'.join(first['reasons'])}。"
@@ -160,12 +165,40 @@ def finalize(review, calls, run_record):
         data["tile_checks"] = facts["checks"]
     if facts.get("comparison"):
         data["comparison"] = facts["comparison"]
+    if "native_grid_verification" in facts:
+        data["native_grid_verification"] = facts["native_grid_verification"]
+        data["geometry_assessment"] = facts.get("alignment", {"status": "not_assessed"})
+    if "native_grid_estimate" in facts:
+        data["native_grid_estimate"] = facts["native_grid_estimate"]
+    if facts.get("position_review"):
+        position = facts["position_review"]
+        data["position_review"] = dict(position)
+        if "uncertainty" in position:
+            initial = position["initial"]
+            data["position_review"].update(
+                uncertainty_artifact=copy_artifact(path.parent, "uncertainty", position["uncertainty"], position["sha256"]),
+                diagnostic_initial={**initial, "artifact": copy_artifact(path.parent, "position_initial", initial["mask"], initial["sha256"])},
+                views=[{**view, "artifact": copy_artifact(path.parent, f"position_view_{i:02d}", view["mask"], view["sha256"])}
+                       for i, view in enumerate(position["views"])])
     if facts.get("view_review"):
         comparison = facts["view_review"]
         data["fixed_model_view_review"] = {**comparison,
             "candidate_artifact":copy_artifact(path.parent,"multiview_candidate",comparison["candidate"],comparison["candidate_sha256"]),
             "disagreement_artifact":copy_artifact(path.parent,"multiview_disagreement",comparison["disagreement_mask"],comparison["disagreement_sha256"]),
             "view_artifacts":[copy_artifact(path.parent,"view_"+v["view"],v["mask_path"],v["sha256"]) for v in comparison["views"]]}
+    if facts.get("overlap_review"):
+        overlap = facts["overlap_review"]
+        evidence = data["fixed_model_overlap_review"] = dict(overlap)
+        if overlap.get("status") == "checked":
+            def archive(name, item):
+                return copy_artifact(path.parent, name, item["path"], item["sha256"])
+            evidence["candidate_artifact"] = archive("overlap_candidate", overlap["candidate"])
+            evidence["ownership_artifact"] = archive("overlap_ownership", overlap["ownership"])
+            evidence["window_artifacts"] = [
+                dict(prediction=archive(f"overlap_{i}_prediction", window["prediction"]),
+                     inputs={role: archive(f"overlap_{i}_{role}", item) for role, item in window["inputs"].items()})
+                for i, window in enumerate(overlap["windows"])
+            ]
     staging = path.with_suffix(".tmp")
     staging.write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding="utf8")
     staging.replace(path)
