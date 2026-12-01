@@ -1,4 +1,8 @@
-"""Independently check real module handoffs and score delivered masks against held-out labels."""
+"""Replay the historical single-tile TinyCD dataset audit and score its delivered masks.
+
+This evaluator expects the original quality and alignment route. Runs using gradient
+corroboration, local motion, or independent rigid checks need a different evaluator.
+"""
 import argparse
 import hashlib
 import json
@@ -26,6 +30,13 @@ def audit(case, run, fixtures):
             "Agent did not reach a valid terminal state")
     calls = record["invocations"]
     names = [c["tool"] for c in calls]
+    contract = review.get("contract", {})
+    evidence = review.get("evidence", {})
+    require("alignment_tool" not in contract and "relative_gradient_evidence" not in evidence
+            and "alignment_verify_rigid" not in names and "alignment_inspect_with_local_motion" not in names
+            and not any(c["tool"] == "alignment_inspect" and "local_motion_check" in (c.get("result") or {})
+                        for c in calls),
+            "Historical dataset audit only: this run uses a newer evidence route outside its scope")
     require(all(c["ok"] for c in calls), "MCP or input error in a real dataset case")
     require(names and names[0] == "grid_inspect", "Missing initial grid inspection")
     pair = dict(before=str(folder/"A.png"), after=str(folder/"B.png"))

@@ -11,13 +11,23 @@ from unittest.mock import patch, Mock
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from agent_framework.mcp_bridge import MCPBridge, load_services, merge_services, server_parameters
-from agent_framework.lagent_agent import DeepSeekChat, MCPActionExecutor, run_agent
+from agent_framework.lagent_agent import DeepSeekChat, MCPActionExecutor, ReviewProtocol, run_agent
 from lagent.schema import ActionStatusCode
 
 TOOL = "rs_test_quality"
 ENTRY = {"name": TOOL, "server": "quality", "description": "Check quality, not change.",
     "input_schema": {"type": "object", "properties": {"image": {"type": "string"},
         "output_dir": {"type": "string"}}, "required": ["image", "output_dir"]}}
+
+
+class ReviewProtocolTests(unittest.TestCase):
+    def test_next_action_does_not_export_local_tool_evidence(self):
+        executor = Mock()
+        executor.review.next = ("quality_inspect", {"before": "private/tile.png"})
+        executor.review.facts = {"alignment": {"local_sentinel": "private details"}}
+        messages = ReviewProtocol().format([], [], executor)
+        self.assertEqual(json.loads(messages[-1]["content"]), {"allowed": ["quality_inspect"]})
+        self.assertNotIn("private", json.dumps(messages))
 
 
 class FakeBridge:
@@ -129,6 +139,33 @@ class AgentTests(unittest.TestCase):
         self.assertEqual(report["tool_attempts"], 2)
         self.assertFalse(self.bridge.invocations)
 
+    def test_two_turns_keep_their_own_handoff_run_records(self):
+        pair_schema = {"type":"object","properties":{"before":{"type":"string"},"after":{"type":"string"}},
+                       "required":["before","after"]}
+        for name in ("grid_inspect","quality_inspect"):
+            self.bridge.tools[name] = {**ENTRY,"name":name,"input_schema":pair_schema}
+        def inspect(name,arguments):
+            payload = {"before":{"width":256,"height":256}} if name=="grid_inspect" else {"heuristic_flags":[]}
+            call = dict(tool=name,ok=True,arguments=arguments,result=payload)
+            self.bridge.invocations.append(call)
+            return call
+        self.bridge.invoke = inspect
+        policy = json.dumps(dict(repair="inspect",mask_policy="retain",policy_quote="",alignment_quote="",size=16))
+        records = []
+        for question in ("第一轮建筑只做质量检查。","第二轮建筑只做质量检查。"):
+            response = run_agent(question,SequenceLLM([policy,"grid_inspect","quality_inspect","FINISH"]),self.bridge,
+                require_building_review=True,context=json.dumps(dict(image_before="a",image_after="b")))
+            self.assertEqual(response["status"],"completed")
+            self.assertEqual(response["successful_tool_calls"],2)
+            hand = Path(response["review"]["evidence"]["manual_handoff"])
+            record = Path(json.loads(hand.read_text(encoding="utf8"))["run_record"])
+            self.assertEqual(record,Path(response["run_record"]))
+            self.assertEqual(json.loads(record.read_text(encoding="utf8")),response)
+            records.append((record,record.read_bytes()))
+        self.assertNotEqual(records[0][0],records[1][0])
+        self.assertEqual(records[0][0].read_bytes(),records[0][1])
+        self.assertEqual((self.bridge.run_dir/"agent_result.json").read_bytes(),records[1][1])
+
     def test_unexecuted_report_cannot_finish(self):
         llm = SequenceLLM(["Final Answer: reports ready"] * 2)
         report = run_agent("Deliver a report", llm, self.bridge, max_turns=2, require_report=True)
@@ -163,6 +200,31 @@ class AgentTests(unittest.TestCase):
         self.assertNotIn("test-only-key", str(caught.exception))
         self.assertEqual(post.call_args.kwargs["timeout"], (15, 120))
         self.assertEqual(post.call_args.kwargs["json"]["thinking"], {"type": "disabled"})
+
+    def test_review_resumes_after_transient_contract_error_and_finishes_without_a_network_echo(self):
+        names = ("grid_inspect", "quality_inspect")
+        properties = {side: {"type": "string"} for side in ("before", "after")}
+        for name in names:
+            self.bridge.tools[name] = {**ENTRY, "name": name, "input_schema": {
+                "type": "object", "properties": properties, "required": list(properties)}}
+
+        def invoke(name, arguments):
+            data = {"before":{"width":256,"height":256}} if name == names[0] else {"heuristic_flags":[]}
+            call = dict(tool=name, ok=True, arguments=arguments, result=data)
+            self.bridge.invocations.append(call)
+            return call
+
+        self.bridge.invoke = invoke
+        answer = Mock(status_code=200)
+        policy = dict(repair="inspect", mask_policy="retain", alignment_quote="", policy_quote="", size=16)
+        answer.json.return_value = {"choices": [{"message": {"content": json.dumps(policy)}}]}
+        with patch("agent_framework.lagent_agent.time.sleep"), patch(
+                "agent_framework.lagent_agent.requests.post", side_effect=[Mock(status_code=503), answer]) as post:
+            report = run_agent("建筑只做质量检查。", DeepSeekChat("test-key"), self.bridge, require_building_review=True,
+                               context=json.dumps({"image_before":"a","image_after":"b"}))
+        self.assertEqual(post.call_count, 2)
+        self.assertEqual(report["status"], "completed")
+        self.assertEqual([call["tool"] for call in self.bridge.invocations], list(names))
 
     def test_empty_or_truncated_llm_response_rejected(self):
         for content, finish in (("", "stop"), ("Action: partial", "length")):

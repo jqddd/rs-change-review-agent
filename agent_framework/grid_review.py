@@ -4,6 +4,8 @@ from pathlib import Path
 import re
 from uuid import uuid4
 
+from .evidence_gates import corroborate_quality, resolve_alignment
+
 def requested(question):
     return "建筑" in question and bool(re.search(r"切块|分块", question))
 
@@ -73,6 +75,21 @@ def run(review, grid, pair):
         review.stop("切块清单未证实全部位置有效且无填充。")
         return
     facts["grid_manifest"] = str(manifest)
+    def within_budget(resolver, key):
+        nonlocal needed
+        reply = None
+        while True:
+            try:
+                extra_check = resolver.send(reply)
+            except StopIteration as finished:
+                return finished.value
+            if needed >= contract["grid_budget"]:
+                resolver.close()
+                review.stop(f"{key} 需要独立复核，当前预算不足以完成复核、整景推理和报告。")
+                return None
+            needed += 1
+            reply = yield extra_check
+
     for tile in windows:
         key = tile["id"]
         paths = dict(before=str(directory / f"{key}_A.png"), after=str(directory / f"{key}_B.png"))
@@ -80,10 +97,18 @@ def run(review, grid, pair):
         check = dict(tile=key, quality_flags=quality["heuristic_flags"])
         facts["checks"].append(check)
         if check["quality_flags"]:
-            review.stop(f"{key} 质量检查告警：{check['quality_flags']}。")
+            check["gradient_evidence"] = yield from within_budget(corroborate_quality(paths, quality, contract, check), key)
+            if getattr(review, "outcome", None) == "needs_review":
+                return
+            if not check["gradient_evidence"]:
+                review.stop(f"{key} 质量检查告警：{check['quality_flags']}。")
+                return
+        alignment = yield contract.get("alignment_tool", "alignment_inspect"), paths
+        evidence = yield from within_budget(resolve_alignment(paths, alignment, contract), key)
+        if evidence is None:
             return
-        alignment = yield "alignment_inspect", paths
-        check["alignment"] = alignment["status"]
+        check["alignment_evidence"] = evidence
+        check["alignment"] = evidence["status"]
         if check["alignment"] != "aligned":
             review.stop(f"{key} 对齐检查为 {check['alignment']}。")
             return

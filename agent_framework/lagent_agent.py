@@ -6,8 +6,10 @@ from dataclasses import asdict
 import json
 from pathlib import Path
 import sys
+import time
 from typing import Any
 from urllib.parse import urlparse
+from uuid import uuid4
 
 import requests
 from jsonschema import Draft202012Validator, ValidationError
@@ -20,6 +22,8 @@ from lagent.agents import ReAct
 from lagent.agents.react import ReActProtocol
 from lagent.schema import ActionReturn, ActionStatusCode
 from agent_framework.building_review import BackendSelectionError, BuildingReview, task_contract
+from agent_framework import review_handoff
+from agent_framework.position_review import PROBE_TOOLS
 
 SYSTEM_RULES = """你是遥感变化复核 Agent。只能使用已注册工具，按其实际适用范围选择。
 先确认用户的任务和数据模态；不得用两张RGB代替SAR、多光谱、时序或点云清单。
@@ -139,6 +143,9 @@ class MCPActionExecutor(ActionExecutor):
             elif name == self.no_action.name:
                 result = ActionReturn(type=name, state=ActionStatusCode.ARGS_ERROR,
                     errmsg="Unrecognized ReAct format. To finish, resend the answer starting exactly with 'Final Answer: '. To call a tool, emit one Action and one Action Input JSON object.")
+            elif not review and name in PROBE_TOOLS:
+                result = ActionReturn(type=name, state=ActionStatusCode.ARGS_ERROR,
+                    errmsg="Position probes require the verified native-grid building workflow.")
             elif name not in self.actions or "." in name:
                 if review:
                     message = f"当前步骤所需的 MCP 工具 {name} 未注册或发现失败。请检查相应服务。"
@@ -160,10 +167,17 @@ class MCPActionExecutor(ActionExecutor):
                     except (KeyError, ValueError, TypeError, OSError, AttributeError) as exc:
                         result = ActionReturn(type=name, state=ActionStatusCode.API_ERROR, errmsg=str(exc))
                 if review:
-                    if result.state != ActionStatusCode.SUCCESS:
+                    if result.state != ActionStatusCode.SUCCESS and name == review.optional_tool:
+                        review.observe(dict(status="not_applied", reason=result.errmsg))
+                    elif result.state != ActionStatusCode.SUCCESS:
                         review.stop(f"{name} 执行失败：{result.errmsg}")
                     else:
-                        review.observe(self.bridge.invocations[-1]["result"])
+                        call = self.bridge.invocations[-1]
+                        if name == "review_candidates":
+                            call["review_hashes"] = review_handoff.review_hashes(call)
+                        review.observe(call["result"])
+                        if name == "stats_report" and review.facts.get("native_grid_estimate"):
+                            self.report_files = self.verify_report(review.facts["report_files"], ("ok", "needs_review"))
         self.events.append({"tool": name, "state": result.state.name,
                             "arguments": result.args, "error": result.errmsg})
         print(f"[工具] {name}: {result.state.name}", flush=True)
@@ -177,16 +191,40 @@ class ReviewProtocol(ReActProtocol):
         if review.next is None:
             return [dict(role="system", content="已到终点，回复 FINISH。")]
         name, _ = review.next
-        return [dict(role="system", content="返回本轮获准执行的 MCP 工具英文名称。运行时已按合同和工具观测检查前置条件。"),
-                dict(role="user", content=json.dumps(dict(allowed=[name], mask_policy=review.contract["mask_policy"],
-                                                         alignment=review.facts.get("alignment")), ensure_ascii=False))]
+        return [dict(role="system", content="逐字符复制 allowed 数组中唯一的工具名，包括每个下划线和最后一个字符。仅返回完整原词，禁止缩写或省略。"),
+                dict(role="user", content=json.dumps({"allowed": [name]}, ensure_ascii=False))]
 
     def parse(self, message, action_executor):
         if action_executor.review.next is None:
             return "", action_executor.finish_action.name, ""
-        lines = message.strip().removeprefix("Action:").strip().splitlines()
+        token = message.strip().removeprefix("Action:").strip()
+        if token.startswith("```json") and token.endswith("```"):
+            token = token[7:-3].strip()
+        if token.startswith("{"):
+            try:
+                response = json.loads(token)
+            except ValueError:
+                response = None
+            if (isinstance(response, dict) and set(response) <= {"tool", "arguments"}
+                    and response.get("tool") == action_executor.review.next[0]
+                    and response.get("arguments", {}) == {}):
+                return "", response["tool"], "{}"
+        lines = token.splitlines()
         name = lines[0].strip(" `") if lines else ""
         return "", name, "{}"
+
+
+class ReviewTransitions:
+    """Return the single next action already determined from the contract and tool evidence."""
+    def __init__(self, review):
+        self.review = review
+
+    def chat(self, messages, **kwargs):
+        return self.review.next[0] if self.review.next is not None else "FINISH"
+
+
+class TemporaryModelFailure(RuntimeError):
+    pass
 
 
 class DeepSeekChat:
@@ -201,7 +239,6 @@ class DeepSeekChat:
         self._key, self.model, self.endpoint, self.timeout = key, model, endpoint, timeout
 
     def chat(self, messages, **kwargs):
-        # No implicit retries: a timeout must not silently multiply API cost.
         response = requests.post(self.endpoint,
             headers={"Authorization": f"Bearer {self._key}"},
             json={"model": self.model, "messages": messages, "temperature": 0.1,
@@ -209,7 +246,8 @@ class DeepSeekChat:
             timeout=(15, self.timeout))
         if response.status_code != 200:
             # Do not include request headers or raw response bodies in durable logs.
-            raise RuntimeError(f"DeepSeek HTTP {response.status_code}; check account, model and connectivity")
+            error = TemporaryModelFailure if response.status_code in (408, 500, 502, 503, 504) else RuntimeError
+            raise error(f"DeepSeek HTTP {response.status_code}; check account, model and connectivity")
         try:
             choice = response.json()["choices"][0]
             content = choice["message"]["content"]
@@ -221,9 +259,17 @@ class DeepSeekChat:
         except (KeyError, IndexError, TypeError, ValueError) as exc:
             raise RuntimeError("Invalid or truncated DeepSeek response") from exc
 
+    def read_contract(self, messages):
+        """Retry a temporary planning failure once, before any imagery tool is called."""
+        try:
+            return self.chat(messages)
+        except (requests.Timeout, TemporaryModelFailure):
+            time.sleep(1)
+            return self.chat(messages)
 
-def run_agent(question: str, llm, bridge, *, context: str = "", max_calls=12,
-              max_turns=14, history: list[dict] | None = None, require_tool=False,
+
+def run_agent(question: str, llm, bridge, *, context: str = "", max_calls=16,
+              max_turns=18, history: list[dict] | None = None, require_tool=False,
               require_report=False, require_building_review=False, building_backend=None) -> dict[str, Any]:
     if not bridge.tools:
         raise ValueError("No MCP tools discovered; inspect catalog.json and service stderr logs")
@@ -236,13 +282,17 @@ def run_agent(question: str, llm, bridge, *, context: str = "", max_calls=12,
     before = len(bridge.invocations)
     try:
         contract = task_contract(llm, question, context, bridge.tools, required=require_building_review or building_backend is not None,
-                                 backend=building_backend)
+                                 backend=building_backend, read_intent=llm.read_contract if isinstance(llm, DeepSeekChat) else None)
         if require_building_review and contract is None:
             raise ValueError("本任务需要明确单块建筑复核请求、双期输入和模块五、六、七的工具。")
         if contract:
             contract[0]["grid_budget"] = min(max_calls, max_turns - 1)
             executor.review = BuildingReview(*contract, output_dir)
-            agent = ReAct(llm=llm, action_executor=executor, protocol=ReviewProtocol(), max_turn=max_turns)
+            action_source = llm
+            if isinstance(llm, DeepSeekChat):
+                action_source = ReviewTransitions(executor.review)
+                executor.review.facts["action_source"] = "validated_contract_and_local_tool_evidence"
+            agent = ReAct(llm=action_source, action_executor=executor, protocol=ReviewProtocol(), max_turn=max_turns)
         result = agent.chat([*(history or []), {"role": "user", "content": question}])
         completed = bool(result.actions and result.actions[-1].type == executor.finish_action.name)
         evidence = bridge.invocations[before:]
@@ -276,6 +326,25 @@ def run_agent(question: str, llm, bridge, *, context: str = "", max_calls=12,
         report = {"status": "failed", "response": str(exc) if isinstance(exc, BackendSelectionError) else "Agent execution failed; see error and existing tool evidence.",
             "error": f"{type(exc).__name__}: {exc}", "events": executor.events,
             "invocations": evidence, "successful_tool_calls": sum(item["ok"] for item in evidence)}
-    (bridge.run_dir / "agent_result.json").write_text(json.dumps(report,
-        ensure_ascii=False, indent=2), encoding="utf-8")
+        if executor.review:
+            executor.review.stop(f"本轮未完成复核：{type(exc).__name__}: {exc}")
+            report["response"] = executor.review.summary
+            report["review"] = dict(contract=executor.review.contract,outcome=executor.review.outcome,evidence=executor.review.facts)
+    record_dir = bridge.run_dir / "turns" / uuid4().hex
+    record_dir.mkdir(parents=True)
+    record = record_dir / "agent_result.json"
+    report["run_record"] = str(record)
+    if executor.review and executor.review.outcome != "compared":
+        try:
+            report["response"] += review_handoff.finalize(executor.review, evidence, record)
+        except (OSError, KeyError, TypeError, ValueError) as exc:
+            report.update(status="failed", completed=False, verified_report=None,
+                          error=f"交付清单未完成核验：{exc}", response=f"交付清单未完成核验：{exc}")
+            executor.review.facts["handoff_error"] = str(exc)
+            report["review"]["outcome"] = "needs_review"
+    serialized = json.dumps(report, ensure_ascii=False, indent=2)
+    record.write_text(serialized, encoding="utf-8")
+    latest = record_dir / "latest.tmp"
+    latest.write_text(serialized, encoding="utf-8")
+    latest.replace(bridge.run_dir / "agent_result.json")
     return report

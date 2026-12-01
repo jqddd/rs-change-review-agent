@@ -10,6 +10,7 @@ from PIL import Image, PngImagePlugin
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from image_quality.inference import ImageQualityInspector
+from rigid_evidence import inspect_local_motion, verify as verify_rigid
 from registered_coverage import require_full_registration_coverage
 from registration.inference import AlignmentInspector, PairRegistrar
 
@@ -39,6 +40,21 @@ def quality_inspect(before: Path, after: Path) -> dict[str, Any]:
 def alignment_inspect(before: Path, after: Path) -> dict[str, Any]:
     """Inspect relative translation on fully valid 256x256 RGB tiles. May return unknown/refused."""
     return AlignmentInspector().inspect(full_input(before), full_input(after))
+
+
+@mcp.tool()
+def alignment_inspect_with_local_motion(before: Path, after: Path) -> dict[str, Any]:
+    """Inspect relative translation and measure local motion on aligned or uncertain tiles."""
+    result = alignment_inspect(before, after)
+    if result["status"] in {"aligned", "unknown"}:
+        result["local_motion_check"] = inspect_local_motion(before, after)
+    return result
+
+
+@mcp.tool()
+def alignment_verify_rigid(before: Path, after: Path) -> dict[str, Any]:
+    """Check uncertain geometry with reciprocal spatial landmarks, without changing either image."""
+    return verify_rigid(full_input(before), full_input(after))
 
 
 @mcp.tool()
