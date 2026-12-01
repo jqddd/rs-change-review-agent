@@ -11,13 +11,23 @@ from unittest.mock import patch, Mock
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from agent_framework.mcp_bridge import MCPBridge, load_services, merge_services, server_parameters
-from agent_framework.lagent_agent import DeepSeekChat, MCPActionExecutor, run_agent
+from agent_framework.lagent_agent import DeepSeekChat, MCPActionExecutor, ReviewProtocol, run_agent
 from lagent.schema import ActionStatusCode
 
 TOOL = "rs_test_quality"
 ENTRY = {"name": TOOL, "server": "quality", "description": "Check quality, not change.",
     "input_schema": {"type": "object", "properties": {"image": {"type": "string"},
         "output_dir": {"type": "string"}}, "required": ["image", "output_dir"]}}
+
+
+class ReviewProtocolTests(unittest.TestCase):
+    def test_next_action_does_not_export_local_tool_evidence(self):
+        executor = Mock()
+        executor.review.next = ("quality_inspect", {"before": "private/tile.png"})
+        executor.review.facts = {"alignment": {"local_sentinel": "private details"}}
+        messages = ReviewProtocol().format([], [], executor)
+        self.assertEqual(json.loads(messages[-1]["content"]), {"allowed": ["quality_inspect"]})
+        self.assertNotIn("private", json.dumps(messages))
 
 
 class FakeBridge:

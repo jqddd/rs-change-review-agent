@@ -20,6 +20,7 @@ from lagent.agents import ReAct
 from lagent.agents.react import ReActProtocol
 from lagent.schema import ActionReturn, ActionStatusCode
 from agent_framework.building_review import BackendSelectionError, BuildingReview, task_contract
+from agent_framework import review_handoff
 
 SYSTEM_RULES = """你是遥感变化复核 Agent。只能使用已注册工具，按其实际适用范围选择。
 先确认用户的任务和数据模态；不得用两张RGB代替SAR、多光谱、时序或点云清单。
@@ -177,14 +178,25 @@ class ReviewProtocol(ReActProtocol):
         if review.next is None:
             return [dict(role="system", content="已到终点，回复 FINISH。")]
         name, _ = review.next
-        return [dict(role="system", content="返回本轮获准执行的 MCP 工具英文名称。运行时已按合同和工具观测检查前置条件。"),
-                dict(role="user", content=json.dumps(dict(allowed=[name], mask_policy=review.contract["mask_policy"],
-                                                         alignment=review.facts.get("alignment")), ensure_ascii=False))]
+        return [dict(role="system", content="逐字符复制 allowed 数组中唯一的工具名，包括每个下划线和最后一个字符。仅返回完整原词，禁止缩写或省略。"),
+                dict(role="user", content=json.dumps({"allowed": [name]}, ensure_ascii=False))]
 
     def parse(self, message, action_executor):
         if action_executor.review.next is None:
             return "", action_executor.finish_action.name, ""
-        lines = message.strip().removeprefix("Action:").strip().splitlines()
+        token = message.strip().removeprefix("Action:").strip()
+        if token.startswith("```json") and token.endswith("```"):
+            token = token[7:-3].strip()
+        if token.startswith("{"):
+            try:
+                response = json.loads(token)
+            except ValueError:
+                response = None
+            if (isinstance(response, dict) and set(response) <= {"tool", "arguments"}
+                    and response.get("tool") == action_executor.review.next[0]
+                    and response.get("arguments", {}) == {}):
+                return "", response["tool"], "{}"
+        lines = token.splitlines()
         name = lines[0].strip(" `") if lines else ""
         return "", name, "{}"
 
@@ -222,8 +234,8 @@ class DeepSeekChat:
             raise RuntimeError("Invalid or truncated DeepSeek response") from exc
 
 
-def run_agent(question: str, llm, bridge, *, context: str = "", max_calls=12,
-              max_turns=14, history: list[dict] | None = None, require_tool=False,
+def run_agent(question: str, llm, bridge, *, context: str = "", max_calls=16,
+              max_turns=18, history: list[dict] | None = None, require_tool=False,
               require_report=False, require_building_review=False, building_backend=None) -> dict[str, Any]:
     if not bridge.tools:
         raise ValueError("No MCP tools discovered; inspect catalog.json and service stderr logs")
@@ -276,6 +288,18 @@ def run_agent(question: str, llm, bridge, *, context: str = "", max_calls=12,
         report = {"status": "failed", "response": str(exc) if isinstance(exc, BackendSelectionError) else "Agent execution failed; see error and existing tool evidence.",
             "error": f"{type(exc).__name__}: {exc}", "events": executor.events,
             "invocations": evidence, "successful_tool_calls": sum(item["ok"] for item in evidence)}
+        if executor.review:
+            executor.review.stop(f"本轮未完成复核：{type(exc).__name__}: {exc}")
+            report["response"] = executor.review.summary
+            report["review"] = dict(contract=executor.review.contract,outcome=executor.review.outcome,evidence=executor.review.facts)
+    if executor.review and executor.review.outcome != "compared":
+        try:
+            report["response"] += review_handoff.finalize(executor.review, evidence, bridge.run_dir)
+        except (OSError, KeyError, TypeError, ValueError) as exc:
+            report.update(status="failed", completed=False, verified_report=None,
+                          error=f"交付清单未完成核验：{exc}", response=f"交付清单未完成核验：{exc}")
+            executor.review.facts["handoff_error"] = str(exc)
+            report["review"]["outcome"] = "needs_review"
     (bridge.run_dir / "agent_result.json").write_text(json.dumps(report,
         ensure_ascii=False, indent=2), encoding="utf-8")
     return report

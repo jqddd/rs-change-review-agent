@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from agent_framework.mcp_bridge import MCPBridge, merge_services
 from agent_framework.lagent_agent import DeepSeekChat, run_agent
+from agent_framework.building_backends import BACKENDS
 
 
 def main():
@@ -29,14 +30,14 @@ def main():
     parser.add_argument("--output-dir", type=Path, default=ROOT / "outputs/mcp-agent")
     parser.add_argument("--device", choices=("auto", "cpu", "cuda"), default="auto")
     parser.add_argument("--model", default="deepseek-flash")
-    parser.add_argument("--max-calls", type=int, default=12)
-    parser.add_argument("--max-turns", type=int, default=14)
+    parser.add_argument("--max-calls", type=int, default=16)
+    parser.add_argument("--max-turns", type=int, default=18)
     parser.add_argument("--tool-timeout", type=float, default=600)
     parser.add_argument("--startup-timeout", type=float, default=180)
     parser.add_argument("--require-tool", action="store_true", help="Fail verification if no successful real MCP call")
     parser.add_argument("--require-report", action="store_true", help="Require successful module 7 Markdown and JSON artifacts in this run")
     parser.add_argument("--require-building-review", action="store_true", help="Require the single-tile reviewed-building contract for this task")
-    parser.add_argument("--building-backend", choices=("tinycd", "bit", "snunet"), help="Explicit detector for the reviewed building workflow")
+    parser.add_argument("--building-backend", choices=tuple(BACKENDS), help="Fixed detector for the reviewed building workflow")
     args = parser.parse_args()
     run_dir = args.output_dir.resolve() / (datetime.now().strftime("%Y%m%d-%H%M%S-") + uuid4().hex[:8])
     services = merge_services([args.config, *args.extra_config], args.services)

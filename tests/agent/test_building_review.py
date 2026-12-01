@@ -200,8 +200,8 @@ class BuildingContractTests(unittest.TestCase):
                 else:
                     self.assertIsNone(flow.next)
 
-    def test_supplement_policy_retains_mask_when_review_finds_no_specks(self):
-        text = "小于16像素的斑块需要翻转补证。"
+    def test_requested_flip_runs_even_without_specks(self):
+        text = "请对整个图块执行同模型翻转补证。"
         contract = self.parse(text, mask_policy="supplement", policy_quote=text)
         flow = BuildingReview(contract, dict(before="a", after="b"), Path("."))
         tile = dict(width=256, height=256, bands=3)
@@ -211,6 +211,11 @@ class BuildingContractTests(unittest.TestCase):
         flow.observe(dict(mask_path="initial"))
         self.assertEqual(flow.next[0], "review_candidates")
         flow.observe(dict(candidates=dict(remove_specks=dict(removed=0)), decision="review"))
+        self.assertEqual(flow.next[0], "review_flip_evidence")
+        flow.observe(dict(probability="prob.npy",peer="flipped.png"))
+        self.assertEqual(flow.next[0], "review_candidates")
+        self.assertEqual(flow.next[1]["disposition"], "pending")
+        flow.observe(dict(candidates={},decision="pending_review"))
         tool, args = flow.next
         self.assertEqual(tool, "stats_report")
         self.assertEqual(args["request"]["inputs"]["building"]["mask"], "initial")

@@ -4,6 +4,8 @@ from pathlib import Path
 import re
 from uuid import uuid4
 
+from .evidence_gates import gradient_evidence, resolve_alignment
+
 def requested(question):
     return "建筑" in question and bool(re.search(r"切块|分块", question))
 
@@ -80,10 +82,27 @@ def run(review, grid, pair):
         check = dict(tile=key, quality_flags=quality["heuristic_flags"])
         facts["checks"].append(check)
         if check["quality_flags"]:
-            review.stop(f"{key} 质量检查告警：{check['quality_flags']}。")
-            return
+            check["gradient_evidence"] = gradient_evidence(quality)
+            if not check["gradient_evidence"]:
+                review.stop(f"{key} 质量检查告警：{check['quality_flags']}。")
+                return
         alignment = yield "alignment_inspect", paths
-        check["alignment"] = alignment["status"]
+        resolver = resolve_alignment(paths, alignment, contract)
+        reply = None
+        while True:
+            try:
+                extra_check = resolver.send(reply)
+            except StopIteration as finished:
+                evidence = finished.value
+                break
+            if needed >= contract["grid_budget"]:
+                resolver.close()
+                review.stop(f"{key} 还需要独立对齐复核。当前预算不足以完成复核、整景推理和报告。")
+                return
+            needed += 1
+            reply = yield extra_check
+        check["alignment_evidence"] = evidence
+        check["alignment"] = evidence["status"]
         if check["alignment"] != "aligned":
             review.stop(f"{key} 对齐检查为 {check['alignment']}。")
             return

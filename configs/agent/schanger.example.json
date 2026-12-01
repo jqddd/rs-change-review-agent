@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "schanger": {
+      "command": "${PROJECT_ROOT}/mcp_services/schanger/.venv/Scripts/python.exe",
+      "args": ["${PROJECT_ROOT}/mcp_services/schanger/server.py"],
+      "env": {
+        "SCHANGER_HOME": "${PROJECT_ROOT}/work/schanger",
+        "SCHANGER_OUTPUT": "${PROJECT_ROOT}/outputs/mcp-schanger",
+        "PYTHONIOENCODING": "utf-8"
+      }
+    }
+  }
+}
