@@ -6,6 +6,7 @@ from dataclasses import asdict
 import json
 from pathlib import Path
 import sys
+import time
 from typing import Any
 from urllib.parse import urlparse
 from uuid import uuid4
@@ -213,6 +214,19 @@ class ReviewProtocol(ReActProtocol):
         return "", name, "{}"
 
 
+class ReviewTransitions:
+    """Return the single next action already determined from the contract and tool evidence."""
+    def __init__(self, review):
+        self.review = review
+
+    def chat(self, messages, **kwargs):
+        return self.review.next[0] if self.review.next is not None else "FINISH"
+
+
+class TemporaryModelFailure(RuntimeError):
+    pass
+
+
 class DeepSeekChat:
     """Bounded HTTP LLM for Lagent's existing text ReAct protocol, not tool_calls."""
     def __init__(self, key: str, model="deepseek-flash",
@@ -225,7 +239,6 @@ class DeepSeekChat:
         self._key, self.model, self.endpoint, self.timeout = key, model, endpoint, timeout
 
     def chat(self, messages, **kwargs):
-        # No implicit retries: a timeout must not silently multiply API cost.
         response = requests.post(self.endpoint,
             headers={"Authorization": f"Bearer {self._key}"},
             json={"model": self.model, "messages": messages, "temperature": 0.1,
@@ -233,7 +246,8 @@ class DeepSeekChat:
             timeout=(15, self.timeout))
         if response.status_code != 200:
             # Do not include request headers or raw response bodies in durable logs.
-            raise RuntimeError(f"DeepSeek HTTP {response.status_code}; check account, model and connectivity")
+            error = TemporaryModelFailure if response.status_code in (408, 500, 502, 503, 504) else RuntimeError
+            raise error(f"DeepSeek HTTP {response.status_code}; check account, model and connectivity")
         try:
             choice = response.json()["choices"][0]
             content = choice["message"]["content"]
@@ -244,6 +258,14 @@ class DeepSeekChat:
             return content
         except (KeyError, IndexError, TypeError, ValueError) as exc:
             raise RuntimeError("Invalid or truncated DeepSeek response") from exc
+
+    def read_contract(self, messages):
+        """Retry a temporary planning failure once, before any imagery tool is called."""
+        try:
+            return self.chat(messages)
+        except (requests.Timeout, TemporaryModelFailure):
+            time.sleep(1)
+            return self.chat(messages)
 
 
 def run_agent(question: str, llm, bridge, *, context: str = "", max_calls=16,
@@ -260,13 +282,17 @@ def run_agent(question: str, llm, bridge, *, context: str = "", max_calls=16,
     before = len(bridge.invocations)
     try:
         contract = task_contract(llm, question, context, bridge.tools, required=require_building_review or building_backend is not None,
-                                 backend=building_backend)
+                                 backend=building_backend, read_intent=llm.read_contract if isinstance(llm, DeepSeekChat) else None)
         if require_building_review and contract is None:
             raise ValueError("本任务需要明确单块建筑复核请求、双期输入和模块五、六、七的工具。")
         if contract:
             contract[0]["grid_budget"] = min(max_calls, max_turns - 1)
             executor.review = BuildingReview(*contract, output_dir)
-            agent = ReAct(llm=llm, action_executor=executor, protocol=ReviewProtocol(), max_turn=max_turns)
+            action_source = llm
+            if isinstance(llm, DeepSeekChat):
+                action_source = ReviewTransitions(executor.review)
+                executor.review.facts["action_source"] = "validated_contract_and_local_tool_evidence"
+            agent = ReAct(llm=action_source, action_executor=executor, protocol=ReviewProtocol(), max_turn=max_turns)
         result = agent.chat([*(history or []), {"role": "user", "content": question}])
         completed = bool(result.actions and result.actions[-1].type == executor.finish_action.name)
         evidence = bridge.invocations[before:]

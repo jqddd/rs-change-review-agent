@@ -67,7 +67,7 @@ def authorized_model_text(question):
     return "使用 " + selected if selected else question
 
 
-def task_contract(llm, question, context, tools, required=False, backend=None):
+def task_contract(llm, question, context, tools, required=False, backend=None, *, read_intent=None):
     normalized = building_backends.model_text(question)
     model_question = authorized_model_text(normalized)
     named = re.findall(MODEL, model_question, re.I)
@@ -134,8 +134,9 @@ def task_contract(llm, question, context, tools, required=False, backend=None):
     if multi:
         instructions = INTENT + grid_review.GRID_INTENT
     messages = [dict(role="system", content=instructions), dict(role="user", content=question)]
+    read_intent = read_intent or llm.chat
     for _ in range(2):
-        reply = llm.chat(messages).strip()
+        reply = read_intent(messages).strip()
         try:
             data = json.loads(reply.removeprefix("```json").removesuffix("```").strip())
             if data is None:

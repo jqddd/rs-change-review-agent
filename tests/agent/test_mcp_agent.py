@@ -201,6 +201,31 @@ class AgentTests(unittest.TestCase):
         self.assertEqual(post.call_args.kwargs["timeout"], (15, 120))
         self.assertEqual(post.call_args.kwargs["json"]["thinking"], {"type": "disabled"})
 
+    def test_review_resumes_after_transient_contract_error_and_finishes_without_a_network_echo(self):
+        names = ("grid_inspect", "quality_inspect")
+        properties = {side: {"type": "string"} for side in ("before", "after")}
+        for name in names:
+            self.bridge.tools[name] = {**ENTRY, "name": name, "input_schema": {
+                "type": "object", "properties": properties, "required": list(properties)}}
+
+        def invoke(name, arguments):
+            data = {"before":{"width":256,"height":256}} if name == names[0] else {"heuristic_flags":[]}
+            call = dict(tool=name, ok=True, arguments=arguments, result=data)
+            self.bridge.invocations.append(call)
+            return call
+
+        self.bridge.invoke = invoke
+        answer = Mock(status_code=200)
+        policy = dict(repair="inspect", mask_policy="retain", alignment_quote="", policy_quote="", size=16)
+        answer.json.return_value = {"choices": [{"message": {"content": json.dumps(policy)}}]}
+        with patch("agent_framework.lagent_agent.time.sleep"), patch(
+                "agent_framework.lagent_agent.requests.post", side_effect=[Mock(status_code=503), answer]) as post:
+            report = run_agent("建筑只做质量检查。", DeepSeekChat("test-key"), self.bridge, require_building_review=True,
+                               context=json.dumps({"image_before":"a","image_after":"b"}))
+        self.assertEqual(post.call_count, 2)
+        self.assertEqual(report["status"], "completed")
+        self.assertEqual([call["tool"] for call in self.bridge.invocations], list(names))
+
     def test_empty_or_truncated_llm_response_rejected(self):
         for content, finish in (("", "stop"), ("Action: partial", "length")):
             response = Mock(status_code=200)
