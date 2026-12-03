@@ -1,0 +1,43 @@
+import asyncio
+import json
+from pathlib import Path
+import sys
+from tempfile import TemporaryDirectory
+
+import numpy as np
+from PIL import Image
+from client import connect
+from server import AlignmentInspector, ImageQualityInspector, PairRegistrar
+
+
+async def verify(a,b,root):
+    async with connect() as session:
+        tools=(await session.list_tools()).tools
+        assert len(tools)==3 and all(t.outputSchema for t in tools)
+        async def call(name, first, second, **kwargs):
+            r=await session.call_tool(name,dict(before=str(first),after=str(second),**kwargs))
+            assert not r.isError,r.content
+            return r.structuredContent
+        quality=await call("quality_inspect",a,b)
+        assert quality==ImageQualityInspector().inspect(str(a),str(b))
+        assert await call("alignment_inspect",a,b)==AlignmentInspector().inspect(a,b)
+        shifted=root/"shift.png"
+        Image.fromarray(np.roll(np.asarray(Image.open(a)),3,axis=1)).save(shifted)
+        for other,status in ((a,"noop"),(shifted,"registered")):
+            ref=PairRegistrar().register(a,other)
+            out=await call("alignment_register",a,other,output_dir=str(root))
+            assert ref["status"]==out["status"]==status
+            for key in ("valid_mask","aligned_image"):
+                np.testing.assert_array_equal(np.asarray(Image.open(out[key])),ref[key])
+        plain=root/"plain.png"
+        Image.new("RGB",(256,256)).save(plain)
+        out=await call("alignment_register",plain,plain,output_dir=str(root))
+        assert out["status"] in ("refused","unknown") and out["aligned_image"] is None
+        bad=await session.call_tool("quality_inspect",dict(before="relative.png",after=str(b)))
+        assert bad.isError
+        print("PASS: quality, alignment, registration, noop, uncertain and invalid input")
+
+
+if __name__=="__main__":
+    with TemporaryDirectory() as tmp:
+        asyncio.run(verify(Path(sys.argv[1]).resolve(),Path(sys.argv[2]).resolve(),Path(tmp)))
