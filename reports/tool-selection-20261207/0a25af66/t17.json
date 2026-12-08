@@ -1,0 +1,87 @@
+{
+  "task_id": "T17",
+  "declared_dataset_id": null,
+  "operation": "detect",
+  "decision": "candidates_available",
+  "compatible_tools": [
+    "rs_m3c2_detect_geometric_changes"
+  ],
+  "candidates": [
+    {
+      "model_id": "R087",
+      "checkpoint_id": null,
+      "algorithm": "M3C2",
+      "tool": "rs_m3c2_detect_geometric_changes",
+      "service": "m3c2",
+      "status": "precheck_passed",
+      "reasons": [],
+      "missing_conditions": [],
+      "remaining_checks": [
+        "Complete algorithm-specific validation, radiometry, quality masks and physical alignment"
+      ],
+      "input_requirements": "Run the verified original M3C2 CLI, preserving before-cloud point index and XYZ, native signed distance/LOD95/significance and invalid support. Requires CloudCompare M3C2; no substitute algorithm or semantic/volume claim.",
+      "output_labels": null,
+      "evaluations": [
+        {
+          "evaluation_id": "hkscd-m3c2-8c9b5dc5:R087:labelled_scene",
+          "dataset_id": "hkscd",
+          "evaluation_kind": "labelled_scene",
+          "sample_count": 12,
+          "sample_unit": "points",
+          "metrics": {
+            "f1": 0.177841444165904,
+            "fn": 1040,
+            "fp": 60945,
+            "image_count": 12,
+            "iou": 0.09759932449154886,
+            "pixel_accuracy": 0.771349841934996,
+            "precision": 0.09909976496326627,
+            "recall": 0.8657024793388429,
+            "specificity": 0.768575301788135,
+            "tn": 202402,
+            "tp": 6704
+          },
+          "path": "reports/labelled-task-coverage/hkscd-m3c2-8c9b5dc5/summary.json",
+          "sha256": "031eadf5e6e6ce9f48c66917277a8b2e4b5bf1670f9965b39bffd26c535fee3c",
+          "protocol": {
+            "limit": "Point-level change annotations are real. M3C2 significance against cd_type measures binary agreement on supported points; the data provide no independent surveyed signed-distance truth.",
+            "policy": {
+              "max_threads": 2,
+              "min_points": 5,
+              "normal_diameter_m": 2.0,
+              "normal_mode": "vertical_positive_z",
+              "projection_diameter_m": 2.0,
+              "search_half_length_m": 5.0
+            },
+            "scope": "12 fixed ID-hash 48 m tiles with both source clouds, 2 m input halo, no GT-driven tile selection."
+          },
+          "weight_binding": "not_applicable",
+          "eligible_for_routing": false,
+          "cost": {}
+        }
+      ],
+      "reference_evidence": []
+    },
+    {
+      "model_id": "R088",
+      "checkpoint_id": null,
+      "algorithm": "C2C",
+      "tool": "rs_c2c_compare_pointclouds",
+      "service": "multidomain",
+      "status": "incompatible",
+      "reasons": [
+        "task requires 'pointcloud_c2c', found 'pointcloud_m3c2'"
+      ],
+      "missing_conditions": [],
+      "remaining_checks": [],
+      "input_requirements": "Compute exact unsigned directed AFTER-to-BEFORE nearest-neighbour point-cloud distances and threshold candidates in metres. Cheap C2C contrast to M3C2; not signed motion, significance, volume, or damage classes.",
+      "output_labels": null,
+      "evaluations": [],
+      "reference_evidence": []
+    }
+  ],
+  "recommended_tool": null,
+  "selection_contract_sha256": "782253c5cde59588544d5f1976dbf16b72dde8eed03c2ec1b264e6830abeec5e",
+  "scope": "Task and input prechecks with local file/header verification. Dataset identity is caller-declared. Candidate order follows registry IDs. Model tools perform complete validation.",
+  "recommendation_requirement": "Exact-domain frozen routing references and a task-specific selection policy"
+}

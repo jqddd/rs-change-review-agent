@@ -58,6 +58,14 @@ class AgentTests(unittest.TestCase):
             self.assertEqual(result.state, ActionStatusCode.ARGS_ERROR)
         self.assertFalse(self.bridge.invocations)
 
+    def test_declared_unavailable_tool_never_reaches_mcp(self):
+        self.bridge.tools[TOOL]['capabilities']=[{'tool_name':TOOL,'available_for_inference':False,'operational_status':'blocked_missing_official_checkpoint'}]
+        executor=MCPActionExecutor(self.bridge,Path(self.tmp.name)/'artifacts')
+        result=executor.actions[TOOL]({'image':'input'})
+        self.assertEqual(result.state,ActionStatusCode.API_ERROR)
+        self.assertIn('blocked_missing_official_checkpoint',result.errmsg)
+        self.assertFalse(self.bridge.invocations)
+
     def test_output_directory_fixed_by_executor(self):
         result = self.executor(TOOL, '{"image":"x","output_dir":"C:/outside"}')
         self.assertEqual(result.state, ActionStatusCode.SUCCESS)
@@ -80,6 +88,16 @@ class AgentTests(unittest.TestCase):
         observations = [item["content"] for item in llm.prompts[1] if item["role"] == "system"
                         and item["content"].startswith("Response:")]
         self.assertEqual(json.loads(observations[0].removeprefix("Response:"))["quality"], "unknown")
+
+    def test_prose_action_rejected_and_exact_name_returned_for_recovery(self):
+        llm = SequenceLLM(['Action: 调用质量检查工具\nAction Input: {"image":"x"}',
+                           f'Action: {TOOL}\nAction Input: {{"image":"x"}}',
+                           'Final Answer: 质量状态未知。'])
+        result = run_agent("检查质量", llm, self.bridge, require_tool=True)
+        self.assertEqual(result["status"], "completed")
+        self.assertEqual(result["events"][0]["state"], "ARGS_ERROR")
+        self.assertIn("Allowed names: " + TOOL, result["events"][0]["error"])
+        self.assertEqual(len(self.bridge.invocations), 1)
 
     def test_no_tool_answer_cannot_pass_required_verification(self):
         result = run_agent("实际检测", SequenceLLM(['Final Answer: 完成']),

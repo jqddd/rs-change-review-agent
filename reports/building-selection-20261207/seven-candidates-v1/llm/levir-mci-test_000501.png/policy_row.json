@@ -1,0 +1,22 @@
+{
+  "study_sha256": "1ac08dc7f999ac4f0026196631d1e1b21e730664cc7575f13fddbe0a03a5ab2b",
+  "row": {
+    "dataset_id": "levir-mci",
+    "id": "test_000501.png",
+    "strategy": "llm_agent",
+    "selected_tool": null,
+    "accepted": false,
+    "model_calls": 2,
+    "model_seconds": 1.497757900011493,
+    "scheduler_seconds": 5.833193900005426,
+    "estimated_inference_and_scheduler_seconds": 7.330951800016919,
+    "reason": "参考F1最高的主模型 rs_snunet_c16_detect_buildings（F1=0.9398，耗时0.105s，通过0.5门槛）实际预测经 rs_evaluate_result 检查为全背景（foreground_pixels=0，state=all_background），属退化结果；启用唯一备选 rs_ddpm_cd_detect_buildings（参考F1=0.9373，耗时1.43s）得到190个变化像素、非退化，但未对其做独立精度验证，且主模型已失败，故保留候选并转人工复核。主模型掩膜：D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\levir-mci-test_000501.png\\artifacts\\b5233d4a\\mask_label.png；备选掩膜：D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\levir-mci-test_000501.png\\artifacts\\d3d53647\\mask_label.png；评估记录：D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\levir-mci-test_000501.png\\artifacts\\8ccaf252\\result.json。限制：均为已验证预测回放而非实时推理；参考成绩来自LEVIR-MCI开发/复验划分，非盲测泛化证据；像素数不等于栋数，变化不自动等于新增或拆除；未执行配准或后处理。"
+  },
+  "metadata": {
+    "sample": "levir-mci-test_000501.png",
+    "execution_status": "completed",
+    "model_attempts": 2,
+    "accepted": false,
+    "agent_record": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\levir-mci-test_000501.png\\agent_result.json"
+  }
+}

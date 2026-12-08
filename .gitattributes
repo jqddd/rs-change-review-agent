@@ -19,3 +19,18 @@ algorithms/sccd_monitor/** -text whitespace=cr-at-eol
 algorithms/**/vendor/** whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
 algorithms/**/upstream/** whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
 algorithms/**/reference/** whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
+
+# Registry and evaluation manifests bind these files by exact byte SHA256.
+# Disable EOL conversion so checkout on another machine preserves audited bytes.
+algorithms/** -text
+Multi_change/** -text
+agent_framework/** -text
+agent_runtime/pyproject.toml -text
+agent_runtime/uv.lock -text
+mcp_services/** -text
+scripts/** -text
+evaluation/** -text
+tests/** -text
+configs/** -text
+reports/** -text
+outputs/** -text

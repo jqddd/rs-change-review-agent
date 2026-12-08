@@ -1,0 +1,85 @@
+{
+  "status": "completed",
+  "response": " {\"text\": \"{\\n  \\\"received\\\": \\\"contract-ok\\\",\\n  \\\"fixture_only\\\": true\\n}\"}",
+  "completed": true,
+  "successful_tool_calls": 1,
+  "tool_attempts": 1,
+  "events": [
+    {
+      "tool": "rs_test_probe_metadata",
+      "state": "SUCCESS",
+      "arguments": {
+        "value": "contract-ok"
+      },
+      "error": null
+    }
+  ],
+  "invocations": [
+    {
+      "tool": "rs_test_probe_metadata",
+      "arguments": {
+        "value": "contract-ok"
+      },
+      "ok": true,
+      "result": {
+        "text": "{\n  \"received\": \"contract-ok\",\n  \"fixture_only\": true\n}"
+      },
+      "verified_artifacts": [],
+      "elapsed_seconds": 2.5320000000065193
+    }
+  ],
+  "actions": [
+    {
+      "args": {
+        "value": "contract-ok"
+      },
+      "url": null,
+      "type": "rs_test_probe_metadata",
+      "result": [
+        {
+          "type": "text",
+          "content": "{\"text\": \"{\\n  \\\"received\\\": \\\"contract-ok\\\",\\n  \\\"fixture_only\\\": true\\n}\"}"
+        }
+      ],
+      "errmsg": null,
+      "state": 0,
+      "thought": "",
+      "valid": 0
+    },
+    {
+      "args": {
+        "text": " {\"text\": \"{\\n  \\\"received\\\": \\\"contract-ok\\\",\\n  \\\"fixture_only\\\": true\\n}\"}"
+      },
+      "url": null,
+      "type": "FinishAction",
+      "result": [
+        {
+          "type": "text",
+          "content": " {\"text\": \"{\\n  \\\"received\\\": \\\"contract-ok\\\",\\n  \\\"fixture_only\\\": true\\n}\"}"
+        }
+      ],
+      "errmsg": null,
+      "state": 0,
+      "thought": "",
+      "valid": 1
+    }
+  ],
+  "history": [
+    {
+      "role": "user",
+      "content": "检查接口兼容"
+    },
+    {
+      "role": "assistant",
+      "content": "Action: rs_test_probe_metadata\nAction Input: {\"value\": \"contract-ok\"}"
+    },
+    {
+      "role": "system",
+      "content": "Response:{\"text\": \"{\\n  \\\"received\\\": \\\"contract-ok\\\",\\n  \\\"fixture_only\\\": true\\n}\"}\n"
+    },
+    {
+      "role": "assistant",
+      "content": "Final Answer: {\"text\": \"{\\n  \\\"received\\\": \\\"contract-ok\\\",\\n  \\\"fixture_only\\\": true\\n}\"}"
+    }
+  ]
+}

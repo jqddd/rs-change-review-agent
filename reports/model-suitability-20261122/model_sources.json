@@ -1,0 +1,67 @@
+{
+  "review_date": "2026-11-22",
+  "models": {
+    "ddpm_cd": {
+      "official_repository": "https://github.com/wgcban/ddpm-cd",
+      "official_revision_reviewed": "4970792f65227958ffaa1de787649ce2c5839f12",
+      "integration_branch": "feat/ddpm-cd-tool",
+      "integration_tip": "c62319860aa073f64ef1d5c0534c0428041a6f2b",
+      "pretrained_dataset": "LEVIR-CD",
+      "weights": [
+        {
+          "path": "algorithms\\ddpm_cd\\checkpoints\\diffusion-model-I190000_E97_gen.pth",
+          "bytes": 1564451029,
+          "sha256": "fbc657dad536ec4ee7a43599d9d6f497d68dda7ebff49fa6d3af66f3432d56df"
+        },
+        {
+          "path": "algorithms\\ddpm_cd\\checkpoints\\cd-levir-50-100-400-best_cd_model_gen.pth",
+          "bytes": 185642343,
+          "sha256": "ed871000590ca88986b33b568705782643f4e972cb3374a28c35cb120e55197c"
+        }
+      ]
+    },
+    "changeformer": {
+      "official_repository": "https://github.com/wgcban/ChangeFormer",
+      "official_revision_reviewed": "afd1b7ed640aa265a2c730de958416ae7356a2f9",
+      "integration_branch": "feat/changeformer-tool",
+      "integration_tip": "ca8323107d167e872e08e5065556bdb29cd4f296",
+      "pretrained_dataset": "LEVIR-CD",
+      "weights": [
+        {
+          "path": "algorithms\\changeformer\\checkpoints\\best_ckpt.pt",
+          "bytes": 492671152,
+          "sha256": "db0dd783c3c3f27d02f55f24fa8199d2b2b47c422c7f7bd2e4d96e2fa65d69f2"
+        }
+      ]
+    },
+    "bit": {
+      "official_repository": "https://github.com/justchenhao/BIT_CD",
+      "official_revision_reviewed": "adcd7aea6f234586ffffdd4e9959404f96271711",
+      "integration_branch": "feat/bit-tool",
+      "integration_tip": "cac8d7c4907423a161dcd8391d4fa1202fd4aa96",
+      "pretrained_dataset": "LEVIR-CD",
+      "weights": [
+        {
+          "path": "algorithms\\bit\\checkpoints\\best_ckpt.pt",
+          "bytes": 60048699,
+          "sha256": "c159ba76143447f58c9f367ce8126a0014f2e4ba218cdb97cca173952c38cb3b"
+        }
+      ]
+    },
+    "tinycd": {
+      "official_repository": "https://github.com/AndreaCodegoni/Tiny_model_4_CD",
+      "official_revision_reviewed": "1696827ffb7473c448591aaaa4434d4d4934a1ba",
+      "integration_branch": "feat/tinycd-tool",
+      "integration_tip": "b03b50ab072e61602349191ab109150efabcbd6a",
+      "pretrained_dataset": "LEVIR-CD",
+      "weights": [
+        {
+          "path": "algorithms\\tinycd\\pretrained_models\\levir_best.pth",
+          "bytes": 1276499,
+          "sha256": "743645b87199c96bd0c3271ae5df6f0918b3f1d84618dfb9396843ca08ee4a3e"
+        }
+      ]
+    }
+  },
+  "provenance_note": "Official current source revisions reviewed; exact evaluated vendored source hashes are recorded by each worker identity.json. Reviewed revision is not a claim of byte-identical vendor code. Integration refs fetched before evaluation."
+}

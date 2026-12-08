@@ -1,0 +1,72 @@
+{
+  "dataset": "sysu",
+  "duplicate_image_pairs": 0,
+  "inference_seconds": 14.340057899942622,
+  "input_manifest": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\SYSU-CD\\annotated-test-192\\manifest.json",
+  "manifest_sha256": "9daf14a93335ef35ce7995b6b2c54690ac05dff64168ebfb51f4f29f182314db",
+  "model": "changeformer_dsifn",
+  "native_size": 256,
+  "negative_pair_scores": {
+    "f1": null,
+    "fn": 0,
+    "fp": 0,
+    "image_count": 0,
+    "iou": null,
+    "pixel_accuracy": null,
+    "precision": null,
+    "recall": null,
+    "specificity": null,
+    "tn": 0,
+    "tp": 0
+  },
+  "peak_cuda_bytes": 483557376,
+  "positive_pair_scores": {
+    "f1": 0.3963106704771313,
+    "fn": 1911699,
+    "fp": 141545,
+    "image_count": 192,
+    "iou": 0.24712434209127157,
+    "pixel_accuracy": 0.8368228276570638,
+    "precision": 0.826432275540372,
+    "recall": 0.2606525150087579,
+    "specificity": 0.985841613522912,
+    "tn": 9855710,
+    "tp": 673958
+  },
+  "positive_pairs": 192,
+  "protocol": "whole_image",
+  "provenance": {
+    "device": "cuda:0",
+    "load_seconds": 4.111926500001573,
+    "model_input_size": 256,
+    "training_dataset": "DSIFN-CD",
+    "weight_path": "D:\\AIProjects\\Change-Agent\\RS-Weight\\changeformer_dsifn\\best_ckpt.pt",
+    "weight_sha256": "df2bc1e3e48980c6d6f5dfd226eaea38a0a950f62f117b0a0f903f2c9b491330"
+  },
+  "sample_count": 192,
+  "scores": {
+    "f1": 0.3963106704771313,
+    "fn": 1911699,
+    "fp": 141545,
+    "image_count": 192,
+    "iou": 0.24712434209127157,
+    "pixel_accuracy": 0.8368228276570638,
+    "precision": 0.826432275540372,
+    "recall": 0.2606525150087579,
+    "specificity": 0.985841613522912,
+    "tn": 9855710,
+    "tp": 673958
+  },
+  "source": {
+    "archive": "test-00000-of-00003-64a36a60d556358d.parquet",
+    "archive_sha256": "1e60d11416b5b6824881e227de69ecb9b79a3b2474c7472240dedb7d5c121617",
+    "revision": "fa1aa2f7a050b015a03417b2ac45c34506c031b8",
+    "split_scope": "first of three published test shards",
+    "url": "https://huggingface.co/datasets/ericyu/SYSU_CD",
+    "verification": "pinned release SHA256"
+  },
+  "source_pairs": 1334,
+  "split_limit": "No new train/test overlap audit against the exact checkpoint's training files.",
+  "task": "binary_mixed_changes",
+  "tiles_per_pair": 1
+}

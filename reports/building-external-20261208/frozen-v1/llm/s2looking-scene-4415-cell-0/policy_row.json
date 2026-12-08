@@ -1,0 +1,23 @@
+{
+  "study_sha256": "5da5fc7a58ed287d3f7c8768a9fb5836c029628469c00f8026df4db6b05fb713",
+  "row": {
+    "dataset_id": "s2looking",
+    "id": "scene-4415-cell-0",
+    "strategy": "llm_agent",
+    "selected_tool": "rs_tinycd_detect_buildings",
+    "accepted": false,
+    "model_calls": 2,
+    "model_seconds": 0.1829862999998113,
+    "scheduler_seconds": 6.532187599999816,
+    "estimated_inference_and_scheduler_seconds": 6.715173899999627,
+    "reason": "参考集F1全部为0.0，均达0.0下限；按F1相同取最低耗时选rs_tinycd_detect_buildings（0.1166s）为主模型。实际预测经rs_evaluate_result确认为全背景（foreground_pixels=0/65536，state=all_background），触发全背景复核规则；已用唯一备选rs_snunet_c16_detect_buildings（次低耗时0.1284s）重试，其输出同样为全背景（changed_pixels=0，且源预测哈希与主模型一致），故保留候选并转人工。限制：unknown配准未解决；参考F1为0.0仅支持临时研究性推理，不构成生产建议或精度保证；预测为已验证回放而非实时推理；像素数不等于栋数，变化不等于新增或拆除。主模型掩膜：D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\s2looking-scene-4415-cell-0\\artifacts\\fff86195\\mask_label.png；备选掩膜：D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\s2looking-scene-4415-cell-0\\artifacts\\37b7efe9\\mask_label.png；评估记录：D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\s2looking-scene-4415-cell-0\\artifacts\\bf46611d\\result.json"
+  },
+  "metadata": {
+    "sample": "s2looking-scene-4415-cell-0",
+    "execution_status": "completed",
+    "model_attempts": 2,
+    "accepted": false,
+    "agent_record": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\s2looking-scene-4415-cell-0\\agent_result.json",
+    "decision_parsing": "strict_json"
+  }
+}

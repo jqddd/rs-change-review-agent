@@ -1,0 +1,123 @@
+{
+  "task_id": "T09",
+  "declared_dataset_id": null,
+  "operation": "detect",
+  "decision": "candidates_available",
+  "compatible_tools": [
+    "rs_prithvi_segment_burn_scars"
+  ],
+  "candidates": [
+    {
+      "model_id": "R058",
+      "checkpoint_id": null,
+      "algorithm": "dNBR / RdNBR / RBR",
+      "tool": "rs_dnbr_detect_burn_changes",
+      "service": "burn_change",
+      "status": "incompatible",
+      "reasons": [
+        "task requires 'burn_change_dnbr', found 'prithvi_burn_scars'"
+      ],
+      "missing_conditions": [],
+      "remaining_checks": [],
+      "input_requirements": "Compute pre/post NBR, unscaled dNBR and a provisional threshold Mask, preserving GeoTIFF grid/NoData. Requires supported optical spectral bands; rejects RGB, mixed grids/units/dates. No learned weights, severity classes or independent accuracy guarantee.",
+      "output_labels": null,
+      "evaluations": [
+        {
+          "evaluation_id": "burn-intensity-dnbr-6e224c08:R058:core_diagnostic",
+          "dataset_id": "burn-intensity",
+          "evaluation_kind": "core_diagnostic",
+          "sample_count": 24,
+          "sample_unit": "image_pairs_or_chips",
+          "metrics": {
+            "f1": 0.0005701908658385323,
+            "fn": 266253,
+            "fp": 3678,
+            "image_count": 24,
+            "iou": 0.00028517673550413323,
+            "pixel_accuracy": 0.7674422010760702,
+            "precision": 0.020505992010652462,
+            "recall": 0.00028911500769721775,
+            "specificity": 0.9958876310272536,
+            "tn": 890697,
+            "tp": 77
+          },
+          "path": "reports/labelled-task-coverage/burn-intensity-dnbr-6e224c08/summary.json",
+          "sha256": "ff6b259c78066bbe965a9c1390626ca18fa416cead833df52b2769c6368a5275",
+          "protocol": {
+            "limit": "Archive provides TOA sample values and phase names. The assessment does not claim a surface-reflectance production manifest, exact acquisition dates or calibrated severity thresholds.",
+            "manifest_sha256": "439275ed0baa5b3f9f06b03f3d8da1e8c061ce823710ab02edd56e46039d1fa1",
+            "policy": {
+              "calibration_status": "experimental",
+              "description": "Research plumbing default, not a calibrated USGS severity class or accepted event threshold. Freeze a separate task policy after development-set evaluation.",
+              "dnbr_threshold": 0.2,
+              "method": "dnbr_unscaled_before_minus_after",
+              "profile_id": "dnbr_research_v1",
+              "valid_reflectance_range": [
+                0.0,
+                1.5
+              ]
+            },
+            "scope": "Same-chip native 224 pre/post archives, joint positive source NIR/SWIR2, fixed 0.20 dNBR kernel. Classes 2–4 low or higher severity as positives."
+          },
+          "weight_binding": "not_applicable",
+          "eligible_for_routing": false,
+          "cost": {}
+        }
+      ],
+      "reference_evidence": []
+    },
+    {
+      "model_id": "R061",
+      "checkpoint_id": "R061:0c5f9334be9a75c9006387ab8f3dc05a55ea7fb5ef7956717316be57c62954d3",
+      "algorithm": "Prithvi-EO2-300M-BurnScars",
+      "tool": "rs_prithvi_segment_burn_scars",
+      "service": "prithvi_burn",
+      "status": "precheck_passed",
+      "reasons": [],
+      "missing_conditions": [],
+      "remaining_checks": [
+        "Complete algorithm-specific validation, radiometry, quality masks and physical alignment"
+      ],
+      "input_requirements": "Run official Prithvi EO2 300M UNet BurnScars task weights on a single prepared HLS observation. Return burn-scar candidate labels0/1/255 and validity in original grid. Not a generic two-image detector; no event date, severity or calibrated confidence inference.",
+      "output_labels": null,
+      "evaluations": [
+        {
+          "evaluation_id": "hls-prithvi-f9837d64:R061:labelled_scene",
+          "dataset_id": "hls-burn",
+          "evaluation_kind": "labelled_scene",
+          "sample_count": 24,
+          "sample_unit": "image_pairs_or_chips",
+          "metrics": {
+            "f1": 0.9547944367295035,
+            "fn": 30972,
+            "fp": 36998,
+            "image_count": 24,
+            "iou": 0.9134991912422544,
+            "pixel_accuracy": 0.9891935755432982,
+            "precision": 0.9509831068056349,
+            "recall": 0.9586364395178792,
+            "specificity": 0.9933228683187626,
+            "tn": 5504004,
+            "tp": 717803
+          },
+          "path": "reports/labelled-task-coverage/hls-prithvi-f9837d64/summary.json",
+          "sha256": "f6a947733e0bc38cbef1a84ccf0cf31879153a17da11e3f9ee4f942810ef1f1a",
+          "protocol": {
+            "manifest_sha256": "a29211e0b9bbae7feaad13d13ca7ee280fb1e70eb4858d44c2093502d7e0cab5",
+            "scope": "Author checkpoint test split, fixed hash sample, native 512, single-date burn scar segmentation"
+          },
+          "weight_binding": "exact_hash",
+          "eligible_for_routing": false,
+          "cost": {
+            "device": "cpu"
+          }
+        }
+      ],
+      "reference_evidence": []
+    }
+  ],
+  "recommended_tool": null,
+  "selection_contract_sha256": "782253c5cde59588544d5f1976dbf16b72dde8eed03c2ec1b264e6830abeec5e",
+  "scope": "Task and input prechecks with local file/header verification. Dataset identity is caller-declared. Candidate order follows registry IDs. Model tools perform complete validation.",
+  "recommendation_requirement": "Exact-domain frozen routing references and a task-specific selection policy"
+}

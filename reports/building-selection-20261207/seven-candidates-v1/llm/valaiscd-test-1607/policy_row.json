@@ -1,0 +1,22 @@
+{
+  "study_sha256": "1ac08dc7f999ac4f0026196631d1e1b21e730664cc7575f13fddbe0a03a5ab2b",
+  "row": {
+    "dataset_id": "valaiscd",
+    "id": "test-1607",
+    "strategy": "llm_agent",
+    "selected_tool": null,
+    "accepted": false,
+    "model_calls": 0,
+    "model_seconds": 0,
+    "scheduler_seconds": 1.861533999996027,
+    "estimated_inference_and_scheduler_seconds": 1.861533999996027,
+    "reason": "参考成绩中仅 rs_changeformer_levir_detect_buildings（F1=0.6883，耗时0.1178s）与 rs_mci_detect_buildings（F1=0.5774，耗时0.1539s）达到F1≥0.5门槛，主模型应为ChangeFormer-LEVIR。但当前可用工具列表缺少 rs_select_change_tools 等输入检查/路由接口，无法完成“通过输入检查”这一前置条件；且 alignment_status 为 unknown，双期影像配准状态未核实。按规则不得在未通过输入检查时自动选定主模型，故转人工。已提供的影像路径：D:\\AIProjects\\Change-Agent\\RS-Dataset\\ValaisCD\\patches\\test\\1607-before.png 与 1607-after.png；未调用任何预测或评估工具，未生成结果文件。"
+  },
+  "metadata": {
+    "sample": "valaiscd-test-1607",
+    "execution_status": "completed",
+    "model_attempts": 0,
+    "accepted": false,
+    "agent_record": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\valaiscd-test-1607\\agent_result.json"
+  }
+}

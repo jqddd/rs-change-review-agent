@@ -1,0 +1,121 @@
+{
+  "date": "2026-12-05",
+  "scope": "First building-domain integration batch only",
+  "new_services": [
+    "tinycd_whu",
+    "changer_s2looking"
+  ],
+  "registered_service_count": 20,
+  "configured_tool_count": 22,
+  "task_capabilities": 18,
+  "protocols": {
+    "protocol-whu-fixed": {
+      "status": "passed",
+      "record": "D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\protocol-whu-fixed\\20261205T063125Z-658a8e21\\protocol_report.json"
+    },
+    "protocol-changer": {
+      "status": "passed",
+      "record": "D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\protocol-changer\\20261205T062847Z-4ecfbbb7\\protocol_report.json"
+    },
+    "gpu-whu": {
+      "status": "passed",
+      "record": "D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\gpu-whu\\20261205T063604Z-d8391eca\\protocol_report.json"
+    },
+    "gpu-changer": {
+      "status": "passed",
+      "record": "D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\gpu-changer\\20261205T063634Z-bf72fdb4\\protocol_report.json"
+    },
+    "regression-levir": {
+      "status": "passed",
+      "record": "D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\regression-levir\\20261205T063540Z-bf633f9f\\protocol_report.json"
+    }
+  },
+  "unit_regressions": {
+    "new_domain_contract_tests": 9,
+    "common_contract_tests": 6,
+    "agent_framework_tests": 15,
+    "total_passed": 30
+  },
+  "changer_reference": {
+    "status": "passed",
+    "source_class_bodies": "Open-CD 6c1ee51605311338f860eec7bc8a06b9f4f39abb, registry decorators removed only",
+    "reference_dependencies": {
+      "mmcv": "1.5.0",
+      "mmseg": "0.24.1",
+      "torch": "2.1.2+cu121"
+    },
+    "strict_tensor_count": 173,
+    "cases": [
+      {
+        "size": 64,
+        "logit_max_absolute_error": 0.0,
+        "argmax_equal": true
+      },
+      {
+        "size": 128,
+        "logit_max_absolute_error": 0.0,
+        "argmax_equal": true
+      }
+    ],
+    "scope": "Random normalized tensor numerical compatibility, not scene precision or full original software environment"
+  },
+  "lagent_chain": {
+    "status": "passed",
+    "services": 3,
+    "tools": 3,
+    "scripted_selection_only": true,
+    "LLM_autonomous_routing_verified": false,
+    "cases": [
+      {
+        "case": "whu",
+        "status": "passed",
+        "scope": "Real RGB demo, not an independent WHU accuracy test",
+        "record": "D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\agent\\whu\\agent_result.json"
+      },
+      {
+        "case": "side_looking_contract",
+        "status": "passed",
+        "scope": "Synthetic1024 protocol input, not real S2Looking imagery",
+        "record": "D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\agent\\side_looking_contract\\agent_result.json"
+      }
+    ]
+  },
+  "live_deepseek_routing": {
+    "LLM_model": "deepseek-flash",
+    "cases": [
+      {
+        "case": "whu",
+        "expected_tool": "rs_tinycd_whu_detect_buildings",
+        "successful_tools": [
+          "rs_tinycd_whu_detect_buildings"
+        ],
+        "passed": true,
+        "record": "D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\live-routing\\whu\\agent_result.json",
+        "scope": "Explicit-domain prompt routing; no autonomous best-model or scene accuracy proof"
+      },
+      {
+        "case": "s2looking",
+        "expected_tool": "rs_changer_s2looking_detect_buildings",
+        "successful_tools": [
+          "rs_changer_s2looking_detect_buildings"
+        ],
+        "passed": true,
+        "record": "D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\live-routing\\s2looking\\agent_result.json",
+        "scope": "Explicit-domain prompt routing; no autonomous best-model or scene accuracy proof"
+      }
+    ],
+    "passed": true
+  },
+  "input_evidence": {
+    "WHU_tool": "Existing real RGB demo pair, not WHU independent test imagery",
+    "S2Looking_tool": "Explicitly synthetic1024 PNG pair, not real side-looking imagery"
+  },
+  "adaptation_limits": {
+    "WHU": "279 tensors loaded strictly after explicit bijective three-key namespace migration; source training graph not independently recovered",
+    "Changer": "173 author tensors preserved; pure torch inference port matches pinned author class bodies at two random grids, max error0; not benchmark accuracy reproduction"
+  },
+  "independent_scene_accuracy_tested": false,
+  "automatic_best_model_selection_proven": false,
+  "new_training_or_finetuning": false,
+  "other_research_candidates_integrated_in_this_batch": false
+}

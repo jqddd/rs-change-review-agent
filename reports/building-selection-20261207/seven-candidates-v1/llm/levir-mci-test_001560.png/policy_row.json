@@ -1,0 +1,22 @@
+{
+  "study_sha256": "1ac08dc7f999ac4f0026196631d1e1b21e730664cc7575f13fddbe0a03a5ab2b",
+  "row": {
+    "dataset_id": "levir-mci",
+    "id": "test_001560.png",
+    "strategy": "llm_agent",
+    "selected_tool": null,
+    "accepted": false,
+    "model_calls": 2,
+    "model_seconds": 1.4460660999902757,
+    "scheduler_seconds": 6.5933281000034185,
+    "estimated_inference_and_scheduler_seconds": 8.039394199993694,
+    "reason": "参考F1最高且≥0.5的主模型 rs_snunet_c16_detect_buildings（F1 0.9398，0.105s）实际预测经 rs_evaluate_result 确认为全背景（foreground_pixels=0，all_background），属退化结果；唯一备选 rs_ddpm_cd_detect_buildings（F1 0.9373）同样为全背景退化。两个候选均未产出有效变化掩膜，按规则保留候选并转人工。另注：本次为已验证预测回放，非实时推理；参考成绩来自开发/复验范围，非新的盲测泛化结论；对齐状态未知。"
+  },
+  "metadata": {
+    "sample": "levir-mci-test_001560.png",
+    "execution_status": "completed",
+    "model_attempts": 2,
+    "accepted": false,
+    "agent_record": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\levir-mci-test_001560.png\\agent_result.json"
+  }
+}

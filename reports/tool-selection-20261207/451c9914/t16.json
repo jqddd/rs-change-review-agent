@@ -1,0 +1,61 @@
+{
+  "task_id": "T16",
+  "declared_dataset_id": null,
+  "operation": "detect",
+  "decision": "candidates_available",
+  "compatible_tools": [
+    "rs_cold_detect_historical_breaks"
+  ],
+  "candidates": [
+    {
+      "model_id": "R084",
+      "checkpoint_id": null,
+      "algorithm": "COLD / pyxccd",
+      "tool": "rs_cold_detect_historical_breaks",
+      "service": "cold_monitor",
+      "status": "precheck_passed",
+      "reasons": [],
+      "missing_conditions": [],
+      "remaining_checks": [
+        "Complete algorithm-specific validation, radiometry, quality masks and physical alignment"
+      ],
+      "input_requirements": "Run official pyxccd COLD on dense six-band optical history and return native segments, break evidence and supported fitted trajectories. No thermal zero padding, neural weights, online state update, annual segmentation or confirmed disturbance cause.",
+      "output_labels": null,
+      "evaluations": [
+        {
+          "evaluation_id": "nafd-cold-sccd-6da06998:R084:disturbance_year_intervals",
+          "dataset_id": "nafd",
+          "evaluation_kind": "disturbance_year_intervals",
+          "sample_count": 123,
+          "sample_unit": "sites",
+          "metrics": {
+            "f1": 0.56,
+            "fn": 15,
+            "fp": 18,
+            "precision": 0.5384615384615384,
+            "recall": 0.5833333333333334,
+            "tp": 21
+          },
+          "path": "reports/labelled-task-coverage/nafd-cold-sccd-6da06998/summary.json",
+          "sha256": "118d1d7409f659159b69ffbce142b098e2f8369b4468daa8816a17a9228684fd",
+          "protocol": {
+            "limit": "Reference is interpreted disturbance-year intervals. Track generic confirmed breaks without semantic filtering. S-CCD initializes through 1990 and updates year by year; onset dates do not measure alert latency.",
+            "scope": "Clear QA=0 Landsat observations within scaled reflectance range; six bands and the same scoring years for both methods.",
+            "year_window": [
+              1991,
+              2012
+            ]
+          },
+          "weight_binding": "not_applicable",
+          "eligible_for_routing": false,
+          "cost": {}
+        }
+      ],
+      "reference_evidence": []
+    }
+  ],
+  "recommended_tool": null,
+  "selection_contract_sha256": "782253c5cde59588544d5f1976dbf16b72dde8eed03c2ec1b264e6830abeec5e",
+  "scope": "Task and input prechecks with local file/header verification. Dataset identity is caller-declared. Candidate order follows registry IDs. Model tools perform complete validation.",
+  "recommendation_requirement": "Exact-domain frozen routing references and a task-specific selection policy"
+}

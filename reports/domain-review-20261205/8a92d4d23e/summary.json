@@ -1,0 +1,145 @@
+{
+  "device": "cuda",
+  "fixed_union_rule": "pixelwise OR of both building masks",
+  "limits": [
+    "One labeled building dataset used in the comparison.",
+    "Reference and evaluation tile IDs are disjoint. Source scene, geography and upstream training overlaps are unverified.",
+    "Matcher has one compatible reference gallery per demonstrated task. Top-1 matches do not establish multi-domain discrimination.",
+    "No visual embedding run. Statistical matching did not assign evidence for unknown dataset identities.",
+    "Preview colors: green TP, red FP, blue FN."
+  ],
+  "model_timings": {
+    "rs_tinycd_detect_buildings": {
+      "checkpoint_sha256": "743645b87199c96bd0c3271ae5df6f0918b3f1d84618dfb9396843ca08ee4a3e",
+      "load_seconds": 7.884748199954629,
+      "peak_cuda_allocated_bytes": 183763968
+    },
+    "rs_tinycd_whu_detect_buildings": {
+      "checkpoint_sha256": "13759cd8ccaa1397ad086a848f6d306ccc51df1ae468aecdfc2a7722fc5a8fb4",
+      "load_seconds": 0.36185690003912896,
+      "peak_cuda_allocated_bytes": 183763968
+    }
+  },
+  "per_checkpoint_test": {
+    "rs_tinycd_detect_buildings": {
+      "f1": 0.8933771968358405,
+      "fn": 18692,
+      "fp": 14075,
+      "iou": 0.8073005492760612,
+      "pixel_accuracy": 0.9895836512247721,
+      "precision": 0.9070036339610175,
+      "recall": 0.8801541351696193,
+      "specificity": 0.9952922658366338,
+      "tn": 2975686,
+      "tp": 137275
+    },
+    "rs_tinycd_whu_detect_buildings": {
+      "f1": 0.4687792071163212,
+      "fn": 106061,
+      "fp": 7046,
+      "iou": 0.306147362480293,
+      "pixel_accuracy": 0.9640442530314127,
+      "precision": 0.8762817811490378,
+      "recall": 0.3199779440522675,
+      "specificity": 0.9976432898816996,
+      "tn": 2982715,
+      "tp": 49906
+    }
+  },
+  "protocol_id": "53fdd2f0f174f38c1a0f58404b4ee9427d41f2e9f71daa0b4df7b41a4287711d",
+  "reference_tiles": 24,
+  "strategies": {
+    "dynamic": {
+      "accepted_samples": 19,
+      "accepted_subset": {
+        "f1": 0.9019767598484824,
+        "fn": 15762,
+        "fp": 14075,
+        "iou": 0.8214550720474891,
+        "pixel_accuracy": 0.9760380795127467,
+        "precision": 0.9070036339610175,
+        "recall": 0.8970052993720473,
+        "specificity": 0.9871125407110948,
+        "tn": 1078072,
+        "tp": 137275
+      },
+      "common_accepted_subset": {
+        "f1": 0.9019767598484824,
+        "fn": 15762,
+        "fp": 14075,
+        "iou": 0.8214550720474891,
+        "pixel_accuracy": 0.9760380795127467,
+        "precision": 0.9070036339610175,
+        "recall": 0.8970052993720473,
+        "specificity": 0.9871125407110948,
+        "tn": 1078072,
+        "tp": 137275
+      },
+      "estimated_total_policy_seconds": 5.614417399978265,
+      "model_calls": 73,
+      "offered_samples": 48
+    },
+    "fixed_single": {
+      "accepted_samples": 48,
+      "accepted_subset": {
+        "f1": 0.8933771968358405,
+        "fn": 18692,
+        "fp": 14075,
+        "iou": 0.8073005492760612,
+        "pixel_accuracy": 0.9895836512247721,
+        "precision": 0.9070036339610175,
+        "recall": 0.8801541351696193,
+        "specificity": 0.9952922658366338,
+        "tn": 2975686,
+        "tp": 137275
+      },
+      "common_accepted_subset": {
+        "f1": 0.9019767598484824,
+        "fn": 15762,
+        "fp": 14075,
+        "iou": 0.8214550720474891,
+        "pixel_accuracy": 0.9760380795127467,
+        "precision": 0.9070036339610175,
+        "recall": 0.8970052993720473,
+        "specificity": 0.9871125407110948,
+        "tn": 1078072,
+        "tp": 137275
+      },
+      "estimated_total_policy_seconds": 1.813410499598831,
+      "model_calls": 48,
+      "offered_samples": 48
+    },
+    "fixed_union": {
+      "accepted_samples": 48,
+      "accepted_subset": {
+        "f1": 0.8810404896721719,
+        "fn": 17641,
+        "fp": 19713,
+        "iou": 0.7873747723132969,
+        "pixel_accuracy": 0.9881254831949869,
+        "precision": 0.8752649662425097,
+        "recall": 0.8868927401309251,
+        "specificity": 0.9934064963721181,
+        "tn": 2970048,
+        "tp": 138326
+      },
+      "common_accepted_subset": {
+        "f1": 0.889556270096463,
+        "fn": 14711,
+        "fp": 19637,
+        "iou": 0.8010818073363679,
+        "pixel_accuracy": 0.9724153217516447,
+        "precision": 0.8756860783854447,
+        "recall": 0.9038729196207453,
+        "specificity": 0.982019819676289,
+        "tn": 1072510,
+        "tp": 138326
+      },
+      "estimated_total_policy_seconds": 3.744785899994895,
+      "model_calls": 96,
+      "offered_samples": 48
+    }
+  },
+  "test_tiles": 48,
+  "timing_scope": "in-process inference and routing replay; excludes MCP startup, model loading, artifact writes and LLM"
+}

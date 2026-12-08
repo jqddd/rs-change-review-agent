@@ -1,0 +1,346 @@
+{
+  "status": "completed",
+  "response": " 已按异构（光学反射率 vs SAR 正线性功率）模态实际调用官方 MATLAB IRG-McS 类无关变化检测，未把两期强行当作同源 RGB。\n\n结果要点\n- 变化候选像素：430 个（有效像素 16384，无效 0；影像 128×128，EPSG:32650，10 m 网格）。\n- 输出为类无关二值候选：0=未变化候选，1=变化候选，255=无效；不识别建筑、道路、地类、损毁等级或变化原因，也不区分新增/拆除方向。\n- 差异栅格（forward/backward/fused）是图割差异量，不是概率，也不是标定置信度。\n- 网格对齐仅为元数据匹配，未做配准估计；输入为全有效裁剪，缺失像素被拒绝而非补零。\n- 策略为实验性（profile irg-mcs-synthetic-smoke-v1，超像素 400、迭代 2、lambda 0.05、seed 71），无独立真实场景精度标定。\n- 数据来源为合成数据（real_event=false，无真值），扰动不等于真实变化标签，因此 430 个候选不能当作真实变化事实。\n- 原生运行：MATLAB R2024a，graphCut MEX 已加载，耗时约 3.6 s（总调用约 148.5 s）。\n\n实际生成文件（绝对路径）\n- 变化掩膜：D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-heterogeneous\\artifacts\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\mask_label.tif\n- 前向差异：D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-heterogeneous\\artifacts\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\difference_forward.tif\n- 后向差异：D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-heterogeneous\\artifacts\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\difference_backward.tif\n- 融合差异：D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-heterogeneous\\artifacts\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\difference_fused.tif\n- 有效掩膜：D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-heterogeneous\\artifacts\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\valid_mask.tif\n- 运行记录：D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-heterogeneous\\artifacts\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\result.json\n- MATLAB 日志：D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-heterogeneous\\artifacts\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\matlab.log\n\n说明：输出目录由执行器固定，未写入我请求的 outputs 路径。若需换算面积，需另行确认该 10 m 网格的尺度可信性；本次未做质量检查、配准或后处理。",
+  "completed": true,
+  "successful_tool_calls": 1,
+  "tool_attempts": 1,
+  "events": [
+    {
+      "tool": "rs_irg_mcs_detect_heterogeneous_changes",
+      "state": "SUCCESS",
+      "arguments": {
+        "analysis_manifest": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t13\\analysis_manifest.json",
+        "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-heterogeneous\\artifacts"
+      },
+      "error": null
+    }
+  ],
+  "invocations": [
+    {
+      "tool": "rs_irg_mcs_detect_heterogeneous_changes",
+      "arguments": {
+        "analysis_manifest": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t13\\analysis_manifest.json",
+        "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-heterogeneous\\artifacts"
+      },
+      "ok": true,
+      "result": {
+        "schema_version": "0.1",
+        "run_id": "irg_mcs_4866ec860ac3449e9f5e93b1b32942bc",
+        "summary": "430 class-agnostic change candidate pixels from official MATLAB IRG-McS; scene accuracy is unvalidated.",
+        "artifacts": [
+          {
+            "kind": "mask_label",
+            "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-heterogeneous\\artifacts\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\mask_label.tif",
+            "encoding": "uint8",
+            "nodata": 255,
+            "shape": [
+              128,
+              128
+            ],
+            "crs": "EPSG:32650",
+            "transform": [
+              10.0,
+              0.0,
+              500000.0,
+              0.0,
+              -10.0,
+              3200000.0
+            ],
+            "labels": {
+              "0": "unchanged_candidate",
+              "1": "change_candidate",
+              "255": "invalid"
+            }
+          },
+          {
+            "kind": "difference_forward",
+            "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-heterogeneous\\artifacts\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\difference_forward.tif",
+            "encoding": "float32",
+            "nodata": -9999,
+            "shape": [
+              128,
+              128
+            ],
+            "crs": "EPSG:32650",
+            "transform": [
+              10.0,
+              0.0,
+              500000.0,
+              0.0,
+              -10.0,
+              3200000.0
+            ]
+          },
+          {
+            "kind": "difference_backward",
+            "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-heterogeneous\\artifacts\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\difference_backward.tif",
+            "encoding": "float32",
+            "nodata": -9999,
+            "shape": [
+              128,
+              128
+            ],
+            "crs": "EPSG:32650",
+            "transform": [
+              10.0,
+              0.0,
+              500000.0,
+              0.0,
+              -10.0,
+              3200000.0
+            ]
+          },
+          {
+            "kind": "difference_fused",
+            "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-heterogeneous\\artifacts\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\difference_fused.tif",
+            "encoding": "float32",
+            "nodata": -9999,
+            "shape": [
+              128,
+              128
+            ],
+            "crs": "EPSG:32650",
+            "transform": [
+              10.0,
+              0.0,
+              500000.0,
+              0.0,
+              -10.0,
+              3200000.0
+            ]
+          },
+          {
+            "kind": "valid_mask",
+            "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-heterogeneous\\artifacts\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\valid_mask.tif",
+            "encoding": "uint8",
+            "nodata": null,
+            "shape": [
+              128,
+              128
+            ],
+            "crs": "EPSG:32650",
+            "transform": [
+              10.0,
+              0.0,
+              500000.0,
+              0.0,
+              -10.0,
+              3200000.0
+            ],
+            "labels": {
+              "0": "invalid",
+              "1": "valid"
+            }
+          },
+          {
+            "kind": "run_record",
+            "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-heterogeneous\\artifacts\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\result.json"
+          }
+        ],
+        "diagnostics": {
+          "candidate_pixels": 430,
+          "valid_pixels": 16384,
+          "invalid_pixels": 0,
+          "policy": {
+            "profile_id": "irg-mcs-synthetic-smoke-v1",
+            "method": "official_irg_mcs_v2",
+            "calibration_status": "experimental",
+            "superpixels": 400,
+            "iterations": 2,
+            "lambda": 0.05,
+            "rng_seed": 71
+          },
+          "policy_sha256": "7918bb53c6c1a9925b99543c862bb3c87337b0e46d71c0cc9488c3b23c4966de",
+          "native": {
+            "matlab_version": "24.1.0.2537033 (R2024a)",
+            "superpixels_actual": 400,
+            "Ns_requested": 400,
+            "iterations": 2,
+            "lambda": 0.05,
+            "graphcut_mex": "D:\\AIProjects\\Change-Agent\\work\\t13-implementation\\GC\\GC\\graphCutMex.mexw64",
+            "Kmin": 2,
+            "Kmax": 20,
+            "elapsed_seconds": 3.6370789,
+            "native_original_functions": 1
+          },
+          "grid_alignment": "metadata match only; no registration estimated",
+          "requires_fully_valid_crop": true
+        },
+        "warnings": [
+          "Class-agnostic unsupervised change candidates do not identify buildings, damage grades or physical causes.",
+          "Original global graph method is restricted here to fully valid prepared crops; missing pixels are rejected, not zero-filled.",
+          "Native MATLAB, Image Processing/Statistics toolboxes and the separately licensed graphCut MEX are required.",
+          "Policy is experimental and has no independent real-scene accuracy calibration."
+        ],
+        "elapsed_seconds": 148.53841380000813,
+        "provenance": {
+          "algorithm": "IRG-McS",
+          "device": "cpu",
+          "native_matlab": true,
+          "python_reimplementation": false,
+          "upstream_commit": "eec2afce73d9da749034354b7522c69c82c0404a",
+          "runtime": {
+            "available": true,
+            "historical_native_verification_for_this_host": true,
+            "matlab_path": "D:\\Program Files\\MATLAB\\R2024a\\bin\\matlab.exe",
+            "graphcut_dir": "D:\\AIProjects\\Change-Agent\\work\\t13-implementation\\GC\\GC",
+            "missing": [],
+            "current_license_checked_by_discovery": false,
+            "license_check_performed_inside_each_inference": true,
+            "last_verification": {
+              "verified_client_date": "2026-11-29",
+              "host": "jetttt",
+              "native_smoke_passed": true,
+              "matlab_path": "D:\\Program Files\\MATLAB\\R2024a\\bin\\matlab.exe",
+              "matlab_version": "24.1.0.2537033 (R2024a)",
+              "graphcut_sha256": "691b1a21cf1ebf5ff9c6175674dc8965d4cfae8ec0a376b95ae24eba22984d01",
+              "toolbox_license_tested": [
+                "MATLAB",
+                "Image Processing",
+                "Statistics and Machine Learning"
+              ],
+              "graphcut_4_node_example": {
+                "cut": 22,
+                "labels": [
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                "passed": true
+              },
+              "native_synthetic": {
+                "candidate_pixels": 430,
+                "superpixels_actual": 400,
+                "elapsed_seconds_including_process_start": 11.094907600010629
+              },
+              "scope": "Historical verification on this host only; each inference rechecks toolbox availability. No real scene accuracy or cross-host license claim."
+            }
+          },
+          "graphcut_sha256": "691b1a21cf1ebf5ff9c6175674dc8965d4cfae8ec0a376b95ae24eba22984d01",
+          "native_log_path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-heterogeneous\\artifacts\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\matlab.log",
+          "source": {
+            "kind": "synthetic",
+            "real_event": false,
+            "ground_truth": null,
+            "description": "128x128 optical-like and positive linear-power SAR-like arrays on an invented 10m projected grid. Only native integration and coordinate checks; perturbation is not a real change label."
+          },
+          "inputs": [
+            {
+              "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t13\\after.tif",
+              "sha256": "270d5f9d4a09898b64421ca8710c168f7aeb5770eff076e3704d8dc2f38a28a0"
+            },
+            {
+              "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t13\\after_valid.tif",
+              "sha256": "8c8c8f781d65040b5fd30f384d93d46018e74240923181fe2965e482a8899167"
+            },
+            {
+              "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t13\\analysis_manifest.json",
+              "sha256": "5342ff97eecfa53c4b4075505ae921194e3559d1816ef942998470f80fbc69a3"
+            },
+            {
+              "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t13\\before.tif",
+              "sha256": "df56e3eca812fce961c1f3f63bb569c8c7ce878e38dd3143afa27ebe33b9ed7f"
+            },
+            {
+              "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t13\\before_valid.tif",
+              "sha256": "8c8c8f781d65040b5fd30f384d93d46018e74240923181fe2965e482a8899167"
+            },
+            {
+              "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t13\\policy.json",
+              "sha256": "7918bb53c6c1a9925b99543c862bb3c87337b0e46d71c0cc9488c3b23c4966de"
+            }
+          ]
+        }
+      },
+      "verified_artifacts": [
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-heterogeneous\\artifacts\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\mask_label.tif",
+          "sha256": "d2c4eedc7c24e165efaa4cf66cdee3ebf69058af5e2041ea247b5b51091ff173",
+          "size_bytes": 502
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-heterogeneous\\artifacts\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\difference_forward.tif",
+          "sha256": "c9d74ac6b855d638943219e64a7c859b066107248bdd3ebe767ada8f6046b299",
+          "size_bytes": 5068
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-heterogeneous\\artifacts\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\difference_backward.tif",
+          "sha256": "98a8d32df2767d8c1d808a6407a684acd5d8e6f620219ae6e74ae8145b55ee54",
+          "size_bytes": 5086
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-heterogeneous\\artifacts\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\difference_fused.tif",
+          "sha256": "50667496035eb39886ea328b472f0e77bf4b5f6d5d4d12b49eab67812c2831e5",
+          "size_bytes": 5099
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-heterogeneous\\artifacts\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\valid_mask.tif",
+          "sha256": "8c8c8f781d65040b5fd30f384d93d46018e74240923181fe2965e482a8899167",
+          "size_bytes": 450
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-heterogeneous\\artifacts\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\result.json",
+          "sha256": "07ddbcbca2b5e52913315422ae36988fdef15b014955b45ac66aace9b8e3ec43",
+          "size_bytes": 8188
+        }
+      ],
+      "elapsed_seconds": 153.93799999999464
+    }
+  ],
+  "actions": [
+    {
+      "args": {
+        "analysis_manifest": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t13\\analysis_manifest.json",
+        "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-heterogeneous\\artifacts"
+      },
+      "url": null,
+      "type": "rs_irg_mcs_detect_heterogeneous_changes",
+      "result": [
+        {
+          "type": "text",
+          "content": "{\"schema_version\": \"0.1\", \"run_id\": \"irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\", \"summary\": \"430 class-agnostic change candidate pixels from official MATLAB IRG-McS; scene accuracy is unvalidated.\", \"artifacts\": [{\"kind\": \"mask_label\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\outputs\\\\mcp-agent-routing\\\\20261130-235750-773923fb\\\\1-heterogeneous\\\\artifacts\\\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\\\mask_label.tif\", \"encoding\": \"uint8\", \"nodata\": 255, \"shape\": [128, 128], \"crs\": \"EPSG:32650\", \"transform\": [10.0, 0.0, 500000.0, 0.0, -10.0, 3200000.0], \"labels\": {\"0\": \"unchanged_candidate\", \"1\": \"change_candidate\", \"255\": \"invalid\"}}, {\"kind\": \"difference_forward\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\outputs\\\\mcp-agent-routing\\\\20261130-235750-773923fb\\\\1-heterogeneous\\\\artifacts\\\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\\\difference_forward.tif\", \"encoding\": \"float32\", \"nodata\": -9999, \"shape\": [128, 128], \"crs\": \"EPSG:32650\", \"transform\": [10.0, 0.0, 500000.0, 0.0, -10.0, 3200000.0]}, {\"kind\": \"difference_backward\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\outputs\\\\mcp-agent-routing\\\\20261130-235750-773923fb\\\\1-heterogeneous\\\\artifacts\\\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\\\difference_backward.tif\", \"encoding\": \"float32\", \"nodata\": -9999, \"shape\": [128, 128], \"crs\": \"EPSG:32650\", \"transform\": [10.0, 0.0, 500000.0, 0.0, -10.0, 3200000.0]}, {\"kind\": \"difference_fused\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\outputs\\\\mcp-agent-routing\\\\20261130-235750-773923fb\\\\1-heterogeneous\\\\artifacts\\\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\\\difference_fused.tif\", \"encoding\": \"float32\", \"nodata\": -9999, \"shape\": [128, 128], \"crs\": \"EPSG:32650\", \"transform\": [10.0, 0.0, 500000.0, 0.0, -10.0, 3200000.0]}, {\"kind\": \"valid_mask\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\outputs\\\\mcp-agent-routing\\\\20261130-235750-773923fb\\\\1-heterogeneous\\\\artifacts\\\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\\\valid_mask.tif\", \"encoding\": \"uint8\", \"nodata\": null, \"shape\": [128, 128], \"crs\": \"EPSG:32650\", \"transform\": [10.0, 0.0, 500000.0, 0.0, -10.0, 3200000.0], \"labels\": {\"0\": \"invalid\", \"1\": \"valid\"}}, {\"kind\": \"run_record\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\outputs\\\\mcp-agent-routing\\\\20261130-235750-773923fb\\\\1-heterogeneous\\\\artifacts\\\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\\\result.json\"}], \"diagnostics\": {\"candidate_pixels\": 430, \"valid_pixels\": 16384, \"invalid_pixels\": 0, \"policy\": {\"profile_id\": \"irg-mcs-synthetic-smoke-v1\", \"method\": \"official_irg_mcs_v2\", \"calibration_status\": \"experimental\", \"superpixels\": 400, \"iterations\": 2, \"lambda\": 0.05, \"rng_seed\": 71}, \"policy_sha256\": \"7918bb53c6c1a9925b99543c862bb3c87337b0e46d71c0cc9488c3b23c4966de\", \"native\": {\"matlab_version\": \"24.1.0.2537033 (R2024a)\", \"superpixels_actual\": 400, \"Ns_requested\": 400, \"iterations\": 2, \"lambda\": 0.05, \"graphcut_mex\": \"D:\\\\AIProjects\\\\Change-Agent\\\\work\\\\t13-implementation\\\\GC\\\\GC\\\\graphCutMex.mexw64\", \"Kmin\": 2, \"Kmax\": 20, \"elapsed_seconds\": 3.6370789, \"native_original_functions\": 1}, \"grid_alignment\": \"metadata match only; no registration estimated\", \"requires_fully_valid_crop\": true}, \"warnings\": [\"Class-agnostic unsupervised change candidates do not identify buildings, damage grades or physical causes.\", \"Original global graph method is restricted here to fully valid prepared crops; missing pixels are rejected, not zero-filled.\", \"Native MATLAB, Image Processing/Statistics toolboxes and the separately licensed graphCut MEX are required.\", \"Policy is experimental and has no independent real-scene accuracy calibration.\"], \"elapsed_seconds\": 148.53841380000813, \"provenance\": {\"algorithm\": \"IRG-McS\", \"device\": \"cpu\", \"native_matlab\": true, \"python_reimplementation\": false, \"upstream_commit\": \"eec2afce73d9da749034354b7522c69c82c0404a\", \"runtime\": {\"available\": true, \"historical_native_verification_for_this_host\": true, \"matlab_path\": \"D:\\\\Program Files\\\\MATLAB\\\\R2024a\\\\bin\\\\matlab.exe\", \"graphcut_dir\": \"D:\\\\AIProjects\\\\Change-Agent\\\\work\\\\t13-implementation\\\\GC\\\\GC\", \"missing\": [], \"current_license_checked_by_discovery\": false, \"license_check_performed_inside_each_inference\": true, \"last_verification\": {\"verified_client_date\": \"2026-11-29\", \"host\": \"jetttt\", \"native_smoke_passed\": true, \"matlab_path\": \"D:\\\\Program Files\\\\MATLAB\\\\R2024a\\\\bin\\\\matlab.exe\", \"matlab_version\": \"24.1.0.2537033 (R2024a)\", \"graphcut_sha256\": \"691b1a21cf1ebf5ff9c6175674dc8965d4cfae8ec0a376b95ae24eba22984d01\", \"toolbox_license_tested\": [\"MATLAB\", \"Image Processing\", \"Statistics and Machine Learning\"], \"graphcut_4_node_example\": {\"cut\": 22, \"labels\": [0, 0, 1, 0], \"passed\": true}, \"native_synthetic\": {\"candidate_pixels\": 430, \"superpixels_actual\": 400, \"elapsed_seconds_including_process_start\": 11.094907600010629}, \"scope\": \"Historical verification on this host only; each inference rechecks toolbox availability. No real scene accuracy or cross-host license claim.\"}}, \"graphcut_sha256\": \"691b1a21cf1ebf5ff9c6175674dc8965d4cfae8ec0a376b95ae24eba22984d01\", \"native_log_path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\outputs\\\\mcp-agent-routing\\\\20261130-235750-773923fb\\\\1-heterogeneous\\\\artifacts\\\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\\\matlab.log\", \"source\": {\"kind\": \"synthetic\", \"real_event\": false, \"ground_truth\": null, \"description\": \"128x128 optical-like and positive linear-power SAR-like arrays on an invented 10m projected grid. Only native integration and coordinate checks; perturbation is not a real change label.\"}, \"inputs\": [{\"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\mcp-smoke\\\\t13\\\\after.tif\", \"sha256\": \"270d5f9d4a09898b64421ca8710c168f7aeb5770eff076e3704d8dc2f38a28a0\"}, {\"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\mcp-smoke\\\\t13\\\\after_valid.tif\", \"sha256\": \"8c8c8f781d65040b5fd30f384d93d46018e74240923181fe2965e482a8899167\"}, {\"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\mcp-smoke\\\\t13\\\\analysis_manifest.json\", \"sha256\": \"5342ff97eecfa53c4b4075505ae921194e3559d1816ef942998470f80fbc69a3\"}, {\"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\mcp-smoke\\\\t13\\\\before.tif\", \"sha256\": \"df56e3eca812fce961c1f3f63bb569c8c7ce878e38dd3143afa27ebe33b9ed7f\"}, {\"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\mcp-smoke\\\\t13\\\\before_valid.tif\", \"sha256\": \"8c8c8f781d65040b5fd30f384d93d46018e74240923181fe2965e482a8899167\"}, {\"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\mcp-smoke\\\\t13\\\\policy.json\", \"sha256\": \"7918bb53c6c1a9925b99543c862bb3c87337b0e46d71c0cc9488c3b23c4966de\"}]}}"
+        }
+      ],
+      "errmsg": null,
+      "state": 0,
+      "thought": " 清单为光学与SAR正线性功率的异构对齐数据，符合 IRG-McS 异构变化检测的输入模态与清单契约，直接调用该工具。\n",
+      "valid": 0
+    },
+    {
+      "args": {
+        "text": " 已按异构（光学反射率 vs SAR 正线性功率）模态实际调用官方 MATLAB IRG-McS 类无关变化检测，未把两期强行当作同源 RGB。\n\n结果要点\n- 变化候选像素：430 个（有效像素 16384，无效 0；影像 128×128，EPSG:32650，10 m 网格）。\n- 输出为类无关二值候选：0=未变化候选，1=变化候选，255=无效；不识别建筑、道路、地类、损毁等级或变化原因，也不区分新增/拆除方向。\n- 差异栅格（forward/backward/fused）是图割差异量，不是概率，也不是标定置信度。\n- 网格对齐仅为元数据匹配，未做配准估计；输入为全有效裁剪，缺失像素被拒绝而非补零。\n- 策略为实验性（profile irg-mcs-synthetic-smoke-v1，超像素 400、迭代 2、lambda 0.05、seed 71），无独立真实场景精度标定。\n- 数据来源为合成数据（real_event=false，无真值），扰动不等于真实变化标签，因此 430 个候选不能当作真实变化事实。\n- 原生运行：MATLAB R2024a，graphCut MEX 已加载，耗时约 3.6 s（总调用约 148.5 s）。\n\n实际生成文件（绝对路径）\n- 变化掩膜：D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-heterogeneous\\artifacts\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\mask_label.tif\n- 前向差异：D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-heterogeneous\\artifacts\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\difference_forward.tif\n- 后向差异：D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-heterogeneous\\artifacts\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\difference_backward.tif\n- 融合差异：D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-heterogeneous\\artifacts\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\difference_fused.tif\n- 有效掩膜：D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-heterogeneous\\artifacts\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\valid_mask.tif\n- 运行记录：D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-heterogeneous\\artifacts\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\result.json\n- MATLAB 日志：D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-heterogeneous\\artifacts\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\matlab.log\n\n说明：输出目录由执行器固定，未写入我请求的 outputs 路径。若需换算面积，需另行确认该 10 m 网格的尺度可信性；本次未做质量检查、配准或后处理。"
+      },
+      "url": null,
+      "type": "FinishAction",
+      "result": [
+        {
+          "type": "text",
+          "content": " 已按异构（光学反射率 vs SAR 正线性功率）模态实际调用官方 MATLAB IRG-McS 类无关变化检测，未把两期强行当作同源 RGB。\n\n结果要点\n- 变化候选像素：430 个（有效像素 16384，无效 0；影像 128×128，EPSG:32650，10 m 网格）。\n- 输出为类无关二值候选：0=未变化候选，1=变化候选，255=无效；不识别建筑、道路、地类、损毁等级或变化原因，也不区分新增/拆除方向。\n- 差异栅格（forward/backward/fused）是图割差异量，不是概率，也不是标定置信度。\n- 网格对齐仅为元数据匹配，未做配准估计；输入为全有效裁剪，缺失像素被拒绝而非补零。\n- 策略为实验性（profile irg-mcs-synthetic-smoke-v1，超像素 400、迭代 2、lambda 0.05、seed 71），无独立真实场景精度标定。\n- 数据来源为合成数据（real_event=false，无真值），扰动不等于真实变化标签，因此 430 个候选不能当作真实变化事实。\n- 原生运行：MATLAB R2024a，graphCut MEX 已加载，耗时约 3.6 s（总调用约 148.5 s）。\n\n实际生成文件（绝对路径）\n- 变化掩膜：D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-heterogeneous\\artifacts\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\mask_label.tif\n- 前向差异：D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-heterogeneous\\artifacts\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\difference_forward.tif\n- 后向差异：D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-heterogeneous\\artifacts\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\difference_backward.tif\n- 融合差异：D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-heterogeneous\\artifacts\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\difference_fused.tif\n- 有效掩膜：D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-heterogeneous\\artifacts\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\valid_mask.tif\n- 运行记录：D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-heterogeneous\\artifacts\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\result.json\n- MATLAB 日志：D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-heterogeneous\\artifacts\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\matlab.log\n\n说明：输出目录由执行器固定，未写入我请求的 outputs 路径。若需换算面积，需另行确认该 10 m 网格的尺度可信性；本次未做质量检查、配准或后处理。"
+        }
+      ],
+      "errmsg": null,
+      "state": 0,
+      "thought": "",
+      "valid": 1
+    }
+  ],
+  "history": [
+    {
+      "role": "user",
+      "content": "清单中一期是光学反射率，另一期是SAR正线性功率，已对齐且全有效。请实际检测异构影像的类无关变化，不把它们强行当作同源RGB。"
+    },
+    {
+      "role": "assistant",
+      "content": "Thought: 清单为光学与SAR正线性功率的异构对齐数据，符合 IRG-McS 异构变化检测的输入模态与清单契约，直接调用该工具。\nAction: rs_irg_mcs_detect_heterogeneous_changes\nAction Input: {\"analysis_manifest\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\mcp-smoke\\\\t13\\\\analysis_manifest.json\", \"output_dir\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\mcp-smoke\\\\t13\\\\outputs\"}"
+    },
+    {
+      "role": "system",
+      "content": "Response:{\"schema_version\": \"0.1\", \"run_id\": \"irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\", \"summary\": \"430 class-agnostic change candidate pixels from official MATLAB IRG-McS; scene accuracy is unvalidated.\", \"artifacts\": [{\"kind\": \"mask_label\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\outputs\\\\mcp-agent-routing\\\\20261130-235750-773923fb\\\\1-heterogeneous\\\\artifacts\\\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\\\mask_label.tif\", \"encoding\": \"uint8\", \"nodata\": 255, \"shape\": [128, 128], \"crs\": \"EPSG:32650\", \"transform\": [10.0, 0.0, 500000.0, 0.0, -10.0, 3200000.0], \"labels\": {\"0\": \"unchanged_candidate\", \"1\": \"change_candidate\", \"255\": \"invalid\"}}, {\"kind\": \"difference_forward\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\outputs\\\\mcp-agent-routing\\\\20261130-235750-773923fb\\\\1-heterogeneous\\\\artifacts\\\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\\\difference_forward.tif\", \"encoding\": \"float32\", \"nodata\": -9999, \"shape\": [128, 128], \"crs\": \"EPSG:32650\", \"transform\": [10.0, 0.0, 500000.0, 0.0, -10.0, 3200000.0]}, {\"kind\": \"difference_backward\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\outputs\\\\mcp-agent-routing\\\\20261130-235750-773923fb\\\\1-heterogeneous\\\\artifacts\\\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\\\difference_backward.tif\", \"encoding\": \"float32\", \"nodata\": -9999, \"shape\": [128, 128], \"crs\": \"EPSG:32650\", \"transform\": [10.0, 0.0, 500000.0, 0.0, -10.0, 3200000.0]}, {\"kind\": \"difference_fused\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\outputs\\\\mcp-agent-routing\\\\20261130-235750-773923fb\\\\1-heterogeneous\\\\artifacts\\\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\\\difference_fused.tif\", \"encoding\": \"float32\", \"nodata\": -9999, \"shape\": [128, 128], \"crs\": \"EPSG:32650\", \"transform\": [10.0, 0.0, 500000.0, 0.0, -10.0, 3200000.0]}, {\"kind\": \"valid_mask\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\outputs\\\\mcp-agent-routing\\\\20261130-235750-773923fb\\\\1-heterogeneous\\\\artifacts\\\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\\\valid_mask.tif\", \"encoding\": \"uint8\", \"nodata\": null, \"shape\": [128, 128], \"crs\": \"EPSG:32650\", \"transform\": [10.0, 0.0, 500000.0, 0.0, -10.0, 3200000.0], \"labels\": {\"0\": \"invalid\", \"1\": \"valid\"}}, {\"kind\": \"run_record\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\outputs\\\\mcp-agent-routing\\\\20261130-235750-773923fb\\\\1-heterogeneous\\\\artifacts\\\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\\\result.json\"}], \"diagnostics\": {\"candidate_pixels\": 430, \"valid_pixels\": 16384, \"invalid_pixels\": 0, \"policy\": {\"profile_id\": \"irg-mcs-synthetic-smoke-v1\", \"method\": \"official_irg_mcs_v2\", \"calibration_status\": \"experimental\", \"superpixels\": 400, \"iterations\": 2, \"lambda\": 0.05, \"rng_seed\": 71}, \"policy_sha256\": \"7918bb53c6c1a9925b99543c862bb3c87337b0e46d71c0cc9488c3b23c4966de\", \"native\": {\"matlab_version\": \"24.1.0.2537033 (R2024a)\", \"superpixels_actual\": 400, \"Ns_requested\": 400, \"iterations\": 2, \"lambda\": 0.05, \"graphcut_mex\": \"D:\\\\AIProjects\\\\Change-Agent\\\\work\\\\t13-implementation\\\\GC\\\\GC\\\\graphCutMex.mexw64\", \"Kmin\": 2, \"Kmax\": 20, \"elapsed_seconds\": 3.6370789, \"native_original_functions\": 1}, \"grid_alignment\": \"metadata match only; no registration estimated\", \"requires_fully_valid_crop\": true}, \"warnings\": [\"Class-agnostic unsupervised change candidates do not identify buildings, damage grades or physical causes.\", \"Original global graph method is restricted here to fully valid prepared crops; missing pixels are rejected, not zero-filled.\", \"Native MATLAB, Image Processing/Statistics toolboxes and the separately licensed graphCut MEX are required.\", \"Policy is experimental and has no independent real-scene accuracy calibration.\"], \"elapsed_seconds\": 148.53841380000813, \"provenance\": {\"algorithm\": \"IRG-McS\", \"device\": \"cpu\", \"native_matlab\": true, \"python_reimplementation\": false, \"upstream_commit\": \"eec2afce73d9da749034354b7522c69c82c0404a\", \"runtime\": {\"available\": true, \"historical_native_verification_for_this_host\": true, \"matlab_path\": \"D:\\\\Program Files\\\\MATLAB\\\\R2024a\\\\bin\\\\matlab.exe\", \"graphcut_dir\": \"D:\\\\AIProjects\\\\Change-Agent\\\\work\\\\t13-implementation\\\\GC\\\\GC\", \"missing\": [], \"current_license_checked_by_discovery\": false, \"license_check_performed_inside_each_inference\": true, \"last_verification\": {\"verified_client_date\": \"2026-11-29\", \"host\": \"jetttt\", \"native_smoke_passed\": true, \"matlab_path\": \"D:\\\\Program Files\\\\MATLAB\\\\R2024a\\\\bin\\\\matlab.exe\", \"matlab_version\": \"24.1.0.2537033 (R2024a)\", \"graphcut_sha256\": \"691b1a21cf1ebf5ff9c6175674dc8965d4cfae8ec0a376b95ae24eba22984d01\", \"toolbox_license_tested\": [\"MATLAB\", \"Image Processing\", \"Statistics and Machine Learning\"], \"graphcut_4_node_example\": {\"cut\": 22, \"labels\": [0, 0, 1, 0], \"passed\": true}, \"native_synthetic\": {\"candidate_pixels\": 430, \"superpixels_actual\": 400, \"elapsed_seconds_including_process_start\": 11.094907600010629}, \"scope\": \"Historical verification on this host only; each inference rechecks toolbox availability. No real scene accuracy or cross-host license claim.\"}}, \"graphcut_sha256\": \"691b1a21cf1ebf5ff9c6175674dc8965d4cfae8ec0a376b95ae24eba22984d01\", \"native_log_path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\outputs\\\\mcp-agent-routing\\\\20261130-235750-773923fb\\\\1-heterogeneous\\\\artifacts\\\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\\\matlab.log\", \"source\": {\"kind\": \"synthetic\", \"real_event\": false, \"ground_truth\": null, \"description\": \"128x128 optical-like and positive linear-power SAR-like arrays on an invented 10m projected grid. Only native integration and coordinate checks; perturbation is not a real change label.\"}, \"inputs\": [{\"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\mcp-smoke\\\\t13\\\\after.tif\", \"sha256\": \"270d5f9d4a09898b64421ca8710c168f7aeb5770eff076e3704d8dc2f38a28a0\"}, {\"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\mcp-smoke\\\\t13\\\\after_valid.tif\", \"sha256\": \"8c8c8f781d65040b5fd30f384d93d46018e74240923181fe2965e482a8899167\"}, {\"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\mcp-smoke\\\\t13\\\\analysis_manifest.json\", \"sha256\": \"5342ff97eecfa53c4b4075505ae921194e3559d1816ef942998470f80fbc69a3\"}, {\"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\mcp-smoke\\\\t13\\\\before.tif\", \"sha256\": \"df56e3eca812fce961c1f3f63bb569c8c7ce878e38dd3143afa27ebe33b9ed7f\"}, {\"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\mcp-smoke\\\\t13\\\\before_valid.tif\", \"sha256\": \"8c8c8f781d65040b5fd30f384d93d46018e74240923181fe2965e482a8899167\"}, {\"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\mcp-smoke\\\\t13\\\\policy.json\", \"sha256\": \"7918bb53c6c1a9925b99543c862bb3c87337b0e46d71c0cc9488c3b23c4966de\"}]}}\n"
+    },
+    {
+      "role": "assistant",
+      "content": "Final Answer: 已按异构（光学反射率 vs SAR 正线性功率）模态实际调用官方 MATLAB IRG-McS 类无关变化检测，未把两期强行当作同源 RGB。\n\n结果要点\n- 变化候选像素：430 个（有效像素 16384，无效 0；影像 128×128，EPSG:32650，10 m 网格）。\n- 输出为类无关二值候选：0=未变化候选，1=变化候选，255=无效；不识别建筑、道路、地类、损毁等级或变化原因，也不区分新增/拆除方向。\n- 差异栅格（forward/backward/fused）是图割差异量，不是概率，也不是标定置信度。\n- 网格对齐仅为元数据匹配，未做配准估计；输入为全有效裁剪，缺失像素被拒绝而非补零。\n- 策略为实验性（profile irg-mcs-synthetic-smoke-v1，超像素 400、迭代 2、lambda 0.05、seed 71），无独立真实场景精度标定。\n- 数据来源为合成数据（real_event=false，无真值），扰动不等于真实变化标签，因此 430 个候选不能当作真实变化事实。\n- 原生运行：MATLAB R2024a，graphCut MEX 已加载，耗时约 3.6 s（总调用约 148.5 s）。\n\n实际生成文件（绝对路径）\n- 变化掩膜：D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-heterogeneous\\artifacts\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\mask_label.tif\n- 前向差异：D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-heterogeneous\\artifacts\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\difference_forward.tif\n- 后向差异：D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-heterogeneous\\artifacts\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\difference_backward.tif\n- 融合差异：D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-heterogeneous\\artifacts\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\difference_fused.tif\n- 有效掩膜：D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-heterogeneous\\artifacts\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\valid_mask.tif\n- 运行记录：D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-heterogeneous\\artifacts\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\result.json\n- MATLAB 日志：D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-heterogeneous\\artifacts\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\matlab.log\n\n说明：输出目录由执行器固定，未写入我请求的 outputs 路径。若需换算面积，需另行确认该 10 m 网格的尺度可信性；本次未做质量检查、配准或后处理。"
+    }
+  ]
+}

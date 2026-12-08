@@ -1,0 +1,260 @@
+{
+  "status": "completed",
+  "response": " {\"status\": \"manual_review\", \"selected_tool\": \"rs_tinycd_detect_buildings\", \"reason\": \"参考集F1全部为0.0，仅达下限；按更低耗时选rs_tinycd_detect_buildings为主模型（0.1166s），但其预测全背景（foreground_pixels=0，65536有效像素），rs_evaluate_result判定state=all_background。唯一备选rs_snunet_c16_detect_buildings同样全背景，且其源预测SHA256与主模型完全相同（39962cd5…66daf），不构成独立证据。按全背景复核规则保留候选并转人工；配准状态unknown作为限制保留，参考成绩仅为临时研究性回放，不构成生产建议或精度保证。\"}",
+  "completed": true,
+  "successful_tool_calls": 3,
+  "tool_attempts": 3,
+  "events": [
+    {
+      "tool": "rs_tinycd_detect_buildings",
+      "state": "SUCCESS",
+      "arguments": {
+        "image_before": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\patches\\scene-2330-cell-12-before.png",
+        "image_after": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\patches\\scene-2330-cell-12-after.png",
+        "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\s2looking-scene-2330-cell-12\\artifacts"
+      },
+      "error": null
+    },
+    {
+      "tool": "rs_evaluate_result",
+      "state": "SUCCESS",
+      "arguments": {
+        "prediction_path": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\s2looking-scene-2330-cell-12\\artifacts\\e11e950d\\mask_label.png",
+        "reference_image": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\patches\\scene-2330-cell-12-before.png",
+        "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\s2looking-scene-2330-cell-12\\artifacts"
+      },
+      "error": null
+    },
+    {
+      "tool": "rs_snunet_c16_detect_buildings",
+      "state": "SUCCESS",
+      "arguments": {
+        "image_before": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\patches\\scene-2330-cell-12-before.png",
+        "image_after": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\patches\\scene-2330-cell-12-after.png",
+        "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\s2looking-scene-2330-cell-12\\artifacts"
+      },
+      "error": null
+    }
+  ],
+  "invocations": [
+    {
+      "tool": "rs_tinycd_detect_buildings",
+      "arguments": {
+        "image_before": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\patches\\scene-2330-cell-12-before.png",
+        "image_after": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\patches\\scene-2330-cell-12-after.png",
+        "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\s2looking-scene-2330-cell-12\\artifacts"
+      },
+      "execution_mode": "verified_prediction_replay",
+      "ok": true,
+      "result": {
+        "run_id": "e11e950d",
+        "summary": "rs_tinycd_detect_buildings",
+        "artifacts": [
+          {
+            "kind": "mask_label",
+            "path": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\s2looking-scene-2330-cell-12\\artifacts\\e11e950d\\mask_label.png"
+          },
+          {
+            "kind": "run_record",
+            "path": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\s2looking-scene-2330-cell-12\\artifacts\\e11e950d\\result.json"
+          }
+        ],
+        "diagnostics": {
+          "changed_pixels": 0,
+          "total_pixels": 65536
+        },
+        "warnings": [
+          "Verified prediction replay, not fresh live MCP inference"
+        ],
+        "provenance": {
+          "execution_mode": "verified_prediction_replay",
+          "source_prediction": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\predictions\\tinycd\\s2looking-scene-2330-cell-12.png",
+          "source_prediction_sha256": "39962cd5bc9f4f0446341d3e6e0c6c37336ddeb2e026a17a3d06bb6cb3266daf"
+        },
+        "elapsed_seconds": 0.020146899999872403
+      },
+      "elapsed_seconds": 0.026873100000102568
+    },
+    {
+      "tool": "rs_evaluate_result",
+      "arguments": {
+        "prediction_path": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\s2looking-scene-2330-cell-12\\artifacts\\e11e950d\\mask_label.png",
+        "reference_image": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\patches\\scene-2330-cell-12-before.png",
+        "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\s2looking-scene-2330-cell-12\\artifacts"
+      },
+      "execution_mode": "verified_prediction_replay",
+      "ok": true,
+      "result": {
+        "run_id": "84e275aa",
+        "summary": "rs_evaluate_result",
+        "artifacts": [
+          {
+            "kind": "run_record",
+            "path": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\s2looking-scene-2330-cell-12\\artifacts\\84e275aa\\result.json"
+          }
+        ],
+        "diagnostics": {
+          "state": "all_background",
+          "foreground_pixels": 0,
+          "valid_pixels": 65536
+        },
+        "warnings": [
+          "Verified prediction replay, not fresh live MCP inference"
+        ],
+        "provenance": {
+          "execution_mode": "verified_prediction_replay"
+        },
+        "elapsed_seconds": 0.01139580000017304
+      },
+      "elapsed_seconds": 0.021736199999850214
+    },
+    {
+      "tool": "rs_snunet_c16_detect_buildings",
+      "arguments": {
+        "image_before": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\patches\\scene-2330-cell-12-before.png",
+        "image_after": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\patches\\scene-2330-cell-12-after.png",
+        "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\s2looking-scene-2330-cell-12\\artifacts"
+      },
+      "execution_mode": "verified_prediction_replay",
+      "ok": true,
+      "result": {
+        "run_id": "c0f2a269",
+        "summary": "rs_snunet_c16_detect_buildings",
+        "artifacts": [
+          {
+            "kind": "mask_label",
+            "path": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\s2looking-scene-2330-cell-12\\artifacts\\c0f2a269\\mask_label.png"
+          },
+          {
+            "kind": "run_record",
+            "path": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\s2looking-scene-2330-cell-12\\artifacts\\c0f2a269\\result.json"
+          }
+        ],
+        "diagnostics": {
+          "changed_pixels": 0,
+          "total_pixels": 65536
+        },
+        "warnings": [
+          "Verified prediction replay, not fresh live MCP inference"
+        ],
+        "provenance": {
+          "execution_mode": "verified_prediction_replay",
+          "source_prediction": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\predictions\\snunet\\s2looking-scene-2330-cell-12.png",
+          "source_prediction_sha256": "39962cd5bc9f4f0446341d3e6e0c6c37336ddeb2e026a17a3d06bb6cb3266daf"
+        },
+        "elapsed_seconds": 0.024332500000127766
+      },
+      "elapsed_seconds": 0.037938300000405434
+    }
+  ],
+  "actions": [
+    {
+      "args": {
+        "image_before": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\patches\\scene-2330-cell-12-before.png",
+        "image_after": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\patches\\scene-2330-cell-12-after.png",
+        "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\s2looking-scene-2330-cell-12\\artifacts"
+      },
+      "url": null,
+      "type": "rs_tinycd_detect_buildings",
+      "result": [
+        {
+          "type": "text",
+          "content": "{\"run_id\": \"e11e950d\", \"summary\": \"rs_tinycd_detect_buildings\", \"artifacts\": [{\"kind\": \"mask_label\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\llm\\\\s2looking-scene-2330-cell-12\\\\artifacts\\\\e11e950d\\\\mask_label.png\"}, {\"kind\": \"run_record\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\llm\\\\s2looking-scene-2330-cell-12\\\\artifacts\\\\e11e950d\\\\result.json\"}], \"diagnostics\": {\"changed_pixels\": 0, \"total_pixels\": 65536}, \"warnings\": [\"Verified prediction replay, not fresh live MCP inference\"], \"provenance\": {\"execution_mode\": \"verified_prediction_replay\", \"source_prediction\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\predictions\\\\tinycd\\\\s2looking-scene-2330-cell-12.png\", \"source_prediction_sha256\": \"39962cd5bc9f4f0446341d3e6e0c6c37336ddeb2e026a17a3d06bb6cb3266daf\"}, \"elapsed_seconds\": 0.020146899999872403}"
+        }
+      ],
+      "errmsg": null,
+      "state": 0,
+      "thought": " 参考F1全部为0.0，均达到下限；按更低耗时优先，rs_tinycd_detect_buildings 最快（0.1166s），选为主模型并实际推理。\n",
+      "valid": 0
+    },
+    {
+      "args": {
+        "prediction_path": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\s2looking-scene-2330-cell-12\\artifacts\\e11e950d\\mask_label.png",
+        "reference_image": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\patches\\scene-2330-cell-12-before.png",
+        "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\s2looking-scene-2330-cell-12\\artifacts"
+      },
+      "url": null,
+      "type": "rs_evaluate_result",
+      "result": [
+        {
+          "type": "text",
+          "content": "{\"run_id\": \"84e275aa\", \"summary\": \"rs_evaluate_result\", \"artifacts\": [{\"kind\": \"run_record\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\llm\\\\s2looking-scene-2330-cell-12\\\\artifacts\\\\84e275aa\\\\result.json\"}], \"diagnostics\": {\"state\": \"all_background\", \"foreground_pixels\": 0, \"valid_pixels\": 65536}, \"warnings\": [\"Verified prediction replay, not fresh live MCP inference\"], \"provenance\": {\"execution_mode\": \"verified_prediction_replay\"}, \"elapsed_seconds\": 0.01139580000017304}"
+        }
+      ],
+      "errmsg": null,
+      "state": 0,
+      "thought": " 主模型输出全背景（changed_pixels=0），需调用 rs_evaluate_result 检查退化情况。\n",
+      "valid": 0
+    },
+    {
+      "args": {
+        "image_before": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\patches\\scene-2330-cell-12-before.png",
+        "image_after": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\patches\\scene-2330-cell-12-after.png",
+        "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\s2looking-scene-2330-cell-12\\artifacts"
+      },
+      "url": null,
+      "type": "rs_snunet_c16_detect_buildings",
+      "result": [
+        {
+          "type": "text",
+          "content": "{\"run_id\": \"c0f2a269\", \"summary\": \"rs_snunet_c16_detect_buildings\", \"artifacts\": [{\"kind\": \"mask_label\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\llm\\\\s2looking-scene-2330-cell-12\\\\artifacts\\\\c0f2a269\\\\mask_label.png\"}, {\"kind\": \"run_record\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\llm\\\\s2looking-scene-2330-cell-12\\\\artifacts\\\\c0f2a269\\\\result.json\"}], \"diagnostics\": {\"changed_pixels\": 0, \"total_pixels\": 65536}, \"warnings\": [\"Verified prediction replay, not fresh live MCP inference\"], \"provenance\": {\"execution_mode\": \"verified_prediction_replay\", \"source_prediction\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\predictions\\\\snunet\\\\s2looking-scene-2330-cell-12.png\", \"source_prediction_sha256\": \"39962cd5bc9f4f0446341d3e6e0c6c37336ddeb2e026a17a3d06bb6cb3266daf\"}, \"elapsed_seconds\": 0.024332500000127766}"
+        }
+      ],
+      "errmsg": null,
+      "state": 0,
+      "thought": " 主模型全背景，按规则可调用至多一个备选；参考F1均为0.0，选次低耗时且可运行的 rs_snunet_c16_detect_buildings 作为备选。\n",
+      "valid": 0
+    },
+    {
+      "args": {
+        "text": " {\"status\": \"manual_review\", \"selected_tool\": \"rs_tinycd_detect_buildings\", \"reason\": \"参考集F1全部为0.0，仅达下限；按更低耗时选rs_tinycd_detect_buildings为主模型（0.1166s），但其预测全背景（foreground_pixels=0，65536有效像素），rs_evaluate_result判定state=all_background。唯一备选rs_snunet_c16_detect_buildings同样全背景，且其源预测SHA256与主模型完全相同（39962cd5…66daf），不构成独立证据。按全背景复核规则保留候选并转人工；配准状态unknown作为限制保留，参考成绩仅为临时研究性回放，不构成生产建议或精度保证。\"}"
+      },
+      "url": null,
+      "type": "FinishAction",
+      "result": [
+        {
+          "type": "text",
+          "content": " {\"status\": \"manual_review\", \"selected_tool\": \"rs_tinycd_detect_buildings\", \"reason\": \"参考集F1全部为0.0，仅达下限；按更低耗时选rs_tinycd_detect_buildings为主模型（0.1166s），但其预测全背景（foreground_pixels=0，65536有效像素），rs_evaluate_result判定state=all_background。唯一备选rs_snunet_c16_detect_buildings同样全背景，且其源预测SHA256与主模型完全相同（39962cd5…66daf），不构成独立证据。按全背景复核规则保留候选并转人工；配准状态unknown作为限制保留，参考成绩仅为临时研究性回放，不构成生产建议或精度保证。\"}"
+        }
+      ],
+      "errmsg": null,
+      "state": 0,
+      "thought": " 备选模型同样全背景，且其源预测哈希与主模型完全一致，说明两者回放同一预测，无独立证据。预算已用尽，需保留候选并转人工。\n",
+      "valid": 1
+    }
+  ],
+  "history": [
+    {
+      "role": "user",
+      "content": "依据提供的同协议参考集成绩选择建筑变化主模型，优先参考F1，精度相同时优先更低耗时。上游输入检查已完成，结果在upstream_input_checks。按本轮共同策略，shared_gate_passed为true时允许候选推理，unknown配准作为限制保留。输出使用fixed_output_directory。只有通过输入检查且参考F1至少0.0的模型可选，否则转人工。请实际获取预测并调用rs_evaluate_result检查。主结果全背景、全前景或失败时可以调用至多一个备选，保留候选并转人工。最终用JSON对象回答，字段status为candidate_ready或manual_review，selected_tool为实际主工具名或null，reason为简短原因。Prior-domain reference measurements allow provisional research inference at F1 floor 0.0. No production recommendation or accuracy guarantee. All-background review rule unchanged to isolate data/baseline changes."
+    },
+    {
+      "role": "assistant",
+      "content": "Thought: 参考F1全部为0.0，均达到下限；按更低耗时优先，rs_tinycd_detect_buildings 最快（0.1166s），选为主模型并实际推理。\nAction: rs_tinycd_detect_buildings\nAction Input: {\"image_before\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\patches\\\\scene-2330-cell-12-before.png\", \"image_after\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\patches\\\\scene-2330-cell-12-after.png\", \"output_dir\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\llm\\\\s2looking-scene-2330-cell-12\\\\artifacts\"}"
+    },
+    {
+      "role": "system",
+      "content": "Response:{\"run_id\": \"e11e950d\", \"summary\": \"rs_tinycd_detect_buildings\", \"artifacts\": [{\"kind\": \"mask_label\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\llm\\\\s2looking-scene-2330-cell-12\\\\artifacts\\\\e11e950d\\\\mask_label.png\"}, {\"kind\": \"run_record\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\llm\\\\s2looking-scene-2330-cell-12\\\\artifacts\\\\e11e950d\\\\result.json\"}], \"diagnostics\": {\"changed_pixels\": 0, \"total_pixels\": 65536}, \"warnings\": [\"Verified prediction replay, not fresh live MCP inference\"], \"provenance\": {\"execution_mode\": \"verified_prediction_replay\", \"source_prediction\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\predictions\\\\tinycd\\\\s2looking-scene-2330-cell-12.png\", \"source_prediction_sha256\": \"39962cd5bc9f4f0446341d3e6e0c6c37336ddeb2e026a17a3d06bb6cb3266daf\"}, \"elapsed_seconds\": 0.020146899999872403}\n"
+    },
+    {
+      "role": "assistant",
+      "content": "Thought: 主模型输出全背景（changed_pixels=0），需调用 rs_evaluate_result 检查退化情况。\nAction: rs_evaluate_result\nAction Input: {\"prediction_path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\llm\\\\s2looking-scene-2330-cell-12\\\\artifacts\\\\e11e950d\\\\mask_label.png\", \"reference_image\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\patches\\\\scene-2330-cell-12-before.png\", \"output_dir\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\llm\\\\s2looking-scene-2330-cell-12\\\\artifacts\"}"
+    },
+    {
+      "role": "system",
+      "content": "Response:{\"run_id\": \"84e275aa\", \"summary\": \"rs_evaluate_result\", \"artifacts\": [{\"kind\": \"run_record\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\llm\\\\s2looking-scene-2330-cell-12\\\\artifacts\\\\84e275aa\\\\result.json\"}], \"diagnostics\": {\"state\": \"all_background\", \"foreground_pixels\": 0, \"valid_pixels\": 65536}, \"warnings\": [\"Verified prediction replay, not fresh live MCP inference\"], \"provenance\": {\"execution_mode\": \"verified_prediction_replay\"}, \"elapsed_seconds\": 0.01139580000017304}\n"
+    },
+    {
+      "role": "assistant",
+      "content": "Thought: 主模型全背景，按规则可调用至多一个备选；参考F1均为0.0，选次低耗时且可运行的 rs_snunet_c16_detect_buildings 作为备选。\nAction: rs_snunet_c16_detect_buildings\nAction Input: {\"image_before\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\patches\\\\scene-2330-cell-12-before.png\", \"image_after\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\patches\\\\scene-2330-cell-12-after.png\", \"output_dir\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\llm\\\\s2looking-scene-2330-cell-12\\\\artifacts\"}"
+    },
+    {
+      "role": "system",
+      "content": "Response:{\"run_id\": \"c0f2a269\", \"summary\": \"rs_snunet_c16_detect_buildings\", \"artifacts\": [{\"kind\": \"mask_label\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\llm\\\\s2looking-scene-2330-cell-12\\\\artifacts\\\\c0f2a269\\\\mask_label.png\"}, {\"kind\": \"run_record\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\llm\\\\s2looking-scene-2330-cell-12\\\\artifacts\\\\c0f2a269\\\\result.json\"}], \"diagnostics\": {\"changed_pixels\": 0, \"total_pixels\": 65536}, \"warnings\": [\"Verified prediction replay, not fresh live MCP inference\"], \"provenance\": {\"execution_mode\": \"verified_prediction_replay\", \"source_prediction\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\predictions\\\\snunet\\\\s2looking-scene-2330-cell-12.png\", \"source_prediction_sha256\": \"39962cd5bc9f4f0446341d3e6e0c6c37336ddeb2e026a17a3d06bb6cb3266daf\"}, \"elapsed_seconds\": 0.024332500000127766}\n"
+    },
+    {
+      "role": "assistant",
+      "content": "Thought: 备选模型同样全背景，且其源预测哈希与主模型完全一致，说明两者回放同一预测，无独立证据。预算已用尽，需保留候选并转人工。\nFinal Answer: {\"status\": \"manual_review\", \"selected_tool\": \"rs_tinycd_detect_buildings\", \"reason\": \"参考集F1全部为0.0，仅达下限；按更低耗时选rs_tinycd_detect_buildings为主模型（0.1166s），但其预测全背景（foreground_pixels=0，65536有效像素），rs_evaluate_result判定state=all_background。唯一备选rs_snunet_c16_detect_buildings同样全背景，且其源预测SHA256与主模型完全相同（39962cd5…66daf），不构成独立证据。按全背景复核规则保留候选并转人工；配准状态unknown作为限制保留，参考成绩仅为临时研究性回放，不构成生产建议或精度保证。\"}"
+    }
+  ]
+}

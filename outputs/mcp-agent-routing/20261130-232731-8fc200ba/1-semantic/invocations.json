@@ -1,0 +1,287 @@
+[
+  {
+    "tool": "rs_mambascd_detect_semantic_changes",
+    "arguments": {
+      "image_before": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t04\\A.png",
+      "image_after": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t04\\B.png",
+      "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-232731-8fc200ba\\1-semantic\\artifacts"
+    },
+    "ok": true,
+    "result": {
+      "schema_version": "0.1",
+      "run_id": "mambascd_9294f700e1534faaac12dfd7efb570cb",
+      "summary": "MambaSCD: 25473 predicted semantic_land_cover_change pixels; not an object count or a quality guarantee.",
+      "artifacts": [
+        {
+          "kind": "mask_label",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-232731-8fc200ba\\1-semantic\\artifacts\\mambascd_9294f700e1534faaac12dfd7efb570cb\\mask_label.png",
+          "encoding": "uint8",
+          "labels": {
+            "0": "unchanged_or_other",
+            "1": "semantic_land_cover_change"
+          },
+          "shape": [
+            512,
+            512
+          ],
+          "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t04\\A.png",
+          "coordinate_system": "pixel",
+          "origin": "top_left",
+          "x_direction": "right",
+          "y_direction": "down",
+          "valid_region": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "alignment_verified": false,
+          "georeferencing": null
+        },
+        {
+          "kind": "mask_viz",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-232731-8fc200ba\\1-semantic\\artifacts\\mambascd_9294f700e1534faaac12dfd7efb570cb\\mask_viz.png",
+          "encoding": "RGB",
+          "foreground_color": [
+            220,
+            80,
+            220
+          ],
+          "shape": [
+            512,
+            512
+          ],
+          "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t04\\A.png",
+          "coordinate_system": "pixel",
+          "origin": "top_left",
+          "x_direction": "right",
+          "y_direction": "down",
+          "valid_region": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "alignment_verified": false,
+          "georeferencing": null
+        },
+        {
+          "kind": "semantic_before",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-232731-8fc200ba\\1-semantic\\artifacts\\mambascd_9294f700e1534faaac12dfd7efb570cb\\semantic_before.png",
+          "encoding": "uint8",
+          "semantic_scope": "predicted_changed_pixels_only",
+          "shape": [
+            512,
+            512
+          ],
+          "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t04\\A.png",
+          "coordinate_system": "pixel",
+          "origin": "top_left",
+          "x_direction": "right",
+          "y_direction": "down",
+          "valid_region": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "alignment_verified": false,
+          "georeferencing": null,
+          "labels": {
+            "0": "background_or_unassigned",
+            "1": "low_vegetation",
+            "2": "non_vegetated_surface",
+            "3": "tree",
+            "4": "water",
+            "5": "building",
+            "6": "playground"
+          }
+        },
+        {
+          "kind": "semantic_after",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-232731-8fc200ba\\1-semantic\\artifacts\\mambascd_9294f700e1534faaac12dfd7efb570cb\\semantic_after.png",
+          "encoding": "uint8",
+          "semantic_scope": "predicted_changed_pixels_only",
+          "shape": [
+            512,
+            512
+          ],
+          "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t04\\A.png",
+          "coordinate_system": "pixel",
+          "origin": "top_left",
+          "x_direction": "right",
+          "y_direction": "down",
+          "valid_region": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "alignment_verified": false,
+          "georeferencing": null,
+          "labels": {
+            "0": "background_or_unassigned",
+            "1": "low_vegetation",
+            "2": "non_vegetated_surface",
+            "3": "tree",
+            "4": "water",
+            "5": "building",
+            "6": "playground"
+          }
+        },
+        {
+          "kind": "transition_label",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-232731-8fc200ba\\1-semantic\\artifacts\\mambascd_9294f700e1534faaac12dfd7efb570cb\\transition_label.png",
+          "encoding": "uint16",
+          "semantic_scope": "predicted_changed_pixels_only",
+          "shape": [
+            512,
+            512
+          ],
+          "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t04\\A.png",
+          "coordinate_system": "pixel",
+          "origin": "top_left",
+          "x_direction": "right",
+          "y_direction": "down",
+          "valid_region": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "alignment_verified": false,
+          "georeferencing": null,
+          "decoding": "0=no assigned transition (unchanged or unassigned semantics); otherwise before_class*256+after_class"
+        },
+        {
+          "kind": "run_record",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-232731-8fc200ba\\1-semantic\\artifacts\\mambascd_9294f700e1534faaac12dfd7efb570cb\\result.json"
+        }
+      ],
+      "diagnostics": {
+        "changed_pixels": 25473,
+        "total_pixels": 262144,
+        "changed_fraction": 0.09717178344726562,
+        "area_unit": "pixel",
+        "model_loaded_this_call": true,
+        "elapsed_includes_first_load_when_needed": true,
+        "elapsed_includes_weight_hash_and_image_writes": true,
+        "elapsed_excludes_final_record_write": true,
+        "transitions": [
+          {
+            "before_class": 1,
+            "after_class": 5,
+            "before_label": "low_vegetation",
+            "after_label": "building",
+            "pixels": 25473
+          }
+        ],
+        "same_class_changed_pixels": 0,
+        "semantic_unassigned_changed_pixels": 0,
+        "semantic_scope": "predicted_changed_pixels_only; class estimates are not ground truth"
+      },
+      "warnings": [
+        "Inputs must already share a spatial grid; this tool does not check or correct alignment.",
+        "Binary change does not distinguish construction from demolition; no calibrated confidence or square-metre area is returned.",
+        "Semantic and transition labels are estimated only in predicted changed pixels; same-class changes remain possible."
+      ],
+      "elapsed_seconds": 21.85311379999621,
+      "provenance": {
+        "algorithm": "MambaSCD",
+        "task": "semantic_land_cover_change",
+        "device": "cuda:0",
+        "weight_path": "D:\\AIProjects\\Change-Agent\\RS-Weight\\mambascd_second\\MambaSCD_Tiny_SECOND_SeK_0.2208.pth",
+        "weight_sha256": "836065516ceef09689fd3180d7aba8b8777523cb9c41b4e7ff982551d989ee4a",
+        "python_executable": "D:\\AIProjects\\Change-Agent\\mcp_services\\mambascd_second\\.venv\\Scripts\\python.exe",
+        "inputs": {
+          "image_before": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t04\\A.png",
+          "image_after": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t04\\B.png"
+        },
+        "algorithm_details": {
+          "model": "MambaSCD-Tiny",
+          "dataset": "SECOND",
+          "torch": "2.1.2+cu121",
+          "source_commit": "9ce9cec13f9ea14bc0ad91f071577ec9b3a97983",
+          "checkpoint_loading": {
+            "current_tensors": 802,
+            "checkpoint_tensors": 802,
+            "loaded_tensors": 802,
+            "missing_keys": [],
+            "unexpected_keys": [],
+            "shape_mismatches": [],
+            "official_legacy_key_mapping_count": 590,
+            "official_legacy_key_mapping_sha256": "21f48c3891d3a7bba0bf9de1bbd75654935982e352d66026e04908b9866a97d4"
+          },
+          "official_published_checkpoint_md5": "d1c1d50267da8063b9caa56b63ff1396",
+          "verified_checkpoint_sha256": "836065516ceef09689fd3180d7aba8b8777523cb9c41b4e7ff982551d989ee4a",
+          "scan_backend": "inference-only pure PyTorch chunked affine prefix; not native selective_scan CUDA",
+          "scan_reference": "state-spaces/mamba selective_scan_ref; retained source and mathematical tests",
+          "scan_chunk_size": 256,
+          "configuration": "official vssm_tiny_224_0229flex, forward_type=v3noz, d_state=1",
+          "semantic_head_channels": 7,
+          "semantic_labels": {
+            "0": "background_or_unassigned",
+            "1": "low_vegetation",
+            "2": "non_vegetated_surface",
+            "3": "tree",
+            "4": "water",
+            "5": "building",
+            "6": "playground"
+          },
+          "semantic_postprocessing": "argmax head IDs preserved, then zero outside binary-change mask; changed class0 remains unassigned",
+          "preprocessing": {
+            "size": [
+              512,
+              512
+            ],
+            "mean": [
+              123.675,
+              116.28,
+              103.53
+            ],
+            "std": [
+              58.395,
+              57.12,
+              57.375
+            ],
+            "resizing": false
+          },
+          "validation_boundary": "portable scan verified against official PyTorch reference; whole-model native-CUDA equivalence not established"
+        }
+      }
+    },
+    "verified_artifacts": [
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-232731-8fc200ba\\1-semantic\\artifacts\\mambascd_9294f700e1534faaac12dfd7efb570cb\\mask_label.png",
+        "sha256": "9459308bf33779cc7c7a85214dfecdd3003e9ed5835204d556d9e25ee0beac61",
+        "size_bytes": 1275
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-232731-8fc200ba\\1-semantic\\artifacts\\mambascd_9294f700e1534faaac12dfd7efb570cb\\mask_viz.png",
+        "sha256": "bd193e0ccb17e88724b338af830a1fa9d78b8d2b06a7d8dd76da9b538dcf43eb",
+        "size_bytes": 1874
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-232731-8fc200ba\\1-semantic\\artifacts\\mambascd_9294f700e1534faaac12dfd7efb570cb\\semantic_before.png",
+        "sha256": "9459308bf33779cc7c7a85214dfecdd3003e9ed5835204d556d9e25ee0beac61",
+        "size_bytes": 1275
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-232731-8fc200ba\\1-semantic\\artifacts\\mambascd_9294f700e1534faaac12dfd7efb570cb\\semantic_after.png",
+        "sha256": "731e28c8c844e719f126162c065e1a60cccdf2ab2eb3ed2451bdc0bdd7fb060c",
+        "size_bytes": 1283
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-232731-8fc200ba\\1-semantic\\artifacts\\mambascd_9294f700e1534faaac12dfd7efb570cb\\transition_label.png",
+        "sha256": "cd594d8ce617930756f2aa4081c40e5f8ecaf101e30c4a0a7fa06e9b92f9bd67",
+        "size_bytes": 1602
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-232731-8fc200ba\\1-semantic\\artifacts\\mambascd_9294f700e1534faaac12dfd7efb570cb\\result.json",
+        "sha256": "d607b1a27e3c0725a3a1aff2c0feef0751e1bd8f1c5aec6e1896aaf592deb751",
+        "size_bytes": 8611
+      }
+    ],
+    "elapsed_seconds": 27.062999999994645
+  }
+]

@@ -1,0 +1,37 @@
+{
+  "cuda": "12.1",
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "implementation_files": {
+    "algorithms\\snunet\\__init__.py": "d2b3f80ed54e9f94dbce5fd2266a677239ec4cceb3dc7c895901e5e9eb909621",
+    "algorithms\\snunet\\convert_checkpoint.py": "83c1d4a35abdaabb9a16a78e5d2b10a78de4a175acdb4856feff567c728fd0cd",
+    "algorithms\\snunet\\convert_opencd_checkpoint.py": "001729480e5f9e6dcc8a60de29b988439b85e49019511aa9febbebd515dbc5e9",
+    "algorithms\\snunet\\inference.py": "ed772b3257434029851f7eec3fd1e8a8dccf9508821f0324d1beebe6d8ec5c99",
+    "algorithms\\snunet\\models\\Models.py": "20f1a3228745da22904b41a5f8092ce0904d24cac1c3a5520817955d45a2b131",
+    "algorithms\\snunet\\models\\__init__.py": "683a7fb1bedbe6d9088da7583a33bd95b559f30a1d7338783ca13712f2b2932c",
+    "algorithms\\snunet\\models\\opencd_c16.py": "9246b7ccf4a72deee23c42eb32d4ad20fd5459db8386bed34596bc7456969ee8",
+    "mcp_services\\common.py": "6b5b9b6b593e29fa0a44b88a8f4871371ea7e178a785d78cccdf7c7545f40abe",
+    "mcp_services\\legacy_backend.py": "0da7450176a98bdbb601eef462ecc19f53f5f9c63dec7ebce184986c5f261f98",
+    "mcp_services\\snunet\\server.py": "08c46b7b5bec3274c60fc6cc06a546a8b35dd62a0bddad7c8b08c9286b2b3c2b",
+    "scripts\\evaluate_official_building_baselines.py": "a7da2e36bfca90ac79077e415a3ccdc4553d6e3292b792571aac2f4587c895cd"
+  },
+  "precision_flags": {
+    "cudnn_deterministic": false,
+    "cudnn_tf32": true,
+    "matmul_tf32": false
+  },
+  "protocol": "Open-CD whole-image resize to 1024, bilinear logit restore",
+  "study_sha256": "79541da65ce320f97fa004ed121245b3a2dc96fd91252a1d16e402a3bc1d75dc",
+  "torch": "2.1.2+cu121",
+  "variant": "snunet_whole",
+  "weights": [
+    {
+      "checked_date": "2026-12-07",
+      "path": "algorithms/snunet/checkpoints/snunet_levir_c16.pth",
+      "reviewer": "Codex local source audit",
+      "sha256": "314d74b0b16261e6d0917b995673de660c7b13e02e475aeec019dca9e98ef671",
+      "size_bytes": 12143386,
+      "verification": "local_file_sha256_verified"
+    }
+  ],
+  "worker_code_sha256": "a7da2e36bfca90ac79077e415a3ccdc4553d6e3292b792571aac2f4587c895cd"
+}

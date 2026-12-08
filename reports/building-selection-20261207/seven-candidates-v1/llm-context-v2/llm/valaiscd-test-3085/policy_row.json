@@ -1,0 +1,23 @@
+{
+  "study_sha256": "1ac08dc7f999ac4f0026196631d1e1b21e730664cc7575f13fddbe0a03a5ab2b",
+  "row": {
+    "dataset_id": "valaiscd",
+    "id": "test-3085",
+    "strategy": "llm_agent",
+    "selected_tool": null,
+    "accepted": false,
+    "model_calls": 0,
+    "model_seconds": 0,
+    "scheduler_seconds": 1.4681997000006959,
+    "estimated_inference_and_scheduler_seconds": 1.4681997000006959,
+    "reason": "上游输入检查显示 shared_gate_passed=false 且 known_alignment_failure=true，不满足候选推理的前置条件；按策略转人工。参考F1中仅 rs_changeformer_levir_detect_buildings（0.6883）与 rs_mci_detect_buildings（0.5774）达到0.5门槛，但本轮不可运行，且当前可用工具仅 rs_evaluate_result 与 rs_compare_predictions，无法实际获取预测，故未调用评估工具，selected_tool 为 null。"
+  },
+  "metadata": {
+    "sample": "valaiscd-test-3085",
+    "execution_status": "completed",
+    "model_attempts": 0,
+    "accepted": false,
+    "agent_record": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm-context-v2\\llm\\valaiscd-test-3085\\agent_result.json",
+    "decision_parsing": "strict_json"
+  }
+}

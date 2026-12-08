@@ -1,0 +1,113 @@
+{
+  "schema_version": "0.1",
+  "run_id": "tinycd_whu_85ede72ad020421f94bc7c348ec0cfcf",
+  "summary": "TinyCD_WHU: 98 predicted building_change pixels; not an object count or a quality guarantee.",
+  "artifacts": [
+    {
+      "kind": "mask_label",
+      "path": "D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\live-routing\\whu\\artifacts\\tinycd_whu_85ede72ad020421f94bc7c348ec0cfcf\\mask_label.png",
+      "encoding": "uint8",
+      "labels": {
+        "0": "unchanged_or_other",
+        "1": "building_change"
+      },
+      "shape": [
+        256,
+        256
+      ],
+      "reference": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+      "coordinate_system": "pixel",
+      "origin": "top_left",
+      "x_direction": "right",
+      "y_direction": "down",
+      "valid_region": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "alignment_verified": false,
+      "georeferencing": null
+    },
+    {
+      "kind": "mask_viz",
+      "path": "D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\live-routing\\whu\\artifacts\\tinycd_whu_85ede72ad020421f94bc7c348ec0cfcf\\mask_viz.png",
+      "encoding": "RGB",
+      "foreground_color": "red",
+      "shape": [
+        256,
+        256
+      ],
+      "reference": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+      "coordinate_system": "pixel",
+      "origin": "top_left",
+      "x_direction": "right",
+      "y_direction": "down",
+      "valid_region": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "alignment_verified": false,
+      "georeferencing": null
+    },
+    {
+      "kind": "run_record",
+      "path": "D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\live-routing\\whu\\artifacts\\tinycd_whu_85ede72ad020421f94bc7c348ec0cfcf\\result.json"
+    }
+  ],
+  "diagnostics": {
+    "changed_pixels": 98,
+    "total_pixels": 65536,
+    "changed_fraction": 0.001495361328125,
+    "area_unit": "pixel",
+    "model_loaded_this_call": true,
+    "elapsed_includes_first_load_when_needed": true,
+    "elapsed_includes_weight_hash_and_image_writes": true,
+    "elapsed_excludes_final_record_write": true
+  },
+  "warnings": [
+    "Inputs must already share a spatial grid; this tool does not check or correct alignment.",
+    "Binary change does not distinguish construction from demolition; no calibrated confidence or square-metre area is returned.",
+    "WHU training does not guarantee generalization; no independent target-domain accuracy validation is claimed.",
+    "Public WHU checkpoint needs a three-key namespace migration; all tensors load strictly, but the exact original training graph has not been independently recovered."
+  ],
+  "elapsed_seconds": 16.309464500052854,
+  "provenance": {
+    "algorithm": "TinyCD_WHU",
+    "task": "building_change",
+    "device": "cpu",
+    "weight_path": "D:\\AIProjects\\Change-Agent\\RS-Weight\\tinycd_whu\\whu_best.pth",
+    "weight_sha256": "13759cd8ccaa1397ad086a848f6d306ccc51df1ae468aecdfc2a7722fc5a8fb4",
+    "python_executable": "D:\\AIProjects\\Change-Agent\\mcp_services\\tinycd_whu\\.venv\\Scripts\\python.exe",
+    "inputs": {
+      "image_before": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+      "image_after": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\B.png"
+    },
+    "algorithm_details": {
+      "implementation": "algorithms/tinycd_whu/inference.py",
+      "torch": "2.1.2+cu121",
+      "torchvision": "0.16.2+cu121",
+      "cuda_runtime": "12.1",
+      "preprocessing": "RGB 256x256; ToTensor; ImageNet mean/std; no resizing",
+      "prediction": "sigmoid > 0.5",
+      "training_dataset": "WHU-CD",
+      "checkpoint": "official whu_best.pth",
+      "pretrained_downloads": false,
+      "load_report": {
+        "strict": true,
+        "tensor_count": 279,
+        "renamed_keys": {
+          "_mixing_mask.2._mixing._convmix.0.weight": "_mixing_mask.2._convmix.0.weight",
+          "_mixing_mask.2._mixing._convmix.0.bias": "_mixing_mask.2._convmix.0.bias",
+          "_mixing_mask.2._mixing._convmix.1.weight": "_mixing_mask.2._convmix.1.weight"
+        },
+        "ignored_tensors": 0,
+        "missing_tensors": 0,
+        "checkpoint_namespace_adaptation": true,
+        "original_training_graph_not_independently_recovered": true
+      }
+    }
+  }
+}

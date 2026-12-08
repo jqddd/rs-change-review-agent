@@ -64,9 +64,11 @@ def main():
     else:
         tools = bridge.discover()
     assert not bridge.discovery_errors, bridge.discovery_errors
-    assert len(tools) == 20, f"Expected 20 tools, got {len(tools)}"
-    print("PASS recorded discovery: 18 services, 20 tools" if args.catalog else
-          "PASS real discovery: 18 services, 20 tools", flush=True)
+    # A service may expose several independently specified algorithms/actions.
+    expected_tools = sum(spec.get('expected_tools', 2 if name in {'sccd_monitor','anychange'} else 1)
+                         for name,spec in bridge.services.items())
+    assert len(tools) == expected_tools, f"Expected {expected_tools} tools, got {len(tools)}"
+    print(f"PASS {'recorded' if args.catalog else 'real'} discovery: {len(bridge.services)} services, {len(tools)} tools", flush=True)
     bad_image = run_dir / "wrong-size.png"
     write_rgb_png(bad_image)
     good_a = str(ROOT / "Multi_change/demo_images/A.png")

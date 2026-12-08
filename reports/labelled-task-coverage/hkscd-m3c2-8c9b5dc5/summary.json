@@ -1,0 +1,92 @@
+{
+  "archive_range_sha256": "c42e8d82a0c6c1cf69103e35583591e868c16362c5aa84957f36555a0c17bfe7",
+  "dataset": "HKSCD Test/11-NE-12B",
+  "engineering_registration_tolerance_m": 0.05,
+  "input_sha256": {
+    "pointCloud0.ply": "93bc5a1944f731bd3bbfa4651377608ef8d85e8036daa1b599f76b81bb62692d",
+    "pointCloud1.ply": "db758e95a56268a29d42aec0634af28f126f6dbb0c3fe887c6bb98fae2cb4727"
+  },
+  "limit": "Point-level change annotations are real. M3C2 significance against cd_type measures binary agreement on supported points; the data provide no independent surveyed signed-distance truth.",
+  "native_runtime": {
+    "available": true,
+    "executable": "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\CloudCompare\\CloudCompare_v2.13.2.preview_bin_x64\\CloudCompare.exe",
+    "historically_verified_binary": true,
+    "m3c2_plugin": "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\CloudCompare\\CloudCompare_v2.13.2.preview_bin_x64\\plugins\\QM3C2_PLUGIN.dll",
+    "native_smoke_passed": true,
+    "requires_native_runtime": true,
+    "verification": {
+      "archive_sha256": "b5c534443eb58a80b54cef23c525d1c92534400e76fe068bb45ad13cb0a1ff29",
+      "automatic_license_acceptance": false,
+      "bootstrap_native_output": "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\bootstrap-e01594bfc6d2453aa3096d081b38baf6\\output\\before_M3C2.asc",
+      "coordinate_tolerance_m": 2e-06,
+      "executable_relative": "work/t17-implementation/CloudCompare/CloudCompare_v2.13.2.preview_bin_x64/CloudCompare.exe",
+      "executable_sha256": "4695abc490711abd824714157d5258d3c16646ab107a86422bfd6cda17d7caf1",
+      "license": "GPL-2.0-or-later; original archive and bundled licenses retained in local work directory",
+      "native_command": [
+        "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\CloudCompare\\CloudCompare_v2.13.2.preview_bin_x64\\CloudCompare.exe",
+        "-SILENT",
+        "-C_EXPORT_FMT",
+        "ASC",
+        "-EXT",
+        "asc",
+        "-PREC",
+        "12",
+        "-SEP",
+        "COMMA",
+        "-ADD_HEADER",
+        "-NO_TIMESTAMP",
+        "-AUTO_SAVE",
+        "ON",
+        "-O",
+        "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\bootstrap-e01594bfc6d2453aa3096d081b38baf6\\output\\before.xyz",
+        "-O",
+        "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\bootstrap-e01594bfc6d2453aa3096d081b38baf6\\output\\after.xyz",
+        "-M3C2",
+        "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\bootstrap-e01594bfc6d2453aa3096d081b38baf6\\output\\m3c2_parameters.ini"
+      ],
+      "native_smoke_passed": true,
+      "official_md5": "55f90e46bd9565907e50b49a2f5f9490",
+      "plugin_relative": "work/t17-implementation/CloudCompare/CloudCompare_v2.13.2.preview_bin_x64/plugins/QM3C2_PLUGIN.dll",
+      "plugin_sha256": "3f8d4b8e1556253471cfd82152a3815a5bb1dc6cba2b013907ff8513a19ce77d",
+      "scope": "Known package plus actual original CLI/M3C2 on constructed surfaces; no real-scene accuracy or semantic/volume claim",
+      "source": "https://www.cloudcompare.org/release/CloudCompare_v2.13.2_bin_x64.7z",
+      "synthetic": {
+        "invalid_points": 51,
+        "negative_distance_median_m": -0.189532019198,
+        "positive_distance_median_m": 0.299999982119,
+        "reference_points": 1681,
+        "significant_points": 194,
+        "valid_points": 1630
+      },
+      "system_install": false,
+      "verified_client_date": "2026-11-29",
+      "version": "2.13.2"
+    }
+  },
+  "policy": {
+    "max_threads": 2,
+    "min_points": 5,
+    "normal_diameter_m": 2.0,
+    "normal_mode": "vertical_positive_z",
+    "projection_diameter_m": 2.0,
+    "search_half_length_m": 5.0
+  },
+  "reference_points": 291418,
+  "scope": "12 fixed ID-hash 48 m tiles with both source clouds, 2 m input halo, no GT-driven tile selection.",
+  "scored_points": 271091,
+  "scores": {
+    "f1": 0.177841444165904,
+    "fn": 1040,
+    "fp": 60945,
+    "image_count": 12,
+    "iou": 0.09759932449154886,
+    "pixel_accuracy": 0.771349841934996,
+    "precision": 0.09909976496326627,
+    "recall": 0.8657024793388429,
+    "specificity": 0.768575301788135,
+    "tn": 202402,
+    "tp": 6704
+  },
+  "source": "https://doi.org/10.6084/m9.figshare.31745005",
+  "valid_coverage": 0.9302479599750187
+}

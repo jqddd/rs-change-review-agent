@@ -1,0 +1,26 @@
+{
+  "tools": {
+    "rs_test_probe_metadata": {
+      "server": "teammate-fixture",
+      "name": "rs_test_probe_metadata",
+      "description": "Echo a supplied metadata token without writing any Mask or artifact.",
+      "input_schema": {
+        "properties": {
+          "value": {
+            "title": "Value",
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "title": "rs_test_probe_metadataArguments",
+        "type": "object"
+      },
+      "output_schema": null,
+      "capabilities": [],
+      "result_contract": "generic"
+    }
+  },
+  "discovery_errors": {}
+}

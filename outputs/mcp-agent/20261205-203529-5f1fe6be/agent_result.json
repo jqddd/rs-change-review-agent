@@ -1,0 +1,590 @@
+{
+  "status": "completed",
+  "response": " 路由结论为 **manual_review（人工复核）**，未给出 primary 主模型，因此按流程不调用任何检测模型，本次没有生成变化检测掩膜。\n\n**一、影像画像（已实际执行）**\n- 画像记录：`D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent\\20261205-203529-5f1fe6be\\artifacts\\image_profile_ef8a1dbf0c584c93925568309eb273f8\\result.json`\n- 双期影像：`636-before.png` / `636-after.png`，均为 PNG、RGB 三通道、uint8、256×256，满足 TinyCD 系列的原生尺寸契约（无需缩放）。\n- 波段标识为 display_red/green/blue，即显示用 RGB，非多光谱；sensor、time、pixel_size、cloud_fraction 等字段未知，无 CRS、无地理参考。\n- 配准状态：**unknown**。相位法估计位移约 2.04 px，但配准后相关性增益仅 0.027（低于 0.03 阈值），特征法仅 4 个内点、覆盖 1 个象限，判定“位移缺乏空间分布支撑”。即两期是否严格对齐**未获确认**，工具本身也不做配准校正。\n\n**二、路由结论（已实际执行）**\n- 路由记录：`D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent\\20261205-203529-5f1fe6be\\artifacts\\building_route_f28900cdc6ae4456bd930ea9ec7e30f5\\result.json`\n- decision = manual_review，primary = null，secondary = null，原因：`reference_f1_below_acceptance_floor`（参考 F1 低于 0.5 的验收下限），证据可比（evidence_comparable = true）。\n- 候选实测参考（valaiscd 上 24 个样本的地理留出评估，来源 `D:\\AIProjects\\Change-Agent\\reports\\cross-domain-review\\dae0fad6c5\\study-index.json`）：\n  1. `rs_tinycd_detect_buildings`（LEVIR-CD 权重）：F1 = 0.0385，IoU = 0.0196，精确率 0.0337，召回率 0.0449，像素准确率 0.9782 —— 状态 measured_below_minimum。\n  2. `rs_tinycd_whu_detect_buildings`（WHU-CD 权重）：F1 = 0.1491，IoU = 0.0806，精确率 0.8567，召回率 0.0817，像素准确率 0.9909 —— 状态 measured_below_minimum（高精确率、极低召回，漏检严重）。\n  3. `rs_changer_s2looking_detect_buildings`：状态 input_incompatible（要求 1024×1024 且 RGB 网格/对齐条件不满足），不可作为备选。\n\n**三、结论与限制**\n- 现有两个可运行建筑变化模型在 valaiscd 上的参考 F1 均远低于 0.5，且本次双期影像对齐状态未确认，自动检测结果不可信，故按路由决定转人工复核，不自动出结果。\n- 上述 F1 是数据集级参考证据，不是对 636 这一对影像的精度；工具不输出标定置信度，像素数不等于栋数，也不判定新增/拆除方向。\n- 若需继续，建议补充：该区域已确认对齐的双期影像（或提供可核实的地理参考/尺度信息）、以及 valaiscd 域内训练或微调的权重；否则只能由人工目视判读。",
+  "completed": true,
+  "successful_tool_calls": 2,
+  "tool_attempts": 2,
+  "events": [
+    {
+      "tool": "rs_analyze_image_pair",
+      "state": "SUCCESS",
+      "arguments": {
+        "image_before": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\ValaisCD\\patches\\test\\636-before.png",
+        "image_after": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\ValaisCD\\patches\\test\\636-after.png",
+        "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent\\20261205-203529-5f1fe6be\\artifacts"
+      },
+      "error": null
+    },
+    {
+      "tool": "rs_route_building_change",
+      "state": "SUCCESS",
+      "arguments": {
+        "profile_path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent\\20261205-203529-5f1fe6be\\artifacts\\image_profile_ef8a1dbf0c584c93925568309eb273f8\\result.json",
+        "available_tools": [
+          "rs_tinycd_detect_buildings",
+          "rs_tinycd_whu_detect_buildings"
+        ],
+        "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent\\20261205-203529-5f1fe6be\\artifacts",
+        "dataset_id": "valaiscd",
+        "allow_trial": false
+      },
+      "error": null
+    }
+  ],
+  "invocations": [
+    {
+      "tool": "rs_analyze_image_pair",
+      "arguments": {
+        "image_before": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\ValaisCD\\patches\\test\\636-before.png",
+        "image_after": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\ValaisCD\\patches\\test\\636-after.png",
+        "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent\\20261205-203529-5f1fe6be\\artifacts"
+      },
+      "ok": true,
+      "result": {
+        "schema_version": "0.1",
+        "run_id": "image_profile_ef8a1dbf0c584c93925568309eb273f8",
+        "summary": "image_profile",
+        "artifacts": [
+          {
+            "kind": "run_record",
+            "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent\\20261205-203529-5f1fe6be\\artifacts\\image_profile_ef8a1dbf0c584c93925568309eb273f8\\result.json"
+          }
+        ],
+        "diagnostics": {
+          "before": {
+            "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\ValaisCD\\patches\\test\\636-before.png",
+            "sha256": "605d0ef55f685b080123cf17aac4e218200017f9865bf7757adf1b91a463789c",
+            "format": "PNG",
+            "size": [
+              256,
+              256
+            ],
+            "dtype": "uint8",
+            "mode": "RGB",
+            "channels": 3,
+            "sensor": null,
+            "time": null,
+            "crs": null,
+            "pixel_size": null,
+            "invalid_sample_fraction": null,
+            "cloud_fraction": null,
+            "band_ids": [
+              "display_red",
+              "display_green",
+              "display_blue"
+            ],
+            "statistics": [
+              {
+                "mean": 134.8705291748047,
+                "std": 49.36305643842486,
+                "histogram": [
+                  0,
+                  477,
+                  4184,
+                  4711,
+                  4047,
+                  2488,
+                  2658,
+                  3719,
+                  6773,
+                  10381,
+                  14149,
+                  6815,
+                  2935,
+                  1632,
+                  449,
+                  118
+                ]
+              },
+              {
+                "mean": 146.1040496826172,
+                "std": 40.932189221436055,
+                "histogram": [
+                  1,
+                  1494,
+                  1152,
+                  924,
+                  1225,
+                  2203,
+                  3975,
+                  6271,
+                  8162,
+                  11433,
+                  14726,
+                  8024,
+                  3605,
+                  1820,
+                  443,
+                  78
+                ]
+              },
+              {
+                "mean": 143.47793579101562,
+                "std": 47.75824927451157,
+                "histogram": [
+                  1,
+                  1462,
+                  1855,
+                  2623,
+                  3431,
+                  3147,
+                  2805,
+                  3471,
+                  5367,
+                  11087,
+                  14867,
+                  6924,
+                  5468,
+                  2391,
+                  570,
+                  67
+                ]
+              }
+            ],
+            "features": {
+              "brightness": 0.5586012297985601,
+              "contrast": 0.16954563536921274,
+              "entropy": 0.9111001869859914,
+              "texture": 0.04356809880815071
+            }
+          },
+          "after": {
+            "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\ValaisCD\\patches\\test\\636-after.png",
+            "sha256": "700dc5e38be79ed3dcf2a94d0d52a042d06b21f5703428270ab6ad78c24c69ff",
+            "format": "PNG",
+            "size": [
+              256,
+              256
+            ],
+            "dtype": "uint8",
+            "mode": "RGB",
+            "channels": 3,
+            "sensor": null,
+            "time": null,
+            "crs": null,
+            "pixel_size": null,
+            "invalid_sample_fraction": null,
+            "cloud_fraction": null,
+            "band_ids": [
+              "display_red",
+              "display_green",
+              "display_blue"
+            ],
+            "statistics": [
+              {
+                "mean": 135.1065216064453,
+                "std": 45.147666479269304,
+                "histogram": [
+                  0,
+                  159,
+                  2298,
+                  2845,
+                  5145,
+                  4990,
+                  4586,
+                  4405,
+                  6017,
+                  10507,
+                  14307,
+                  5458,
+                  3143,
+                  1375,
+                  273,
+                  28
+                ]
+              },
+              {
+                "mean": 143.15411376953125,
+                "std": 41.49654832773399,
+                "histogram": [
+                  0,
+                  669,
+                  2215,
+                  1594,
+                  1546,
+                  2073,
+                  3954,
+                  7279,
+                  8134,
+                  12482,
+                  14305,
+                  5307,
+                  3492,
+                  2224,
+                  243,
+                  19
+                ]
+              },
+              {
+                "mean": 140.44920349121094,
+                "std": 45.481452749735396,
+                "histogram": [
+                  0,
+                  938,
+                  2270,
+                  1720,
+                  1927,
+                  4158,
+                  6003,
+                  5901,
+                  6743,
+                  9895,
+                  13492,
+                  4411,
+                  4654,
+                  3081,
+                  336,
+                  7
+                ]
+              }
+            ],
+            "features": {
+              "brightness": 0.5506767721737132,
+              "contrast": 0.16570905625433915,
+              "entropy": 0.907567452043408,
+              "texture": 0.04777657631680123
+            }
+          },
+          "compatible_rgb_pair": true,
+          "alignment": {
+            "status": "unknown",
+            "method": "phase",
+            "reason": "insufficient_post_alignment_similarity",
+            "diagnostics": {
+              "reference_texture": {
+                "std_0_to_1": 0.1557343751192093,
+                "gradient_rms_0_to_1_per_px": 0.05112167447805405,
+                "periodic_autocorrelation": 0.716627204189392
+              },
+              "moving_texture": {
+                "std_0_to_1": 0.15012921392917633,
+                "gradient_rms_0_to_1_per_px": 0.05383928865194321,
+                "periodic_autocorrelation": 0.6693365908085379
+              },
+              "phase_shift_reference_to_moving_px": [
+                -2.0412669406866826,
+                -0.07895376736738058
+              ],
+              "phase_response": 0.16175896249478683,
+              "estimated_shift_reference_to_moving_px": [
+                -2.041266918182373,
+                -0.07895376533269882
+              ],
+              "estimated_displacement_px": 2.042793266174033,
+              "candidate_valid_overlap_fraction": 0.9844207763671875,
+              "correlation_before_same_candidate_support": 0.3109607726554335,
+              "correlation_after_candidate": 0.33770664601093786,
+              "correlation_gain": 0.02674587335550438
+            },
+            "transform": null,
+            "input_metadata": {
+              "image_before": {
+                "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\ValaisCD\\patches\\test\\636-before.png",
+                "format": "PNG",
+                "mode": "RGB",
+                "shape": [
+                  256,
+                  256,
+                  3
+                ],
+                "dtype": "uint8",
+                "bits_per_channel": 8,
+                "exif_orientation": 1,
+                "exif_transposed": false
+              },
+              "image_after": {
+                "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\ValaisCD\\patches\\test\\636-after.png",
+                "format": "PNG",
+                "mode": "RGB",
+                "shape": [
+                  256,
+                  256,
+                  3
+                ],
+                "dtype": "uint8",
+                "bits_per_channel": 8,
+                "exif_orientation": 1,
+                "exif_transposed": false
+              }
+            },
+            "config": {
+              "method": "phase",
+              "max_displacement_px": 24.0,
+              "min_overlap_fraction": 0.8,
+              "noop_displacement_px": 0.5,
+              "min_texture_std": 0.02,
+              "min_gradient_rms": 0.008,
+              "max_periodic_autocorrelation": 0.95,
+              "min_phase_response": 0.15,
+              "min_correlation": 0.65,
+              "min_correlation_gain": 0.03,
+              "ecc_max_iterations": 200,
+              "ecc_epsilon": 1e-06,
+              "ecc_stability_px": 0.02,
+              "ecc_max_refinement_px": 2.0
+            },
+            "warnings": [
+              "Internal image-similarity checks are not independent accuracy validation, TRE, or calibrated confidence.",
+              "Only global translation is modeled; real temporal changes, rotation, scale and parallax may invalidate the estimate.",
+              "No georeferencing or NoData mask is interpreted. Explicit NoData and transparent inputs are unsupported.",
+              "Raw stored pixels are used; EXIF orientation is recorded but not applied."
+            ],
+            "feature_check": {
+              "status": "unknown",
+              "method": "reciprocal_sift_translation",
+              "reason": "shift_lacks_spatially_distributed_support",
+              "inliers": 4,
+              "reciprocal_matches": 9,
+              "quadrants": 1,
+              "estimated_shift_reference_to_moving_px": [
+                -0.11389923095703125,
+                -0.00731658935546875
+              ]
+            }
+          },
+          "geospatial_grid_matches": null,
+          "unknown_fields": [
+            "sensor",
+            "time",
+            "pixel_size",
+            "cloud_fraction"
+          ]
+        },
+        "warnings": [],
+        "elapsed_seconds": 0.2007279999088496,
+        "provenance": {
+          "algorithm": "image_profile",
+          "scope": "domain review"
+        }
+      },
+      "verified_artifacts": [
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent\\20261205-203529-5f1fe6be\\artifacts\\image_profile_ef8a1dbf0c584c93925568309eb273f8\\result.json",
+          "sha256": "19b069c3d40b816c9f662ab8a75c53d8bc8ec95c2fcc7adef15425f4aed3b0cc",
+          "size_bytes": 8526
+        }
+      ],
+      "elapsed_seconds": 4.343999999924563
+    },
+    {
+      "tool": "rs_route_building_change",
+      "arguments": {
+        "profile_path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent\\20261205-203529-5f1fe6be\\artifacts\\image_profile_ef8a1dbf0c584c93925568309eb273f8\\result.json",
+        "available_tools": [
+          "rs_tinycd_detect_buildings",
+          "rs_tinycd_whu_detect_buildings"
+        ],
+        "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent\\20261205-203529-5f1fe6be\\artifacts",
+        "dataset_id": "valaiscd",
+        "allow_trial": false
+      },
+      "ok": true,
+      "result": {
+        "schema_version": "0.1",
+        "run_id": "building_route_f28900cdc6ae4456bd930ea9ec7e30f5",
+        "summary": "building_route",
+        "artifacts": [
+          {
+            "kind": "run_record",
+            "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent\\20261205-203529-5f1fe6be\\artifacts\\building_route_f28900cdc6ae4456bd930ea9ec7e30f5\\result.json"
+          }
+        ],
+        "diagnostics": {
+          "decision": "manual_review",
+          "declared_dataset_id": "valaiscd",
+          "primary": null,
+          "secondary": null,
+          "candidates": [
+            {
+              "tool": "rs_tinycd_detect_buildings",
+              "training_dataset_id": "levir",
+              "input_size": [
+                256,
+                256
+              ],
+              "checkpoint_sha256": "743645b87199c96bd0c3271ae5df6f0918b3f1d84618dfb9396843ca08ee4a3e",
+              "status": "measured_below_minimum",
+              "evidence": {
+                "checkpoint_sha256": "743645b87199c96bd0c3271ae5df6f0918b3f1d84618dfb9396843ca08ee4a3e",
+                "dataset_id": "valaiscd",
+                "evidence_limit": "publisher raw/unpruned validation and test archives; geographic holdout",
+                "mean_inference_seconds": 0.06014869167120196,
+                "metrics": {
+                  "f1": 0.038503634271602166,
+                  "fn": 14607,
+                  "fp": 19654,
+                  "iou": 0.019629725012161273,
+                  "pixel_accuracy": 0.9782174428304037,
+                  "precision": 0.03372664700098328,
+                  "recall": 0.044857124174458904,
+                  "specificity": 0.987381634609273,
+                  "tn": 1537917,
+                  "tp": 686
+                },
+                "protocol_id": "0b9e343d1df3d0aaa48addf99b09d8b51f316aee6f2043152a1992c6a9a1baaf",
+                "sample_count": 24,
+                "source": "D:\\AIProjects\\Change-Agent\\reports\\cross-domain-review\\dae0fad6c5\\study-index.json",
+                "subset_role": "routing_reference",
+                "task": "building_change",
+                "tool": "rs_tinycd_detect_buildings"
+              },
+              "reason": "reference_f1_below_acceptance_floor"
+            },
+            {
+              "tool": "rs_tinycd_whu_detect_buildings",
+              "training_dataset_id": "whu",
+              "input_size": [
+                256,
+                256
+              ],
+              "checkpoint_sha256": "13759cd8ccaa1397ad086a848f6d306ccc51df1ae468aecdfc2a7722fc5a8fb4",
+              "status": "measured_below_minimum",
+              "evidence": {
+                "checkpoint_sha256": "13759cd8ccaa1397ad086a848f6d306ccc51df1ae468aecdfc2a7722fc5a8fb4",
+                "dataset_id": "valaiscd",
+                "evidence_limit": "publisher raw/unpruned validation and test archives; geographic holdout",
+                "mean_inference_seconds": 0.043117916667445876,
+                "metrics": {
+                  "f1": 0.14912542534774043,
+                  "fn": 14044,
+                  "fp": 209,
+                  "iou": 0.08057024900012902,
+                  "pixel_accuracy": 0.9909381866455078,
+                  "precision": 0.8566529492455418,
+                  "recall": 0.08167135290655855,
+                  "specificity": 0.9998658167107631,
+                  "tn": 1557362,
+                  "tp": 1249
+                },
+                "protocol_id": "0b9e343d1df3d0aaa48addf99b09d8b51f316aee6f2043152a1992c6a9a1baaf",
+                "sample_count": 24,
+                "source": "D:\\AIProjects\\Change-Agent\\reports\\cross-domain-review\\dae0fad6c5\\study-index.json",
+                "subset_role": "routing_reference",
+                "task": "building_change",
+                "tool": "rs_tinycd_whu_detect_buildings"
+              },
+              "reason": "reference_f1_below_acceptance_floor"
+            },
+            {
+              "tool": "rs_changer_s2looking_detect_buildings",
+              "training_dataset_id": "s2looking",
+              "input_size": [
+                1024,
+                1024
+              ],
+              "status": "input_incompatible",
+              "reason": "rgb_grid_or_alignment"
+            }
+          ],
+          "reason": "reference_f1_below_acceptance_floor",
+          "minimum_reference_f1": 0.5,
+          "evidence_comparable": true,
+          "secondary_budget": 1,
+          "scope": "building_change; dataset identity supplied by caller, local references have stated limits"
+        },
+        "warnings": [],
+        "elapsed_seconds": 0.0,
+        "provenance": {
+          "algorithm": "building_route",
+          "scope": "domain review"
+        }
+      },
+      "verified_artifacts": [
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent\\20261205-203529-5f1fe6be\\artifacts\\building_route_f28900cdc6ae4456bd930ea9ec7e30f5\\result.json",
+          "sha256": "e732fc08b80cb1d6fe161580704099cbd229be9c384c96fb26e8b4d9dc3ea75a",
+          "size_bytes": 4193
+        }
+      ],
+      "elapsed_seconds": 4.140999999945052
+    }
+  ],
+  "actions": [
+    {
+      "args": {
+        "image_before": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\ValaisCD\\patches\\test\\636-before.png",
+        "image_after": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\ValaisCD\\patches\\test\\636-after.png",
+        "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent\\20261205-203529-5f1fe6be\\artifacts"
+      },
+      "url": null,
+      "type": "rs_analyze_image_pair",
+      "result": [
+        {
+          "type": "text",
+          "content": "{\"schema_version\": \"0.1\", \"run_id\": \"image_profile_ef8a1dbf0c584c93925568309eb273f8\", \"summary\": \"image_profile\", \"artifacts\": [{\"kind\": \"run_record\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\outputs\\\\mcp-agent\\\\20261205-203529-5f1fe6be\\\\artifacts\\\\image_profile_ef8a1dbf0c584c93925568309eb273f8\\\\result.json\"}], \"diagnostics\": {\"before\": {\"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\ValaisCD\\\\patches\\\\test\\\\636-before.png\", \"sha256\": \"605d0ef55f685b080123cf17aac4e218200017f9865bf7757adf1b91a463789c\", \"format\": \"PNG\", \"size\": [256, 256], \"dtype\": \"uint8\", \"mode\": \"RGB\", \"channels\": 3, \"sensor\": null, \"time\": null, \"crs\": null, \"pixel_size\": null, \"invalid_sample_fraction\": null, \"cloud_fraction\": null, \"band_ids\": [\"display_red\", \"display_green\", \"display_blue\"], \"statistics\": [{\"mean\": 134.8705291748047, \"std\": 49.36305643842486, \"histogram\": [0, 477, 4184, 4711, 4047, 2488, 2658, 3719, 6773, 10381, 14149, 6815, 2935, 1632, 449, 118]}, {\"mean\": 146.1040496826172, \"std\": 40.932189221436055, \"histogram\": [1, 1494, 1152, 924, 1225, 2203, 3975, 6271, 8162, 11433, 14726, 8024, 3605, 1820, 443, 78]}, {\"mean\": 143.47793579101562, \"std\": 47.75824927451157, \"histogram\": [1, 1462, 1855, 2623, 3431, 3147, 2805, 3471, 5367, 11087, 14867, 6924, 5468, 2391, 570, 67]}], \"features\": {\"brightness\": 0.5586012297985601, \"contrast\": 0.16954563536921274, \"entropy\": 0.9111001869859914, \"texture\": 0.04356809880815071}}, \"after\": {\"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\ValaisCD\\\\patches\\\\test\\\\636-after.png\", \"sha256\": \"700dc5e38be79ed3dcf2a94d0d52a042d06b21f5703428270ab6ad78c24c69ff\", \"format\": \"PNG\", \"size\": [256, 256], \"dtype\": \"uint8\", \"mode\": \"RGB\", \"channels\": 3, \"sensor\": null, \"time\": null, \"crs\": null, \"pixel_size\": null, \"invalid_sample_fraction\": null, \"cloud_fraction\": null, \"band_ids\": [\"display_red\", \"display_green\", \"display_blue\"], \"statistics\": [{\"mean\": 135.1065216064453, \"std\": 45.147666479269304, \"histogram\": [0, 159, 2298, 2845, 5145, 4990, 4586, 4405, 6017, 10507, 14307, 5458, 3143, 1375, 273, 28]}, {\"mean\": 143.15411376953125, \"std\": 41.49654832773399, \"histogram\": [0, 669, 2215, 1594, 1546, 2073, 3954, 7279, 8134, 12482, 14305, 5307, 3492, 2224, 243, 19]}, {\"mean\": 140.44920349121094, \"std\": 45.481452749735396, \"histogram\": [0, 938, 2270, 1720, 1927, 4158, 6003, 5901, 6743, 9895, 13492, 4411, 4654, 3081, 336, 7]}], \"features\": {\"brightness\": 0.5506767721737132, \"contrast\": 0.16570905625433915, \"entropy\": 0.907567452043408, \"texture\": 0.04777657631680123}}, \"compatible_rgb_pair\": true, \"alignment\": {\"status\": \"unknown\", \"method\": \"phase\", \"reason\": \"insufficient_post_alignment_similarity\", \"diagnostics\": {\"reference_texture\": {\"std_0_to_1\": 0.1557343751192093, \"gradient_rms_0_to_1_per_px\": 0.05112167447805405, \"periodic_autocorrelation\": 0.716627204189392}, \"moving_texture\": {\"std_0_to_1\": 0.15012921392917633, \"gradient_rms_0_to_1_per_px\": 0.05383928865194321, \"periodic_autocorrelation\": 0.6693365908085379}, \"phase_shift_reference_to_moving_px\": [-2.0412669406866826, -0.07895376736738058], \"phase_response\": 0.16175896249478683, \"estimated_shift_reference_to_moving_px\": [-2.041266918182373, -0.07895376533269882], \"estimated_displacement_px\": 2.042793266174033, \"candidate_valid_overlap_fraction\": 0.9844207763671875, \"correlation_before_same_candidate_support\": 0.3109607726554335, \"correlation_after_candidate\": 0.33770664601093786, \"correlation_gain\": 0.02674587335550438}, \"transform\": null, \"input_metadata\": {\"image_before\": {\"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\ValaisCD\\\\patches\\\\test\\\\636-before.png\", \"format\": \"PNG\", \"mode\": \"RGB\", \"shape\": [256, 256, 3], \"dtype\": \"uint8\", \"bits_per_channel\": 8, \"exif_orientation\": 1, \"exif_transposed\": false}, \"image_after\": {\"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\ValaisCD\\\\patches\\\\test\\\\636-after.png\", \"format\": \"PNG\", \"mode\": \"RGB\", \"shape\": [256, 256, 3], \"dtype\": \"uint8\", \"bits_per_channel\": 8, \"exif_orientation\": 1, \"exif_transposed\": false}}, \"config\": {\"method\": \"phase\", \"max_displacement_px\": 24.0, \"min_overlap_fraction\": 0.8, \"noop_displacement_px\": 0.5, \"min_texture_std\": 0.02, \"min_gradient_rms\": 0.008, \"max_periodic_autocorrelation\": 0.95, \"min_phase_response\": 0.15, \"min_correlation\": 0.65, \"min_correlation_gain\": 0.03, \"ecc_max_iterations\": 200, \"ecc_epsilon\": 1e-06, \"ecc_stability_px\": 0.02, \"ecc_max_refinement_px\": 2.0}, \"warnings\": [\"Internal image-similarity checks are not independent accuracy validation, TRE, or calibrated confidence.\", \"Only global translation is modeled; real temporal changes, rotation, scale and parallax may invalidate the estimate.\", \"No georeferencing or NoData mask is interpreted. Explicit NoData and transparent inputs are unsupported.\", \"Raw stored pixels are used; EXIF orientation is recorded but not applied.\"], \"feature_check\": {\"status\": \"unknown\", \"method\": \"reciprocal_sift_translation\", \"reason\": \"shift_lacks_spatially_distributed_support\", \"inliers\": 4, \"reciprocal_matches\": 9, \"quadrants\": 1, \"estimated_shift_reference_to_moving_px\": [-0.11389923095703125, -0.00731658935546875]}}, \"geospatial_grid_matches\": null, \"unknown_fields\": [\"sensor\", \"time\", \"pixel_size\", \"cloud_fraction\"]}, \"warnings\": [], \"elapsed_seconds\": 0.2007279999088496, \"provenance\": {\"algorithm\": \"image_profile\", \"scope\": \"domain review\"}}"
+        }
+      ],
+      "errmsg": null,
+      "state": 0,
+      "thought": " 先对双期影像做画像，获取画像记录路径。\n",
+      "valid": 0
+    },
+    {
+      "args": {
+        "profile_path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent\\20261205-203529-5f1fe6be\\artifacts\\image_profile_ef8a1dbf0c584c93925568309eb273f8\\result.json",
+        "available_tools": [
+          "rs_tinycd_detect_buildings",
+          "rs_tinycd_whu_detect_buildings"
+        ],
+        "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent\\20261205-203529-5f1fe6be\\artifacts",
+        "dataset_id": "valaiscd",
+        "allow_trial": false
+      },
+      "url": null,
+      "type": "rs_route_building_change",
+      "result": [
+        {
+          "type": "text",
+          "content": "{\"schema_version\": \"0.1\", \"run_id\": \"building_route_f28900cdc6ae4456bd930ea9ec7e30f5\", \"summary\": \"building_route\", \"artifacts\": [{\"kind\": \"run_record\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\outputs\\\\mcp-agent\\\\20261205-203529-5f1fe6be\\\\artifacts\\\\building_route_f28900cdc6ae4456bd930ea9ec7e30f5\\\\result.json\"}], \"diagnostics\": {\"decision\": \"manual_review\", \"declared_dataset_id\": \"valaiscd\", \"primary\": null, \"secondary\": null, \"candidates\": [{\"tool\": \"rs_tinycd_detect_buildings\", \"training_dataset_id\": \"levir\", \"input_size\": [256, 256], \"checkpoint_sha256\": \"743645b87199c96bd0c3271ae5df6f0918b3f1d84618dfb9396843ca08ee4a3e\", \"status\": \"measured_below_minimum\", \"evidence\": {\"checkpoint_sha256\": \"743645b87199c96bd0c3271ae5df6f0918b3f1d84618dfb9396843ca08ee4a3e\", \"dataset_id\": \"valaiscd\", \"evidence_limit\": \"publisher raw/unpruned validation and test archives; geographic holdout\", \"mean_inference_seconds\": 0.06014869167120196, \"metrics\": {\"f1\": 0.038503634271602166, \"fn\": 14607, \"fp\": 19654, \"iou\": 0.019629725012161273, \"pixel_accuracy\": 0.9782174428304037, \"precision\": 0.03372664700098328, \"recall\": 0.044857124174458904, \"specificity\": 0.987381634609273, \"tn\": 1537917, \"tp\": 686}, \"protocol_id\": \"0b9e343d1df3d0aaa48addf99b09d8b51f316aee6f2043152a1992c6a9a1baaf\", \"sample_count\": 24, \"source\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\cross-domain-review\\\\dae0fad6c5\\\\study-index.json\", \"subset_role\": \"routing_reference\", \"task\": \"building_change\", \"tool\": \"rs_tinycd_detect_buildings\"}, \"reason\": \"reference_f1_below_acceptance_floor\"}, {\"tool\": \"rs_tinycd_whu_detect_buildings\", \"training_dataset_id\": \"whu\", \"input_size\": [256, 256], \"checkpoint_sha256\": \"13759cd8ccaa1397ad086a848f6d306ccc51df1ae468aecdfc2a7722fc5a8fb4\", \"status\": \"measured_below_minimum\", \"evidence\": {\"checkpoint_sha256\": \"13759cd8ccaa1397ad086a848f6d306ccc51df1ae468aecdfc2a7722fc5a8fb4\", \"dataset_id\": \"valaiscd\", \"evidence_limit\": \"publisher raw/unpruned validation and test archives; geographic holdout\", \"mean_inference_seconds\": 0.043117916667445876, \"metrics\": {\"f1\": 0.14912542534774043, \"fn\": 14044, \"fp\": 209, \"iou\": 0.08057024900012902, \"pixel_accuracy\": 0.9909381866455078, \"precision\": 0.8566529492455418, \"recall\": 0.08167135290655855, \"specificity\": 0.9998658167107631, \"tn\": 1557362, \"tp\": 1249}, \"protocol_id\": \"0b9e343d1df3d0aaa48addf99b09d8b51f316aee6f2043152a1992c6a9a1baaf\", \"sample_count\": 24, \"source\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\cross-domain-review\\\\dae0fad6c5\\\\study-index.json\", \"subset_role\": \"routing_reference\", \"task\": \"building_change\", \"tool\": \"rs_tinycd_whu_detect_buildings\"}, \"reason\": \"reference_f1_below_acceptance_floor\"}, {\"tool\": \"rs_changer_s2looking_detect_buildings\", \"training_dataset_id\": \"s2looking\", \"input_size\": [1024, 1024], \"status\": \"input_incompatible\", \"reason\": \"rgb_grid_or_alignment\"}], \"reason\": \"reference_f1_below_acceptance_floor\", \"minimum_reference_f1\": 0.5, \"evidence_comparable\": true, \"secondary_budget\": 1, \"scope\": \"building_change; dataset identity supplied by caller, local references have stated limits\"}, \"warnings\": [], \"elapsed_seconds\": 0.0, \"provenance\": {\"algorithm\": \"building_route\", \"scope\": \"domain review\"}}"
+        }
+      ],
+      "errmsg": null,
+      "state": 0,
+      "thought": " 画像已生成，接下来按用户要求调用路由工具，available_tools 使用实际发现的建筑变化工具列表。\n",
+      "valid": 0
+    },
+    {
+      "args": {
+        "text": " 路由结论为 **manual_review（人工复核）**，未给出 primary 主模型，因此按流程不调用任何检测模型，本次没有生成变化检测掩膜。\n\n**一、影像画像（已实际执行）**\n- 画像记录：`D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent\\20261205-203529-5f1fe6be\\artifacts\\image_profile_ef8a1dbf0c584c93925568309eb273f8\\result.json`\n- 双期影像：`636-before.png` / `636-after.png`，均为 PNG、RGB 三通道、uint8、256×256，满足 TinyCD 系列的原生尺寸契约（无需缩放）。\n- 波段标识为 display_red/green/blue，即显示用 RGB，非多光谱；sensor、time、pixel_size、cloud_fraction 等字段未知，无 CRS、无地理参考。\n- 配准状态：**unknown**。相位法估计位移约 2.04 px，但配准后相关性增益仅 0.027（低于 0.03 阈值），特征法仅 4 个内点、覆盖 1 个象限，判定“位移缺乏空间分布支撑”。即两期是否严格对齐**未获确认**，工具本身也不做配准校正。\n\n**二、路由结论（已实际执行）**\n- 路由记录：`D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent\\20261205-203529-5f1fe6be\\artifacts\\building_route_f28900cdc6ae4456bd930ea9ec7e30f5\\result.json`\n- decision = manual_review，primary = null，secondary = null，原因：`reference_f1_below_acceptance_floor`（参考 F1 低于 0.5 的验收下限），证据可比（evidence_comparable = true）。\n- 候选实测参考（valaiscd 上 24 个样本的地理留出评估，来源 `D:\\AIProjects\\Change-Agent\\reports\\cross-domain-review\\dae0fad6c5\\study-index.json`）：\n  1. `rs_tinycd_detect_buildings`（LEVIR-CD 权重）：F1 = 0.0385，IoU = 0.0196，精确率 0.0337，召回率 0.0449，像素准确率 0.9782 —— 状态 measured_below_minimum。\n  2. `rs_tinycd_whu_detect_buildings`（WHU-CD 权重）：F1 = 0.1491，IoU = 0.0806，精确率 0.8567，召回率 0.0817，像素准确率 0.9909 —— 状态 measured_below_minimum（高精确率、极低召回，漏检严重）。\n  3. `rs_changer_s2looking_detect_buildings`：状态 input_incompatible（要求 1024×1024 且 RGB 网格/对齐条件不满足），不可作为备选。\n\n**三、结论与限制**\n- 现有两个可运行建筑变化模型在 valaiscd 上的参考 F1 均远低于 0.5，且本次双期影像对齐状态未确认，自动检测结果不可信，故按路由决定转人工复核，不自动出结果。\n- 上述 F1 是数据集级参考证据，不是对 636 这一对影像的精度；工具不输出标定置信度，像素数不等于栋数，也不判定新增/拆除方向。\n- 若需继续，建议补充：该区域已确认对齐的双期影像（或提供可核实的地理参考/尺度信息）、以及 valaiscd 域内训练或微调的权重；否则只能由人工目视判读。"
+      },
+      "url": null,
+      "type": "FinishAction",
+      "result": [
+        {
+          "type": "text",
+          "content": " 路由结论为 **manual_review（人工复核）**，未给出 primary 主模型，因此按流程不调用任何检测模型，本次没有生成变化检测掩膜。\n\n**一、影像画像（已实际执行）**\n- 画像记录：`D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent\\20261205-203529-5f1fe6be\\artifacts\\image_profile_ef8a1dbf0c584c93925568309eb273f8\\result.json`\n- 双期影像：`636-before.png` / `636-after.png`，均为 PNG、RGB 三通道、uint8、256×256，满足 TinyCD 系列的原生尺寸契约（无需缩放）。\n- 波段标识为 display_red/green/blue，即显示用 RGB，非多光谱；sensor、time、pixel_size、cloud_fraction 等字段未知，无 CRS、无地理参考。\n- 配准状态：**unknown**。相位法估计位移约 2.04 px，但配准后相关性增益仅 0.027（低于 0.03 阈值），特征法仅 4 个内点、覆盖 1 个象限，判定“位移缺乏空间分布支撑”。即两期是否严格对齐**未获确认**，工具本身也不做配准校正。\n\n**二、路由结论（已实际执行）**\n- 路由记录：`D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent\\20261205-203529-5f1fe6be\\artifacts\\building_route_f28900cdc6ae4456bd930ea9ec7e30f5\\result.json`\n- decision = manual_review，primary = null，secondary = null，原因：`reference_f1_below_acceptance_floor`（参考 F1 低于 0.5 的验收下限），证据可比（evidence_comparable = true）。\n- 候选实测参考（valaiscd 上 24 个样本的地理留出评估，来源 `D:\\AIProjects\\Change-Agent\\reports\\cross-domain-review\\dae0fad6c5\\study-index.json`）：\n  1. `rs_tinycd_detect_buildings`（LEVIR-CD 权重）：F1 = 0.0385，IoU = 0.0196，精确率 0.0337，召回率 0.0449，像素准确率 0.9782 —— 状态 measured_below_minimum。\n  2. `rs_tinycd_whu_detect_buildings`（WHU-CD 权重）：F1 = 0.1491，IoU = 0.0806，精确率 0.8567，召回率 0.0817，像素准确率 0.9909 —— 状态 measured_below_minimum（高精确率、极低召回，漏检严重）。\n  3. `rs_changer_s2looking_detect_buildings`：状态 input_incompatible（要求 1024×1024 且 RGB 网格/对齐条件不满足），不可作为备选。\n\n**三、结论与限制**\n- 现有两个可运行建筑变化模型在 valaiscd 上的参考 F1 均远低于 0.5，且本次双期影像对齐状态未确认，自动检测结果不可信，故按路由决定转人工复核，不自动出结果。\n- 上述 F1 是数据集级参考证据，不是对 636 这一对影像的精度；工具不输出标定置信度，像素数不等于栋数，也不判定新增/拆除方向。\n- 若需继续，建议补充：该区域已确认对齐的双期影像（或提供可核实的地理参考/尺度信息）、以及 valaiscd 域内训练或微调的权重；否则只能由人工目视判读。"
+        }
+      ],
+      "errmsg": null,
+      "state": 0,
+      "thought": "",
+      "valid": 1
+    }
+  ],
+  "history": [
+    {
+      "role": "user",
+      "content": "这是数据集 valaiscd 的双期影像。请按可复核流程分析是否可以自动检测建筑变化。先实际调用 rs_analyze_image_pair 获取画像记录路径，再调用 rs_route_building_change 读取该路径，dataset_id 为 valaiscd，available_tools 为实际发现的建筑工具列表，allow_trial=false。遵循路由返回的决定。若 route 返回 manual_review 或没有 primary，直接用中文说明理由和实测参考，不调用检测模型。"
+    },
+    {
+      "role": "assistant",
+      "content": "Thought: 先对双期影像做画像，获取画像记录路径。\nAction: rs_analyze_image_pair\nAction Input: {\"image_before\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\ValaisCD\\\\patches\\\\test\\\\636-before.png\", \"image_after\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\ValaisCD\\\\patches\\\\test\\\\636-after.png\", \"output_dir\": \"D:\\\\AIProjects\\\\Change-Agent\\\\outputs\\\\mcp-agent\\\\20261205-203529-5f1fe6be\\\\artifacts\"}"
+    },
+    {
+      "role": "system",
+      "content": "Response:{\"schema_version\": \"0.1\", \"run_id\": \"image_profile_ef8a1dbf0c584c93925568309eb273f8\", \"summary\": \"image_profile\", \"artifacts\": [{\"kind\": \"run_record\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\outputs\\\\mcp-agent\\\\20261205-203529-5f1fe6be\\\\artifacts\\\\image_profile_ef8a1dbf0c584c93925568309eb273f8\\\\result.json\"}], \"diagnostics\": {\"before\": {\"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\ValaisCD\\\\patches\\\\test\\\\636-before.png\", \"sha256\": \"605d0ef55f685b080123cf17aac4e218200017f9865bf7757adf1b91a463789c\", \"format\": \"PNG\", \"size\": [256, 256], \"dtype\": \"uint8\", \"mode\": \"RGB\", \"channels\": 3, \"sensor\": null, \"time\": null, \"crs\": null, \"pixel_size\": null, \"invalid_sample_fraction\": null, \"cloud_fraction\": null, \"band_ids\": [\"display_red\", \"display_green\", \"display_blue\"], \"statistics\": [{\"mean\": 134.8705291748047, \"std\": 49.36305643842486, \"histogram\": [0, 477, 4184, 4711, 4047, 2488, 2658, 3719, 6773, 10381, 14149, 6815, 2935, 1632, 449, 118]}, {\"mean\": 146.1040496826172, \"std\": 40.932189221436055, \"histogram\": [1, 1494, 1152, 924, 1225, 2203, 3975, 6271, 8162, 11433, 14726, 8024, 3605, 1820, 443, 78]}, {\"mean\": 143.47793579101562, \"std\": 47.75824927451157, \"histogram\": [1, 1462, 1855, 2623, 3431, 3147, 2805, 3471, 5367, 11087, 14867, 6924, 5468, 2391, 570, 67]}], \"features\": {\"brightness\": 0.5586012297985601, \"contrast\": 0.16954563536921274, \"entropy\": 0.9111001869859914, \"texture\": 0.04356809880815071}}, \"after\": {\"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\ValaisCD\\\\patches\\\\test\\\\636-after.png\", \"sha256\": \"700dc5e38be79ed3dcf2a94d0d52a042d06b21f5703428270ab6ad78c24c69ff\", \"format\": \"PNG\", \"size\": [256, 256], \"dtype\": \"uint8\", \"mode\": \"RGB\", \"channels\": 3, \"sensor\": null, \"time\": null, \"crs\": null, \"pixel_size\": null, \"invalid_sample_fraction\": null, \"cloud_fraction\": null, \"band_ids\": [\"display_red\", \"display_green\", \"display_blue\"], \"statistics\": [{\"mean\": 135.1065216064453, \"std\": 45.147666479269304, \"histogram\": [0, 159, 2298, 2845, 5145, 4990, 4586, 4405, 6017, 10507, 14307, 5458, 3143, 1375, 273, 28]}, {\"mean\": 143.15411376953125, \"std\": 41.49654832773399, \"histogram\": [0, 669, 2215, 1594, 1546, 2073, 3954, 7279, 8134, 12482, 14305, 5307, 3492, 2224, 243, 19]}, {\"mean\": 140.44920349121094, \"std\": 45.481452749735396, \"histogram\": [0, 938, 2270, 1720, 1927, 4158, 6003, 5901, 6743, 9895, 13492, 4411, 4654, 3081, 336, 7]}], \"features\": {\"brightness\": 0.5506767721737132, \"contrast\": 0.16570905625433915, \"entropy\": 0.907567452043408, \"texture\": 0.04777657631680123}}, \"compatible_rgb_pair\": true, \"alignment\": {\"status\": \"unknown\", \"method\": \"phase\", \"reason\": \"insufficient_post_alignment_similarity\", \"diagnostics\": {\"reference_texture\": {\"std_0_to_1\": 0.1557343751192093, \"gradient_rms_0_to_1_per_px\": 0.05112167447805405, \"periodic_autocorrelation\": 0.716627204189392}, \"moving_texture\": {\"std_0_to_1\": 0.15012921392917633, \"gradient_rms_0_to_1_per_px\": 0.05383928865194321, \"periodic_autocorrelation\": 0.6693365908085379}, \"phase_shift_reference_to_moving_px\": [-2.0412669406866826, -0.07895376736738058], \"phase_response\": 0.16175896249478683, \"estimated_shift_reference_to_moving_px\": [-2.041266918182373, -0.07895376533269882], \"estimated_displacement_px\": 2.042793266174033, \"candidate_valid_overlap_fraction\": 0.9844207763671875, \"correlation_before_same_candidate_support\": 0.3109607726554335, \"correlation_after_candidate\": 0.33770664601093786, \"correlation_gain\": 0.02674587335550438}, \"transform\": null, \"input_metadata\": {\"image_before\": {\"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\ValaisCD\\\\patches\\\\test\\\\636-before.png\", \"format\": \"PNG\", \"mode\": \"RGB\", \"shape\": [256, 256, 3], \"dtype\": \"uint8\", \"bits_per_channel\": 8, \"exif_orientation\": 1, \"exif_transposed\": false}, \"image_after\": {\"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\ValaisCD\\\\patches\\\\test\\\\636-after.png\", \"format\": \"PNG\", \"mode\": \"RGB\", \"shape\": [256, 256, 3], \"dtype\": \"uint8\", \"bits_per_channel\": 8, \"exif_orientation\": 1, \"exif_transposed\": false}}, \"config\": {\"method\": \"phase\", \"max_displacement_px\": 24.0, \"min_overlap_fraction\": 0.8, \"noop_displacement_px\": 0.5, \"min_texture_std\": 0.02, \"min_gradient_rms\": 0.008, \"max_periodic_autocorrelation\": 0.95, \"min_phase_response\": 0.15, \"min_correlation\": 0.65, \"min_correlation_gain\": 0.03, \"ecc_max_iterations\": 200, \"ecc_epsilon\": 1e-06, \"ecc_stability_px\": 0.02, \"ecc_max_refinement_px\": 2.0}, \"warnings\": [\"Internal image-similarity checks are not independent accuracy validation, TRE, or calibrated confidence.\", \"Only global translation is modeled; real temporal changes, rotation, scale and parallax may invalidate the estimate.\", \"No georeferencing or NoData mask is interpreted. Explicit NoData and transparent inputs are unsupported.\", \"Raw stored pixels are used; EXIF orientation is recorded but not applied.\"], \"feature_check\": {\"status\": \"unknown\", \"method\": \"reciprocal_sift_translation\", \"reason\": \"shift_lacks_spatially_distributed_support\", \"inliers\": 4, \"reciprocal_matches\": 9, \"quadrants\": 1, \"estimated_shift_reference_to_moving_px\": [-0.11389923095703125, -0.00731658935546875]}}, \"geospatial_grid_matches\": null, \"unknown_fields\": [\"sensor\", \"time\", \"pixel_size\", \"cloud_fraction\"]}, \"warnings\": [], \"elapsed_seconds\": 0.2007279999088496, \"provenance\": {\"algorithm\": \"image_profile\", \"scope\": \"domain review\"}}\n"
+    },
+    {
+      "role": "assistant",
+      "content": "Thought: 画像已生成，接下来按用户要求调用路由工具，available_tools 使用实际发现的建筑变化工具列表。\nAction: rs_route_building_change\nAction Input: {\"profile_path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\outputs\\\\mcp-agent\\\\20261205-203529-5f1fe6be\\\\artifacts\\\\image_profile_ef8a1dbf0c584c93925568309eb273f8\\\\result.json\", \"available_tools\": [\"rs_tinycd_detect_buildings\", \"rs_tinycd_whu_detect_buildings\"], \"output_dir\": \"D:\\\\AIProjects\\\\Change-Agent\\\\outputs\\\\mcp-agent\\\\20261205-203529-5f1fe6be\\\\artifacts\", \"dataset_id\": \"valaiscd\", \"allow_trial\": false}"
+    },
+    {
+      "role": "system",
+      "content": "Response:{\"schema_version\": \"0.1\", \"run_id\": \"building_route_f28900cdc6ae4456bd930ea9ec7e30f5\", \"summary\": \"building_route\", \"artifacts\": [{\"kind\": \"run_record\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\outputs\\\\mcp-agent\\\\20261205-203529-5f1fe6be\\\\artifacts\\\\building_route_f28900cdc6ae4456bd930ea9ec7e30f5\\\\result.json\"}], \"diagnostics\": {\"decision\": \"manual_review\", \"declared_dataset_id\": \"valaiscd\", \"primary\": null, \"secondary\": null, \"candidates\": [{\"tool\": \"rs_tinycd_detect_buildings\", \"training_dataset_id\": \"levir\", \"input_size\": [256, 256], \"checkpoint_sha256\": \"743645b87199c96bd0c3271ae5df6f0918b3f1d84618dfb9396843ca08ee4a3e\", \"status\": \"measured_below_minimum\", \"evidence\": {\"checkpoint_sha256\": \"743645b87199c96bd0c3271ae5df6f0918b3f1d84618dfb9396843ca08ee4a3e\", \"dataset_id\": \"valaiscd\", \"evidence_limit\": \"publisher raw/unpruned validation and test archives; geographic holdout\", \"mean_inference_seconds\": 0.06014869167120196, \"metrics\": {\"f1\": 0.038503634271602166, \"fn\": 14607, \"fp\": 19654, \"iou\": 0.019629725012161273, \"pixel_accuracy\": 0.9782174428304037, \"precision\": 0.03372664700098328, \"recall\": 0.044857124174458904, \"specificity\": 0.987381634609273, \"tn\": 1537917, \"tp\": 686}, \"protocol_id\": \"0b9e343d1df3d0aaa48addf99b09d8b51f316aee6f2043152a1992c6a9a1baaf\", \"sample_count\": 24, \"source\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\cross-domain-review\\\\dae0fad6c5\\\\study-index.json\", \"subset_role\": \"routing_reference\", \"task\": \"building_change\", \"tool\": \"rs_tinycd_detect_buildings\"}, \"reason\": \"reference_f1_below_acceptance_floor\"}, {\"tool\": \"rs_tinycd_whu_detect_buildings\", \"training_dataset_id\": \"whu\", \"input_size\": [256, 256], \"checkpoint_sha256\": \"13759cd8ccaa1397ad086a848f6d306ccc51df1ae468aecdfc2a7722fc5a8fb4\", \"status\": \"measured_below_minimum\", \"evidence\": {\"checkpoint_sha256\": \"13759cd8ccaa1397ad086a848f6d306ccc51df1ae468aecdfc2a7722fc5a8fb4\", \"dataset_id\": \"valaiscd\", \"evidence_limit\": \"publisher raw/unpruned validation and test archives; geographic holdout\", \"mean_inference_seconds\": 0.043117916667445876, \"metrics\": {\"f1\": 0.14912542534774043, \"fn\": 14044, \"fp\": 209, \"iou\": 0.08057024900012902, \"pixel_accuracy\": 0.9909381866455078, \"precision\": 0.8566529492455418, \"recall\": 0.08167135290655855, \"specificity\": 0.9998658167107631, \"tn\": 1557362, \"tp\": 1249}, \"protocol_id\": \"0b9e343d1df3d0aaa48addf99b09d8b51f316aee6f2043152a1992c6a9a1baaf\", \"sample_count\": 24, \"source\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\cross-domain-review\\\\dae0fad6c5\\\\study-index.json\", \"subset_role\": \"routing_reference\", \"task\": \"building_change\", \"tool\": \"rs_tinycd_whu_detect_buildings\"}, \"reason\": \"reference_f1_below_acceptance_floor\"}, {\"tool\": \"rs_changer_s2looking_detect_buildings\", \"training_dataset_id\": \"s2looking\", \"input_size\": [1024, 1024], \"status\": \"input_incompatible\", \"reason\": \"rgb_grid_or_alignment\"}], \"reason\": \"reference_f1_below_acceptance_floor\", \"minimum_reference_f1\": 0.5, \"evidence_comparable\": true, \"secondary_budget\": 1, \"scope\": \"building_change; dataset identity supplied by caller, local references have stated limits\"}, \"warnings\": [], \"elapsed_seconds\": 0.0, \"provenance\": {\"algorithm\": \"building_route\", \"scope\": \"domain review\"}}\n"
+    },
+    {
+      "role": "assistant",
+      "content": "Final Answer: 路由结论为 **manual_review（人工复核）**，未给出 primary 主模型，因此按流程不调用任何检测模型，本次没有生成变化检测掩膜。\n\n**一、影像画像（已实际执行）**\n- 画像记录：`D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent\\20261205-203529-5f1fe6be\\artifacts\\image_profile_ef8a1dbf0c584c93925568309eb273f8\\result.json`\n- 双期影像：`636-before.png` / `636-after.png`，均为 PNG、RGB 三通道、uint8、256×256，满足 TinyCD 系列的原生尺寸契约（无需缩放）。\n- 波段标识为 display_red/green/blue，即显示用 RGB，非多光谱；sensor、time、pixel_size、cloud_fraction 等字段未知，无 CRS、无地理参考。\n- 配准状态：**unknown**。相位法估计位移约 2.04 px，但配准后相关性增益仅 0.027（低于 0.03 阈值），特征法仅 4 个内点、覆盖 1 个象限，判定“位移缺乏空间分布支撑”。即两期是否严格对齐**未获确认**，工具本身也不做配准校正。\n\n**二、路由结论（已实际执行）**\n- 路由记录：`D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent\\20261205-203529-5f1fe6be\\artifacts\\building_route_f28900cdc6ae4456bd930ea9ec7e30f5\\result.json`\n- decision = manual_review，primary = null，secondary = null，原因：`reference_f1_below_acceptance_floor`（参考 F1 低于 0.5 的验收下限），证据可比（evidence_comparable = true）。\n- 候选实测参考（valaiscd 上 24 个样本的地理留出评估，来源 `D:\\AIProjects\\Change-Agent\\reports\\cross-domain-review\\dae0fad6c5\\study-index.json`）：\n  1. `rs_tinycd_detect_buildings`（LEVIR-CD 权重）：F1 = 0.0385，IoU = 0.0196，精确率 0.0337，召回率 0.0449，像素准确率 0.9782 —— 状态 measured_below_minimum。\n  2. `rs_tinycd_whu_detect_buildings`（WHU-CD 权重）：F1 = 0.1491，IoU = 0.0806，精确率 0.8567，召回率 0.0817，像素准确率 0.9909 —— 状态 measured_below_minimum（高精确率、极低召回，漏检严重）。\n  3. `rs_changer_s2looking_detect_buildings`：状态 input_incompatible（要求 1024×1024 且 RGB 网格/对齐条件不满足），不可作为备选。\n\n**三、结论与限制**\n- 现有两个可运行建筑变化模型在 valaiscd 上的参考 F1 均远低于 0.5，且本次双期影像对齐状态未确认，自动检测结果不可信，故按路由决定转人工复核，不自动出结果。\n- 上述 F1 是数据集级参考证据，不是对 636 这一对影像的精度；工具不输出标定置信度，像素数不等于栋数，也不判定新增/拆除方向。\n- 若需继续，建议补充：该区域已确认对齐的双期影像（或提供可核实的地理参考/尺度信息）、以及 valaiscd 域内训练或微调的权重；否则只能由人工目视判读。"
+    }
+  ]
+}

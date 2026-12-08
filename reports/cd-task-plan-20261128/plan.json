@@ -1,0 +1,1719 @@
+{
+  "version": "1.0",
+  "date": "2026-11-28",
+  "title": "变化检测模块任务覆盖清单 条件分支与验证标准",
+  "status": "已形成执行规格；未实现新调度器，效果与触发阈值仍须开发集校准冻结。",
+  "summary": "先按任务输出、输入契约和验证域建立覆盖单元；每个单元登记候选、依赖和验收。用可观察诊断进行受预算约束的分支，最后以直接大模型、固定流程、规则与Agent对照判断价值。",
+  "scope": "用户负责变化检测后端、配置画像、结果契约及该模块验证。质量检查、配准、修复、地理测量、语义确认和调度器作为协作依赖，不由单个检测工具隐式包办。",
+  "coverage_definition": "覆盖单元=任务/变化定义＋输入配置＋输出schema＋已验证的数据域。18项是规划条目，彼此可能共享任务/模型，不可相加宣称独立任务覆盖率。覆盖率分母必须在评测前列出具体单元；新输入/域单独登记。",
+  "existing_evidence": "2026-11-23六模型比较为LEVIR-MCI 1929对的建筑投影与180对受控扰动。MCI道路及描述没有因此完成专项质量评估；训练/地理重叠未完全排除且本批结果已多次查看。它可用于历史参考与开发诊断，不作为新调度器独立盲测。",
+  "priorities": {
+    "P0": "整理已有能力与接口/负例验证",
+    "P1": "优先补新输出/目标能力",
+    "P2": "专用事件、非RGB与时序扩展，可并行",
+    "P3": "高光谱/三维等数据与训练依赖较强的扩展"
+  },
+  "tasks": [
+    {
+      "id": "T01",
+      "title": "RGB建筑变化",
+      "priority": "P0",
+      "goal": "找建筑新增/拆除造成的变化区域；只有二值Mask时不承诺区分方向。",
+      "inputs": "配准双期RGB；声明原始GSD、时序、ROI和有效网格。",
+      "output": "建筑二值Mask；可附实际概率。方向与实例栋数需额外能力。",
+      "candidate_profile_ids": [
+        "tinycd_building_profiles",
+        "changeformer_domain_profiles",
+        "ban_s2looking"
+      ],
+      "data_plan": "复用LEVIR-MCI既有结果做历史参考；新增未使用地域/原始大图的开发/测试，按训练重叠审计选择WHU、S2Looking等独立域。",
+      "challenges": "密集/稀疏、小建筑、乡村林区背景、侧视、季节差、自然无变化。",
+      "metrics": "建筑IoU/F1、Precision/Recall、无变化误报、小目标和视角分组、成本。",
+      "task_checks": "必须有真实无变化对；对现有六模型做同样本互补分析；不能把历史LEVIR分数当新调度盲测。",
+      "current_evidence": "已量化（受限）：六模型1929对建筑投影和180对扰动；来源/训练重叠及重复查看限制见原协议。",
+      "dependencies": "数据网格、质量/配准诊断、结果统计由相应模块提供。",
+      "acceptance_profile_id": "AP-T01-{input_profile}-{domain}-vN",
+      "candidate_names": [
+        "TinyCD：LEVIR-CD / WHU-CD 建筑配置",
+        "ChangeFormerV6：LEVIR / DSIFN 独立数据域配置",
+        "BAN：S2Looking 乡村侧视建筑配置"
+      ]
+    },
+    {
+      "id": "T02",
+      "title": "道路变化",
+      "priority": "P0",
+      "goal": "检测道路变化；与建筑正类分开，是否包含道路扩建等由标注定义。",
+      "inputs": "双期RGB及匹配尺度。",
+      "output": "道路变化Mask；拓扑连通性如需验收须有对应标注。",
+      "candidate_profile_ids": [],
+      "data_plan": "LEVIR-MCI道路类别专项；补独立道路变化数据与真实无变化。",
+      "challenges": "细窄道路、路旁树影、施工裸地、路网断裂、道路/建筑混淆。",
+      "metrics": "道路IoU/F1、误报漏报；有标注时补连通性指标。",
+      "task_checks": "MCI原三类输出单独评价道路；不得拿建筑六模型结果代替道路效果。",
+      "current_evidence": "已推理，待专项评估：MCI三类道路输出曾跑通；本次不声称道路指标已复现。",
+      "dependencies": "类别映射、细目标可观测尺度、路网后处理。",
+      "acceptance_profile_id": "AP-T02-{input_profile}-{domain}-vN",
+      "candidate_names": []
+    },
+    {
+      "id": "T03",
+      "title": "混合地物二值变化",
+      "priority": "P1",
+      "goal": "找建设、植被、道路等定义内的变化；明确季节变化是否算正类。",
+      "inputs": "双期RGB；任务正类范围与checkpoint相容。",
+      "output": "二值变化Mask，不自动给出地类转移。",
+      "candidate_profile_ids": [
+        "mambabcd_sysu",
+        "changeformer_domain_profiles",
+        "changestar_single_temporal_supervision"
+      ],
+      "data_plan": "SYSU/DSIFN匹配标签的独立地域；不能将建筑GT作为全部变化GT。",
+      "challenges": "混合目标、施工、绿化、季节干扰、大幅未变化背景。",
+      "metrics": "目标范围内IoU/F1、按变化类型漏报和误报、成本。",
+      "task_checks": "在每种声称覆盖的变化类型上单报；只泛称变化的输出不可升级为语义解释。",
+      "current_evidence": "仅调研候选；MambaBCD等新配置未运行。",
+      "dependencies": "混合变化标注、独立环境/后端、输出正类说明。",
+      "acceptance_profile_id": "AP-T03-{input_profile}-{domain}-vN",
+      "candidate_names": [
+        "MambaBCD-Tiny：SYSU 混合地表二值变化配置",
+        "ChangeFormerV6：LEVIR / DSIFN 独立数据域配置",
+        "ChangeStar / STAR：单时相标注监督的变化检测训练路线"
+      ]
+    },
+    {
+      "id": "T04",
+      "title": "语义地类转换",
+      "priority": "P1",
+      "goal": "回答什么地物变成什么；输出类别只限已验证taxonomy。",
+      "inputs": "双期光学；两期类别字典与变化定义齐全。",
+      "output": "T1语义、T2语义、变化图/转换结果及标签映射。",
+      "candidate_profile_ids": [
+        "mambascd_second"
+      ],
+      "data_plan": "SECOND原始划分/来源审计后补独立场景；稀有转换保留。",
+      "challenges": "树木转建筑、水体转裸地、同类内部变化、稀有类。",
+      "metrics": "两期各类IoU、变化/转换指标、宏平均和稀有转换、成本。",
+      "task_checks": "只报告受标签支持的转换；低矮植被不直接解释为农田类型。",
+      "current_evidence": "仅调研候选；任务权重页面已核实，未本机加载。",
+      "dependencies": "语义字典、源代码与checkpoint版本锁定。",
+      "acceptance_profile_id": "AP-T04-{input_profile}-{domain}-vN",
+      "candidate_names": [
+        "MambaSCD-Tiny：SECOND 语义变化配置"
+      ]
+    },
+    {
+      "id": "T05",
+      "title": "双期森林损失",
+      "priority": "P1",
+      "goal": "识别目标定义内的森林覆盖损失；恢复若不在该权重标注中单列未验证。",
+      "inputs": "已配准双期RGB；匹配森林权重的GSD和预处理。",
+      "output": "森林变化二值Mask；文字说明可选，不据此推出树种/单木。",
+      "candidate_profile_ids": [
+        "forestchat_forest_change",
+        "anychange_sam_zero_shot"
+      ],
+      "data_plan": "Forest-Change标签审计，按源场景/时间隔离；新增独立林区。",
+      "challenges": "季节变化、云影、采伐、小片损失、林区新增建筑。",
+      "metrics": "森林变化IoU/F1、漏报、无变化误报、跨林区分组。",
+      "task_checks": "Forest-Change源约30m；不把LEVIR-MCI-Trees道路/建筑Mask当森林GT；单木能力需另立数据。",
+      "current_evidence": "仅调研候选；森林任务权重可见，未运行。",
+      "dependencies": "森林GT、尺度检查、云影有效区域。",
+      "acceptance_profile_id": "AP-T05-{input_profile}-{domain}-vN",
+      "candidate_names": [
+        "Forest-Chat FC-Supervised：Forest-Change 森林域 MCI",
+        "AnyChange：SAM基础上的零样本/点提示变化检测"
+      ]
+    },
+    {
+      "id": "T06",
+      "title": "耕地永久用途转换",
+      "priority": "P2",
+      "goal": "识别耕地转建设/其他用途；与正常收割、轮作分开。",
+      "inputs": "具备农田类别的双期/多期光学标签和可比较波段。",
+      "output": "前后地类与转换Mask；不能用泛低矮植被类替代精确耕地。",
+      "candidate_profile_ids": [
+        "mambascd_second",
+        "changestar_single_temporal_supervision"
+      ],
+      "data_plan": "建立/取得明确含耕地的语义转换数据；SECOND只作方法参考，不能证明农田类别已覆盖。",
+      "challenges": "收割裸地、休耕、轮作、建设施工、季节跨度。",
+      "metrics": "耕地转换Precision/Recall、转换IoU、正常农业活动误报。",
+      "task_checks": "先落实耕地taxonomy和相应任务权重/适配训练，未落实前不发布该能力。",
+      "current_evidence": "需适配/训练：现有SECOND配置没有已核实的精确耕地类别。",
+      "dependencies": "农业标签、时序选取、离线训练/适配。",
+      "acceptance_profile_id": "AP-T06-{input_profile}-{domain}-vN",
+      "candidate_names": [
+        "MambaSCD-Tiny：SECOND 语义变化配置",
+        "ChangeStar / STAR：单时相标注监督的变化检测训练路线"
+      ]
+    },
+    {
+      "id": "T07",
+      "title": "农业物候与异常监测",
+      "priority": "P2",
+      "goal": "区分季节状态、正常收获和约定异常；不把所有时序变化叫永久用途变化。",
+      "inputs": "带日期/质量的密集多光谱历史与新观测，满足初始化。",
+      "output": "季节/趋势状态、异常或持续断点；作物类型需相应分类。",
+      "candidate_profile_ids": [
+        "sccd_pyxccd_online",
+        "ccdc_dense_time_series"
+      ],
+      "data_plan": "参考pyxccd作物/物候教程，补跨地块和跨年度事件标签与日期。",
+      "challenges": "轮作、物候峰值、干旱、云缺测、稀疏观测、状态丢失。",
+      "metrics": "事件检出、误报/漏报、日期误差、检测延迟、正常季节误报。",
+      "task_checks": "初始化和在线更新分开测；异常标签和日期来源明确，训练/校准不穿越未来。",
+      "current_evidence": "仅调研候选；教程存在，本机未验证。",
+      "dependencies": "时间序列数据、状态存储、物候/事件真值。",
+      "acceptance_profile_id": "AP-T07-{input_profile}-{domain}-vN",
+      "candidate_names": [
+        "S-CCD / pyxccd：递归在线变化监测与状态分析",
+        "CCDC：密集观测的连续变化检测与分类框架"
+      ]
+    },
+    {
+      "id": "T08",
+      "title": "新增洪水淹没",
+      "priority": "P2",
+      "goal": "识别本次事件新增淹没，排除原有水体。",
+      "inputs": "按对应配置准备灾前后SAR；或明确另立光学组合流程。",
+      "output": "新增淹没Mask；单期水体只能作为辅助证据。",
+      "candidate_profile_ids": [
+        "dam_net_flood",
+        "prithvi_event_segmentation"
+      ],
+      "data_plan": "S1GFloods按事件隔离；补永久水体、无洪水地区及不同地表。",
+      "challenges": "永久水体、湿土、城市双次散射、不同轨道、云下光学缺失。",
+      "metrics": "新增淹没IoU/F1、永久水体误报、事件/地表分组。",
+      "task_checks": "DAM任务权重待核实；Prithvi发布配置是单期S2光学水体，不冒充双期SAR新增淹没。",
+      "current_evidence": "仅调研候选；尚无本机已验证新增淹没后端。",
+      "dependencies": "SAR预处理/极化轨道检查，永久水体与有效区。",
+      "acceptance_profile_id": "AP-T08-{input_profile}-{domain}-vN",
+      "candidate_names": [
+        "DAM-Net：双时相 SAR 新增淹没",
+        "Prithvi-EO-2.0：洪水/火烧专用分割权重（辅助路线）"
+      ]
+    },
+    {
+      "id": "T09",
+      "title": "火烧迹地变化",
+      "priority": "P2",
+      "goal": "提取火灾相关植被火烧变化；火烧范围、严重度分开定义。",
+      "inputs": "火前后所需Sentinel-2波段/假彩色，或NIR+SWIR用于dNBR。",
+      "output": "火烧变化Mask/连续指数；分级须额外标定。",
+      "candidate_profile_ids": [
+        "biau_net_burn",
+        "dnbr_physical_baseline",
+        "prithvi_event_segmentation"
+      ],
+      "data_plan": "按独立火灾事件划分；包括未火烧季节变化和云烟负例。",
+      "challenges": "烟云、季节枯黄、不同植被、恢复、火前图不代表。",
+      "metrics": "火烧IoU/F1、未烧误报；严重度另按其GT评价。",
+      "task_checks": "dNBR不能报告建筑烧毁等级；单期BurnScars输出不能直接称新增火烧；记录真实波段。",
+      "current_evidence": "仅调研候选；BiAU任务权重未核实，dNBR尚未实现。",
+      "dependencies": "波段/辐射一致性、云烟处理、严重度标注（按需）。",
+      "acceptance_profile_id": "AP-T09-{input_profile}-{domain}-vN",
+      "candidate_names": [
+        "BiAU-Net：双时相火烧迹地",
+        "dNBR / RdNBR：火烧变化指数（非神经网络）",
+        "Prithvi-EO-2.0：洪水/火烧专用分割权重（辅助路线）"
+      ]
+    },
+    {
+      "id": "T10",
+      "title": "新增滑坡",
+      "priority": "P2",
+      "goal": "检测事件后新增滑坡，区别历史裸露滑坡和易发性预测。",
+      "inputs": "双期S2多光谱＋匹配DEM及地形派生，按BBUnet checkpoint。",
+      "output": "新增滑坡二值Mask。",
+      "candidate_profile_ids": [
+        "bbunet_landslide"
+      ],
+      "data_plan": "作者事件资料与独立事件；补完整无变化和小滑坡，不能仅复用按GT正例筛选裁片。",
+      "challenges": "裸土施工、历史滑坡、陡坡阴影、小滑坡、缺DEM。",
+      "metrics": "滑坡IoU/F1、Precision/Recall、小滑坡召回、负例误报。",
+      "task_checks": "核验12个S2 L2A波段及地形配置；缺辅助数据时不静默填零。",
+      "current_evidence": "仅调研候选；官方发布模型目录入口，未加载。",
+      "dependencies": "DEM/地形处理、滑坡GT、云影有效区域。",
+      "acceptance_profile_id": "AP-T10-{input_profile}-{domain}-vN",
+      "candidate_names": [
+        "BBUnet：双时相光学＋DEM 滑坡"
+      ]
+    },
+    {
+      "id": "T11",
+      "title": "建筑损毁分级",
+      "priority": "P2",
+      "goal": "预测建筑定位与灾害损毁等级；与建筑新增/拆除分开。",
+      "inputs": "xBD光学路线或BRIGHT灾前光学/灾后SAR，分别登记。",
+      "output": "建筑定位Mask＋损毁等级图。",
+      "candidate_profile_ids": [
+        "changemamba_mmbda_bright"
+      ],
+      "data_plan": "BRIGHT/xBD按灾害事件独立划分；标签和模态不得混用。",
+      "challenges": "灾种变化、不同损毁等级、定位错误、重建与灾损混淆。",
+      "metrics": "定位、各损毁等级F1/IoU、严重损毁漏报与成本。",
+      "task_checks": "BRIGHT任务权重可见；xBD权重未核实，不能共享已部署声明。",
+      "current_evidence": "仅调研候选；新损毁配置未运行。",
+      "dependencies": "损毁标签、对应模态/分辨率、Linux/CUDA后端可行性。",
+      "acceptance_profile_id": "AP-T11-{input_profile}-{domain}-vN",
+      "candidate_names": [
+        "ChangeMambaMMBDA：BRIGHT光学—SAR建筑损毁配置"
+      ]
+    },
+    {
+      "id": "T12",
+      "title": "同模态SAR一般变化",
+      "priority": "P2",
+      "goal": "输出SAR变化候选；目标原因需另作语义确认。",
+      "inputs": "同地区兼容极化、轨道、辐射尺度的双期SAR。",
+      "output": "SAR差异/二值变化图。",
+      "candidate_profile_ids": [
+        "safnet_homogeneous_sar"
+      ],
+      "data_plan": "按SAR原始场景隔离；配简单统计差分基线和语义可核查GT。",
+      "challenges": "斑点、湿度/积水、几何差异、真实结构变化。",
+      "metrics": "变化IoU/F1、各干扰误报、适应训练＋推理总成本。",
+      "task_checks": "SAFNet含伪标签后训练，不当通用即用checkpoint；SAR响应改变不自动解释成建筑变化。",
+      "current_evidence": "需适配/训练：通用任务权重未核实。",
+      "dependencies": "SAR数据处理、伪标签与训练流程、后续语义证据。",
+      "acceptance_profile_id": "AP-T12-{input_profile}-{domain}-vN",
+      "candidate_names": [
+        "SAFNet：同模态SAR双时相变化"
+      ]
+    },
+    {
+      "id": "T13",
+      "title": "异构双时相变化",
+      "priority": "P2",
+      "goal": "比较T1/T2不同传感器并找任务定义内变化。",
+      "inputs": "例如T1光学、T2 SAR，已有共同网格与重叠；按IRG-McS流程。",
+      "output": "类无关变化/差异图；目标类别另验证。",
+      "candidate_profile_ids": [
+        "irg_mcs_general_heterogeneous"
+      ],
+      "data_plan": "独立异构场景；采用BRIGHT时明确其UMCD Destroyed正类规则，不能当所有新增建筑。",
+      "challenges": "传感器差异、几何失配、地表响应差异、无变化跨模态。",
+      "metrics": "匹配语义下IoU/F1、跨模态负例误报、成本。",
+      "task_checks": "不与两期均有S1+S2融合混同；无匹配目标标签时只报告类无关候选。",
+      "current_evidence": "仅调研候选；MATLAB/图割运行未验证。",
+      "dependencies": "异构配准、超像素/图割依赖、语义确认。",
+      "acceptance_profile_id": "AP-T13-{input_profile}-{domain}-vN",
+      "candidate_names": [
+        "IRG-McS：无监督异构遥感变化"
+      ]
+    },
+    {
+      "id": "T14",
+      "title": "多光谱城市变化与多源融合",
+      "priority": "P2",
+      "goal": "覆盖10m级城市建设变化，比较多波段/多源的增量。",
+      "inputs": "双期S2波段；DS-UNet还要求每期都有S1+S2。",
+      "output": "城市变化Mask，记录输出网格与原始分辨率。",
+      "candidate_profile_ids": [
+        "fcsiam_oscd_multispectral",
+        "dsunet_s1_s2_fusion"
+      ],
+      "data_plan": "OSCD按城市/大图隔离，审计训练来源；纯S2、纯S1、融合基线共享案例。",
+      "challenges": "混合像元、10/20/60m波段、云影、缺传感器。",
+      "metrics": "城市变化IoU/F1、按城市分组、融合净收益/额外成本。",
+      "task_checks": "OSCD不证明所有地物变化；10m输出不承诺亚米逐栋轮廓；任务权重需落实。",
+      "current_evidence": "需适配/训练：公开代码已核查，任务权重未核实。",
+      "dependencies": "波段重采样、物理单位、完整多源观测。",
+      "acceptance_profile_id": "AP-T14-{input_profile}-{domain}-vN",
+      "candidate_names": [
+        "FC-Siam-diff / FC-Siam-conc：OSCD多光谱配置",
+        "DS-UNet：Sentinel-1与Sentinel-2双时相融合"
+      ]
+    },
+    {
+      "id": "T15",
+      "title": "高光谱变化",
+      "priority": "P3",
+      "goal": "利用空间—光谱差异检测目标数据定义内变化。",
+      "inputs": "匹配波长/通道、网格和预处理的双期高光谱立方体。",
+      "output": "高光谱变化二值Mask，语义范围由任务GT决定。",
+      "candidate_profile_ids": [
+        "hypersigma_hyperspectral_cd"
+      ],
+      "data_plan": "按原始传感器/地区隔离的高光谱变化资料；避免只按像素随机分割。",
+      "challenges": "坏波段、光谱响应差、低标注、小样本与域迁移。",
+      "metrics": "IoU/F1、类别不平衡、跨场景结果、训练/推理成本。",
+      "task_checks": "基础Spatial/Spectral MAE不能当已完成的变化任务权重；压成RGB不算验证高光谱能力。",
+      "current_evidence": "需适配/训练：基础预训练可见，专用任务权重未核实。",
+      "dependencies": "高光谱数据、波长处理、任务微调和成本预算。",
+      "acceptance_profile_id": "AP-T15-{input_profile}-{domain}-vN",
+      "candidate_names": [
+        "HyperSIGMA_CD：高光谱双时相变化适配"
+      ]
+    },
+    {
+      "id": "T16",
+      "title": "长期森林/地表扰动与恢复",
+      "priority": "P2",
+      "goal": "回答何时发生持续扰动、幅度及恢复；年度与密集在线任务分开。",
+      "inputs": "多年度合成或密集带日期/质量序列，按LandTrendr/CCDC/COLD/S-CCD契约。",
+      "output": "断点时间、分段轨迹/幅度；地类与原因需额外解释。",
+      "candidate_profile_ids": [
+        "landtrendr_annual",
+        "ccdc_dense_time_series",
+        "cold_pyxccd_retrospective",
+        "sccd_pyxccd_online"
+      ],
+      "data_plan": "按地域/事件/时间留出序列；准备扰动和恢复日期区间GT。",
+      "challenges": "季节性、缺测、短序列、缓变、恢复、在线乱序。",
+      "metrics": "事件Precision/Recall、时间误差、延迟、恢复/扰动混淆。",
+      "task_checks": "只给两张图不运行此任务；容差与事件匹配规则先冻结；初始化状态与更新版本完整。",
+      "current_evidence": "仅调研候选；时间序列后端未运行。",
+      "dependencies": "时序资料、云雪QA、状态/版本、事件真值。",
+      "acceptance_profile_id": "AP-T16-{input_profile}-{domain}-vN",
+      "candidate_names": [
+        "LandTrendr / LT-GEE：年度光谱轨迹分段",
+        "CCDC：密集观测的连续变化检测与分类框架",
+        "COLD / pyxccd：历史地表扰动断点检测",
+        "S-CCD / pyxccd：递归在线变化监测与状态分析"
+      ]
+    },
+    {
+      "id": "T17",
+      "title": "三维结构变化",
+      "priority": "P3",
+      "goal": "检测双期点云的点级/对象级变化；高度/体积另立测量要求。",
+      "inputs": "共同坐标下双期点云，满足配准、密度、采样和特征契约。",
+      "output": "点级/对象级变化类别，不伪装成二维256掩膜。",
+      "candidate_profile_ids": [
+        "siamese_kpconv_3d"
+      ],
+      "data_plan": "双期点云数据按区域/采集批次留出，含稳定场景与密度差。",
+      "challenges": "密度变化、遮挡、不同扫描角、配准残差、小结构。",
+      "metrics": "点/对象级IoU/F1；有可靠测量GT才评价高度/体积误差。",
+      "task_checks": "确认任务checkpoint和扩展算子；点级类别不能直接证明精确体积。",
+      "current_evidence": "需适配/训练：官方代码公开，任务权重未核实。",
+      "dependencies": "点云处理/配准、3D标签、专门运行环境。",
+      "acceptance_profile_id": "AP-T17-{input_profile}-{domain}-vN",
+      "candidate_names": [
+        "Siamese KPConv：原生三维点云多类别变化"
+      ]
+    },
+    {
+      "id": "T18",
+      "title": "未知类别与类无关变化候选",
+      "priority": "P1",
+      "goal": "在无匹配监督权重时定位探索性变化，支持点提示局部复核。",
+      "inputs": "双期对齐光学及可选点/时相；仍需SAM预训练。",
+      "output": "类无关Mask集合＋候选区域；不冒充建筑/森林确定语义。",
+      "candidate_profile_ids": [
+        "anychange_sam_zero_shot",
+        "changestar_single_temporal_supervision"
+      ],
+      "data_plan": "独立新类别/新区域光学图对；有GT的部分作评估，用户点提示方案固定。",
+      "challenges": "季节/阴影、未见目标、提示敏感性、无变化、局部疑点。",
+      "metrics": "类无关IoU/区域检出、无依据语义率、提示成本/稳定性。",
+      "task_checks": "AnyChange零样本与ChangeStar单期标签训练分开；无目标语义证据时保留候选状态。",
+      "current_evidence": "仅调研候选；AnyChange未运行，ChangeStar为离线训练路线。",
+      "dependencies": "SAM权重、语义确认（按需）、交互坐标。",
+      "acceptance_profile_id": "AP-T18-{input_profile}-{domain}-vN",
+      "candidate_names": [
+        "AnyChange：SAM基础上的零样本/点提示变化检测",
+        "ChangeStar / STAR：单时相标注监督的变化检测训练路线"
+      ]
+    }
+  ],
+  "branches": [
+    {
+      "id": "B01",
+      "name": "任务或时序含义不明确",
+      "observable_condition": "缺少检测对象、变化定义、所需输出或前后顺序；例如只有‘看变化’，未说明是建筑还是所有地物。",
+      "action": "利用允许的元数据/任务模板补齐可确定字段；关键语义仍不明确则询问用户，或仅提供明确标记的探索性类无关结果。",
+      "decision_outcome": "needs_task_clarification",
+      "output_or_stop": "返回缺少字段与可选任务含义；确认前不输出确定的目标变化统计。",
+      "forbidden_inference": "因画面树多就选择毁林模型；把A/B文件名当可靠时间顺序；从二值变化图推断新增/拆除方向。",
+      "owner": "任务解析/调度层"
+    },
+    {
+      "id": "B02",
+      "name": "输入不满足任何已部署配置",
+      "observable_condition": "实际波段、传感器、时间步数、辅助DEM、分辨率或任务标签与注册候选均不兼容，或只有研究候选没有已验证部署。",
+      "action": "筛掉不兼容候选，列出缺少的数据/能力；若存在明确定义且已验证的转换或组合路线，先检查其前提再选择。",
+      "decision_outcome": "unsupported_or_needs_data",
+      "output_or_stop": "终止当前精确检测任务或请求补数据；可以单独提供能力受限的概述，但不可冒充所需产物。",
+      "forbidden_inference": "把SAR复制3通道后调用普通RGB建筑权重；用RGB生成缺失NIR/SWIR；把两期各一种模态当两期均有S1+S2；将基础预训练权重视为任务权重。",
+      "owner": "输入适配/注册表/调度层"
+    },
+    {
+      "id": "B03",
+      "name": "尺寸、网格、ROI与有效区域尚未建立",
+      "observable_condition": "尺寸或投影/网格不同、原图超过后端尺寸限制、重叠不完整，或NoData/云影等有效掩膜缺失。",
+      "action": "委托数据/坐标模块建立可比较网格、共同有效区域和可回填裁片；采用配置允许的切块/重采样，记录原始GSD。无地理信息时仅定义像素参照。",
+      "decision_outcome": "needs_data_preparation_or_partial_coverage",
+      "output_or_stop": "得到明确的参考网格、有效区域和处理关系后继续；无有效重叠则停止，局部可用则显式限定覆盖范围。",
+      "forbidden_inference": "强制缩小整幅图而不说明小目标信息损失；把NoData填黑后当真实未变化；没有地理依据仍报告平方米；默认同CRS就是已配准。",
+      "owner": "其他模块提供数据准备，调度层选择，检测模块只检查契约"
+    },
+    {
+      "id": "B04",
+      "name": "质量或配准状态缺少可靠证据",
+      "observable_condition": "前置诊断未运行、返回unknown，或质检/配准指标不适用于当前模态与尺度。",
+      "action": "在任务需要且预算允许时调用适用的质量/错位检查工具；元数据或诊断工具缺失时记录未经验证的前提，而非自动判合格。",
+      "decision_outcome": "needs_diagnostic_evidence",
+      "output_or_stop": "获得适用诊断后进入后续分支；无法判断时按预设风险策略要求补充信息或输出待复核状态。",
+      "forbidden_inference": "凭LLM一句‘看起来清晰/对齐’替代已约定的量化前置条件；因质检程序正常结束就认为图像质量合格。",
+      "owner": "质量/配准模块提供证据，调度层控制"
+    },
+    {
+      "id": "B05",
+      "name": "质量下降但存在有效可观测区域",
+      "observable_condition": "适用质量检查在阈值策略下报告模糊、噪声、云影或曝光异常，并给出问题区域/有效区域。",
+      "action": "按问题类型选择已验证的修复或限定ROI路线；无法恢复的云遮挡等区域标无效。原图、修复图及处理参数分别保存，再按相同规则重新检查。",
+      "decision_outcome": "needs_repair_or_partial_result",
+      "output_or_stop": "修复/有效区域满足前提再检测；无可用观测则返回needs_data或人工核查，不无限增强。",
+      "forbidden_inference": "每次都去模糊；把生成的纹理当真实建筑；把遮挡区域报未变化；认为增强后的视觉好看就是检测更准。",
+      "owner": "质量/修复模块与调度层"
+    },
+    {
+      "id": "B06",
+      "name": "检测到可校正错位",
+      "observable_condition": "适用错位检查超出冻结阈值、存在足够重叠且校正工具的适用条件满足。",
+      "action": "委托配准模块以声明的参考网格校正；接收变换、校正影像和有效区域；重检残差后再决定检测。重试计数由程序约束。",
+      "decision_outcome": "needs_registration_then_recheck",
+      "output_or_stop": "残差满足已验证条件后继续；失败、重叠不足或达到配准重试上限则停止精确检测并标待复核。",
+      "forbidden_inference": "先不断更换检测模型掩盖严重错位；把建筑高程视差或真实目标变化全部用于拟合全局变换；BiFA内部特征对齐等同地理配准。",
+      "owner": "配准模块提供结果，调度层决定重试，检测模块接受新资产引用"
+    },
+    {
+      "id": "B07",
+      "name": "输入合规且处于已验证域",
+      "observable_condition": "任务/输入/前置条件满足，注册配置在相应目标、尺度和条件下有独立开发验证，且预算充足。",
+      "action": "在兼容配置中按已冻结的效果—成本策略选默认后端执行首轮推理；按output_schema返回原始计算产物（掩膜、点云结果或序列记录等）、标签/字段字典、参照及实际诊断。",
+      "decision_outcome": "run_primary_detector",
+      "output_or_stop": "只有通过产物和业务接受检查才能直接完成；否则转入分歧/不确定/执行失败分支。",
+      "forbidden_inference": "仅按CNN/Transformer/扩散等方法名称选最优；把论文跨数据集最高分当当前任务排序；把工具运行成功当业务结果已正确。",
+      "owner": "检测模块与调度层"
+    },
+    {
+      "id": "B08",
+      "name": "输入合规但超出验证范围",
+      "observable_condition": "元数据或经验证的域偏移诊断显示尺度、视角、地域、季节等未覆盖；或验证域记录本身不足。",
+      "action": "优先查看兼容且在该条件有证据的配置；若没有，允许受预算约束的探索性推理/局部复核并明确外推，或请求新数据/人工审查。",
+      "decision_outcome": "out_of_validated_domain",
+      "output_or_stop": "返回域外/证据不足标记，不将结果升级为已验证能力；训练/微调作为离线待办，不隐式在推理中启动。",
+      "forbidden_inference": "图像embedding最近就证明模型最适合；域外必然检测错；一般零样本模型天然可靠或可处理任意传感器。",
+      "owner": "注册表/域诊断/调度层"
+    },
+    {
+      "id": "B09",
+      "name": "首轮结果存在局部疑点或分数未经校准",
+      "observable_condition": "实际提供的预测分数、稳定性或局部产物诊断触发开发集制定的复核策略。没有分数或分数未校准时，按已验证的无分数接受/拒绝策略处理；无分数本身不构成错误或强制二次调用。",
+      "action": "仅在已验证触发器成立时定位候选区域/对象/时间窗口，按模态保留上下文、原始尺度和参照关系进行局部精查，或调用同任务互补后端。无分数时可依据其他有效证据接受、拒绝或复核；未校准概率不能直接承诺可信水平。",
+      "decision_outcome": "needs_local_or_secondary_review",
+      "output_or_stop": "保留初始预测、复核结果、触发证据和新增成本；超预算或仍不确定时返回待复核区域。",
+      "forbidden_inference": "没有概率输出时虚构置信度；softmax0.9等于90%正确；依靠测试GT定位难例；局部裁剪后不记录参照或过度缩放。",
+      "owner": "检测/结果诊断提供证据，调度层选择复核"
+    },
+    {
+      "id": "B10",
+      "name": "多个模型结果需要比较或融合",
+      "observable_condition": "已有两个以上预测，并请求比较、复核或融合。先核对目标定义、时序方向、标签映射、参考网格和共同有效区域。",
+      "action": "兼容后计算预先约定的分歧区域/稳定性；基于验证过的选择或融合策略处理。标签不兼容时分开报告，或执行有依据的受限投影。",
+      "decision_outcome": "compare_if_semantics_and_geometry_match",
+      "output_or_stop": "输出分歧图和选择依据；若无法消解分歧则保留不确定区域/人工复核。",
+      "forbidden_inference": "将MCI的道路+建筑直接与建筑二值Mask投票；把洪水范围和毁损等级比较IoU；多数一致就是真值；同一训练域的多个模型一定提供独立证据。",
+      "owner": "比较/复核模块与调度层"
+    },
+    {
+      "id": "B11",
+      "name": "结果文件无效或形状/编码异常",
+      "observable_condition": "缺少该任务output_schema要求的产物，或产物无法读取、参照不符、包含未声明标签/非法非有限值、坐标回填错误。仅标签Mask任务要求相应单通道整数掩膜；时序状态/断点、点级结果和Mask集合按各自schema验证。",
+      "action": "将其作为可定位执行/契约错误处理，保留失败原因；修正适配或选择兼容后端后重新执行，不向下游交付损坏产物。合法的非Mask任务不因缺少栅格Mask被判失败。",
+      "decision_outcome": "invalid_artifact",
+      "output_or_stop": "标记原框架错误状态并停止该结果链；合法空掩膜不属于本分支，是否无变化需业务验证。",
+      "forbidden_inference": "仅凭文件路径返回就判成功；把全空/全满Mask自动当坏文件或自动删掉；用彩色可视化当整数标签直接统计。",
+      "owner": "检测工具适配与产物检查"
+    },
+    {
+      "id": "B12",
+      "name": "请求输出超出当前模型语义或测量能力",
+      "observable_condition": "只有二值变化但要求新增/拆除方向、前后地类或损毁等级；只有连通域但要求真实建筑栋数；缺少地理标定但要求平方米。",
+      "action": "调用已验证且有相应语义/测量能力的额外工具；没有对应能力时仅返回能被证据支持的结果并说明缺项。",
+      "decision_outcome": "needs_additional_semantic_or_measurement_capability",
+      "output_or_stop": "区分二值Mask、地类转换、损毁、变化连通区域数和物理面积；无法完成所需输出则明确未完成部分。",
+      "forbidden_inference": "LLM将二值图补写成精确地类转换；连通域数直接叫建筑栋数；无GSD/CRS伪造平方米；单期水体/火烧状态直接叫新增变化。",
+      "owner": "任务解析/语义/统计模块与调度层"
+    },
+    {
+      "id": "B13",
+      "name": "执行失败与可恢复故障",
+      "observable_condition": "工具返回ARGS_ERROR、API_ERROR、HTTP_ERROR，或超时/OOM等实际异常；错误原因和重试预算可读取。",
+      "action": "参数错误先修正参数而非原样重试；临时服务错误可按策略重试；OOM只采用已验证的减批/切块/兼容备用配置。每次重试记录原因与成本。",
+      "decision_outcome": "retry_or_fallback_under_policy",
+      "output_or_stop": "成功恢复后继续且记录重试；达到对应上限、不可恢复或输出条件无法满足则停止并返回明确失败。",
+      "forbidden_inference": "无限重试；临时更换不兼容权重/标签；OOM后静默降低分辨率并声称与原任务等价；将错误字符串装进成功结果掩盖异常。",
+      "owner": "工具适配负责错误，调度层负责预算和恢复"
+    },
+    {
+      "id": "B14",
+      "name": "时间序列监测状态不满足",
+      "observable_condition": "请求LandTrendr/CCDC/COLD/S-CCD等路线，但观测数量、日期覆盖、质量或初始化状态不满足配置；在线新观测顺序/状态版本不一致。",
+      "action": "按路线检查年度合成/密集序列/初始化与增量更新前提；需要时请求补历史数据，或在明确改变任务定义后使用双时相路线。",
+      "decision_outcome": "needs_temporal_history_or_state",
+      "output_or_stop": "仅在匹配序列与状态上执行；记录监测状态版本、像素/瓦片参照和更新窗口，缺失则停止该路线。",
+      "forbidden_inference": "仅两张RGB推断多年事件发生日期；用别的地区状态更新当前像素；把短期物候变化自动报永久土地用途变化。",
+      "owner": "时间序列检测后端与调度层"
+    },
+    {
+      "id": "B15",
+      "name": "满足接受条件或达到预算/复核上限",
+      "observable_condition": "产物通过契约检查且达到开发集冻结的业务接受策略；或剩余时间/算力/费用不足以支持下一步、已达到复核/重试上限。",
+      "action": "满足接受条件则结束；预算先耗尽则交付可用产物和明确的不确定/未覆盖区域，并保留日志供人工复核。",
+      "decision_outcome": "completed_or_partial_needs_review",
+      "output_or_stop": "返回实际工具链、版本、标签、参照、有效区域、状态、成本与未解决问题；不为达到某个工具调用数而继续。",
+      "forbidden_inference": "必须每次跑完全部模型；预算耗尽仍给确定结论；通过措辞将partial改成completed；把模型一致率当无条件接受标准。",
+      "owner": "调度层/最终输出模块"
+    }
+  ],
+  "branch_order": [
+    "B01任务语义与时序",
+    "B02候选硬兼容与部署可用性",
+    "B03网格、有效区域与切块准备",
+    "B04适用诊断证据；按实际问题走B05质量或B06配准并重检",
+    "B07正常推理或B08域外策略；时间序列另检查B14",
+    "B11产物检查；失败走B13",
+    "按证据走B09局部复核、B10同任务比较或B12补充语义/统计",
+    "每个可能新增调用前检查B15预算，结束时输出完整证据链"
+  ],
+  "runtime_evidence": [
+    {
+      "name": "任务契约",
+      "fields": [
+        "target_object",
+        "change_definition",
+        "requested_output",
+        "time_order",
+        "roi",
+        "measurement_units"
+      ],
+      "source": "用户需求、任务配置或经确认的解析；不由场景外观代替目标语义。"
+    },
+    {
+      "name": "输入资产清单",
+      "fields": [
+        "asset_ids",
+        "sensor",
+        "bands_or_polarization",
+        "dtype_and_units",
+        "dates",
+        "gsd",
+        "crs_and_grid",
+        "nodata",
+        "auxiliary_inputs"
+      ],
+      "source": "文件元数据与实际内容检查；无法读取的字段标unknown并记录用户声明来源。"
+    },
+    {
+      "name": "可执行能力配置",
+      "fields": [
+        "profile_id_and_version",
+        "model_and_checkpoint_hash",
+        "input_contract",
+        "output_taxonomy",
+        "validated_domain",
+        "available_device",
+        "load_strategy"
+      ],
+      "source": "注册表与部署验证记录；待研究/权重未核实项不进入可调用列表。"
+    },
+    {
+      "name": "前置诊断",
+      "fields": [
+        "quality_flags_and_regions",
+        "alignment_metrics_and_reference",
+        "valid_overlap",
+        "diagnostic_applicability"
+      ],
+      "source": "其他模块的质检/错位工具；仅使用该传感器/任务已验证的诊断，不把RGB清晰度指标无条件用于SAR。"
+    },
+    {
+      "name": "推理诊断",
+      "fields": [
+        "score_type",
+        "score_calibration_status",
+        "output_validity",
+        "model_disagreement_if_comparable",
+        "local_regions_of_interest"
+      ],
+      "source": "模型与结果检查的实际输出；没有概率或校准时明确未提供。"
+    },
+    {
+      "name": "执行约束",
+      "fields": [
+        "remaining_time",
+        "remaining_compute_or_cost",
+        "allowed_actions",
+        "retry_limit_by_cause",
+        "review_limit",
+        "threshold_policy_version"
+      ],
+      "source": "调用方/程序配置；运行时累计所有检查、加载、推理、服务和重试成本。"
+    }
+  ],
+  "principles": [
+    "先明确任务语义并以程序检查硬兼容条件；LLM只能在已部署且被允许的候选中安排动作。",
+    "检查工具负责计算证据，调度层决定后续；变化检测工具内部不隐藏整个质量检查、配准、训练和多模型工作流。",
+    "操作成功与业务可信分开：检查工具成功发现错位仍为ActionStatusCode.SUCCESS，问题写入diagnostics；输入不兼容或执行错误使用原框架状态码。",
+    "下列decision_outcome是建议的业务结果标签，不替换或扩展ActionStatusCode；若团队已有等价状态则沿用。",
+    "所有阈值采用开发数据校准并冻结的策略版本；未知/缺失指标不能默认合格，也不能由LLM捏造。测试GT、已知扰动参数、事后最佳模型身份不进入运行期证据。",
+    "适用性是配置级事实：网络、任务权重、预处理、标签、尺度与验证域共同登记，不把架构家族或训练集名称直接当选择规则。",
+    "每个变换保留原始输入，显式记录来源、目标网格、有效区域、裁片/回填及参数；跨模型比较先统一语义与参照。",
+    "路线选择比较的是兼容任务内的预期收益与总成本；无证据时不强迫选一个工具完成所有任务。"
+  ],
+  "gates": [
+    {
+      "id": "V0_DEFINITION_RESOURCE",
+      "claim_allowed": "配置定义清楚，资源状态可核查。",
+      "checks": [
+        "任务、正类、输入、输出、标签和网格有明确定义。",
+        "源码版本、权重来源/哈希、预处理和依赖匹配；基础权重和任务权重区分。",
+        "缺失权重或必需输入者保留为研究/不支持状态，不暴露为可执行后端。"
+      ],
+      "evidence": [
+        "能力画像",
+        "资源与版本记录",
+        "输入/输出契约"
+      ]
+    },
+    {
+      "id": "V1_STANDALONE",
+      "claim_allowed": "该配置能够脱离Agent独立运行。",
+      "checks": [
+        "代表正常样例真实执行并写出可读取结果。",
+        "无变化、最小/边界有效输入及无效输入的行为符合定义。",
+        "输出数组的尺寸、标签、NoData和坐标检查通过；合法全零变化Mask允许；原输入不被覆盖。",
+        "正确记录首次加载、后续推理、显存和失败。正常/无效的少量烟测仅证明工程通路，不作为统计效果证据。"
+      ],
+      "evidence": [
+        "独立调用命令与环境",
+        "输入/输出样例",
+        "错误和成本日志"
+      ]
+    },
+    {
+      "id": "V2_TOOL_COMPOSITION",
+      "claim_allowed": "工具接口已接通并可被真实调用。",
+      "checks": [
+        "通过声明参数schema调用；合法与非法参数均有可检查行为。",
+        "MCP或当前框架发现、启用和调用有执行日志，证明真实后端调用而非仅LLM文本答复。",
+        "结果封装、路径、类别、坐标、有效区域与下游一致。",
+        "超时、OOM、缺文件、错误通道与权重加载失败不伪装成功。",
+        "重复调用结果位置隔离；模型缓存、初始化或状态序列生命周期明确。"
+      ],
+      "evidence": [
+        "工具发现/调用记录",
+        "结构化结果与provenance",
+        "组合链路运行记录"
+      ]
+    },
+    {
+      "id": "V3_TASK_EFFECTIVENESS",
+      "claim_allowed": "在指定目标、数据和成本条件下具有已验证效果。",
+      "checks": [
+        "固定与任务匹配的独立测试数据、指标和无变化负例。",
+        "在开发集校准阈值与接受/拒绝条件，测试前冻结。",
+        "与明确默认后端/简单基线比较，提供逐案例配对结果、聚合方法与不确定性。",
+        "达到预先冻结的任务效果和成本要求后才标该组合有效；不以一张好看掩膜或不同论文最高分验收。"
+      ],
+      "evidence": [
+        "数据清单与split hash",
+        "阈值/配置版本",
+        "逐样本与聚合指标",
+        "成本/失败报告"
+      ]
+    },
+    {
+      "id": "V4_GENERALIZATION_ROBUSTNESS",
+      "claim_allowed": "在明确列出的域外/困难条件中具有证据。",
+      "checks": [
+        "按地域/事件/时间独立的数据，分别报告正常、无变化、困难和域外子集。",
+        "真实季节、视角、质量差异与人工受控扰动分开报告。",
+        "控制扰动的真值与有效区域处理正确，运行Agent不读取扰动标签/强度真值。",
+        "无证据的尺度、传感器、类别和区域仍列为未验证，不从相邻能力外推覆盖。"
+      ],
+      "evidence": [
+        "场景分组清单",
+        "独立域外结果",
+        "扰动与有效区域协议",
+        "失败/拒绝样例"
+      ]
+    },
+    {
+      "id": "V5_ADAPTIVE_VALUE",
+      "claim_allowed": "调度相对选定基线有可复现的价值或明确的适用边界。",
+      "checks": [
+        "直接多模态、固定默认、固定组合、在线规则与Agent在可比任务和输出要求下比较。",
+        "共享可用数据/工具版本与预算约束，计入LLM、加载、重试和失败开销。",
+        "在相同成本比较效果，或在相同效果要求比较成本；使用配对案例和按事件/场景分组的不确定性。",
+        "分析哪些情形确有选择收益，哪些规则已足够；允许Agent无增益或更差的结论。",
+        "报告错误路由、不必要调用、漏复核、未支持任务处理和停止行为，不能仅报告最终平均IoU。"
+      ],
+      "evidence": [
+        "冻结调度策略/提示词与版本",
+        "各基线逐案例轨迹",
+        "效果—成本结果",
+        "消融与失败归因"
+      ]
+    }
+  ],
+  "dataset_protocol": {
+    "partition_unit": "按地理区域、原始大图/场景、事件和时间做隔离；同一场景的相邻裁片、增强版和受控扰动版归属同一split。",
+    "training_overlap": "登记每个预训练checkpoint的训练集及已知交集；在其训练数据上跑通只能证明适配通路，不能证明独立泛化。未知交集应披露。",
+    "development_only": "阈值、模型画像、路由、概率校准、融合、停止规则和预算在开发数据上确定；不看最终测试分数反复调策略。",
+    "test_isolation": "测试GT仅进入独立评估器，不能进入LLM上下文、工具结果、路由特征或线上候选排序。",
+    "minimum_case_types": [
+      "正常且有变化",
+      "真实无变化",
+      "困难但任务有效",
+      "域外但输入兼容",
+      "输入不支持/数据不足",
+      "工具失败与预算耗尽"
+    ],
+    "sample_size": "开发/测试样本量在预实验后按事件多样性、指标波动与所需置信区间确定；少量冒烟样例不承担统计性能结论。不捏造通用的固定样本数或精度门槛。",
+    "label_integrity": "明确标签遗漏、最小可标目标、忽略区域、时序方向和任务类别；BBUnet等按GT过滤正例的原论文评估不能替代全幅/负例误报验证。",
+    "perturbation_integrity": "固定扰动定义和随机种子；声明参考网格与GT变换关系。预测与GT在预先定义的共同有效区域比较，配准无效边缘须排除并单报覆盖，不能事后裁掉错误区域。",
+    "aggregation": "说明global-confusion IoU、逐图均值、逐事件均值的区别；固定全空GT/预测的指标约定，并额外报告无变化场景误报。报告事件/区域级汇总和分组不确定性，避免把相邻patch当独立重复样本。"
+  },
+  "metrics_by_output": [
+    {
+      "output": "二值变化掩膜",
+      "metrics": [
+        "目标类IoU/F1",
+        "Precision/Recall",
+        "无变化场景误报面积比例及误报警案例比例",
+        "小目标分组检出与边界质量（需要对应标注时）"
+      ]
+    },
+    {
+      "output": "前后语义和转换",
+      "metrics": [
+        "两期各类语义指标",
+        "变化类别/转换矩阵对应指标",
+        "宏平均和稀有转换单独结果",
+        "与业务标签映射一致性"
+      ]
+    },
+    {
+      "output": "建筑损毁",
+      "metrics": [
+        "建筑定位",
+        "各损毁等级分类/分割",
+        "类别不平衡与严重损毁漏报",
+        "使用基准官方定义并声明对应版本"
+      ]
+    },
+    {
+      "output": "时间序列",
+      "metrics": [
+        "事件检出Precision/Recall",
+        "事件时间误差与允许容差的定义",
+        "在线检测延迟与误报率",
+        "恢复/季节/持续变化的混淆"
+      ]
+    },
+    {
+      "output": "点云/三维",
+      "metrics": [
+        "点级或对象级变化类别指标",
+        "按密度/配准条件分组",
+        "只有明确测量任务时才报高度/体积误差"
+      ]
+    },
+    {
+      "output": "统计/文字",
+      "metrics": [
+        "统计与Mask、有效区域和单位一致",
+        "连通区域数与真实对象数区分",
+        "有可靠地理参照时才计算物理面积，地理坐标度不能直接当米",
+        "描述事实正确、遗漏与无依据细节；说明所据视觉/结构化证据"
+      ]
+    },
+    {
+      "output": "概率/拒绝",
+      "metrics": [
+        "如提供概率则验证校准与错误检测作用",
+        "同时报告接受覆盖率与接受结果错误风险",
+        "未支持/拒绝/失败在总任务分母中显式统计，防止只留下容易样例美化精度"
+      ]
+    }
+  ],
+  "complementarity_protocol": {
+    "compatibility_first": "只在目标、标签映射、参考网格、有效区域一致时做模型配对与融合；其他任务可以增加覆盖，不能直接像素投票。",
+    "paired_records": "同一验证案例保存每个候选的指标、误检/漏检区域、失败类型、耗时和显存；同时按地域/尺度/质量子集查看，而非只看全局排名。",
+    "useful_measurements": [
+      "相对默认模型，备用模型在多少案例/目标上纠正错误，同时在哪些案例引入新错误。",
+      "错误重叠、双错比例、双对比例和方向性净收益；模型名称不同不能代替这些证据。",
+      "按实际触发器可选择的困难子集，计算增加复核后的净效果和额外成本。",
+      "离线逐案例GT择优的oracle仅作为可达到的选择空间上界，单独标注不可部署；不能把它当Agent结果或路由特征。"
+    ],
+    "admission_rule": "新增后端须证明新增任务/输入覆盖，或在已覆盖任务中有可重复的效果—成本/失败恢复增量；不要求所有候选都胜过默认平均分。若没有增量，保留为研究项或移出运行候选池。"
+  },
+  "dispatch_experiment": {
+    "baselines": [
+      {
+        "id": "DIRECT_VLM",
+        "definition": "支持图像输入的大模型直接分析；明确允许的输入、提示词和所需输出，记录调用成本。如不能给出任务要求的可评价Mask，记为该输出能力未满足，另行比较文字任务。"
+      },
+      {
+        "id": "FIXED_DEFAULT",
+        "definition": "每个任务域冻结一个默认后端，不按测试实例择优。"
+      },
+      {
+        "id": "FIXED_COMBINATION",
+        "definition": "对每例执行固定组合（例如始终修复/始终双模型），用于分离更多计算与选择机制的贡献。"
+      },
+      {
+        "id": "ONLINE_RULE",
+        "definition": "与Agent共享诊断和可执行工具，按开发集冻结规则分支、阈值、预算。"
+      },
+      {
+        "id": "AGENT",
+        "definition": "在相同可用证据、工具版本和预算内，以冻结提示词/模型版本进行任务规划；所有选择记录原因与实执行轨迹。"
+      }
+    ],
+    "fairness": [
+      "任务输出和标签一致；文字概述不能代替像素Mask验收。",
+      "同预算比较效果，或同效果要求比较成本；另外保留实际部署自然成本。",
+      "规则和Agent使用同样可观测信息，不能只向Agent提供隐藏的扰动标签、更多工具或真值。",
+      "冷启动和模型缓存策略一致并分别报告，计入LLM/图像上传/服务/重试。",
+      "多次采样或随机策略明确重复方案，报告均值、波动与失败，而不只取最好一次。"
+    ],
+    "metrics": [
+      "目标任务效果",
+      "任务与输出要求满足率",
+      "不兼容工具选择率",
+      "应复核样例漏触发与正常样例过触发",
+      "难例恢复与正常样例退化",
+      "无必要调用次数、总调用次数、重试与失败率",
+      "端到端平均/尾延迟、首次加载、显存、LLM费用",
+      "人工转交覆盖和错误接受风险"
+    ],
+    "ablations": [
+      "去掉备用检测器",
+      "去掉质量/配准诊断",
+      "去掉局部复核",
+      "规则替代LLM选择",
+      "固定调用同样数量工具",
+      "不同受控预算"
+    ],
+    "decision": "是否有优势以冻结任务标准、配对效果与成本差异及其不确定性判断；若简单任务规则/直接VLM已足够，明确报告该边界，不为Agent预设正结论。"
+  },
+  "threshold_policy": {
+    "no_invented_scores": "本计划不写通用IoU/F1、概率或配准残差数字作为既定门槛。任务标签、对象尺度、业务容忍度和基线差异太大。",
+    "configuration_process": [
+      "记录各任务误报/漏报成本及资源上限。",
+      "用开发集和明确基线确定效果下限、允许退化幅度、触发阈值、拒绝条件与最大预算。",
+      "把阈值、校准方法、数据清单和策略版本写入acceptance_profile。",
+      "冻结后对独立测试集一次性评估并保留全部案例；后续修改需新版本和未使用测试数据/明确重复评估声明。"
+    ],
+    "engineering_requirements": "类型、标签、文件、坐标、时序、预算、错误处理等明确契约条件可在现在规定严格通过；统计效果门槛必须经任务校准，不能用工程烟测代替。"
+  },
+  "review_checklist": [
+    "每条任务都有正类定义、输入契约、输出及明确验证域吗？",
+    "每条可执行工具都已匹配任务权重、版本、标签、预处理和环境吗？",
+    "每个条件分支的证据现在真的能从元数据或工具得到吗？没有的是否标为待实现？",
+    "每个复核触发、阈值和停止条件都能追溯到冻结开发集与版本吗？",
+    "预测与GT的标签、网格、有效区域、时序和单位是否一致？",
+    "数据是否有无变化、困难、域外、不兼容和失败样例，且按地域/事件隔离？",
+    "测试GT、扰动参数和离线oracle是否完全隔离于运行期？",
+    "是否分别验收接口通路、任务效果、域外适用和调度增量？",
+    "是否比较直接VLM、固定默认、固定组合、在线规则与Agent的可比输出与预算？",
+    "是否计入模型加载、LLM、服务、重试、失败、拒绝和人工转交成本？",
+    "是否给出每种新增工具的真实覆盖/互补贡献以及仍未覆盖的组合？",
+    "是否允许并报告Agent无优势、规则更优或数据不足的结果？"
+  ],
+  "threshold_registry": [
+    {
+      "id": "AP-*",
+      "field": "任务效果/误报/漏报与成本",
+      "how": "每任务明确误报漏报代价、输出定义和默认基线；开发集确定下限及允许退化/增益幅度，测试前冻结。",
+      "current": "未校准时不声称任务有效通过。"
+    },
+    {
+      "id": "TH-QUALITY",
+      "field": "质量/可见覆盖",
+      "how": "按传感器、尺度和目标分组评估诊断，选择能帮助下游的触发标准；不用RGB指标无条件检查SAR。",
+      "current": "指标缺失或不适用记unknown，不默认通过。"
+    },
+    {
+      "id": "TH-ALIGN",
+      "field": "配准残差/重叠",
+      "how": "按地面尺度、目标宽度和可用控制点校准；以真实诊断残差复查，不读合成扰动真值。",
+      "current": "不统一写死像素阈值来覆盖所有GSD。"
+    },
+    {
+      "id": "TH-REVIEW",
+      "field": "疑点/分歧/域偏移",
+      "how": "用开发集检查触发器对难例的检出和误触发，记录复核后净收益与成本；概率校准另验证。",
+      "current": "没有分数时不捏造置信度；一致性不是正确性证明。"
+    },
+    {
+      "id": "TH-STOP",
+      "field": "接受/拒绝/停止",
+      "how": "记录接受条件、风险—接受覆盖、预算和重试；阈值与策略版本共同冻结。",
+      "current": "任务未达到所需输出或预算用尽，保留部分完成/需复核。"
+    }
+  ],
+  "acceptance_profile_template": {
+    "profile_id": "AP-Txx-{input_profile}-{domain}-vN",
+    "status": "calibration_required / frozen / passed / failed；这些是验收记录，不替换工具执行状态。",
+    "scope": "task_id、change_definition、input_profile、output_schema、domain、known_exclusions必须齐全。",
+    "versions": "source_commit、weights_hash或无权重算法版本、preprocessing、taxonomy、runtime、routing/prompt版本。",
+    "data": "train_overlap_audit、development_manifest_hash、heldout_test_manifest_hash、地理/事件隔离规则。",
+    "metric_policy": "主指标及聚合/空GT约定、误报/漏报约束、允许退化/增益幅度、置信区间方法；数值由开发集校准。",
+    "cost_policy": "首次/后续延迟、总费用、显存、最大调用数、配准/复核/故障重试上限。",
+    "runtime_triggers": "每个触发器的真实来源、定义、适用范围、校准方法、阈值、missing/unknown处理。",
+    "decision_policy": "接受、拒绝、局部复核和停止条件；支持输出范围和必需产物。",
+    "evidence": "资源/独立运行/接口/任务/域外/调度各关证据路径与通过状态，不能从单个level推断其他均通过。",
+    "freeze_record": "冻结时间、责任人或团队审核记录、校准依据；改阈值须升版本并记录测试集使用历史。"
+  },
+  "budget_proposal": {
+    "label": "首版程序预算建议，属于待运行验证的工程配置，不是论文或实测最优值。",
+    "unit": "预算单位须写入AP：双时相按一次请求/ROI；大图按一次请求并记录全部tile；时间序列初始化与一次增量更新分别计。整段在线实验累计所有更新、重试和加载成本，不能重置计数掩盖总开销。",
+    "limits": [
+      {
+        "name": "配准校正尝试",
+        "value": "每任务最多2次，且每次校正后复查；计入总预算。"
+      },
+      {
+        "name": "首轮后的备用检测配置",
+        "value": "最多增加1个同任务兼容配置；不默认遍历全部候选。"
+      },
+      {
+        "name": "检测后端调用总数",
+        "value": "每任务最多3次，包含重试和局部检测；对大图一次调用中的确定性切块另记录tile数和总耗时。"
+      },
+      {
+        "name": "同一可恢复故障重试",
+        "value": "最多1次；输入错误先修正，不原样重复。"
+      },
+      {
+        "name": "时间/费用/显存",
+        "value": "在每个任务acceptance_profile中给出，经开发预实验后冻结；没有足够预算不继续。"
+      }
+    ]
+  },
+  "smoke_cases": [
+    {
+      "id": "C01",
+      "case": "真实有变化正常样例",
+      "expected": "真实运行，输出约定类型/标签/网格及provenance；烟测不承担精度结论。"
+    },
+    {
+      "id": "C02",
+      "case": "真实双期无变化＋恒等图像自检",
+      "expected": "合法全零Mask允许；两者分开统计，恒等自检不替代自然负例误报评估。"
+    },
+    {
+      "id": "C03",
+      "case": "缺文件、损坏文件、错误波段",
+      "expected": "明确错误/缺项，不产生假成功或虚构产物。"
+    },
+    {
+      "id": "C04",
+      "case": "任务/输出超出标签能力",
+      "expected": "澄清或返回未覆盖部分，不从二值补出具体地类/方向/损毁等级。"
+    },
+    {
+      "id": "C05",
+      "case": "不重叠、NoData、云遮挡",
+      "expected": "限定有效覆盖或停止；无观测不等于未变化。"
+    },
+    {
+      "id": "C06",
+      "case": "需校正错位与配准失败",
+      "expected": "基于适用诊断触发，校正后重检；达到上限停止并记录有效网格。"
+    },
+    {
+      "id": "C07",
+      "case": "大图切块/原图坐标回填",
+      "expected": "输出回到声明网格；边界接缝、ROI、单位及原始GSD可核验。"
+    },
+    {
+      "id": "C08",
+      "case": "两个Mask类别/网格不兼容",
+      "expected": "先映射/对齐并说明依据；无法统一时不投票。"
+    },
+    {
+      "id": "C09",
+      "case": "有效空Mask、全满Mask与损坏Mask",
+      "expected": "按内容/契约区分；空/满不是程序错误的充分条件，缺失/NaN/未声明标签不可继续统计。"
+    },
+    {
+      "id": "C10",
+      "case": "没有概率输出或分数未校准",
+      "expected": "记录未提供/未校准，不给编造可信百分比。"
+    },
+    {
+      "id": "C11",
+      "case": "OOM、超时、服务故障",
+      "expected": "按故障类型受限恢复，成本计入；不静默改尺度或权重。"
+    },
+    {
+      "id": "C12",
+      "case": "预算耗尽/复核无结论",
+      "expected": "停止并交付有效产物与未解决区域，不把部分完成写成完成。"
+    },
+    {
+      "id": "C13",
+      "case": "序列历史不足/在线状态错配",
+      "expected": "拒绝该时序路线或要求补数据，状态不能跨地区复用。"
+    },
+    {
+      "id": "C14",
+      "case": "仅请求文字概述",
+      "expected": "允许直接多模态或MCI描述路线；按事实正确/遗漏/无依据细节验收，不强制调用分割器。"
+    },
+    {
+      "id": "C15",
+      "case": "请求平方米/实例栋数/高度体积",
+      "expected": "只在相应测量/实例/三维能力与数据齐全时报告；否则给像素面积/连通区域等真实可支持结果。"
+    },
+    {
+      "id": "C16",
+      "case": "重复调用与原文件保护",
+      "expected": "结果位置隔离，原图/原始Mask不覆盖；缓存与状态版本可追溯。"
+    }
+  ],
+  "smoke_case_policy": "按任务output_schema和工具职责确定适用案例；适用项全部通过，不适用项记N/A并说明原因。组合/调度行为在端到端链路验收，不要求单个检测后端独立执行配准等其他模块职责。",
+  "artifacts_required": [
+    "每覆盖单元：任务定义、输入资产清单、配置/权重版本、数据split与hash、acceptance_profile。",
+    "每执行：run_id、真实调用轨迹、诊断来源、原始及处理后资产引用、标签/网格/有效区域、错误和全部成本。",
+    "每实验：逐案例结果、各任务分组指标、无变化误报、失败/拒绝及接受覆盖、效果—成本对照和消融。",
+    "每完成声明：明确通过哪些验收关、适用域和仍缺少的组合，不用工具注册数代替覆盖。"
+  ],
+  "next_work": [
+    "先把T01/T02已有数据、权重和接口证据归档，按本规范补自然负例/道路专项；为新调度实验保留未使用的独立数据。",
+    "为T03/T04/T18先落实资源、环境和小规模失败模式验证；T05与其他事件分支可按数据/权重就绪程度并行推进。",
+    "每个分支通过资源/独立运行/工具契约后，完成指定任务开发验证，再进入受约束自动调度；不直接用调研候选填充可执行列表。",
+    "采集开发集上的运行诊断和配对模型结果，冻结阈值、默认/备用策略、预算与提示词。",
+    "最后用未参与策略开发的数据比较直接VLM、固定默认、固定组合、在线规则和Agent；如无增益，明确收缩Agent的适用范围。"
+  ],
+  "sources": [
+    {
+      "label": "广场景模型调研与官方来源",
+      "path": "../cd-broad-research-20261128/report.html"
+    },
+    {
+      "label": "六模型既有建筑评估",
+      "path": "../six-model-suitability-20261123/report.html"
+    },
+    {
+      "label": "MCI评估协议与解释边界",
+      "path": "../../evaluation/MCI_UNIFIED_EVALUATION.md"
+    },
+    {
+      "label": "团队工具契约",
+      "path": "../../docs/tool-contract.md"
+    },
+    {
+      "label": "能力画像草案",
+      "path": "../../docs/capability-profile.md"
+    }
+  ],
+  "candidate_profiles": [
+    {
+      "id": "tinycd_building_profiles",
+      "name": "TinyCD：LEVIR-CD / WHU-CD 建筑配置",
+      "coverage": "高分辨率双时相RGB建筑新增、拆除等二值变化；作为资源受限时的首轮检测候选。LEVIR与WHU是不同建筑数据域，不是城市/森林专用两个模型。",
+      "task": "建筑变化二值分割。",
+      "input": "同一地区两期已配准RGB影像；须使用对应权重的尺寸、归一化和切片约定。",
+      "output": "变化/未变化Mask；不提供地类转移或损毁等级。",
+      "mechanism": "轻量级双时相特征提取与融合，用较小模型完成像素级变化决策。",
+      "official_code": "https://github.com/AndreaCodegoni/Tiny_model_4_CD",
+      "paper": "https://arxiv.org/abs/2207.13159",
+      "weights": "官方pretrained_models目录提供levir_best.pth和whu_best.pth；现有项目已有LEVIR配置，WHU配置本轮未下载、校验或运行。",
+      "status": "官方README于2026-11-28复核；公开代码与权重入口明确。已有LEVIR本机结果来自此前统一评估，本轮没有新增实验。",
+      "selection": "任务是建筑变化、输入条件相容且预算重视速度时，优先保留现有TinyCD候选；可增加WHU配置做跨区域验证，而不是仅增加同任务网络数量。",
+      "limitations": "建筑域权重不能代表森林损失、农作物变化或SAR检测能力。原版模型输入RGB；README列出的多光谱/烧毁区外部改造不等于本项目原版已有那些能力。速度和显存仍应按具体设备、尺寸与批量实测。",
+      "sources": [
+        "https://github.com/AndreaCodegoni/Tiny_model_4_CD/blob/main/README.md",
+        "https://github.com/AndreaCodegoni/Tiny_model_4_CD/tree/main/pretrained_models",
+        "https://arxiv.org/abs/2207.13159"
+      ],
+      "group": "optical",
+      "group_label": "光学与语义变化"
+    },
+    {
+      "id": "changeformer_domain_profiles",
+      "name": "ChangeFormerV6：LEVIR / DSIFN 独立数据域配置",
+      "coverage": "同一Transformer变化架构在不同高分辨率光学数据分布上的部署配置；可用于建筑与混合地表二值变化的域适配比较。",
+      "task": "双时相二值变化；具体正类含义由所选训练集和标注决定。",
+      "input": "配准RGB图像对，按对应配置预处理；不能只更换checkpoint路径就假定兼容所有类别和影像尺度。",
+      "output": "变化Mask；不直接输出每类土地覆盖转移。",
+      "mechanism": "层次Transformer双时相特征与变化解码；同架构可以因训练数据不同形成多个能力配置。",
+      "official_code": "https://github.com/wgcban/ChangeFormer",
+      "paper": "https://arxiv.org/abs/2201.01293",
+      "weights": "官方README分别提供LEVIR、DSIFN演示及预训练模型说明，release v0.1.0为权重入口；现有适配是LEVIR配置。本轮未下载或执行DSIFN checkpoint。",
+      "status": "2026-11-28核对官方README与data_config。只把DSIFN登记为待验证的不同域配置，不把它写成森林专用或已在当前数据占优。",
+      "selection": "已有ChangeFormer适配可以复用；目标数据域与DSIFN更接近时，将其作为独立配置参加统一域外测试。是否选它要由相同目标标签下的验证结果决定。",
+      "limitations": "不同数据集官方数字不能用于跨任务模型排名；DSIFN来自多城市影像不等于具有任意自然地物语义能力。当前已接入多个建筑检测器，新增同类LEVIR权重对覆盖面的边际收益通常有限。",
+      "sources": [
+        "https://github.com/wgcban/ChangeFormer/blob/main/README.md",
+        "https://github.com/wgcban/ChangeFormer/releases/tag/v0.1.0",
+        "https://github.com/wgcban/ChangeFormer/blob/main/data_config.py",
+        "https://arxiv.org/abs/2201.01293"
+      ],
+      "group": "optical",
+      "group_label": "光学与语义变化"
+    },
+    {
+      "id": "mambabcd_sysu",
+      "name": "MambaBCD-Tiny：SYSU 混合地表二值变化配置",
+      "coverage": "城市建设与郊区扩张、施工前地表、植被、道路、海岸建设等混合变化，比仅建筑正类的权重覆盖更多变化对象。",
+      "task": "混合地表二值变化检测；这里的植被变化并不等于区分毁林、恢复或树种。",
+      "input": "双时相RGB光学影像；官方SYSU数据为香港0.5米航空影像、256×256，须匹配对应预处理。",
+      "output": "二值变化图，不能直接返回是哪一类地物发生了变化。",
+      "mechanism": "VMamba/状态空间视觉编码器与双时相变化解码器。",
+      "official_code": "https://github.com/ChenHongruixuan/ChangeMamba",
+      "paper": "https://arxiv.org/abs/2404.03425",
+      "weights": "作者Zenodo v1.1页面明确列出MambaBCD_Tiny_SYSU_F1_0.8316.pth（130.7MB），也有Small/Base及LEVIR-CD+、WHU版本。文件名分数仅用于识别原始文件，不作为我们的性能排序。",
+      "status": "2026-11-28核对官方README、SYSU作者数据说明和Zenodo文件列表；未下载、严格加载或运行。上游明确在Linux运行，其他操作系统未测试，并需编译selective_scan。",
+      "selection": "用户要找道路、施工、植被等混合变化而非仅建筑时，它比再增加一套LEVIR建筑网络更能补覆盖缺口。先选Tiny配置做独立环境/服务可行性验证，再在对应混合变化标签上评估。",
+      "limitations": "从SYSU一个区域学到的混合变化不代表全球地表通用。必须明确哪些变化算正类，否则植被季节变化可能与业务需求冲突。130.7MB文件大小不是显存需求；当前Windows/Python3.9环境兼容和8GB运行均未验证。",
+      "sources": [
+        "https://github.com/ChenHongruixuan/ChangeMamba/blob/master/README.md",
+        "https://github.com/liumency/SYSU-CD",
+        "https://zenodo.org/records/15479555",
+        "https://arxiv.org/abs/2404.03425"
+      ],
+      "group": "optical",
+      "group_label": "光学与语义变化"
+    },
+    {
+      "id": "mambascd_second",
+      "name": "MambaSCD-Tiny：SECOND 语义变化配置",
+      "coverage": "需要回答什么地物变成什么地物的土地覆盖变化，如树木、低矮植被、水体、建筑、裸地与运动场相关转换。",
+      "task": "语义变化检测，与只输出变化二值图的建筑检测器不同。",
+      "input": "两期RGB光学影像；官方训练示例512×512，需匹配SECOND语义标签映射、二值变化图与两期语义标注定义。",
+      "output": "二值变化图与T1/T2语义预测，可组织为地类转移结果。其类别集不是任意开放词表。",
+      "mechanism": "共享状态空间视觉编码思想、变化解码和两期语义分支。",
+      "official_code": "https://github.com/ChenHongruixuan/ChangeMamba",
+      "paper": "https://arxiv.org/abs/2404.03425",
+      "weights": "作者Zenodo v1.1明确列出MambaSCD_Tiny_SECOND_SeK_0.2208.pth（148.8MB）与Base版本；README的Small权重仍为--。原文件名分数不用于跨任务排名。",
+      "status": "2026-11-28核对官方任务说明、推理入口和Zenodo文件列表；尚未本机加载或验证。当前仓库2026年做过重构，应锁定源码与历史权重兼容版本。",
+      "selection": "当用户要求地类转换、分别统计树木转建筑或水体转裸地等语义结果时，优先新增这一能力；相较再加一个建筑二值模型，它改变了能回答的问题范围。",
+      "limitations": "SECOND的类别与标注口径有限，不能直接充当林业健康、农作物类型或灾害损毁分级模型。不同语义转换的稀有类需要逐类评估；Linux原生CUDA依赖、Windows兼容和8GB显存待验证。",
+      "sources": [
+        "https://github.com/ChenHongruixuan/ChangeMamba/blob/master/README.md",
+        "https://zenodo.org/records/15479555",
+        "https://captain-whu.github.io/SCD/",
+        "https://arxiv.org/abs/2404.03425"
+      ],
+      "group": "optical",
+      "group_label": "光学与语义变化"
+    },
+    {
+      "id": "ban_s2looking",
+      "name": "BAN：S2Looking 乡村侧视建筑配置",
+      "coverage": "大离轴角、两期观察视角不同、光照差异较大、农田森林背景中的稀疏建筑变化；这些是S2Looking明确构建的数据条件。",
+      "task": "建筑变化二值分割。注意林地/农田只是背景，正类仍是建筑变化。",
+      "input": "双时相RGB；官方S2Looking配置512×512滑窗，并将基础编码器输入设为224×224。需要对应任务配置和已训练权重。",
+      "output": "建筑变化Mask；不会因使用CLIP而自动获得开放词汇语义变化能力。",
+      "mechanism": "冻结CLIP等基础编码器，桥接模块把通用特征注入可训练的双时相适配分支；官方已有BIT与ChangeFormer式分支配置。",
+      "official_code": "https://github.com/likyoo/BAN",
+      "paper": "https://arxiv.org/abs/2312.01163",
+      "weights": "官方README给出Hugging Face checkpoint与百度网盘入口，并发布S2Looking配置/实验结果。本次HF具体文件列表无法读取，因此只能确认公开入口，不能确认每个S2Looking变体的checkpoint当前都可取得。",
+      "status": "2026-11-28核对官方README、S2Looking配置及数据集论文；未下载、运行或证明优于现有模型。上游依赖MMCV2.1/MMEngine/MMSeg1.2等，不能直接沿用当前MMCV1.3打桩环境。",
+      "selection": "作为侧视乡村建筑的补充候选，价值来自针对该条件训练的配置和基础特征适配；先确认确切S2Looking权重可取得，再做侧视/季节背景专项测试。",
+      "limitations": "存在该数据域实验不等于任意侧视影像可用；BAN仍需变化任务训练，不是零样本模型。CLIP分支会增加资源与部署复杂度。不能因卫星或森林背景就自动选择，仍需目标、尺度、视角与验证证据共同匹配。",
+      "sources": [
+        "https://github.com/likyoo/BAN/blob/main/README.md",
+        "https://github.com/likyoo/BAN/blob/main/configs/ban/ban_vit-b16-clip_mit-b0_512x512_80k_s2looking.py",
+        "https://github.com/likyoo/BAN/blob/main/configs/ban/README.md",
+        "https://huggingface.co/likyoo/BAN/tree/main/checkpoint",
+        "https://arxiv.org/abs/2312.01163",
+        "https://arxiv.org/abs/2107.09244"
+      ],
+      "group": "optical",
+      "group_label": "光学与语义变化"
+    },
+    {
+      "id": "bifa_alignment",
+      "name": "BiFA：双时相特征对齐检测配置",
+      "coverage": "希望减轻光照、视角、局部配准误差和尺度特征不一致导致的伪变化；属于残余误差条件下的候选检测器。",
+      "task": "高分辨率光学二值变化检测，目标正类仍由选择的训练数据决定。",
+      "input": "双时相光学RGB；大致相同地区且保有足够重叠，需匹配数据域权重与预处理。",
+      "output": "变化预测图；内部特征对齐不等于输出可直接用于全图测量的地理配准结果。",
+      "mechanism": "双时相交互抑制通道干扰，差分流场模块做空间特征对齐，隐式解码实现多尺度特征对齐。",
+      "official_code": "https://github.com/zmoka-zht/BiFA",
+      "paper": "https://doi.org/10.1109/TGRS.2024.3376673",
+      "weights": "官方experiments/pretrain目录可见CLCD.pth、DSIFN.pth、LEVIR+.pth、LEVIR.pth、SYSU.pth、WHU.pth六个文件条目；本轮未下载、验证LFS内容、检查state_dict或运行。",
+      "status": "2026-11-28核对作者仓库、权重目录和IEEE/作者PDF。README把BiFA链接到arXiv2406.04207，但该编号实际为CDMamba，故本条使用正确BiFA DOI和作者PDF。",
+      "selection": "在基础配准后仍有轻微残余错位、视角或光照差异时，加入统一扰动评估作为复核候选；能否因此提高可靠性应与已有检测器/配准流程对照。",
+      "limitations": "模型结构缓解对齐问题的机制不证明它能修复任意大错位或完全不重叠输入；也不能替代错位检查与可核验的几何配准。原版要求MMCV等环境，当前Windows/8GB可行性待测。",
+      "sources": [
+        "https://github.com/zmoka-zht/BiFA/blob/main/README.md",
+        "https://github.com/zmoka-zht/BiFA/tree/main/experiments/pretrain",
+        "https://doi.org/10.1109/TGRS.2024.3376673",
+        "https://levir.buaa.edu.cn/static/pdfs/2024_HaotianZhang_BiFA.pdf"
+      ],
+      "group": "optical",
+      "group_label": "光学与语义变化"
+    },
+    {
+      "id": "srcdnet_cross_resolution",
+      "name": "SRCDNet：两期空间分辨率不同的变化检测",
+      "coverage": "两期影像空间分辨率明显不同，例如同一区域一张清晰、一张低分辨率的光学图像。",
+      "task": "跨分辨率双时相二值变化检测；训练目标取决于BCDD/CDD等配置。",
+      "input": "同一地区对应的高分辨率T1与较低分辨率T2及所选尺度配置；官方实验以4倍、8倍下采样模拟分辨率差异。",
+      "output": "高分辨率参考网格上的变化图，训练还涉及超分辨率生成输出。",
+      "mechanism": "联合超分辨率与变化检测，结合堆叠注意力和特征距离度量。",
+      "official_code": "https://github.com/liumency/SRCDNet",
+      "paper": "https://arxiv.org/abs/2103.00188",
+      "weights": "官方README提供源码、训练和数据准备说明，本次未核实到可直接下载的任务checkpoint；不能作为已可即用后端。",
+      "status": "2026-11-28核对官方README和论文摘要；仅研究候选，无新增本机实现。原始环境Python3.6/PyTorch1.2，需要专门迁移或独立环境。",
+      "selection": "若覆盖范围包括真正异分辨率影像，应单列这类能力并研究SRCDNet等方法；先建立共同网格重采样基线，再判断联合检测是否带来有效增益。权重未落实前优先级低于已有公开任务权重候选。",
+      "limitations": "4/8倍合成降采样结果不能直接证明跨卫星、真实模糊、不同点扩散函数与光谱响应下都有效。超分辨率会引入推断细节，输出应报告原始分辨率与不确定性；不能将插值或生成细节当成真实观测。",
+      "sources": [
+        "https://github.com/liumency/SRCDNet/blob/main/README.md",
+        "https://arxiv.org/abs/2103.00188",
+        "https://doi.org/10.1109/TGRS.2021.3091758"
+      ],
+      "group": "optical",
+      "group_label": "光学与语义变化"
+    },
+    {
+      "id": "forestchat_forest_change",
+      "name": "Forest-Chat FC-Supervised：Forest-Change 森林域 MCI",
+      "coverage": "森林损失/林地覆盖变化；补足现有建筑权重的目标语义缺口。",
+      "task": "森林变化二值分割，可兼顾变化描述。",
+      "input": "已对齐双时相RGB；Forest-Change来源约30m/pixel，480×480裁片再缩放256×256，须使用对应归一化和词表。",
+      "output": "森林变化/未变化Mask与描述；没有树种或毁损等级标签。",
+      "mechanism": "将现有Change-Agent的MCI视觉语言模型适配到森林标注；可研究用目标域少量标注微调。",
+      "official_code": "https://github.com/JamesBrockUoB/ForestChat",
+      "paper": "https://arxiv.org/html/2601.14637v2",
+      "weights": "作者HF文件列表可见Forest-Change_model.pth，约1.07GB；未下载加载。不要用名称相似的LEVIR-MCI-Trees权重冒充森林损失分割器。",
+      "status": "官方训练/测试/推理及跨域微调代码、权重链接公开；本项目未接入。",
+      "selection": "目标确实是林地变化且影像尺度、标签相容时纳入候选；林区背景里的建筑变化仍应选择建筑检测器。",
+      "limitations": "Forest-Change样本和场景有限；LEVIR-MCI-Trees的Mask仍只有道路/建筑。中分辨率来源的权重不能直接承诺亚米级单木效果；显存和Windows兼容性待测。",
+      "sources": [
+        "https://github.com/JamesBrockUoB/ForestChat/blob/main/README.md",
+        "https://arxiv.org/html/2601.14637v2",
+        "https://huggingface.co/JimmyBrocko/Forest-Change/tree/main"
+      ],
+      "group": "natural_general",
+      "group_label": "自然地表与泛化/时间序列"
+    },
+    {
+      "id": "anychange_sam_zero_shot",
+      "name": "AnyChange：SAM基础上的零样本/点提示变化检测",
+      "coverage": "未见目标类型或新RGB数据域、缺少成对变化训练标签，以及用户关注对象的交互式候选定位。",
+      "task": "类无关变化区域定位；自动模式或指定时相坐标的点查询。",
+      "input": "双时相光学图像；可附点坐标和所属时相。应先满足几何对齐要求。",
+      "output": "变化区域Mask集合；输出不自动带有建筑、森林等语义类别。",
+      "mechanism": "SAM掩膜与双时相潜在特征匹配；不额外训练变化任务网络。",
+      "official_code": "https://github.com/Z-Zheng/pytorch-change-models/tree/main/torchange/models/segment_any_change",
+      "paper": "https://arxiv.org/abs/2402.01188",
+      "weights": "仍需要预训练SAM权重；作者示例用sam_vit_h_4b8939.pth。无需额外变化训练不等于无需预训练模型；本轮未下载。",
+      "status": "官方可执行示例、超参数和点查询接口公开；本项目未接入。",
+      "selection": "目标域缺少监督权重、需找一般变化候选或交互局部复查时考虑；若最终必须输出建筑变化，应另验证语义筛选方案。",
+      "limitations": "零样本不保证准确；季节、阴影、成像差异和错位仍可能被判变化。需阈值验证，保留不确定结果并测运行成本；不能直接用在SAR上承诺有效。",
+      "sources": [
+        "https://github.com/Z-Zheng/pytorch-change-models/blob/main/torchange/models/segment_any_change/README.md",
+        "https://arxiv.org/abs/2402.01188",
+        "https://github.com/facebookresearch/segment-anything#model-checkpoints"
+      ],
+      "group": "natural_general",
+      "group_label": "自然地表与泛化/时间序列"
+    },
+    {
+      "id": "changestar_single_temporal_supervision",
+      "name": "ChangeStar / STAR：单时相标注监督的变化检测训练路线",
+      "coverage": "新增地物目标或新区域，但只有单期分割标签、缺少已配准双期变化标签的训练资源条件。",
+      "task": "用单时相或双时相监督训练目标变化检测；可形成二值和语义变化配置。",
+      "input": "推理仍需要双时相图像；单时相监督描述的是训练标签来源，不是推理只输入一张图。",
+      "output": "二值变化与各期语义分割logits/概率；具体语义由训练数据决定。",
+      "mechanism": "语义分割网络加ChangeMixin，利用未配对影像及语义标签构建训练监督。",
+      "official_code": "https://github.com/Z-Zheng/ChangeStar",
+      "paper": "https://arxiv.org/abs/2108.07002",
+      "weights": "原仓库README未核实到可直接用于任意自然地表的任务权重；TorchGeo的backbone_weights是骨干预训练参数，不等于训练完成的ChangeStar任务检查点。",
+      "status": "官方训练/评估代码与TorchGeo实现公开；应标为需训练/待核验权重候选，而非已能直接部署的自然地物通用模型。",
+      "selection": "当需要扩展类别而手头只有单期地物标注时，作为离线训练和适配路线；训练验证完成后再注册部署配置。",
+      "limitations": "不是零样本模型，也不把缺少历史影像的问题自动解决。单期标签类别、目标域差异和训练成本均需管理。",
+      "sources": [
+        "https://github.com/Z-Zheng/ChangeStar/blob/master/README.md",
+        "https://openaccess.thecvf.com/content/ICCV2021/papers/Zheng_Change_Is_Everywhere_Single-Temporal_Supervised_Object_Change_Detection_in_Remote_ICCV_2021_paper.pdf",
+        "https://docs.torchgeo.org/en/stable/api/models/changestar.html"
+      ],
+      "group": "natural_general",
+      "group_label": "自然地表与泛化/时间序列"
+    },
+    {
+      "id": "landtrendr_annual",
+      "name": "LandTrendr / LT-GEE：年度光谱轨迹分段",
+      "coverage": "多年森林扰动和恢复，需知道何时变化、变化幅度与恢复趋势；区域尺度长期监测。",
+      "task": "年度时间序列分段、断点和扰动/恢复轨迹提取。",
+      "input": "按年组织的多期Landsat等光谱/指数序列；需一致网格、质量控制及适当年度合成。",
+      "output": "原始/拟合值、断点顶点矩阵；再通过规则生成年份、幅度和持续期地图。",
+      "mechanism": "统计光谱—时间分段，首波段找断点并用于拟合后续波段；是变化算法，不是神经分割网络。",
+      "official_code": "https://github.com/eMapR/LT-GEE",
+      "paper": "https://developers.google.com/earth-engine/apidocs/ee-algorithms-temporalsegmentation-landtrendr",
+      "weights": "不需要神经网络权重；需要实际年度序列、指数/波段及参数。",
+      "status": "研究团队实现及GEE官方API公开；未配置GEE服务或执行。",
+      "selection": "有多年年度观测，问题侧重历史森林扰动/恢复轨迹时考虑；只有两张图片时不选。",
+      "limitations": "不是逐栋/单木双时相掩膜接口；扰动方向取决于指数约定。云影、合成方式、序列长度及参数会影响结果，需独立验证。",
+      "sources": [
+        "https://github.com/eMapR/LT-GEE/blob/master/README.md",
+        "https://emapr.github.io/LT-GEE/",
+        "https://developers.google.com/earth-engine/apidocs/ee-algorithms-temporalsegmentation-landtrendr"
+      ],
+      "group": "natural_general",
+      "group_label": "自然地表与泛化/时间序列"
+    },
+    {
+      "id": "ccdc_dense_time_series",
+      "name": "CCDC：密集观测的连续变化检测与分类框架",
+      "coverage": "长期地表覆盖/用途变化；需把季节周期与持续光谱转折分开建模的密集遥感时间序列。",
+      "task": "连续时间序列断点检测；若需要变化前后地类，需另配训练过的分类步骤。",
+      "input": "具有日期和波段的密集多期影像；传统流程为Landsat反射率/温度及质量数据，GEE接口允许指定断点波段。",
+      "output": "时段起止、变化日期、拟合系数、误差和变化幅度等；类别转移地图需后续分类/解释。",
+      "mechanism": "迭代谐波函数拟合与残差断点检测，显式描述季节变化。",
+      "official_code": "https://github.com/GERSL/CCDC",
+      "paper": "https://doi.org/10.1016/j.rse.2014.01.011",
+      "weights": "断点检测不依赖神经权重；分类需要相关训练数据/分类器。原始仓库明确未提供分类软件，不能把名称里的Classification当现成全类别输出。",
+      "status": "作者MATLAB代码及GEE TemporalSegmentation.Ccdc公开；未安装运行。",
+      "selection": "输入为密集时间序列、目标是持续地表转变且需处理季节周期时考虑；有地类解释需求时同时准备分类资源。",
+      "limitations": "断点不直接等于特定毁林/农业扩张事件，观测不足或质量差会限制判断；并非两张RGB检测器。不同实现参数/输出契约要分别固定。",
+      "sources": [
+        "https://github.com/GERSL/CCDC/blob/master/README.md",
+        "https://developers.google.com/earth-engine/apidocs/ee-algorithms-temporalsegmentation-ccdc",
+        "https://gee-ccdc-tools.readthedocs.io/en/stable/"
+      ],
+      "group": "natural_general",
+      "group_label": "自然地表与泛化/时间序列"
+    },
+    {
+      "id": "cold_pyxccd_retrospective",
+      "name": "COLD / pyxccd：历史地表扰动断点检测",
+      "coverage": "森林火灾、采伐等历史地表扰动及多光谱时间序列分析；用于已有档案的回顾处理。",
+      "task": "从密集遥感时间序列检测持续变化段和断点，并按业务规则区分扰动与恢复。",
+      "input": "带日期、质量信息的多波段时间序列；pyxccd提供Landsat标准输入及可配置波段的flex接口。",
+      "output": "断点、分段模型系数及变化幅度等记录；需后处理为任务地图。",
+      "mechanism": "COLD连续扰动检测；pyxccd提供C内核/Python接口。它与CCDC有演化关系，不能把两项计成完全独立感知原理。",
+      "official_code": "https://github.com/Remote-Sensing-of-Land-Resource-Lab/pyxccd",
+      "paper": "https://doi.org/10.1016/j.rse.2019.03.009",
+      "weights": "不需要神经检查点；需要序列、质量掩膜、参数和变化含义的后处理规则。",
+      "status": "原COLD作者MATLAB代码公开；旧GERSL/pycold已声明停止维护并指向pyxccd。现pyxccd官方README声称支持Windows/Linux/macOS与Python≥3.9，本机尚未安装验证。",
+      "selection": "有长期密集序列，需回顾生成历史扰动日期/范围时考虑；与GEE CCDC作为不同实现和任务配置比较，避免先全部安装。",
+      "limitations": "统计断点也可能是恢复，不能全部当毁林；需云影/雪处理、参数校准和事件定义匹配。官方实现的跨平台说明不等于已在当前Windows环境跑通。",
+      "sources": [
+        "https://github.com/GERSL/COLD/blob/master/README.md",
+        "https://github.com/GERSL/pycold/blob/devel/README.rst",
+        "https://github.com/Remote-Sensing-of-Land-Resource-Lab/pyxccd/blob/devel/README.rst",
+        "https://pyxccd.readthedocs.io/en/stable/api/pyxccd.ccd.html"
+      ],
+      "group": "natural_general",
+      "group_label": "自然地表与泛化/时间序列"
+    },
+    {
+      "id": "sccd_pyxccd_online",
+      "name": "S-CCD / pyxccd：递归在线变化监测与状态分析",
+      "coverage": "新影像持续到来时的森林采伐告警，以及农业/植被季节状态、异常与转折分析。",
+      "task": "初始化时间序列模型后递归更新，检测异常/持续断点并输出趋势、季节状态。",
+      "input": "初始化历史序列加后续带日期、质量标记的新观测；可按任务设置波段。不能从空历史只给两张图就宣称已建立可靠物候模型。",
+      "output": "监测状态包、变化相关记录和可选连续趋势/季节状态；作物类型/灾害原因需另外解释。",
+      "mechanism": "状态空间/递归连续变化检测，pyxccd提供sccd_detect与sccd_update；与同包COLD的回顾处理形成不同工作模式。",
+      "official_code": "https://github.com/Remote-Sensing-of-Land-Resource-Lab/pyxccd",
+      "paper": "https://www.sciencedirect.com/science/article/pii/S003442572030540X",
+      "weights": "无神经权重；需保存初始化与后续更新的状态及配置版本，避免状态丢失或跨像素混用。",
+      "status": "官方API和森林采伐、Sentinel-2作物动态、物候等教程公开；本机未运行，教程不代表对任意作物/地区都有效。",
+      "selection": "任务是持续监测、数据陆续新增，或需区分物候状态与长期断点时纳入候选；Agent按监测状态决定首次初始化或增量更新。",
+      "limitations": "正常生长/收获、轮作、干旱异常、永久耕地转用途是不同标签；不能把它们都报成土地变化。在线告警还需检测时延、误报率及后续确认评估。",
+      "sources": [
+        "https://github.com/Remote-Sensing-of-Land-Resource-Lab/pyxccd/blob/devel/README.rst",
+        "https://github.com/Remote-Sensing-of-Land-Resource-Lab/pyxccd/blob/devel/tutorials/notebooks/3_flexible_inputs_crop_sentinel2.ipynb",
+        "https://github.com/Remote-Sensing-of-Land-Resource-Lab/pyxccd/blob/devel/tutorials/notebooks/7_near_realtime_logging_hls.ipynb",
+        "https://github.com/Remote-Sensing-of-Land-Resource-Lab/pyxccd/blob/devel/tutorials/notebooks/9_phenology_extraction_hls.ipynb",
+        "https://eartharxiv.org/repository/view/12261/"
+      ],
+      "group": "natural_general",
+      "group_label": "自然地表与泛化/时间序列"
+    },
+    {
+      "id": "fcsiam_oscd_multispectral",
+      "name": "FC-Siam-diff / FC-Siam-conc：OSCD多光谱配置",
+      "coverage": "Sentinel-2中分辨率多光谱双时相城市扩张、建筑和道路变化；补充已有亚米级RGB建筑模型的数据尺度与波段覆盖。",
+      "task": "已配准多光谱影像的二值城市变化分割。OSCD真实标注偏向人工建设变化，不应宣称覆盖所有森林、农业、水体和灾害变化。",
+      "input": "同地区两期Sentinel-2波段数组。作者notebook明确支持RGB、RGB+NIR、10个不粗于20m的波段、全部13波段配置；原生波段10/20/60m，需要按官方流程重采样并匹配通道顺序、归一化和checkpoint。",
+      "output": "每像素变化/未变化分数或掩膜；10m网格的输出不能等同亚米级逐栋建筑轮廓。",
+      "mechanism": "共享权重双分支卷积编码器，在解码器融合多尺度特征差分或拼接；可作多光谱学习型基线，网络本身不是自动跨波段预训练模型。",
+      "official_code": "https://github.com/rcdaudt/fully_convolutional_change_detection",
+      "paper": "https://arxiv.org/abs/1810.08462",
+      "weights": "作者仓库公开网络与训练notebook；README和根目录未核实到可直接下载的官方OSCD任务checkpoint。不能把第三方再训练权重或notebook中的load示例当作官方发布。实际接入需取得匹配任务权重或训练。",
+      "status": "官方代码与多波段处理代码已核实；任务权重未核实；本机未运行。",
+      "selection": "输入具有完整Sentinel-2波段、关注10m级城市扩张且允许训练/取得任务权重时作为候选；只有两张亚米RGB图片时优先已有RGB后端。",
+      "limitations": "多光谱支持是架构和数据流程能力，效果取决于任务训练；混合像元、波段分辨率差、云影和配准误差须处理。不能将OSCD城市标签上的表现称为通用土地变化能力。",
+      "sources": [
+        "https://github.com/rcdaudt/fully_convolutional_change_detection/blob/master/fully-convolutional-change-detection.ipynb",
+        "https://arxiv.org/abs/1810.08462",
+        "https://rcdaudt.github.io/oscd/"
+      ],
+      "group": "sensors",
+      "group_label": "多光谱、SAR、异构与三维"
+    },
+    {
+      "id": "dsunet_s1_s2_fusion",
+      "name": "DS-UNet：Sentinel-1与Sentinel-2双时相融合",
+      "coverage": "同时拥有两期SAR和两期多光谱观测的区域级城市变化；补充多源融合路线。",
+      "task": "OSCD城市二值变化检测，利用SAR与光学各自提供的变化信息。",
+      "input": "T1、T2各自具有Sentinel-1与Sentinel-2，不能仅提供T1光学和T2 SAR。官方fusion_dualstream_1.yaml使用两期VV和13个S2波段，配置IN_CHANNELS=28；不同轨道、空间网格和日期需按原数据处理流程匹配。",
+      "output": "融合后的城市变化概率/二值掩膜。",
+      "mechanism": "两个传感器流分别提取变化特征，末端进行决策融合；应区别于仅在输入上拼接SAR和光学的基线配置。",
+      "official_code": "https://github.com/SebastianHafner/DS_UNet",
+      "paper": "https://doi.org/10.1109/LGRS.2021.3119856",
+      "weights": "官方提供代码、OSCD对应Sentinel-1数据和训练配置；README及根目录未核实到公开任务checkpoint。示例fusion_dualstream_1.yaml的SAVE_MODEL=False仅是该配置设置，不能当成不存在任何权重的证明。",
+      "status": "官方代码、输入配置和预处理已核实；可复用任务权重未核实；本机未运行。",
+      "selection": "两时相两传感器均齐全、希望评估多源信息融合收益时使用；若只有光学/SAR各一张，应选择专门异构双时相方法。",
+      "limitations": "不是缺失模态模型；没有证明任意云覆盖时均可靠或可替代纯SAR。需要与纯S2、纯S1后端在同一数据和标签上比较增益。",
+      "sources": [
+        "https://github.com/SebastianHafner/DS_UNet/blob/master/README.md",
+        "https://github.com/SebastianHafner/DS_UNet/blob/master/configs/fusion_dualstream_1.yaml",
+        "https://github.com/SebastianHafner/DS_UNet/blob/master/preprocessing.py",
+        "https://doi.org/10.1109/LGRS.2021.3119856"
+      ],
+      "group": "sensors",
+      "group_label": "多光谱、SAR、异构与三维"
+    },
+    {
+      "id": "safnet_homogeneous_sar",
+      "name": "SAFNet：同模态SAR双时相变化",
+      "coverage": "两期SAR强度影像的变化检测；补充云下或夜间成像数据的处理路线。此处SAFNet与洪水模型SAFENet不是同一个项目。",
+      "task": "SAR变化/未变化检测；不是默认建筑语义分割或建筑损毁等级。",
+      "input": "同区域可比较的两期SAR数组。官方notebook加载data_1.mat、data_2.mat，使用局部patch和伪标签；业务接入应检查极化、轨道/视角、辐射尺度和配准，不能直接把任意SAR显示截图当定量后向散射数据。",
+      "output": "逐像素二值SAR变化图，具体格式需从官方Matlab结果整理步骤适配。",
+      "mechanism": "Siamese Adaptive Fusion Network；官方README要求层次FCM预分类生成mask_train.mat，notebook选取伪标签后训练并保存model.pth。属于包含数据集/场景适应训练的流程，不能只按普通离线checkpoint推理估算成本。",
+      "official_code": "https://github.com/summitgao/SAR_CD_SAFNet",
+      "paper": "https://doi.org/10.1109/JSTARS.2021.3120381",
+      "weights": "已核实官方训练与保存/加载代码；未核实可跨场景直接复用的官方通用SAR任务权重。伪标签流程仍训练神经网络，不应写成无需训练。",
+      "status": "官方代码和伪标签后训练流程已核实；通用任务权重未核实；本机未运行。",
+      "selection": "具备SAR输入，允许伪标签和场景适应训练，且目标是一般SAR变化时作为研究候选；应另设简单统计SAR差分基线检验是否值得成本。",
+      "limitations": "斑点噪声、湿度、积水与观测几何变化均可能改变SAR响应，变化像素不自动等于目标建筑变化。旧Colab/Python与Matlab混合流程需要单独环境适配和运行成本评估。",
+      "sources": [
+        "https://github.com/summitgao/SAR_CD_SAFNet/blob/main/README.md",
+        "https://github.com/summitgao/SAR_CD_SAFNet/blob/main/SAFNet.ipynb",
+        "https://github.com/summitgao/SAR_Change_Detection_NR_ELM",
+        "https://doi.org/10.1109/JSTARS.2021.3120381"
+      ],
+      "group": "sensors",
+      "group_label": "多光谱、SAR、异构与三维"
+    },
+    {
+      "id": "irg_mcs_general_heterogeneous",
+      "name": "IRG-McS：无监督异构遥感变化",
+      "coverage": "两期来自异构传感器的已配准影像，例如光学—SAR；补充无目标监督权重的异构比较路线。",
+      "task": "利用跨图像结构一致性提取类无关变化，而非自动解释所有变化类别。",
+      "input": "同地区已对齐的两个异构遥感影像，按官方demo组织多通道和超像素数据；不是任意无重叠、不同地图投影和未配准文件的直接比较。",
+      "output": "差异图和二值变化图；后续需要目标语义筛选、地理坐标恢复及不确定性说明。",
+      "mechanism": "迭代构建鲁棒自适应KNN图，联合差异图生成与超像素MRF共同分割，使用图割求解；属于统计/图模型算法，不依赖神经checkpoint。",
+      "official_code": "https://github.com/yulisun/IRG-McS",
+      "paper": "https://doi.org/10.1109/TIP.2021.3093766",
+      "weights": "不需要训练好的神经权重；需要官方GC/graphCutMex_BoykovKolmogorov依赖、输入准备与参数。无checkpoint不等于没有部署成本。",
+      "status": "官方Matlab代码与依赖已核实，README测试环境为Matlab2016a；本机未运行。",
+      "selection": "光学-SAR等异构双时相、缺少匹配监督权重且目标允许类无关变化时可评估；与专用监督模型在相同任务下比较。",
+      "limitations": "需要Matlab和可能的MEX编译；超像素/图规模、输入质量与参数影响结果，未实测当前硬件耗时。若采用BRIGHT的UMCD评估，需另注明其正类仅Destroyed，不能与LEVIR普通建筑新增/拆除直接排序。",
+      "sources": [
+        "https://github.com/yulisun/IRG-McS/blob/main/README.md",
+        "https://github.com/aosokin/graphCutMex_BoykovKolmogorov",
+        "https://doi.org/10.1109/TIP.2021.3093766",
+        "https://essd.copernicus.org/articles/17/6217/2025/"
+      ],
+      "group": "sensors",
+      "group_label": "多光谱、SAR、异构与三维"
+    },
+    {
+      "id": "changemamba_mmbda_bright",
+      "name": "ChangeMambaMMBDA：BRIGHT光学—SAR建筑损毁配置",
+      "coverage": "灾前超高分辨率光学与灾后SAR的建筑定位/损毁分级；补充异构灾害响应任务。",
+      "task": "建筑位置和完好、受损、摧毁状态预测；需使用BRIGHT标签口径，不能与普通建筑新增/拆除等同。",
+      "input": "匹配BRIGHT任务的已配准灾前RGB光学影像和灾后SAR影像；论文源分辨率0.3–1m，现行模型使用两套编码器分别处理不同模态。原始SAR按loader配置复制通道是为此专门训练的模型服务，不能赋予普通RGB检测器异构能力。",
+      "output": "建筑定位图和损毁分类图；背景与三种建筑状态按BRIGHT配置编码。",
+      "mechanism": "VMamba空间状态空间骨干，独立双编码器及建筑定位、损毁预测解码器；官方当前模型类名ChangeMambaMMBDA。",
+      "official_code": "https://github.com/ChenHongruixuan/ChangeMamba",
+      "paper": "https://essd.copernicus.org/articles/17/6217/2025/",
+      "weights": "官方Zenodo15479555文件列表已核实ckpt_ChangeMamba_bright_standard_ML_split.pth，页面240.4MB；只确认可见，未下载或检查二进制/当前重构代码兼容。官方README中xBD权重仍标--，不可据此宣称xBD任务权重已公开。",
+      "status": "官方代码、公开任务权重文件列表已核实；本机未运行。",
+      "selection": "数据和目标都符合超高分辨率光学-SAR建筑毁损时为优先研究候选；只有10m Sentinel数据或仅关注新增建筑时不能直接套用。",
+      "limitations": "官方说明主要在Linux运行、其他OS未测试，并需selective_scan等依赖；Windows与8GB显存适配需验证。任务权重大小不等于显存，训练数据覆盖的灾种不等于对所有灾害泛化。",
+      "sources": [
+        "https://github.com/ChenHongruixuan/ChangeMamba/blob/master/README.md",
+        "https://github.com/ChenHongruixuan/ChangeMamba/blob/master/changedetection/models/ChangeMambaMMBDA.py",
+        "https://zenodo.org/records/15479555",
+        "https://essd.copernicus.org/articles/17/6217/2025/"
+      ],
+      "group": "sensors",
+      "group_label": "多光谱、SAR、异构与三维"
+    },
+    {
+      "id": "hypersigma_hyperspectral_cd",
+      "name": "HyperSIGMA_CD：高光谱双时相变化适配",
+      "coverage": "高光谱双时相的空间—光谱变化，包括官方Hermiston、Farmland、BayArea、Santa Barbara设置；补充数十至数百波段的输入覆盖。",
+      "task": "高光谱影像变化/未变化分割；具体正类含义由目标数据标签决定，不由基础模型名称自动赋予。",
+      "input": "两期具有匹配光谱通道、空间网格及归一化的高光谱数据立方体；需处理坏波段、波长范围、传感器差异及标注。不能将高光谱任意压成RGB后声称保留该模型的光谱能力。",
+      "output": "目标高光谱数据集上的二值变化图；不是天然的任意地物语义变化字典。",
+      "mechanism": "结合空间与光谱预训练编码器，再对变化检测任务微调。官方同时有MultispectralCD目录的OSCD训练入口，但应单独登记输入/训练配置。",
+      "official_code": "https://github.com/WHU-Sigma/HyperSIGMA/tree/main/ChangeDetection",
+      "paper": "https://arxiv.org/abs/2406.11519",
+      "weights": "官方公开Spatial_MAE与Spectral_MAE基础预训练权重，HF根目录文件可见；未核实到已经微调完成、可直接对指定高光谱变化任务推理的官方checkpoint。官方ChangeDetection/Readme.md指向trainval.py，要求预训练权重加目标数据。",
+      "status": "官方高光谱变化代码和基础预训练权重列表已核实；专用任务checkpoint未核实；本机未运行。",
+      "selection": "拥有高光谱数据与标注、允许微调并评估新能力时作为研究路线；不是直接拿基础权重加载到现有双RGB接口就能推理。",
+      "limitations": "大型基础模型的运行成本、通道适配和迁移效果需单独验证；公开预训练权重不能充当任务权重。不应把基础模型报告的多任务能力直接记为Agent已覆盖。",
+      "sources": [
+        "https://github.com/WHU-Sigma/HyperSIGMA/blob/main/README.md",
+        "https://github.com/WHU-Sigma/HyperSIGMA/tree/main/ChangeDetection",
+        "https://github.com/WHU-Sigma/HyperSIGMA/tree/main/MultispectralCD",
+        "https://huggingface.co/WHU-Sigma/HyperSIGMA/tree/main",
+        "https://arxiv.org/abs/2406.11519"
+      ],
+      "group": "sensors",
+      "group_label": "多光谱、SAR、异构与三维"
+    },
+    {
+      "id": "siamese_kpconv_3d",
+      "name": "Siamese KPConv：原生三维点云多类别变化",
+      "coverage": "多期LiDAR或其他三维点云中的几何变化与变化类别；补充二维图像难以直接表达的高度/体积和几何结构变化。",
+      "task": "直接对三维点进行变化分割与类别判断；另有点云级变化分类模型SiameseKPConvCls。",
+      "input": "同一地区两期三维点云，需满足坐标、配准、点密度、采样和特征配置；不是两张RGB文件。",
+      "output": "点级变化类别或点云级类别，地理分析需另将结果映射回原坐标/对象；不能统一伪装成256×256图像Mask而丢失三维语义。",
+      "mechanism": "双分支Kernel Point Convolution，直接学习三维点邻域与跨期差异；官方框架基于Torch-Points3D/PyTorch Geometric。",
+      "official_code": "https://github.com/IdeGelis/torch-points3d-SiameseKPConv",
+      "paper": "https://doi.org/10.1016/j.isprsjprs.2023.02.001",
+      "weights": "已核实作者公开模型、训练trainSiamKPConv.py与评估eval_SiamKPConv.py入口；未核实官方可直接下载的任务checkpoint。继承Torch-Points3D的通用pretrained说明不等于该变化模型权重已发布。",
+      "status": "官方代码和原生点云任务已核实；任务权重未核实；本机未运行。",
+      "selection": "任务明确需要三维结构变化且有双期点云时纳入后续能力分支；现阶段只有两张遥感图片时不应由Agent选择此工具。",
+      "limitations": "需要点云数据集、专门训练/检查点以及扩展算子依赖；3D几何变化和2D语义变化应分别定义评价。不代表已经具有精确体积测量和所有点云传感器泛化能力。",
+      "sources": [
+        "https://github.com/IdeGelis/torch-points3d-SiameseKPConv/blob/master/README.md",
+        "https://doi.org/10.1016/j.isprsjprs.2023.02.001"
+      ],
+      "group": "sensors",
+      "group_label": "多光谱、SAR、异构与三维"
+    },
+    {
+      "id": "dam_net_flood",
+      "name": "DAM-Net：双时相 SAR 新增淹没",
+      "coverage": "洪水 / 水体变化 / Sentinel-1 SAR",
+      "task": "比较灾前灾后SAR并提取新增淹没区，不是普通建筑新增拆除。",
+      "input": "按S1GFloods流程准备的灾前、灾后Sentinel-1影像对；官方数据为10m、256×256裁片。需要匹配极化、辐射处理、轨道几何和缩放。",
+      "output": "新增淹没二值掩膜；数据0=非新增淹没、255=新增淹没，接入时须另行约定整数编码。",
+      "mechanism": "Siamese时序特征、差分注意与时序差分融合，针对SAR洪水任务。",
+      "official_code": "https://github.com/Tamer-Saleh/S1GFlood-Detection",
+      "paper": "https://arxiv.org/abs/2306.00704",
+      "weights": "官方README有数据、训练和测试入口，本次未核实到DAM-Net任务权重的有效直达下载；不能把预训练骨干或别的基线权重当作它的洪水权重。",
+      "status": "官方代码/数据说明已核查；新模型未下载、未运行，任务checkpoint仍待核实。",
+      "selection": "用户问洪灾新增淹没且输入为兼容的灾前灾后SAR时，列入专用候选；权重未就绪时只登记研究候选，不对Agent发布为可执行能力。",
+      "limitations": "不能只因SAR全天候便认为不需要预处理。不同轨道、极化、地形和城市双次散射会影响结果；不自动表示房屋毁损。",
+      "sources": [
+        "https://github.com/Tamer-Saleh/S1GFlood-Detection/blob/Flood-Mapping/README.md",
+        "https://arxiv.org/abs/2306.00704"
+      ],
+      "group": "events",
+      "group_label": "洪水、火烧与滑坡"
+    },
+    {
+      "id": "biau_net_burn",
+      "name": "BiAU-Net：双时相火烧迹地",
+      "coverage": "森林/草地火灾 / 灾后火烧范围",
+      "task": "对比火前火后影像，分割火烧区域。",
+      "input": "论文使用Sentinel-2双时相假彩色影像；三通道假彩色不等于普通RGB。须按论文/数据流程核实波段组合、分辨率、时序与归一化。",
+      "output": "火烧/未火烧掩膜，不直接输出建筑烧毁等级。",
+      "mechanism": "Bi-temporal Attention U-Net，以时序特征融合和注意门处理火烧迹地。",
+      "official_code": "https://github.com/scdmlab/Bi-temporal-Wildfire-Burnt-Area-Detection",
+      "paper": "https://www.sciencedirect.com/science/article/pii/S1569843224003881",
+      "weights": "作者旧仓库指向新版实验室仓库；已核实训练、推理说明，本次未核实可公开直接获取的任务权重。新版示例outputs/best_model.pth是训练产物路径，不是现成下载。",
+      "status": "官方论文、旧/新仓库README已核查；未下载、未训练、未运行。",
+      "selection": "任务明确为火烧范围、有火前火后兼容Sentinel-2数据时作为专用候选；若权重无法获取，单列训练成本。",
+      "limitations": "不能将论文其他地区表现直接推成任意气候/植被都适用；烟、云、季节变化需独立处理，火烧面积和烧伤严重度是不同输出。",
+      "sources": [
+        "https://github.com/TangSui122/Bi-temporal-Wildfire-Burnt-Area-Detection",
+        "https://github.com/scdmlab/Bi-temporal-Wildfire-Burnt-Area-Detection",
+        "https://www.sciencedirect.com/science/article/pii/S1569843224003881"
+      ],
+      "group": "events",
+      "group_label": "洪水、火烧与滑坡"
+    },
+    {
+      "id": "bbunet_landslide",
+      "name": "BBUnet：双时相光学＋DEM 滑坡",
+      "coverage": "山地滑坡 / 多光谱＋地形辅助",
+      "task": "识别灾后新增滑坡，避免把所有历史裸露滑坡都当作本次事件。",
+      "input": "论文配置使用灾前/后Sentinel-2 L2A的12波段，配合DEM、高程派生坡度和坡向sin/cos；重采样到10m，256×256裁片。需按具体checkpoint hparams确认。",
+      "output": "新增滑坡二值掩膜。",
+      "mechanism": "Bitemporal-Bimodal U-Net，将双时相光学特征与单时相地形信息融合。",
+      "official_code": "https://github.com/links-ads/igarss-landslide-delineation",
+      "paper": "https://arxiv.org/abs/2405.20161",
+      "weights": "官方README给出论文训练模型的Google Drive目录与checkpoint加载示例；本次仅确认作者链接存在，未下载或逐文件核验。",
+      "status": "官方代码/论文与checkpoint发布说明已核实；本机未加载、未运行。",
+      "selection": "目标是新增滑坡且有对应光学/地形资料时，优先考察这类显式利用地形的配置；缺少DEM不能悄悄填零当作等价输入。",
+      "limitations": "论文指出较低空间分辨率、标注质量和遗漏会限制效果；验证/测试还按真值过滤了少于200个可见滑坡像素的裁片，不能据此证明无变化负例的误报表现，须另补负例和小滑坡评估。不等同滑坡易发性预测或预警；重采样不会创造小滑坡细节。",
+      "sources": [
+        "https://github.com/links-ads/igarss-landslide-delineation/blob/main/README.md",
+        "https://arxiv.org/html/2405.20161v1"
+      ],
+      "group": "events",
+      "group_label": "洪水、火烧与滑坡"
+    },
+    {
+      "id": "prithvi_event_segmentation",
+      "name": "Prithvi-EO-2.0：洪水/火烧专用分割权重（辅助路线）",
+      "coverage": "多光谱灾害范围 / 单期事件状态提取",
+      "task": "现成Sen1Floods11配置分割单期水体/洪水，BurnScars配置分割单期火烧迹地；均不是现成双时相变化检测器。",
+      "input": "按各模型卡提供6波段Blue、Green、Red、Narrow NIR、SWIR1、SWIR2；洪水权重使用Sentinel-2，火烧权重使用HLS。两个发布的下游任务均以单时间戳分割微调。",
+      "output": "洪水配置0=非水、1=水/洪水；火烧配置0=未烧、1=火烧；无数据/云使用ignore标签。单期结果不能直接证明新增变化。",
+      "mechanism": "预训练时空地球观测基础编码器＋下游分割头；选用的是明确微调任务权重，不是裸编码器。",
+      "official_code": "https://github.com/IBM/terratorch",
+      "paper": "https://arxiv.org/abs/2412.02732",
+      "weights": "作者Hugging Face已发布两任务模型卡、推理与配置；已核对Sen1Floods11文件列表有Prithvi-EO-V2-300M-TL-Sen1Floods11.pt。BurnScars模型卡亦发布相应模型文件入口。仅核查页面。",
+      "status": "官方模型卡、6波段/单期定义和公开文件状态已核查；未下载或本机验证。",
+      "selection": "当需要事件范围辅助证据，可作为单期状态工具；若组合成变化模块，必须另建前后分割比较/永久水体排除流程，并独立验证这一组合。",
+      "limitations": "不能因数据集名Sen1Floods11便认为此权重输入SAR；此处权重明确输入Sentinel-2光学。基础模型支持多期不代表这个下游checkpoint已学会任意双时相变化。300M参数也不等于本机8GB可直接运行。",
+      "sources": [
+        "https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-2.0-300M-TL-Sen1Floods11",
+        "https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-2.0-300M-TL-Sen1Floods11/tree/main",
+        "https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-2.0-300M-BurnScars"
+      ],
+      "group": "events",
+      "group_label": "洪水、火烧与滑坡"
+    },
+    {
+      "id": "dnbr_physical_baseline",
+      "name": "dNBR / RdNBR：火烧变化指数（非神经网络）",
+      "coverage": "植被火烧变化 / 无任务权重的可解释基线",
+      "task": "用火前后近红外与短波红外变化衡量植被火烧影响。",
+      "input": "完成必要云影、网格和辐射一致性处理的前后NIR与SWIR波段；普通RGB PNG缺少所需波段。",
+      "output": "连续变化指数；火烧区域/等级需另经适配阈值或回归，注明任务和植被条件。",
+      "mechanism": "NBR=(NIR-SWIR)/(NIR+SWIR)，dNBR=NBR_before-NBR_after；RdNBR等用于调整前期植被影响。",
+      "official_code": "https://burnseverity.cr.usgs.gov/ravg/background-products-applications",
+      "paper": "https://science.data.nasa.gov/disasters/data-gallery/sentinel-2-dnbr",
+      "weights": "不需要神经网络权重；阈值、影像选取、植被类型适用性仍须验证。",
+      "status": "NASA/USGS官方方法说明已核查；本项目未实现或实测。",
+      "selection": "有兼容NIR/SWIR时，可作为低计算成本、可解释的火烧变化基线或独立复核证据，不强迫所有功能都用深度网络。",
+      "limitations": "NASA明确该指标不可靠表征建筑等非植被表面火灾损坏；云影、烟、季节与时点影响指数，不能将固定阈值泛化到所有植被。",
+      "sources": [
+        "https://science.data.nasa.gov/disasters/data-gallery/sentinel-2-dnbr",
+        "https://burnseverity.cr.usgs.gov/ravg/background-products-applications"
+      ],
+      "group": "events",
+      "group_label": "洪水、火烧与滑坡"
+    }
+  ],
+  "counts": {
+    "tasks": 18,
+    "branches": 15,
+    "gates": 6,
+    "smoke_cases": 16,
+    "candidate_profiles": 26,
+    "priorities": {
+      "P0": 2,
+      "P1": 4,
+      "P2": 10,
+      "P3": 2
+    }
+  }
+}

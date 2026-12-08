@@ -1,0 +1,23 @@
+{
+  "study_sha256": "5da5fc7a58ed287d3f7c8768a9fb5836c029628469c00f8026df4db6b05fb713",
+  "row": {
+    "dataset_id": "s2looking",
+    "id": "scene-234-cell-1",
+    "strategy": "llm_agent",
+    "selected_tool": "rs_tinycd_detect_buildings",
+    "accepted": false,
+    "model_calls": 2,
+    "model_seconds": 0.20216990000017176,
+    "scheduler_seconds": 6.287438199999997,
+    "estimated_inference_and_scheduler_seconds": 6.489608100000169,
+    "reason": "参考F1全部为0.0，按同分取最低耗时选 rs_tinycd_detect_buildings（0.1166s）为主模型；rs_evaluate_result 确认其输出为全背景（前景像素0/65536）退化。按策略调用唯一备选 rs_snunet_c16_detect_buildings，其输出同样为全背景（changed_pixels=0），且两者源预测哈希相同（39962cd5…），无独立精度证据可区分。故保留候选并转人工复核。"
+  },
+  "metadata": {
+    "sample": "s2looking-scene-234-cell-1",
+    "execution_status": "completed",
+    "model_attempts": 2,
+    "accepted": false,
+    "agent_record": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\s2looking-scene-234-cell-1\\agent_result.json",
+    "decision_parsing": "strict_json"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "study_sha256": "1ac08dc7f999ac4f0026196631d1e1b21e730664cc7575f13fddbe0a03a5ab2b",
+  "row": {
+    "dataset_id": "valaiscd",
+    "id": "test-236",
+    "strategy": "llm_agent",
+    "selected_tool": null,
+    "accepted": false,
+    "model_calls": 2,
+    "model_seconds": 0.37370180001016706,
+    "scheduler_seconds": 6.72239460000128,
+    "estimated_inference_and_scheduler_seconds": 7.096096400011447,
+    "reason": "按参考F1≥0.5筛选出ChangeFormer(0.688)与MCI(0.577)，优先F1选ChangeFormer为主模型；实际预测经rs_evaluate_result确认为全背景(前景像素0/65536，state=all_background)，属退化。按策略调用唯一备选MCI，其预测同样为全背景(changed_pixels=0)，且其来源预测SHA256与ChangeFormer完全相同，说明两者回放的是同一张全背景掩膜，不构成独立证据。主结果退化且备选无有效变化，故转人工。限制：配准状态unknown；结果为已验证预测回放而非实时推理；像素计数不等于栋数，变化不等于新增或拆除。"
+  },
+  "metadata": {
+    "sample": "valaiscd-test-236",
+    "execution_status": "completed",
+    "model_attempts": 2,
+    "accepted": false,
+    "agent_record": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm-context-v2\\llm\\valaiscd-test-236\\agent_result.json",
+    "decision_parsing": "strict_json"
+  }
+}

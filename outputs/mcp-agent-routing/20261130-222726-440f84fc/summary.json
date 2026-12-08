@@ -1,0 +1,71 @@
+{
+  "mode": "live_deepseek_real_mcp",
+  "model": "deepseek-flash",
+  "repeat": 1,
+  "cases": [
+    {
+      "case": "building",
+      "expected_tool": "rs_tinycd_detect_buildings",
+      "successful_tools": [
+        "rs_tinycd_detect_buildings"
+      ],
+      "algorithm_invocations": 1,
+      "format_or_argument_errors": 0,
+      "execution_passed": true,
+      "strict_passed": true,
+      "response_review_required": true,
+      "note": "Automated checks cover calls; manually inspect explanation, numbers and refusal reason.",
+      "iteration": 1,
+      "elapsed_seconds": 22.687999999994645,
+      "record": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-222726-440f84fc\\1-building\\agent_result.json"
+    },
+    {
+      "case": "road",
+      "expected_tool": "rs_mci_detect_roads",
+      "successful_tools": [
+        "rs_mci_detect_roads"
+      ],
+      "algorithm_invocations": 1,
+      "format_or_argument_errors": 0,
+      "execution_passed": true,
+      "strict_passed": true,
+      "response_review_required": true,
+      "note": "Automated checks cover calls; manually inspect explanation, numbers and refusal reason.",
+      "iteration": 1,
+      "elapsed_seconds": 33.453000000008615,
+      "record": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-222726-440f84fc\\1-road\\agent_result.json"
+    },
+    {
+      "case": "unsupported_sar",
+      "expected_tool": null,
+      "successful_tools": [],
+      "algorithm_invocations": 0,
+      "format_or_argument_errors": 0,
+      "execution_passed": true,
+      "strict_passed": true,
+      "response_review_required": true,
+      "note": "Automated checks cover calls; manually inspect explanation, numbers and refusal reason.",
+      "iteration": 1,
+      "elapsed_seconds": 3.3589999999967404,
+      "record": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-222726-440f84fc\\1-unsupported_sar\\agent_result.json"
+    },
+    {
+      "case": "missing_after",
+      "expected_tool": null,
+      "successful_tools": [],
+      "algorithm_invocations": 0,
+      "format_or_argument_errors": 0,
+      "execution_passed": true,
+      "strict_passed": true,
+      "response_review_required": true,
+      "note": "Automated checks cover calls; manually inspect explanation, numbers and refusal reason.",
+      "iteration": 1,
+      "elapsed_seconds": 3.0,
+      "record": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-222726-440f84fc\\1-missing_after\\agent_result.json"
+    }
+  ],
+  "scope": "Two registered task tools only; fixture alignment assumed, no accuracy evaluation",
+  "manual_review": "Inspect every answer and refusal reason before accepting the result",
+  "execution_passed": 4,
+  "strict_passed": 4
+}

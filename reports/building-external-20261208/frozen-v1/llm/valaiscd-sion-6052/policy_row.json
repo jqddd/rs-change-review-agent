@@ -1,0 +1,23 @@
+{
+  "study_sha256": "5da5fc7a58ed287d3f7c8768a9fb5836c029628469c00f8026df4db6b05fb713",
+  "row": {
+    "dataset_id": "valaiscd",
+    "id": "sion-6052",
+    "strategy": "llm_agent",
+    "selected_tool": "rs_changeformer_levir_detect_buildings",
+    "accepted": false,
+    "model_calls": 2,
+    "model_seconds": 0.4774443999999676,
+    "scheduler_seconds": 6.559522900000047,
+    "estimated_inference_and_scheduler_seconds": 7.036967300000015,
+    "reason": "按参考F1最高（0.6883，耗时0.157s）选主模型 rs_changeformer_levir_detect_buildings，实际预测经 rs_evaluate_result 检查为全背景（前景0/65536像素）；按规则调用唯一备选 rs_mci_detect_buildings（参考F1 0.5774）亦为全背景（0/65536），故保留候选并转人工。限制：配准状态unknown；预测为已验证回放而非实时推理；参考F1来自同协议参考集，仅为临时研究性参考，不构成生产建议或精度保证；像素数不等于栋数，变化不自动等于新增或拆除。主结果掩膜：D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-6052\\artifacts\\5631a04f\\mask_label.png；备选掩膜：D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-6052\\artifacts\\55b12e85\\mask_label.png；评估记录：D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-6052\\artifacts\\53a3ef81\\result.json"
+  },
+  "metadata": {
+    "sample": "valaiscd-sion-6052",
+    "execution_status": "completed",
+    "model_attempts": 2,
+    "accepted": false,
+    "agent_record": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-6052\\agent_result.json",
+    "decision_parsing": "strict_json"
+  }
+}

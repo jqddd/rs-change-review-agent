@@ -1,0 +1,27 @@
+{
+  "algorithm": "ChangerEx-R18",
+  "trained_on": "S2Looking",
+  "checkpoint_id": "changer-r18-s2looking-official-20220726",
+  "source_url": "https://drive.google.com/file/d/1yR-ORxgj7Hjm-J83Htv0rQiNc6w8x1Gs/view",
+  "source_sha256": "7bf62cda4bb3cd3292dc1329b07947dcad42cb3ca85b70f30818459fdba19815",
+  "source_size_bytes": 136857335,
+  "runtime_checkpoint": {
+    "filename": "changer_r18_s2looking_state_dict.pt",
+    "sha256": "cd61dfdec9c5511bb21de781325ccf2522b26ab5da69f1b72dd17c89e37d8022",
+    "size_bytes": 45664801,
+    "tensor_count": 173,
+    "all_source_state_tensors_retained": true,
+    "training_optimizer_discarded": true,
+    "config_executed": false
+  },
+  "input": "aligned native RGB PNG/JPEG 1024x1024",
+  "preprocessing": {"mean": [123.675,116.28,103.53], "std": [58.395,57.12,57.375], "input_range": "uint8 0..255", "order": "RGB"},
+  "test": "whole image, no resize/TTA; bilinear logits to original1024 align_corners=False, argmax",
+  "training_crop": [512,512],
+  "labels": {"0":"unchanged", "1":"building_change"},
+  "source_environment": "torch1.9.0+cu102, mmcv1.5.0, mmseg0.24.1; task checkpoint meta",
+  "author_config_validation_split_note": "Source metadata uses test for validation as well; not a new independent blind evaluation",
+  "code_license": "Apache-2.0; see reference/LICENSE",
+  "weight_dataset_license": "Verify permissions separately before redistribution; local research use only in this integration",
+  "independent_accuracy_verified": false
+}

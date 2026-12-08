@@ -1,0 +1,81 @@
+{
+  "checks": [
+    {
+      "dataset_id": "levir",
+      "id": "test_119-x512-y256",
+      "logit_max_abs_error": 0.0,
+      "mask_disagreement_pixels": 0,
+      "preprocess_max_abs_error": 0.0,
+      "reference_sources": {
+        "reports\\official-baselines-20261208\\sources\\ddpm-data_util.py": "ad175fbf8539b294ed76bf577e6f8a0164046c2e2c1b42cfbc029a568f814542"
+      },
+      "source_image_sha256": {
+        "after": "2a4578fccd00fb30b0b22b385e3e947398aa692ceebc90753765ae5815c5db0c",
+        "before": "ed71762a6db39652ef1d940c65dbc10f5990647211ed2f6e0d40960761802906"
+      }
+    },
+    {
+      "dataset_id": "levir",
+      "id": "test_80-x0-y512",
+      "logit_max_abs_error": 0.0,
+      "mask_disagreement_pixels": 0,
+      "preprocess_max_abs_error": 0.0,
+      "reference_sources": {
+        "reports\\official-baselines-20261208\\sources\\ddpm-data_util.py": "ad175fbf8539b294ed76bf577e6f8a0164046c2e2c1b42cfbc029a568f814542"
+      },
+      "source_image_sha256": {
+        "after": "33a760c22a9cfad085dd2860d44acd6b812169ce96485af6d532a3daa42a9a82",
+        "before": "c2f88b952e6d2d81a846aff865102a1a7976567434fdd3ab2c193b07d5bede77"
+      }
+    },
+    {
+      "dataset_id": "levir",
+      "id": "test_97-x512-y512",
+      "logit_max_abs_error": 0.0,
+      "mask_disagreement_pixels": 0,
+      "preprocess_max_abs_error": 0.0,
+      "reference_sources": {
+        "reports\\official-baselines-20261208\\sources\\ddpm-data_util.py": "ad175fbf8539b294ed76bf577e6f8a0164046c2e2c1b42cfbc029a568f814542"
+      },
+      "source_image_sha256": {
+        "after": "f23865ba9826eb60e5fc234ad78e04c96b067e79ec6e963bf39fb51e9198b27d",
+        "before": "b5d04b3b4e58fd0e0831945a65f74a22589ec7638b6e93dd7fc00dffb9750303"
+      }
+    },
+    {
+      "dataset_id": "levir",
+      "id": "test_79-x512-y512",
+      "logit_max_abs_error": 0.0,
+      "mask_disagreement_pixels": 0,
+      "preprocess_max_abs_error": 0.0,
+      "reference_sources": {
+        "reports\\official-baselines-20261208\\sources\\ddpm-data_util.py": "ad175fbf8539b294ed76bf577e6f8a0164046c2e2c1b42cfbc029a568f814542"
+      },
+      "source_image_sha256": {
+        "after": "89beee02600cc25abeb56fb18a50c6aec7f65e92b2849326a61659f765464a18",
+        "before": "81628aea0a4236021b137b52bdbc2002e23e1d96c763d63a58d4c318ea507c5d"
+      }
+    }
+  ],
+  "implementation_files": {
+    "algorithms\\ddpm_cd\\__init__.py": "38893ec1ccfc6e99893a5575cdc6e8396d14a16bb69ebccd6fad2199181e828a",
+    "algorithms\\ddpm_cd\\inference.py": "11355d40be07f7e929f8eb80f0eb836683cc67816a574c9184f49f2e7721443a",
+    "algorithms\\ddpm_cd\\models\\__init__.py": "a0999a30d38fb8db38c0c15741c0e9498da68db5671565c9a3216f3d6b36c8c6",
+    "algorithms\\ddpm_cd\\models\\cd_modules\\__init__.py": "a0999a30d38fb8db38c0c15741c0e9498da68db5671565c9a3216f3d6b36c8c6",
+    "algorithms\\ddpm_cd\\models\\cd_modules\\cd_head_v2.py": "1164f57567f33af353340b6ad95aebdc3573792f3e9140664300276b27390a37",
+    "algorithms\\ddpm_cd\\models\\cd_modules\\psp.py": "a32762b49518946d5713d613b283c6be50271fb2540ce069d6c247ea361fd1b7",
+    "algorithms\\ddpm_cd\\models\\cd_modules\\se.py": "daa774f2dd6621aec316c250e11eabf95119c4757e1407582d46c8f00d2f5247",
+    "algorithms\\ddpm_cd\\models\\sr3_modules\\__init__.py": "a0999a30d38fb8db38c0c15741c0e9498da68db5671565c9a3216f3d6b36c8c6",
+    "algorithms\\ddpm_cd\\models\\sr3_modules\\diffusion.py": "390c4b105458a5c818eee3eb4efed8d5d930a659c25fd091146f075ff86510e0",
+    "algorithms\\ddpm_cd\\models\\sr3_modules\\unet.py": "1caac90960fd3ac092208c4540829a00dd76a6059a009a81147b45c0996a65fa",
+    "mcp_services\\common.py": "6b5b9b6b593e29fa0a44b88a8f4871371ea7e178a785d78cccdf7c7545f40abe",
+    "mcp_services\\ddpm_cd\\server.py": "aaad77db3f8bca200d4d205f61fd03c8bd73d327b0e62a5b52c549bb49380264",
+    "mcp_services\\legacy_backend.py": "0da7450176a98bdbb601eef462ecc19f53f5f9c63dec7ebce184986c5f261f98",
+    "scripts\\evaluate_official_building_baselines.py": "a7da2e36bfca90ac79077e415a3ccdc4553d6e3292b792571aac2f4587c895cd"
+  },
+  "passed": true,
+  "precision": "TF32 disabled, deterministic cuDNN during numerical parity only",
+  "scope": "Original test transform methods and output selection; shared original networks. C16 author backbone independently instantiated. DDPM full-feature vs retained-feature loop at identical per-pair seed. Not the complete original training/evaluation program.",
+  "study_sha256": "79541da65ce320f97fa004ed121245b3a2dc96fd91252a1d16e402a3bc1d75dc",
+  "worker_code_sha256": "a7da2e36bfca90ac79077e415a3ccdc4553d6e3292b792571aac2f4587c895cd"
+}

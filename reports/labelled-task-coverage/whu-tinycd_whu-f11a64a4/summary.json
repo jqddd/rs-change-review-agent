@@ -1,0 +1,72 @@
+{
+  "dataset": "whu",
+  "duplicate_image_pairs": 0,
+  "inference_seconds": 2.309415200026706,
+  "input_manifest": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\WHU-CD\\annotated-test-96\\manifest.json",
+  "manifest_sha256": "726049e105dd9a57bfaa4e01f06ee45eb1dd85b84801629a799671fdafeb12ef",
+  "model": "tinycd_whu",
+  "native_size": 256,
+  "negative_pair_scores": {
+    "f1": 0.0,
+    "fn": 0,
+    "fp": 1802,
+    "image_count": 69,
+    "iou": 0.0,
+    "pixel_accuracy": 0.9996015023494113,
+    "precision": 0.0,
+    "recall": null,
+    "specificity": 0.9996015023494113,
+    "tn": 4520182,
+    "tp": 0
+  },
+  "peak_cuda_bytes": 183763968,
+  "positive_pair_scores": {
+    "f1": 0.900183935574003,
+    "fn": 28500,
+    "fp": 8510,
+    "image_count": 27,
+    "iou": 0.8184858947698826,
+    "pixel_accuracy": 0.9790841561776621,
+    "precision": 0.9514812196401287,
+    "recall": 0.8541348919574586,
+    "specificity": 0.9945936880195873,
+    "tn": 1565576,
+    "tp": 166886
+  },
+  "positive_pairs": 27,
+  "protocol": "whole_image",
+  "provenance": {
+    "device": "cuda:0",
+    "load_seconds": 1.3723936999958823,
+    "model_input_size": 256,
+    "training_dataset": "WHU-CD",
+    "weight_path": "D:\\AIProjects\\Change-Agent\\RS-Weight\\tinycd_whu\\whu_best.pth",
+    "weight_sha256": "13759cd8ccaa1397ad086a848f6d306ccc51df1ae468aecdfc2a7722fc5a8fb4"
+  },
+  "sample_count": 96,
+  "scores": {
+    "f1": 0.8958302020483971,
+    "fn": 28500,
+    "fp": 10312,
+    "image_count": 96,
+    "iou": 0.8113156180419839,
+    "pixel_accuracy": 0.9938309987386068,
+    "precision": 0.9418052122484453,
+    "recall": 0.8541348919574586,
+    "specificity": 0.9983084183744609,
+    "tn": 6085758,
+    "tp": 166886
+  },
+  "source": {
+    "archive": "WHU-CD256.zip",
+    "publisher_archive_sha256": "1a3201a329a077af0b2c92774cdc0ba4c88d2b1b9ea4871de627f119518160ad",
+    "revision": "18511f746b3c7fb11ad077077da17f9c1a1ac278",
+    "split_scope": "published test partition",
+    "url": "https://huggingface.co/datasets/Csc722Sp26Group1/CSC722_SP26_GROUP1_CHANGE_DETECTION",
+    "verification": "published ZIP byte ranges and per-member CRC32; split IDs checked for overlap"
+  },
+  "source_pairs": 744,
+  "split_limit": "No new train/test overlap audit against the exact checkpoint's training files.",
+  "task": "building_change",
+  "tiles_per_pair": 1
+}

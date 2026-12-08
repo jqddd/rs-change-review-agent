@@ -1,0 +1,23 @@
+{
+  "study_sha256": "1ac08dc7f999ac4f0026196631d1e1b21e730664cc7575f13fddbe0a03a5ab2b",
+  "row": {
+    "dataset_id": "levir-mci",
+    "id": "test_000501.png",
+    "strategy": "llm_agent",
+    "selected_tool": null,
+    "accepted": false,
+    "model_calls": 2,
+    "model_seconds": 1.497757900011493,
+    "scheduler_seconds": 8.526694800006226,
+    "estimated_inference_and_scheduler_seconds": 10.024452700017719,
+    "reason": "参考F1最高的主模型 rs_snunet_c16_detect_buildings（F1=0.9398，耗时0.105s）经 rs_evaluate_result 判定为 all_background（前景像素0/65536），属退化结果；按策略仅调用一个备选 rs_ddpm_cd_detect_buildings（参考F1=0.9373），其输出经评估为 nondegenerate（前景190/65536），但主模型退化且配准状态 unknown，故保留候选并转人工，不自动确定主模型。"
+  },
+  "metadata": {
+    "sample": "levir-mci-test_000501.png",
+    "execution_status": "completed",
+    "model_attempts": 2,
+    "accepted": false,
+    "agent_record": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm-context-v2\\llm\\levir-mci-test_000501.png\\agent_result.json",
+    "decision_parsing": "strict_json"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "dataset": "NASA/IBM Burn Intensity",
+  "event_prefix_count": 24,
+  "limit": "Archive provides TOA sample values and phase names. The assessment does not claim a surface-reflectance production manifest, exact acquisition dates or calibrated severity thresholds.",
+  "manifest": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\Burn-Intensity\\paired-24\\manifest.json",
+  "manifest_sha256": "439275ed0baa5b3f9f06b03f3d8da1e8c061ce823710ab02edd56e46039d1fa1",
+  "policy": {
+    "calibration_status": "experimental",
+    "description": "Research plumbing default, not a calibrated USGS severity class or accepted event threshold. Freeze a separate task policy after development-set evaluation.",
+    "dnbr_threshold": 0.2,
+    "method": "dnbr_unscaled_before_minus_after",
+    "profile_id": "dnbr_research_v1",
+    "valid_reflectance_range": [
+      0.0,
+      1.5
+    ]
+  },
+  "scope": "Same-chip native 224 pre/post archives, joint positive source NIR/SWIR2, fixed 0.20 dNBR kernel. Classes 2–4 low or higher severity as positives.",
+  "scores": {
+    "f1": 0.0005701908658385323,
+    "fn": 266253,
+    "fp": 3678,
+    "image_count": 24,
+    "iou": 0.00028517673550413323,
+    "pixel_accuracy": 0.7674422010760702,
+    "precision": 0.020505992010652462,
+    "recall": 0.00028911500769721775,
+    "specificity": 0.9958876310272536,
+    "tn": 890697,
+    "tp": 77
+  },
+  "sensitivity_excluding_zero_label": {
+    "f1": 0.0005778676683039584,
+    "fn": 266253,
+    "fp": 90,
+    "image_count": 24,
+    "iou": 0.00028901734104046245,
+    "pixel_accuracy": 0.23653327982571806,
+    "precision": 0.46107784431137727,
+    "recall": 0.00028911500769721775,
+    "specificity": 0.9989094874591058,
+    "tn": 82440,
+    "tp": 77
+  },
+  "source": "https://huggingface.co/datasets/ibm-nasa-geospatial/burn_intensity"
+}

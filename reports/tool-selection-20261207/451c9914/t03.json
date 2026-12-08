@@ -1,0 +1,322 @@
+{
+  "task_id": "T03",
+  "declared_dataset_id": null,
+  "operation": "detect",
+  "decision": "candidates_available",
+  "compatible_tools": [
+    "rs_changeformer_detect_mixed_changes",
+    "rs_snunet_cdd_detect_changes",
+    "rs_bifa_sysu_detect_changes"
+  ],
+  "candidates": [
+    {
+      "model_id": "R007",
+      "checkpoint_id": "R007:df2bc1e3e48980c6d6f5dfd226eaea38a0a950f62f117b0a0f903f2c9b491330",
+      "algorithm": "ChangeFormerV6",
+      "tool": "rs_changeformer_detect_mixed_changes",
+      "service": "changeformer_dsifn",
+      "status": "precheck_passed",
+      "reasons": [],
+      "missing_conditions": [],
+      "remaining_checks": [
+        "Independent alignment evidence"
+      ],
+      "input_requirements": "Detect mixed land-cover binary changes using ChangeFormerV6 with verified official DSIFN-CD task weights. Inputs must be aligned RGB optical PNG/JPEG, native 256x256. Returns a 0/1 label mask, separate preview and provenance. Class 1 means DSIFN-defined change, not a named land-cover class. No semantic transitions, cause, calibrated confidence or automatic resizing. Creates new local files.",
+      "output_labels": {
+        "0": "unchanged_or_other",
+        "1": "mixed_landcover_change"
+      },
+      "evaluations": [
+        {
+          "evaluation_id": "dsifn-changeformer_dsifn-0824df2c:R007:labelled_scene",
+          "dataset_id": "dsifn",
+          "evaluation_kind": "labelled_scene",
+          "sample_count": 48,
+          "sample_unit": "image_pairs_or_chips",
+          "metrics": {
+            "f1": 0.8642321058353184,
+            "fn": 319582,
+            "fp": 251787,
+            "image_count": 48,
+            "iou": 0.7609231694922417,
+            "pixel_accuracy": 0.9545916716257731,
+            "precision": 0.8783822751610262,
+            "recall": 0.8505306088087142,
+            "specificity": 0.9758935593034698,
+            "tn": 10193015,
+            "tp": 1818528
+          },
+          "path": "reports/labelled-task-coverage/dsifn-changeformer_dsifn-0824df2c/summary.json",
+          "sha256": "9a3ae8a17033175a2037f310330bfd3fbe323f10474e1eaad14703e27af575e1",
+          "protocol": {
+            "manifest_sha256": "6e0463213412fe602bc6c175ad6e318218c28beb751a7c46ee7290e09614735c",
+            "protocol": "native_nonoverlapping_windows_stitched_before_scoring",
+            "split_limit": "No new train/test overlap audit against the exact checkpoint's training files."
+          },
+          "weight_binding": "exact_hash",
+          "eligible_for_routing": false,
+          "cost": {
+            "inference_seconds": 22.310737800013158,
+            "peak_cuda_bytes": 483557376
+          }
+        },
+        {
+          "evaluation_id": "sysu-changeformer_dsifn-3ebb9935:R007:labelled_scene",
+          "dataset_id": "sysu",
+          "evaluation_kind": "labelled_scene",
+          "sample_count": 192,
+          "sample_unit": "image_pairs_or_chips",
+          "metrics": {
+            "f1": 0.3963106704771313,
+            "fn": 1911699,
+            "fp": 141545,
+            "image_count": 192,
+            "iou": 0.24712434209127157,
+            "pixel_accuracy": 0.8368228276570638,
+            "precision": 0.826432275540372,
+            "recall": 0.2606525150087579,
+            "specificity": 0.985841613522912,
+            "tn": 9855710,
+            "tp": 673958
+          },
+          "path": "reports/labelled-task-coverage/sysu-changeformer_dsifn-3ebb9935/summary.json",
+          "sha256": "a10906bb3571ddda35582c994a4e5cdc5ec84ee477a6f735d46dd148af7cbe79",
+          "protocol": {
+            "manifest_sha256": "9daf14a93335ef35ce7995b6b2c54690ac05dff64168ebfb51f4f29f182314db",
+            "protocol": "whole_image",
+            "split_limit": "No new train/test overlap audit against the exact checkpoint's training files."
+          },
+          "weight_binding": "exact_hash",
+          "eligible_for_routing": false,
+          "cost": {
+            "inference_seconds": 14.340057899942622,
+            "peak_cuda_bytes": 483557376
+          }
+        }
+      ],
+      "reference_evidence": []
+    },
+    {
+      "model_id": "R008",
+      "checkpoint_id": "R008:45b0634c0101b5246dd8e5962966d202b6bd449ead7564bf7045bb0ebdfdd920",
+      "algorithm": "SNUNet-CD（官方CDD包）",
+      "tool": "rs_snunet_cdd_detect_changes",
+      "service": "snunet",
+      "status": "precheck_passed",
+      "reasons": [],
+      "missing_conditions": [],
+      "remaining_checks": [
+        "Independent alignment evidence"
+      ],
+      "input_requirements": "Detect general optical changes with SNUNet C32 CDD weights on aligned RGB256 PNG/JPEG. Returns a binary candidate mask with no class attribution.",
+      "output_labels": {
+        "0": "unchanged_or_other",
+        "1": "mixed_landcover_change"
+      },
+      "evaluations": [
+        {
+          "evaluation_id": "sysu-snunet_cdd-6ecf9c5b:R008:labelled_scene",
+          "dataset_id": "sysu",
+          "evaluation_kind": "labelled_scene",
+          "sample_count": 192,
+          "sample_unit": "image_pairs_or_chips",
+          "metrics": {
+            "f1": 0.22521732598220015,
+            "fn": 2219891,
+            "fp": 296693,
+            "image_count": 192,
+            "iou": 0.12689853765156903,
+            "pixel_accuracy": 0.7999998728434244,
+            "precision": 0.5521337924309278,
+            "recall": 0.14145959808280836,
+            "specificity": 0.970322553540947,
+            "tn": 9700562,
+            "tp": 365766
+          },
+          "path": "reports/labelled-task-coverage/sysu-snunet_cdd-6ecf9c5b/summary.json",
+          "sha256": "f848cc6c19750f74e3496619bb78ffae580d1e02dee40b981bb052b932123830",
+          "protocol": {
+            "manifest_sha256": "9daf14a93335ef35ce7995b6b2c54690ac05dff64168ebfb51f4f29f182314db",
+            "protocol": "whole_image",
+            "split_limit": "No new train/test overlap audit against the exact checkpoint's training files."
+          },
+          "weight_binding": "exact_hash",
+          "eligible_for_routing": false,
+          "cost": {
+            "inference_seconds": 9.390155499939283,
+            "peak_cuda_bytes": 260155392
+          }
+        }
+      ],
+      "reference_evidence": []
+    },
+    {
+      "model_id": "R022",
+      "checkpoint_id": "R022:eebc9903582f8b02afe0464a875ae5dcf1c8ae01a1def7696d647d9635e534c9",
+      "algorithm": "BiFA",
+      "tool": "rs_bifa_sysu_detect_changes",
+      "service": "multidomain",
+      "status": "precheck_passed",
+      "reasons": [],
+      "missing_conditions": [],
+      "remaining_checks": [
+        "Independent alignment evidence"
+      ],
+      "input_requirements": "Run official BiFA SYSU-CD weights for mixed_landcover_change, native RGB256x256. Binary candidates only; no semantic destination, alignment check, calibrated confidence or accuracy guarantee.",
+      "output_labels": null,
+      "evaluations": [
+        {
+          "evaluation_id": "dsifn-bifa_sysu-f674f7b8:R022:labelled_scene",
+          "dataset_id": "dsifn",
+          "evaluation_kind": "labelled_scene",
+          "sample_count": 48,
+          "sample_unit": "image_pairs_or_chips",
+          "metrics": {
+            "f1": 0.1861995499178985,
+            "fn": 1825931,
+            "fp": 902877,
+            "image_count": 48,
+            "iou": 0.10265713072762231,
+            "pixel_accuracy": 0.7831338246663412,
+            "precision": 0.2569256067210071,
+            "recall": 0.14600698747959648,
+            "specificity": 0.9135572890706785,
+            "tn": 9541925,
+            "tp": 312179
+          },
+          "path": "reports/labelled-task-coverage/dsifn-bifa_sysu-f674f7b8/summary.json",
+          "sha256": "50041d7f5601f71a51b2f89a1d0d5fc7ad1d018dd168b401c110bce6f9c9875f",
+          "protocol": {
+            "manifest_sha256": "6e0463213412fe602bc6c175ad6e318218c28beb751a7c46ee7290e09614735c",
+            "protocol": "native_nonoverlapping_windows_stitched_before_scoring",
+            "split_limit": "No new train/test overlap audit against the exact checkpoint's training files."
+          },
+          "weight_binding": "exact_hash",
+          "eligible_for_routing": false,
+          "cost": {
+            "inference_seconds": 29.879461599986826,
+            "peak_cuda_bytes": 783859712
+          }
+        },
+        {
+          "evaluation_id": "sysu-bifa_sysu-79c3d660:R022:labelled_scene",
+          "dataset_id": "sysu",
+          "evaluation_kind": "labelled_scene",
+          "sample_count": 192,
+          "sample_unit": "image_pairs_or_chips",
+          "metrics": {
+            "f1": 0.8326506319933524,
+            "fn": 537473,
+            "fp": 285831,
+            "image_count": 192,
+            "iou": 0.7132831479706688,
+            "pixel_accuracy": 0.9345696767171224,
+            "precision": 0.8775367767559334,
+            "recall": 0.7921329085799084,
+            "specificity": 0.9714090517847149,
+            "tn": 9711424,
+            "tp": 2048184
+          },
+          "path": "reports/labelled-task-coverage/sysu-bifa_sysu-79c3d660/summary.json",
+          "sha256": "b084f351230f12988436243fe90580efbe905239ce6e35f023949bd0dee9e43b",
+          "protocol": {
+            "manifest_sha256": "9daf14a93335ef35ce7995b6b2c54690ac05dff64168ebfb51f4f29f182314db",
+            "protocol": "whole_image",
+            "split_limit": "No new train/test overlap audit against the exact checkpoint's training files."
+          },
+          "weight_binding": "exact_hash",
+          "eligible_for_routing": false,
+          "cost": {
+            "inference_seconds": 17.436028699979943,
+            "peak_cuda_bytes": 783859712
+          }
+        }
+      ],
+      "reference_evidence": []
+    },
+    {
+      "model_id": "R023",
+      "checkpoint_id": "R023:bb9ee161fa5aae3e47cc505aa6eed197f077ad040a033e3e9675b709698f3034",
+      "algorithm": "BiFA",
+      "tool": "rs_bifa_dsifn_detect_changes",
+      "service": "multidomain",
+      "status": "incompatible",
+      "reasons": [
+        "Native input size requires [512, 512]"
+      ],
+      "missing_conditions": [],
+      "remaining_checks": [
+        "Independent alignment evidence"
+      ],
+      "input_requirements": "Run official BiFA DSIFN-CD weights for mixed_landcover_change, native RGB512x512. Binary candidates only; no semantic destination, alignment check, calibrated confidence or accuracy guarantee.",
+      "output_labels": null,
+      "evaluations": [
+        {
+          "evaluation_id": "dsifn-bifa_dsifn-1a3879f3:R023:labelled_scene",
+          "dataset_id": "dsifn",
+          "evaluation_kind": "labelled_scene",
+          "sample_count": 48,
+          "sample_unit": "image_pairs_or_chips",
+          "metrics": {
+            "f1": 0.7133870230553103,
+            "fn": 681078,
+            "fp": 489687,
+            "image_count": 48,
+            "iou": 0.5544690095924457,
+            "pixel_accuracy": 0.9069559574127197,
+            "precision": 0.7484552213236734,
+            "recall": 0.6814579231190163,
+            "specificity": 0.9531166794736751,
+            "tn": 9955115,
+            "tp": 1457032
+          },
+          "path": "reports/labelled-task-coverage/dsifn-bifa_dsifn-1a3879f3/summary.json",
+          "sha256": "809a6fc90e9d282994e4bc9742870c023b5f5394c6dfc3cabb6b1f7ee385b219",
+          "protocol": {
+            "manifest_sha256": "6e0463213412fe602bc6c175ad6e318218c28beb751a7c46ee7290e09614735c",
+            "protocol": "whole_image",
+            "split_limit": "No new train/test overlap audit against the exact checkpoint's training files."
+          },
+          "weight_binding": "exact_hash",
+          "eligible_for_routing": false,
+          "cost": {
+            "inference_seconds": 17.203111199996783,
+            "peak_cuda_bytes": 2992603136
+          }
+        }
+      ],
+      "reference_evidence": []
+    },
+    {
+      "model_id": "A_IRMAD",
+      "checkpoint_id": null,
+      "algorithm": "irmad",
+      "tool": "rs_irmad_detect_spectral_changes",
+      "service": "multidomain",
+      "status": "incompatible",
+      "reasons": [
+        "Requires a task-specific analysis manifest"
+      ],
+      "missing_conditions": [
+        "before.path",
+        "before.date",
+        "after.path",
+        "after.date",
+        "before.bands",
+        "after.bands",
+        "before.valid_mask",
+        "after.valid_mask",
+        "policy"
+      ],
+      "remaining_checks": [],
+      "input_requirements": "Compute IR-MAD iteratively reweighted canonical-variate spectral-change candidates on same-sensor optical reflectance GeoTIFFs with2..32 matched bands. Untrained CPU baseline, not semantic land-cover classes or calibrated confidence.",
+      "output_labels": null,
+      "evaluations": [],
+      "reference_evidence": []
+    }
+  ],
+  "recommended_tool": null,
+  "selection_contract_sha256": "782253c5cde59588544d5f1976dbf16b72dde8eed03c2ec1b264e6830abeec5e",
+  "scope": "Task and input prechecks with local file/header verification. Dataset identity is caller-declared. Candidate order follows registry IDs. Model tools perform complete validation.",
+  "recommendation_requirement": "Exact-domain frozen routing references and a task-specific selection policy"
+}

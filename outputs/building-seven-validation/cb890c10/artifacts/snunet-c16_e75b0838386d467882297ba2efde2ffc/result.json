@@ -1,0 +1,124 @@
+{
+  "schema_version": "0.1",
+  "run_id": "snunet-c16_e75b0838386d467882297ba2efde2ffc",
+  "summary": "SNUNet-C16: 1303 predicted building_change pixels; not an object count or a quality guarantee.",
+  "artifacts": [
+    {
+      "kind": "mask_label",
+      "path": "D:\\AIProjects\\Change-Agent\\outputs\\building-seven-validation\\cb890c10\\artifacts\\snunet-c16_e75b0838386d467882297ba2efde2ffc\\mask_label.png",
+      "encoding": "uint8",
+      "labels": {
+        "0": "unchanged_or_other",
+        "1": "building_change"
+      },
+      "shape": [
+        256,
+        256
+      ],
+      "reference": "D:\\AIProjects\\Change-Agent\\work\\cdd-building-eval-20261118\\test\\A\\test_000237.png",
+      "coordinate_system": "pixel",
+      "origin": "top_left",
+      "x_direction": "right",
+      "y_direction": "down",
+      "valid_region": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "alignment_verified": false,
+      "georeferencing": null
+    },
+    {
+      "kind": "mask_viz",
+      "path": "D:\\AIProjects\\Change-Agent\\outputs\\building-seven-validation\\cb890c10\\artifacts\\snunet-c16_e75b0838386d467882297ba2efde2ffc\\mask_viz.png",
+      "encoding": "RGB",
+      "foreground_color": "red",
+      "shape": [
+        256,
+        256
+      ],
+      "reference": "D:\\AIProjects\\Change-Agent\\work\\cdd-building-eval-20261118\\test\\A\\test_000237.png",
+      "coordinate_system": "pixel",
+      "origin": "top_left",
+      "x_direction": "right",
+      "y_direction": "down",
+      "valid_region": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "alignment_verified": false,
+      "georeferencing": null
+    },
+    {
+      "kind": "run_record",
+      "path": "D:\\AIProjects\\Change-Agent\\outputs\\building-seven-validation\\cb890c10\\artifacts\\snunet-c16_e75b0838386d467882297ba2efde2ffc\\result.json"
+    }
+  ],
+  "diagnostics": {
+    "changed_pixels": 1303,
+    "total_pixels": 65536,
+    "changed_fraction": 0.0198822021484375,
+    "area_unit": "pixel",
+    "model_loaded_this_call": true,
+    "elapsed_includes_first_load_when_needed": true,
+    "elapsed_includes_weight_hash_and_image_writes": true,
+    "elapsed_excludes_final_record_write": true
+  },
+  "warnings": [
+    "Inputs must already share a spatial grid; this tool does not check or correct alignment.",
+    "Binary change does not distinguish construction from demolition; no calibrated confidence or square-metre area is returned."
+  ],
+  "elapsed_seconds": 12.462458099995274,
+  "provenance": {
+    "algorithm": "SNUNet-C16",
+    "task": "building_change",
+    "device": "cuda",
+    "weight_path": "D:\\AIProjects\\Change-Agent\\algorithms\\snunet\\checkpoints\\snunet_levir_c16.pth",
+    "weight_sha256": "314d74b0b16261e6d0917b995673de660c7b13e02e475aeec019dca9e98ef671",
+    "python_executable": "D:\\AIProjects\\Change-Agent\\mcp_services\\tinycd\\.venv\\Scripts\\python.exe",
+    "inputs": {
+      "image_before": "D:\\AIProjects\\Change-Agent\\work\\cdd-building-eval-20261118\\test\\A\\test_000237.png",
+      "image_after": "D:\\AIProjects\\Change-Agent\\work\\cdd-building-eval-20261118\\test\\B\\test_000237.png"
+    },
+    "algorithm_details": {
+      "configuration": {
+        "profile": "levir_c16",
+        "trained_on": "LEVIR-CD",
+        "target_object": "building",
+        "base_channel": 16,
+        "weight_file": "snunet_levir_c16.pth",
+        "labels": {
+          "0": "unchanged",
+          "1": "building_change"
+        },
+        "preprocessing": "PIL RGB float32 0..255 CHW, subtract RGB mean then divide std; native 256 tile, no resizing",
+        "mean": [
+          123.675,
+          116.28,
+          103.53
+        ],
+        "std": [
+          58.395,
+          57.12,
+          57.375
+        ],
+        "input_size": [
+          256,
+          256
+        ],
+        "upstream_test_resize": [
+          1024,
+          1024
+        ],
+        "deployment_note": "Native 256 tiles; not the published Open-CD whole-image 1024 test protocol",
+        "decoder": "FCNHead num_convs=0, two-class logits",
+        "source_sha256": "984bfd07e0a30bbea5cd5a2fec918c994208c63b6c69e67a6592e06871811572",
+        "source_revision": "07de9dd7027827cb47bdbe9bcece7ff9b8da73ad"
+      },
+      "upstream_commit": "790a1972b538baaaffd4c3022a4d9afaa3f861e5"
+    }
+  }
+}

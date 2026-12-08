@@ -1,0 +1,27 @@
+{
+  "study_sha256": "1ac08dc7f999ac4f0026196631d1e1b21e730664cc7575f13fddbe0a03a5ab2b",
+  "row": {
+    "dataset_id": "valaiscd",
+    "id": "test-2259",
+    "strategy": "llm_agent",
+    "selected_tool": "rs_changeformer_levir_detect_buildings",
+    "accepted": true,
+    "model_calls": 1,
+    "model_seconds": 0.15173850000428502,
+    "scheduler_seconds": 5.337739900001907,
+    "estimated_inference_and_scheduler_seconds": 5.489478400006192,
+    "reason": "参考集F1=0.688为通过输入检查且≥0.5的候选中最高（MCI 0.577次之），耗时0.118s亦低于MCI的0.154s，故无需比较耗时即选为主模型；实际推理产出973/65536变化像素，rs_evaluate_result判定nondegenerate，未触发备选。限制：配准状态unknown，仅作限制保留；成绩来自LEVIR-MCI/ValaisCD开发-复验协议，非新盲测泛化结论；预测为已验证回放而非实时推理；像素数不等于栋数，变化不自动等于新增或拆除。产物：D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm-context-v2\\llm\\valaiscd-test-2259\\artifacts\\6d1eb10c\\mask_label.png；D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm-context-v2\\llm\\valaiscd-test-2259\\artifacts\\6d1eb10c\\result.json；D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm-context-v2\\llm\\valaiscd-test-2259\\artifacts\\763fab25\\result.json",
+    "tp": 0,
+    "fp": 973,
+    "fn": 0,
+    "tn": 64563
+  },
+  "metadata": {
+    "sample": "valaiscd-test-2259",
+    "execution_status": "completed",
+    "model_attempts": 1,
+    "accepted": true,
+    "agent_record": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm-context-v2\\llm\\valaiscd-test-2259\\agent_result.json",
+    "decision_parsing": "strict_json"
+  }
+}

@@ -129,6 +129,7 @@ class RoadDetector:
         self.weight_path = Path(weight_path).resolve()
         vocab_path = ROOT / "Multi_change/data/LEVIR_MCI/vocab.json"
         vocab = json.loads(vocab_path.read_text(encoding="utf-8"))
+        self.words = {index: word for word, index in vocab.items()}
         checkpoint = torch.load(self.weight_path, map_location="cpu", weights_only=True)
         required = {"encoder_dict", "encoder_trans_dict", "decoder_dict"}
         if not isinstance(checkpoint, dict) or set(checkpoint) != required:
@@ -160,7 +161,10 @@ class RoadDetector:
         for channel in range(3):
             values[channel] -= MEAN[channel]
             values[channel] /= STD[channel]
-        return torch.FloatTensor(values).unsqueeze(0).to(self.device)
+        # The author's Dataset returns imgA.copy(), then DataLoader stacks a
+        # contiguous NCHW batch. Preserve that layout as well as pixel values;
+        # a transposed NumPy view otherwise selects a different CUDA path.
+        return torch.FloatTensor(values).unsqueeze(0).contiguous().to(self.device)
 
     @torch.inference_mode()
     def predict_logits(self, image_before: Path, image_after: Path):
@@ -168,6 +172,34 @@ class RoadDetector:
 
     def detect(self, image_before: Path, image_after: Path):
         return road_mask_from_logits(self.predict_logits(image_before, image_after))
+
+    @torch.inference_mode()
+    def describe(self, before, after):
+        a, b = self.model.encoder(self.preprocess(before), self.preprocess(after))
+        x1, x2, _ = self.model.encoder_trans(a, b)
+        decoder = self.model.decoder
+        # The original greedy sampler constructs its four index/mask tensors on
+        # CUDA unconditionally. Keep its operations on the feature device.
+        features = decoder.LN(decoder.Conv1(torch.cat((x1, x2), dim=1))).flatten(2).permute(2, 0, 1)
+        length = decoder.max_lengths
+        vocab = decoder.word_vocab
+        tokens = torch.zeros((1, length), dtype=torch.long, device=features.device)
+        tokens[0, 0] = vocab["<START>"]
+        attention = torch.triu(torch.full((length, length), float("-inf"), device=features.device), diagonal=1)
+        special = {vocab[key] for key in ("<START>", "<END>", "<NULL>")}
+        words = []
+        for step in range(length):
+            inputs = decoder.position_encoding(decoder.vocab_embedding(tokens).transpose(1, 0))
+            output = decoder.transformer(inputs, features, tgt_mask=attention,
+                                         tgt_key_padding_mask=tokens == vocab["<NULL>"])
+            index = int(decoder.wdc(decoder.dropout(output))[step, 0].argmax())
+            if index == vocab["<END>"]:
+                break
+            if index not in special:
+                words.append(self.words[index])
+            if step + 1 < length:
+                tokens[0, step + 1] = index
+        return " ".join(words)
 
     def provenance(self):
         source_paths = ["Multi_change/model/model_encoder_att.py", "Multi_change/model/model_decoder.py",
@@ -177,7 +209,7 @@ class RoadDetector:
                 "training_dataset": "LEVIR-MCI", "target_class": 1,
                 "original_classes": {"0": "background", "1": "road", "2": "building"},
                 "prediction": "numpy argmax over all three original logits, then class==1",
-                "preprocessing": {"mean": MEAN, "std": STD, "method": "imageio RGB -> float32 CHW -> in-place channel subtract/divide; no resize"},
+                "preprocessing": {"mean": MEAN, "std": STD, "method": "imageio RGB -> float32 CHW -> in-place channel subtract/divide; contiguous NCHW as original Dataset/DataLoader; no resize"},
                 "resident_modules": ["encoder", "encoder_trans", "caption_decoder"],
                 "caption_inference": False, "num_threads": torch.get_num_threads(),
                 "checkpoint_loading": self.loading,

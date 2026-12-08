@@ -1,0 +1,123 @@
+[
+  {
+    "tool": "rs_prithvi_segment_burn_scars",
+    "arguments": {
+      "analysis_manifest": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\multidomain\\prithvi_burn_real.json",
+      "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\mcp\\prithvi_burn_real\\artifacts"
+    },
+    "ok": true,
+    "result": {
+      "schema_version": "0.1",
+      "run_id": "prithvi_burn_77ae6fd3d54746ab8cae5b093244aaf4",
+      "summary": "208467 single-date burn-scar candidate pixels.",
+      "artifacts": [
+        {
+          "kind": "mask_label",
+          "path": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\mcp\\prithvi_burn_real\\artifacts\\prithvi_burn_77ae6fd3d54746ab8cae5b093244aaf4\\mask_label.tif",
+          "dtype": "uint8",
+          "nodata": 255,
+          "shape": [
+            512,
+            512
+          ],
+          "crs": "PROJCS[\"UTM Zone 10, Northern Hemisphere\",GEOGCS[\"Unknown datum based upon the WGS 84 ellipsoid\",DATUM[\"Not specified (based on WGS 84 spheroid)\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+          "transform": [
+            30.0,
+            0.0,
+            564870.0,
+            0.0,
+            -30.0,
+            4287150.0
+          ],
+          "labels": {
+            "0": "not_burned",
+            "1": "burn_scar_candidate",
+            "255": "invalid"
+          }
+        },
+        {
+          "kind": "valid_mask",
+          "path": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\mcp\\prithvi_burn_real\\artifacts\\prithvi_burn_77ae6fd3d54746ab8cae5b093244aaf4\\valid_mask.tif",
+          "dtype": "uint8",
+          "nodata": null,
+          "shape": [
+            512,
+            512
+          ],
+          "crs": "PROJCS[\"UTM Zone 10, Northern Hemisphere\",GEOGCS[\"Unknown datum based upon the WGS 84 ellipsoid\",DATUM[\"Not specified (based on WGS 84 spheroid)\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-123],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+          "transform": [
+            30.0,
+            0.0,
+            564870.0,
+            0.0,
+            -30.0,
+            4287150.0
+          ]
+        },
+        {
+          "kind": "run_record",
+          "path": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\mcp\\prithvi_burn_real\\artifacts\\prithvi_burn_77ae6fd3d54746ab8cae5b093244aaf4\\result.json"
+        }
+      ],
+      "diagnostics": {
+        "candidate_pixels": 208467,
+        "valid_pixels": 262144,
+        "checkpoint_loaded_tensors": 355,
+        "missing_keys": [],
+        "unexpected_keys": []
+      },
+      "warnings": [
+        "Single-date burn-scar segmentation is not dated burn CHANGE, burn severity or an independently verified fire event.",
+        "Cloud/smoke/NoData quality mask is supplied by the caller; its correctness is not validated by this model.",
+        "Published benchmark accuracy has not been reproduced by this integration."
+      ],
+      "elapsed_seconds": 45.37815030000638,
+      "provenance": {
+        "algorithm": "Prithvi EO2 300M + UNetDecoder BurnScars",
+        "training_dataset": "HLS BurnScars author splits",
+        "device": "cpu",
+        "checkpoint": {
+          "source_url": "https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-2.0-300M-BurnScars/resolve/a3f2c410e45b8ac7417976614528a872f024d831/Prithvi_EO_V2_300M_BurnScars.pt",
+          "sha256": "0c5f9334be9a75c9006387ab8f3dc05a55ea7fb5ef7956717316be57c62954d3",
+          "model_revision": "a3f2c410e45b8ac7417976614528a872f024d831",
+          "runtime": "terratorch0.99.8 / torch2.6.0+cpu / SMP0.4.0 / timm1.0.15",
+          "task": "single-date HLS burn-scar segmentation",
+          "license": "Apache-2.0"
+        },
+        "preprocessing": "physical reflectance normalized with author BurnScars task mean/std; no heuristic scale inference",
+        "input_source": {
+          "kind": "real_author_public_example",
+          "not_independent_accuracy_data": true,
+          "url": "https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-2.0-300M-BurnScars/blob/a3f2c410e45b8ac7417976614528a872f024d831/examples/subsetted_512x512_HLS.S30.T10SEH.2018190.v1.4_merged.tif"
+        },
+        "independent_domain_accuracy_validated": false,
+        "sources": [
+          "https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-2.0-300M-BurnScars"
+        ],
+        "inputs_sha256": {
+          "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\multidomain\\hls_valid.tif": "e804f77873d9500b7ff085fc6aca64719d51fd8ec02284e8fc17fc5c45c098f7",
+          "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\multidomain\\official_hls_example.tif": "13bc592a5e569d837bd8bb3524bb0d2f28418830bcc7b0750e74033078f8b17e",
+          "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\multidomain\\prithvi_burn_real.json": "1a5b55d75aaf4f00fd677b97d5a5d5918c21c46352d2be4cf5081586505ec898"
+        }
+      }
+    },
+    "verified_artifacts": [
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\mcp\\prithvi_burn_real\\artifacts\\prithvi_burn_77ae6fd3d54746ab8cae5b093244aaf4\\mask_label.tif",
+        "sha256": "8cf9f4a63a072511339141be08b6dd9b00ba6c51206b064fc68a846db6c312d3",
+        "size_bytes": 3886
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\mcp\\prithvi_burn_real\\artifacts\\prithvi_burn_77ae6fd3d54746ab8cae5b093244aaf4\\valid_mask.tif",
+        "sha256": "080713d16cbe7e14776bcd921ab8b4a63ec8a6f466abebe5ea438c642118b35e",
+        "size_bytes": 1842
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\mcp\\prithvi_burn_real\\artifacts\\prithvi_burn_77ae6fd3d54746ab8cae5b093244aaf4\\result.json",
+        "sha256": "f181716aeb639c704eacd25d97ba99857907a2f5f2b58c38208341f83a73b676",
+        "size_bytes": 5120
+      }
+    ],
+    "elapsed_seconds": 55.67200000002049
+  }
+]

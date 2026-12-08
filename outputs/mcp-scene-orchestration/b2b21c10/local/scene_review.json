@@ -1,0 +1,485 @@
+{
+  "status": "manual_review",
+  "reason": "small_regions_require_review",
+  "selected_tool": "rs_tinycd_detect_buildings",
+  "input": {
+    "image_before": "D:\\AIProjects\\Change-Agent\\work\\cdd-building-eval-20261118\\test\\A\\test_000383.png",
+    "image_after": "D:\\AIProjects\\Change-Agent\\work\\cdd-building-eval-20261118\\test\\B\\test_000383.png",
+    "dataset_id": "levir-mci",
+    "caller_confirmed_alignment": true
+  },
+  "max_calls": 14,
+  "stages": [
+    {
+      "tool": "rs_inspect_pair_grid",
+      "ok": true,
+      "elapsed_seconds": 6.312999999965541,
+      "error": null
+    },
+    {
+      "tool": "rs_check_image_quality",
+      "ok": true,
+      "elapsed_seconds": 5.76500000001397,
+      "error": null
+    },
+    {
+      "tool": "rs_check_image_alignment",
+      "ok": true,
+      "elapsed_seconds": 4.98499999998603,
+      "error": null
+    },
+    {
+      "tool": "rs_analyze_image_pair",
+      "ok": true,
+      "elapsed_seconds": 3.60999999998603,
+      "error": null
+    },
+    {
+      "tool": "rs_match_dataset",
+      "ok": true,
+      "elapsed_seconds": 3.781000000075437,
+      "error": null
+    },
+    {
+      "tool": "rs_route_building_change",
+      "ok": true,
+      "elapsed_seconds": 3.452999999979511,
+      "error": null
+    },
+    {
+      "tool": "rs_tinycd_detect_buildings",
+      "ok": true,
+      "elapsed_seconds": 12.375,
+      "error": null
+    },
+    {
+      "tool": "rs_evaluate_result",
+      "ok": true,
+      "elapsed_seconds": 4.015999999945052,
+      "error": null
+    },
+    {
+      "tool": "rs_review_change_mask",
+      "ok": true,
+      "elapsed_seconds": 5.297000000020489,
+      "error": null
+    },
+    {
+      "tool": "rs_tinycd_whu_detect_buildings",
+      "ok": true,
+      "elapsed_seconds": 13.952999999979511,
+      "error": null
+    },
+    {
+      "tool": "rs_compare_predictions",
+      "ok": true,
+      "elapsed_seconds": 4.062999999965541,
+      "error": null
+    }
+  ],
+  "mask": null,
+  "valid_region": {
+    "bbox": [
+      0,
+      0,
+      256,
+      256
+    ],
+    "reference": "D:\\AIProjects\\Change-Agent\\work\\cdd-building-eval-20261118\\test\\A\\test_000383.png",
+    "source": "fully_valid_native_input_contract"
+  },
+  "grid": {
+    "before": {
+      "width": 256,
+      "height": 256,
+      "bands": 3,
+      "dtype": [
+        "uint8",
+        "uint8",
+        "uint8"
+      ],
+      "nodata": [
+        null,
+        null,
+        null
+      ],
+      "crs": null,
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "after": {
+      "width": 256,
+      "height": 256,
+      "bands": 3,
+      "dtype": [
+        "uint8",
+        "uint8",
+        "uint8"
+      ],
+      "nodata": [
+        null,
+        null,
+        null
+      ],
+      "crs": null,
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "same_grid_metadata": true
+  },
+  "quality_record": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-orchestration\\b2b21c10\\local\\artifacts\\image_quality_1d524e3f17ed461ba832688bf388203e\\quality_metrics.json",
+  "quality_flags": [],
+  "alignment": {
+    "status": "unknown",
+    "method": "phase",
+    "reason": "weak_or_ambiguous_phase_peak",
+    "diagnostics": {
+      "reference_texture": {
+        "std_0_to_1": 0.14660635590553284,
+        "gradient_rms_0_to_1_per_px": 0.053417690098285675,
+        "periodic_autocorrelation": 0.628062555064568
+      },
+      "moving_texture": {
+        "std_0_to_1": 0.15768717229366302,
+        "gradient_rms_0_to_1_per_px": 0.04932856559753418,
+        "periodic_autocorrelation": 0.7093380405778843
+      },
+      "phase_shift_reference_to_moving_px": [
+        33.662837275026504,
+        -3.55487616476816
+      ],
+      "phase_response": 0.034518279251642525
+    },
+    "transform": null,
+    "input_metadata": {
+      "image_before": {
+        "path": "D:\\AIProjects\\Change-Agent\\work\\cdd-building-eval-20261118\\test\\A\\test_000383.png",
+        "format": "PNG",
+        "mode": "RGB",
+        "shape": [
+          256,
+          256,
+          3
+        ],
+        "dtype": "uint8",
+        "bits_per_channel": 8,
+        "exif_orientation": 1,
+        "exif_transposed": false
+      },
+      "image_after": {
+        "path": "D:\\AIProjects\\Change-Agent\\work\\cdd-building-eval-20261118\\test\\B\\test_000383.png",
+        "format": "PNG",
+        "mode": "RGB",
+        "shape": [
+          256,
+          256,
+          3
+        ],
+        "dtype": "uint8",
+        "bits_per_channel": 8,
+        "exif_orientation": 1,
+        "exif_transposed": false
+      }
+    },
+    "config": {
+      "method": "phase",
+      "max_displacement_px": 24.0,
+      "min_overlap_fraction": 0.8,
+      "noop_displacement_px": 0.5,
+      "min_texture_std": 0.02,
+      "min_gradient_rms": 0.008,
+      "max_periodic_autocorrelation": 0.95,
+      "min_phase_response": 0.15,
+      "min_correlation": 0.65,
+      "min_correlation_gain": 0.03,
+      "ecc_max_iterations": 200,
+      "ecc_epsilon": 1e-06,
+      "ecc_stability_px": 0.02,
+      "ecc_max_refinement_px": 2.0
+    },
+    "warnings": [
+      "Internal image-similarity checks are not independent accuracy validation, TRE, or calibrated confidence.",
+      "Only global translation is modeled; real temporal changes, rotation, scale and parallax may invalidate the estimate.",
+      "No georeferencing or NoData mask is interpreted. Explicit NoData and transparent inputs are unsupported.",
+      "Raw stored pixels are used; EXIF orientation is recorded but not applied."
+    ]
+  },
+  "processed_input": {
+    "image_before": "D:\\AIProjects\\Change-Agent\\work\\cdd-building-eval-20261118\\test\\A\\test_000383.png",
+    "image_after": "D:\\AIProjects\\Change-Agent\\work\\cdd-building-eval-20261118\\test\\B\\test_000383.png"
+  },
+  "building_review": {
+    "status": "manual_review",
+    "selected_tool": "rs_tinycd_detect_buildings",
+    "mask": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-orchestration\\b2b21c10\\local\\artifacts\\tinycd_341e624ef993411a88173045912978aa\\mask_label.png",
+    "secondary_mask": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-orchestration\\b2b21c10\\local\\artifacts\\tinycd_whu_746f56bb84904582b68cea2152536dcf\\mask_label.png",
+    "disagreement": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-orchestration\\b2b21c10\\local\\artifacts\\mask_comparison_858dc4e5c46a4237b7e5fc9afae766de\\disagreement.png",
+    "image_profile": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-orchestration\\b2b21c10\\local\\artifacts\\image_profile_afb82646af7d4612afade3144d7689cf\\result.json",
+    "alignment_status": "unknown",
+    "dataset_matching": {
+      "candidates": [
+        {
+          "dataset_id": "valaiscd",
+          "distance": 0.4551447250313804,
+          "reference_samples": 16,
+          "feature_distances": {
+            "brightness": 0.0049737898481361535,
+            "contrast": 0.46825951009227856,
+            "entropy": 0.9317489847006779,
+            "texture": 0.41559661548442905
+          }
+        },
+        {
+          "dataset_id": "levir-mci",
+          "distance": 0.8606146898439827,
+          "reference_samples": 24,
+          "feature_distances": {
+            "brightness": 1.0502664238649169,
+            "contrast": 0.7322861722257874,
+            "entropy": 0.6698384909957228,
+            "texture": 0.990067672289504
+          }
+        }
+      ],
+      "missing_fields": [
+        "sensor",
+        "time",
+        "pixel_size",
+        "cloud_fraction"
+      ],
+      "score_kind": "descriptive_statistical_distance",
+      "uncertainty": "limited_reference_coverage"
+    },
+    "route": {
+      "decision": "route_using_local_reference",
+      "declared_dataset_id": "levir-mci",
+      "primary": {
+        "tool": "rs_tinycd_detect_buildings",
+        "training_dataset_id": "levir",
+        "input_size": [
+          256,
+          256
+        ],
+        "checkpoint_sha256": "743645b87199c96bd0c3271ae5df6f0918b3f1d84618dfb9396843ca08ee4a3e",
+        "status": "measured_candidate",
+        "evidence": {
+          "checkpoint_sha256": "743645b87199c96bd0c3271ae5df6f0918b3f1d84618dfb9396843ca08ee4a3e",
+          "dataset_id": "levir-mci",
+          "evidence_limit": "local tile subset; geographic and training overlap unverified",
+          "mean_inference_seconds": 0.05222958749800455,
+          "metrics": {
+            "f1": 0.9335125393285885,
+            "fn": 5821,
+            "fp": 5062,
+            "iou": 0.8753150634709683,
+            "pixel_accuracy": 0.9930807749430338,
+            "precision": 0.9378613603721935,
+            "recall": 0.9292038627131425,
+            "specificity": 0.996604147743053,
+            "tn": 1485580,
+            "tp": 76401
+          },
+          "protocol_id": "53fdd2f0f174f38c1a0f58404b4ee9427d41f2e9f71daa0b4df7b41a4287711d",
+          "sample_count": 24,
+          "source": "D:\\AIProjects\\Change-Agent\\reports\\domain-review-20261205\\ee87c46f56\\split.json",
+          "subset_role": "routing_reference",
+          "task": "building_change",
+          "tool": "rs_tinycd_detect_buildings"
+        },
+        "reason": "matching_task_dataset_and_checkpoint_with_local_measurement"
+      },
+      "secondary": {
+        "tool": "rs_tinycd_whu_detect_buildings",
+        "training_dataset_id": "whu",
+        "input_size": [
+          256,
+          256
+        ],
+        "checkpoint_sha256": "13759cd8ccaa1397ad086a848f6d306ccc51df1ae468aecdfc2a7722fc5a8fb4",
+        "status": "measured_candidate",
+        "evidence": {
+          "checkpoint_sha256": "13759cd8ccaa1397ad086a848f6d306ccc51df1ae468aecdfc2a7722fc5a8fb4",
+          "dataset_id": "levir-mci",
+          "evidence_limit": "local tile subset; geographic and training overlap unverified",
+          "mean_inference_seconds": 0.04021283750383494,
+          "metrics": {
+            "f1": 0.6187562037406114,
+            "fn": 42638,
+            "fp": 6141,
+            "iou": 0.44797030431289114,
+            "pixel_accuracy": 0.9689871470133463,
+            "precision": 0.8656971022416621,
+            "recall": 0.4814283281846708,
+            "specificity": 0.9958802985559242,
+            "tn": 1484501,
+            "tp": 39584
+          },
+          "protocol_id": "53fdd2f0f174f38c1a0f58404b4ee9427d41f2e9f71daa0b4df7b41a4287711d",
+          "sample_count": 24,
+          "source": "D:\\AIProjects\\Change-Agent\\reports\\domain-review-20261205\\ee87c46f56\\split.json",
+          "subset_role": "routing_reference",
+          "task": "building_change",
+          "tool": "rs_tinycd_whu_detect_buildings"
+        },
+        "reason": "matching_task_dataset_and_checkpoint_with_local_measurement"
+      },
+      "candidates": [
+        {
+          "tool": "rs_tinycd_detect_buildings",
+          "training_dataset_id": "levir",
+          "input_size": [
+            256,
+            256
+          ],
+          "checkpoint_sha256": "743645b87199c96bd0c3271ae5df6f0918b3f1d84618dfb9396843ca08ee4a3e",
+          "status": "measured_candidate",
+          "evidence": {
+            "checkpoint_sha256": "743645b87199c96bd0c3271ae5df6f0918b3f1d84618dfb9396843ca08ee4a3e",
+            "dataset_id": "levir-mci",
+            "evidence_limit": "local tile subset; geographic and training overlap unverified",
+            "mean_inference_seconds": 0.05222958749800455,
+            "metrics": {
+              "f1": 0.9335125393285885,
+              "fn": 5821,
+              "fp": 5062,
+              "iou": 0.8753150634709683,
+              "pixel_accuracy": 0.9930807749430338,
+              "precision": 0.9378613603721935,
+              "recall": 0.9292038627131425,
+              "specificity": 0.996604147743053,
+              "tn": 1485580,
+              "tp": 76401
+            },
+            "protocol_id": "53fdd2f0f174f38c1a0f58404b4ee9427d41f2e9f71daa0b4df7b41a4287711d",
+            "sample_count": 24,
+            "source": "D:\\AIProjects\\Change-Agent\\reports\\domain-review-20261205\\ee87c46f56\\split.json",
+            "subset_role": "routing_reference",
+            "task": "building_change",
+            "tool": "rs_tinycd_detect_buildings"
+          },
+          "reason": "matching_task_dataset_and_checkpoint_with_local_measurement"
+        },
+        {
+          "tool": "rs_tinycd_whu_detect_buildings",
+          "training_dataset_id": "whu",
+          "input_size": [
+            256,
+            256
+          ],
+          "checkpoint_sha256": "13759cd8ccaa1397ad086a848f6d306ccc51df1ae468aecdfc2a7722fc5a8fb4",
+          "status": "measured_candidate",
+          "evidence": {
+            "checkpoint_sha256": "13759cd8ccaa1397ad086a848f6d306ccc51df1ae468aecdfc2a7722fc5a8fb4",
+            "dataset_id": "levir-mci",
+            "evidence_limit": "local tile subset; geographic and training overlap unverified",
+            "mean_inference_seconds": 0.04021283750383494,
+            "metrics": {
+              "f1": 0.6187562037406114,
+              "fn": 42638,
+              "fp": 6141,
+              "iou": 0.44797030431289114,
+              "pixel_accuracy": 0.9689871470133463,
+              "precision": 0.8656971022416621,
+              "recall": 0.4814283281846708,
+              "specificity": 0.9958802985559242,
+              "tn": 1484501,
+              "tp": 39584
+            },
+            "protocol_id": "53fdd2f0f174f38c1a0f58404b4ee9427d41f2e9f71daa0b4df7b41a4287711d",
+            "sample_count": 24,
+            "source": "D:\\AIProjects\\Change-Agent\\reports\\domain-review-20261205\\ee87c46f56\\split.json",
+            "subset_role": "routing_reference",
+            "task": "building_change",
+            "tool": "rs_tinycd_whu_detect_buildings"
+          },
+          "reason": "matching_task_dataset_and_checkpoint_with_local_measurement"
+        },
+        {
+          "tool": "rs_changer_s2looking_detect_buildings",
+          "training_dataset_id": "s2looking",
+          "input_size": [
+            1024,
+            1024
+          ],
+          "status": "input_incompatible",
+          "reason": "rgb_grid_or_alignment"
+        }
+      ],
+      "reason": "reference_evidence_passed",
+      "minimum_reference_f1": 0.5,
+      "evidence_comparable": true,
+      "secondary_budget": 1,
+      "scope": "building_change; dataset identity supplied by caller, local references have stated limits"
+    },
+    "provenance": {
+      "algorithm": "TinyCD",
+      "task": "building_change",
+      "device": "cpu",
+      "weight_path": "D:\\AIProjects\\Change-Agent\\RS-Weight\\tinycd\\levir_best.pth",
+      "weight_sha256": "743645b87199c96bd0c3271ae5df6f0918b3f1d84618dfb9396843ca08ee4a3e",
+      "python_executable": "D:\\AIProjects\\Change-Agent\\mcp_services\\tinycd\\.venv\\Scripts\\python.exe",
+      "inputs": {
+        "image_before": "D:\\AIProjects\\Change-Agent\\work\\cdd-building-eval-20261118\\test\\A\\test_000383.png",
+        "image_after": "D:\\AIProjects\\Change-Agent\\work\\cdd-building-eval-20261118\\test\\B\\test_000383.png"
+      },
+      "algorithm_details": {
+        "implementation": "algorithms/tinycd/inference.py",
+        "torch": "2.1.2+cu121",
+        "torchvision": "0.16.2+cu121",
+        "cuda_runtime": "12.1",
+        "preprocessing": "RGB 256x256; ToTensor; ImageNet mean/std; no resizing",
+        "prediction": "sigmoid > 0.5",
+        "training_dataset": "LEVIR-CD",
+        "checkpoint": "official levir_best.pth",
+        "pretrained_downloads": false
+      }
+    },
+    "mask_state": "nondegenerate",
+    "region_review": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-orchestration\\b2b21c10\\local\\artifacts\\303156770dd44bea94059e49262c033c\\report.json",
+    "region_diagnostics": {
+      "valid_pixels": 65536,
+      "region_count": 9,
+      "suspect_regions": [
+        {
+          "id": 5,
+          "area": 2,
+          "below_size": true,
+          "bbox": [
+            255,
+            136,
+            256,
+            138
+          ],
+          "point_xy": [
+            255,
+            136
+          ]
+        }
+      ],
+      "candidates": {},
+      "applied": false,
+      "peer_agreement": null
+    },
+    "reason": "small_regions_require_review",
+    "secondary_tool": "rs_tinycd_whu_detect_buildings",
+    "comparison": {
+      "joint_valid_pixels": 65536,
+      "disagreement_pixels": 10778,
+      "agreement_fraction": 0.835540771484375,
+      "foreground_agreement_iou": 0.0
+    }
+  },
+  "initial_mask": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-orchestration\\b2b21c10\\local\\artifacts\\tinycd_341e624ef993411a88173045912978aa\\mask_label.png"
+}

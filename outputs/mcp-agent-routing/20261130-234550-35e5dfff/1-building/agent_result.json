@@ -1,0 +1,202 @@
+{
+  "status": "completed",
+  "response": " 已完成建筑变化检测（TinyCD，LEVIR-CD 权重，设备 cuda:0）。\n\n**结果**\n- 变化像素数：21,365 / 65,536（占比约 32.60%）\n- 标签定义：0 = 未变化或其他，1 = 建筑变化\n- 运行 ID：tinycd_f915f1ce9a96427d82609749bdd52596\n\n**实际生成文件（绝对路径）**\n- 二值 Mask：`D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-building\\artifacts\\tinycd_f915f1ce9a96427d82609749bdd52596\\mask_label.png`（uint8，256×256，像素坐标系，原点左上）\n- 彩色预览：`D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-building\\artifacts\\tinycd_f915f1ce9a96427d82609749bdd52596\\mask_viz.png`（变化区红色）\n- 运行记录：`D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-building\\artifacts\\tinycd_f915f1ce9a96427d82609749bdd52596\\result.json`\n\n**关键限制**\n1. 像素数不等于建筑栋数，也不自动换算平方米；无地理参考，未提供面积或坐标。\n2. 二值变化不区分新建与拆除，也不给出变化方向。\n3. 未提供标定置信度（仅 sigmoid > 0.5 阈值）。\n4. 两期影像的对齐由测试方假定，本工具不检查也不校正配准（alignment_verified = false）；若实际存在偏移，结果可能包含伪变化。\n5. 未执行质量检查或后处理验证；模型为 LEVIR-CD 训练权重，跨数据集精度未在本场景独立验证，结果应视为候选变化而非确定事实。\n6. 输入为原生 256×256，未做任何缩放。",
+  "completed": true,
+  "successful_tool_calls": 1,
+  "tool_attempts": 1,
+  "events": [
+    {
+      "tool": "rs_tinycd_detect_buildings",
+      "state": "SUCCESS",
+      "arguments": {
+        "image_before": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+        "image_after": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\B.png",
+        "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-building\\artifacts"
+      },
+      "error": null
+    }
+  ],
+  "invocations": [
+    {
+      "tool": "rs_tinycd_detect_buildings",
+      "arguments": {
+        "image_before": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+        "image_after": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\B.png",
+        "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-building\\artifacts"
+      },
+      "ok": true,
+      "result": {
+        "schema_version": "0.1",
+        "run_id": "tinycd_f915f1ce9a96427d82609749bdd52596",
+        "summary": "TinyCD: 21365 predicted building_change pixels; not an object count or a quality guarantee.",
+        "artifacts": [
+          {
+            "kind": "mask_label",
+            "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-building\\artifacts\\tinycd_f915f1ce9a96427d82609749bdd52596\\mask_label.png",
+            "encoding": "uint8",
+            "labels": {
+              "0": "unchanged_or_other",
+              "1": "building_change"
+            },
+            "shape": [
+              256,
+              256
+            ],
+            "reference": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+            "coordinate_system": "pixel",
+            "origin": "top_left",
+            "x_direction": "right",
+            "y_direction": "down",
+            "valid_region": [
+              0,
+              0,
+              256,
+              256
+            ],
+            "alignment_verified": false,
+            "georeferencing": null
+          },
+          {
+            "kind": "mask_viz",
+            "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-building\\artifacts\\tinycd_f915f1ce9a96427d82609749bdd52596\\mask_viz.png",
+            "encoding": "RGB",
+            "foreground_color": "red",
+            "shape": [
+              256,
+              256
+            ],
+            "reference": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+            "coordinate_system": "pixel",
+            "origin": "top_left",
+            "x_direction": "right",
+            "y_direction": "down",
+            "valid_region": [
+              0,
+              0,
+              256,
+              256
+            ],
+            "alignment_verified": false,
+            "georeferencing": null
+          },
+          {
+            "kind": "run_record",
+            "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-building\\artifacts\\tinycd_f915f1ce9a96427d82609749bdd52596\\result.json"
+          }
+        ],
+        "diagnostics": {
+          "changed_pixels": 21365,
+          "total_pixels": 65536,
+          "changed_fraction": 0.3260040283203125,
+          "area_unit": "pixel",
+          "model_loaded_this_call": true,
+          "elapsed_includes_first_load_when_needed": true,
+          "elapsed_includes_weight_hash_and_image_writes": true,
+          "elapsed_excludes_final_record_write": true
+        },
+        "warnings": [
+          "Inputs must already share a spatial grid; this tool does not check or correct alignment.",
+          "Binary change does not distinguish construction from demolition; no calibrated confidence or square-metre area is returned."
+        ],
+        "elapsed_seconds": 14.436558300018078,
+        "provenance": {
+          "algorithm": "TinyCD",
+          "task": "building_change",
+          "device": "cuda:0",
+          "weight_path": "D:\\AIProjects\\Change-Agent\\RS-Weight\\tinycd\\levir_best.pth",
+          "weight_sha256": "743645b87199c96bd0c3271ae5df6f0918b3f1d84618dfb9396843ca08ee4a3e",
+          "python_executable": "D:\\AIProjects\\Change-Agent\\mcp_services\\tinycd\\.venv\\Scripts\\python.exe",
+          "inputs": {
+            "image_before": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+            "image_after": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\B.png"
+          },
+          "algorithm_details": {
+            "implementation": "algorithms/tinycd/inference.py",
+            "torch": "2.1.2+cu121",
+            "torchvision": "0.16.2+cu121",
+            "cuda_runtime": "12.1",
+            "preprocessing": "RGB 256x256; ToTensor; ImageNet mean/std; no resizing",
+            "prediction": "sigmoid > 0.5",
+            "training_dataset": "LEVIR-CD",
+            "checkpoint": "official levir_best.pth",
+            "pretrained_downloads": false
+          }
+        }
+      },
+      "verified_artifacts": [
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-building\\artifacts\\tinycd_f915f1ce9a96427d82609749bdd52596\\mask_label.png",
+          "sha256": "e4a347b2670a474f704dd2860a793a8be7a0e755c3125b58b066e7113356b253",
+          "size_bytes": 2190
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-building\\artifacts\\tinycd_f915f1ce9a96427d82609749bdd52596\\mask_viz.png",
+          "sha256": "a53380c478aac97bf89f5c2640a7b5d1df38011c30f273713cf831f888e6fece",
+          "size_bytes": 2779
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-building\\artifacts\\tinycd_f915f1ce9a96427d82609749bdd52596\\result.json",
+          "sha256": "7d3eb32b9da11e1ed48f58716576263a09d42fd0c6ebbede74cbc90dd40792bf",
+          "size_bytes": 3593
+        }
+      ],
+      "elapsed_seconds": 19.89000000001397
+    }
+  ],
+  "actions": [
+    {
+      "args": {
+        "image_before": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+        "image_after": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\B.png",
+        "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-building\\artifacts"
+      },
+      "url": null,
+      "type": "rs_tinycd_detect_buildings",
+      "result": [
+        {
+          "type": "text",
+          "content": "{\"schema_version\": \"0.1\", \"run_id\": \"tinycd_f915f1ce9a96427d82609749bdd52596\", \"summary\": \"TinyCD: 21365 predicted building_change pixels; not an object count or a quality guarantee.\", \"artifacts\": [{\"kind\": \"mask_label\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\outputs\\\\mcp-agent-routing\\\\20261130-234550-35e5dfff\\\\1-building\\\\artifacts\\\\tinycd_f915f1ce9a96427d82609749bdd52596\\\\mask_label.png\", \"encoding\": \"uint8\", \"labels\": {\"0\": \"unchanged_or_other\", \"1\": \"building_change\"}, \"shape\": [256, 256], \"reference\": \"D:\\\\AIProjects\\\\Change-Agent\\\\Multi_change\\\\demo_images\\\\A.png\", \"coordinate_system\": \"pixel\", \"origin\": \"top_left\", \"x_direction\": \"right\", \"y_direction\": \"down\", \"valid_region\": [0, 0, 256, 256], \"alignment_verified\": false, \"georeferencing\": null}, {\"kind\": \"mask_viz\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\outputs\\\\mcp-agent-routing\\\\20261130-234550-35e5dfff\\\\1-building\\\\artifacts\\\\tinycd_f915f1ce9a96427d82609749bdd52596\\\\mask_viz.png\", \"encoding\": \"RGB\", \"foreground_color\": \"red\", \"shape\": [256, 256], \"reference\": \"D:\\\\AIProjects\\\\Change-Agent\\\\Multi_change\\\\demo_images\\\\A.png\", \"coordinate_system\": \"pixel\", \"origin\": \"top_left\", \"x_direction\": \"right\", \"y_direction\": \"down\", \"valid_region\": [0, 0, 256, 256], \"alignment_verified\": false, \"georeferencing\": null}, {\"kind\": \"run_record\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\outputs\\\\mcp-agent-routing\\\\20261130-234550-35e5dfff\\\\1-building\\\\artifacts\\\\tinycd_f915f1ce9a96427d82609749bdd52596\\\\result.json\"}], \"diagnostics\": {\"changed_pixels\": 21365, \"total_pixels\": 65536, \"changed_fraction\": 0.3260040283203125, \"area_unit\": \"pixel\", \"model_loaded_this_call\": true, \"elapsed_includes_first_load_when_needed\": true, \"elapsed_includes_weight_hash_and_image_writes\": true, \"elapsed_excludes_final_record_write\": true}, \"warnings\": [\"Inputs must already share a spatial grid; this tool does not check or correct alignment.\", \"Binary change does not distinguish construction from demolition; no calibrated confidence or square-metre area is returned.\"], \"elapsed_seconds\": 14.436558300018078, \"provenance\": {\"algorithm\": \"TinyCD\", \"task\": \"building_change\", \"device\": \"cuda:0\", \"weight_path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Weight\\\\tinycd\\\\levir_best.pth\", \"weight_sha256\": \"743645b87199c96bd0c3271ae5df6f0918b3f1d84618dfb9396843ca08ee4a3e\", \"python_executable\": \"D:\\\\AIProjects\\\\Change-Agent\\\\mcp_services\\\\tinycd\\\\.venv\\\\Scripts\\\\python.exe\", \"inputs\": {\"image_before\": \"D:\\\\AIProjects\\\\Change-Agent\\\\Multi_change\\\\demo_images\\\\A.png\", \"image_after\": \"D:\\\\AIProjects\\\\Change-Agent\\\\Multi_change\\\\demo_images\\\\B.png\"}, \"algorithm_details\": {\"implementation\": \"algorithms/tinycd/inference.py\", \"torch\": \"2.1.2+cu121\", \"torchvision\": \"0.16.2+cu121\", \"cuda_runtime\": \"12.1\", \"preprocessing\": \"RGB 256x256; ToTensor; ImageNet mean/std; no resizing\", \"prediction\": \"sigmoid > 0.5\", \"training_dataset\": \"LEVIR-CD\", \"checkpoint\": \"official levir_best.pth\", \"pretrained_downloads\": false}}}"
+        }
+      ],
+      "errmsg": null,
+      "state": 0,
+      "thought": " 用户要求检测双期 RGB 影像的建筑变化，输入为 256×256 PNG，符合 TinyCD 建筑变化工具的原生尺寸与模态要求，直接调用。\n",
+      "valid": 0
+    },
+    {
+      "args": {
+        "text": " 已完成建筑变化检测（TinyCD，LEVIR-CD 权重，设备 cuda:0）。\n\n**结果**\n- 变化像素数：21,365 / 65,536（占比约 32.60%）\n- 标签定义：0 = 未变化或其他，1 = 建筑变化\n- 运行 ID：tinycd_f915f1ce9a96427d82609749bdd52596\n\n**实际生成文件（绝对路径）**\n- 二值 Mask：`D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-building\\artifacts\\tinycd_f915f1ce9a96427d82609749bdd52596\\mask_label.png`（uint8，256×256，像素坐标系，原点左上）\n- 彩色预览：`D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-building\\artifacts\\tinycd_f915f1ce9a96427d82609749bdd52596\\mask_viz.png`（变化区红色）\n- 运行记录：`D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-building\\artifacts\\tinycd_f915f1ce9a96427d82609749bdd52596\\result.json`\n\n**关键限制**\n1. 像素数不等于建筑栋数，也不自动换算平方米；无地理参考，未提供面积或坐标。\n2. 二值变化不区分新建与拆除，也不给出变化方向。\n3. 未提供标定置信度（仅 sigmoid > 0.5 阈值）。\n4. 两期影像的对齐由测试方假定，本工具不检查也不校正配准（alignment_verified = false）；若实际存在偏移，结果可能包含伪变化。\n5. 未执行质量检查或后处理验证；模型为 LEVIR-CD 训练权重，跨数据集精度未在本场景独立验证，结果应视为候选变化而非确定事实。\n6. 输入为原生 256×256，未做任何缩放。"
+      },
+      "url": null,
+      "type": "FinishAction",
+      "result": [
+        {
+          "type": "text",
+          "content": " 已完成建筑变化检测（TinyCD，LEVIR-CD 权重，设备 cuda:0）。\n\n**结果**\n- 变化像素数：21,365 / 65,536（占比约 32.60%）\n- 标签定义：0 = 未变化或其他，1 = 建筑变化\n- 运行 ID：tinycd_f915f1ce9a96427d82609749bdd52596\n\n**实际生成文件（绝对路径）**\n- 二值 Mask：`D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-building\\artifacts\\tinycd_f915f1ce9a96427d82609749bdd52596\\mask_label.png`（uint8，256×256，像素坐标系，原点左上）\n- 彩色预览：`D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-building\\artifacts\\tinycd_f915f1ce9a96427d82609749bdd52596\\mask_viz.png`（变化区红色）\n- 运行记录：`D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-building\\artifacts\\tinycd_f915f1ce9a96427d82609749bdd52596\\result.json`\n\n**关键限制**\n1. 像素数不等于建筑栋数，也不自动换算平方米；无地理参考，未提供面积或坐标。\n2. 二值变化不区分新建与拆除，也不给出变化方向。\n3. 未提供标定置信度（仅 sigmoid > 0.5 阈值）。\n4. 两期影像的对齐由测试方假定，本工具不检查也不校正配准（alignment_verified = false）；若实际存在偏移，结果可能包含伪变化。\n5. 未执行质量检查或后处理验证；模型为 LEVIR-CD 训练权重，跨数据集精度未在本场景独立验证，结果应视为候选变化而非确定事实。\n6. 输入为原生 256×256，未做任何缩放。"
+        }
+      ],
+      "errmsg": null,
+      "state": 0,
+      "thought": "",
+      "valid": 1
+    }
+  ],
+  "history": [
+    {
+      "role": "user",
+      "content": "请实际检测提供的双期影像中的建筑变化，返回变化像素数、Mask路径和限制。"
+    },
+    {
+      "role": "assistant",
+      "content": "Thought: 用户要求检测双期 RGB 影像的建筑变化，输入为 256×256 PNG，符合 TinyCD 建筑变化工具的原生尺寸与模态要求，直接调用。\nAction: rs_tinycd_detect_buildings\nAction Input: {\"image_before\": \"D:\\\\AIProjects\\\\Change-Agent\\\\Multi_change\\\\demo_images\\\\A.png\", \"image_after\": \"D:\\\\AIProjects\\\\Change-Agent\\\\Multi_change\\\\demo_images\\\\B.png\", \"output_dir\": \"D:\\\\AIProjects\\\\Change-Agent\\\\Multi_change\\\\outputs\"}"
+    },
+    {
+      "role": "system",
+      "content": "Response:{\"schema_version\": \"0.1\", \"run_id\": \"tinycd_f915f1ce9a96427d82609749bdd52596\", \"summary\": \"TinyCD: 21365 predicted building_change pixels; not an object count or a quality guarantee.\", \"artifacts\": [{\"kind\": \"mask_label\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\outputs\\\\mcp-agent-routing\\\\20261130-234550-35e5dfff\\\\1-building\\\\artifacts\\\\tinycd_f915f1ce9a96427d82609749bdd52596\\\\mask_label.png\", \"encoding\": \"uint8\", \"labels\": {\"0\": \"unchanged_or_other\", \"1\": \"building_change\"}, \"shape\": [256, 256], \"reference\": \"D:\\\\AIProjects\\\\Change-Agent\\\\Multi_change\\\\demo_images\\\\A.png\", \"coordinate_system\": \"pixel\", \"origin\": \"top_left\", \"x_direction\": \"right\", \"y_direction\": \"down\", \"valid_region\": [0, 0, 256, 256], \"alignment_verified\": false, \"georeferencing\": null}, {\"kind\": \"mask_viz\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\outputs\\\\mcp-agent-routing\\\\20261130-234550-35e5dfff\\\\1-building\\\\artifacts\\\\tinycd_f915f1ce9a96427d82609749bdd52596\\\\mask_viz.png\", \"encoding\": \"RGB\", \"foreground_color\": \"red\", \"shape\": [256, 256], \"reference\": \"D:\\\\AIProjects\\\\Change-Agent\\\\Multi_change\\\\demo_images\\\\A.png\", \"coordinate_system\": \"pixel\", \"origin\": \"top_left\", \"x_direction\": \"right\", \"y_direction\": \"down\", \"valid_region\": [0, 0, 256, 256], \"alignment_verified\": false, \"georeferencing\": null}, {\"kind\": \"run_record\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\outputs\\\\mcp-agent-routing\\\\20261130-234550-35e5dfff\\\\1-building\\\\artifacts\\\\tinycd_f915f1ce9a96427d82609749bdd52596\\\\result.json\"}], \"diagnostics\": {\"changed_pixels\": 21365, \"total_pixels\": 65536, \"changed_fraction\": 0.3260040283203125, \"area_unit\": \"pixel\", \"model_loaded_this_call\": true, \"elapsed_includes_first_load_when_needed\": true, \"elapsed_includes_weight_hash_and_image_writes\": true, \"elapsed_excludes_final_record_write\": true}, \"warnings\": [\"Inputs must already share a spatial grid; this tool does not check or correct alignment.\", \"Binary change does not distinguish construction from demolition; no calibrated confidence or square-metre area is returned.\"], \"elapsed_seconds\": 14.436558300018078, \"provenance\": {\"algorithm\": \"TinyCD\", \"task\": \"building_change\", \"device\": \"cuda:0\", \"weight_path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Weight\\\\tinycd\\\\levir_best.pth\", \"weight_sha256\": \"743645b87199c96bd0c3271ae5df6f0918b3f1d84618dfb9396843ca08ee4a3e\", \"python_executable\": \"D:\\\\AIProjects\\\\Change-Agent\\\\mcp_services\\\\tinycd\\\\.venv\\\\Scripts\\\\python.exe\", \"inputs\": {\"image_before\": \"D:\\\\AIProjects\\\\Change-Agent\\\\Multi_change\\\\demo_images\\\\A.png\", \"image_after\": \"D:\\\\AIProjects\\\\Change-Agent\\\\Multi_change\\\\demo_images\\\\B.png\"}, \"algorithm_details\": {\"implementation\": \"algorithms/tinycd/inference.py\", \"torch\": \"2.1.2+cu121\", \"torchvision\": \"0.16.2+cu121\", \"cuda_runtime\": \"12.1\", \"preprocessing\": \"RGB 256x256; ToTensor; ImageNet mean/std; no resizing\", \"prediction\": \"sigmoid > 0.5\", \"training_dataset\": \"LEVIR-CD\", \"checkpoint\": \"official levir_best.pth\", \"pretrained_downloads\": false}}}\n"
+    },
+    {
+      "role": "assistant",
+      "content": "Final Answer: 已完成建筑变化检测（TinyCD，LEVIR-CD 权重，设备 cuda:0）。\n\n**结果**\n- 变化像素数：21,365 / 65,536（占比约 32.60%）\n- 标签定义：0 = 未变化或其他，1 = 建筑变化\n- 运行 ID：tinycd_f915f1ce9a96427d82609749bdd52596\n\n**实际生成文件（绝对路径）**\n- 二值 Mask：`D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-building\\artifacts\\tinycd_f915f1ce9a96427d82609749bdd52596\\mask_label.png`（uint8，256×256，像素坐标系，原点左上）\n- 彩色预览：`D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-building\\artifacts\\tinycd_f915f1ce9a96427d82609749bdd52596\\mask_viz.png`（变化区红色）\n- 运行记录：`D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-building\\artifacts\\tinycd_f915f1ce9a96427d82609749bdd52596\\result.json`\n\n**关键限制**\n1. 像素数不等于建筑栋数，也不自动换算平方米；无地理参考，未提供面积或坐标。\n2. 二值变化不区分新建与拆除，也不给出变化方向。\n3. 未提供标定置信度（仅 sigmoid > 0.5 阈值）。\n4. 两期影像的对齐由测试方假定，本工具不检查也不校正配准（alignment_verified = false）；若实际存在偏移，结果可能包含伪变化。\n5. 未执行质量检查或后处理验证；模型为 LEVIR-CD 训练权重，跨数据集精度未在本场景独立验证，结果应视为候选变化而非确定事实。\n6. 输入为原生 256×256，未做任何缩放。"
+    }
+  ]
+}

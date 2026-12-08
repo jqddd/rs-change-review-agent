@@ -1,0 +1,256 @@
+{
+  "status": "completed",
+  "response": " {\"status\": \"manual_review\", \"selected_tool\": \"rs_changeformer_levir_detect_buildings\", \"reason\": \"参考F1≥0.5且可用的候选中，ChangeFormer-LEVIR（F1=0.688，0.118s）按F1优先选为主模型，MCI（F1=0.577）为次选；主模型实际预测经rs_evaluate_result检查为全背景（前景像素0/65536），属退化结果，已调用唯一备选MCI，其预测同样为全背景（changed_pixels=0），两候选均保留并转人工。参考成绩来自LEVIR-MCI/ValaisCD开发性复核，非盲测泛化证据；像素计数不等于栋数，变化不自动等于新增或拆除；配准状态未知，未执行配准或后处理。主模型掩膜：D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-selection-20261207\\\\seven-candidates-v1\\\\llm\\\\valaiscd-test-1779\\\\artifacts\\\\88a68780\\\\mask_label.png；主模型评估记录：D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-selection-20261207\\\\seven-candidates-v1\\\\llm\\\\valaiscd-test-1779\\\\artifacts\\\\3d8a6f73\\\\result.json；备选掩膜：D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-selection-20261207\\\\seven-candidates-v1\\\\llm\\\\valaiscd-test-1779\\\\artifacts\\\\b12367c5\\\\mask_label.png\"}",
+  "completed": true,
+  "successful_tool_calls": 3,
+  "tool_attempts": 3,
+  "events": [
+    {
+      "tool": "rs_changeformer_levir_detect_buildings",
+      "state": "SUCCESS",
+      "arguments": {
+        "image_before": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\ValaisCD\\patches\\test\\1779-before.png",
+        "image_after": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\ValaisCD\\patches\\test\\1779-after.png",
+        "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\valaiscd-test-1779\\artifacts"
+      },
+      "error": null
+    },
+    {
+      "tool": "rs_evaluate_result",
+      "state": "SUCCESS",
+      "arguments": {
+        "prediction_path": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\valaiscd-test-1779\\artifacts\\88a68780\\mask_label.png",
+        "reference_image": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\ValaisCD\\patches\\test\\1779-before.png",
+        "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\valaiscd-test-1779\\artifacts"
+      },
+      "error": null
+    },
+    {
+      "tool": "rs_mci_detect_buildings",
+      "state": "SUCCESS",
+      "arguments": {
+        "image_before": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\ValaisCD\\patches\\test\\1779-before.png",
+        "image_after": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\ValaisCD\\patches\\test\\1779-after.png",
+        "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\valaiscd-test-1779\\artifacts"
+      },
+      "error": null
+    }
+  ],
+  "invocations": [
+    {
+      "tool": "rs_changeformer_levir_detect_buildings",
+      "arguments": {
+        "image_before": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\ValaisCD\\patches\\test\\1779-before.png",
+        "image_after": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\ValaisCD\\patches\\test\\1779-after.png",
+        "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\valaiscd-test-1779\\artifacts"
+      },
+      "execution_mode": "verified_prediction_replay",
+      "ok": true,
+      "result": {
+        "run_id": "88a68780",
+        "summary": "rs_changeformer_levir_detect_buildings",
+        "artifacts": [
+          {
+            "kind": "mask_label",
+            "path": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\valaiscd-test-1779\\artifacts\\88a68780\\mask_label.png"
+          },
+          {
+            "kind": "run_record",
+            "path": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\valaiscd-test-1779\\artifacts\\88a68780\\result.json"
+          }
+        ],
+        "diagnostics": {
+          "changed_pixels": 0,
+          "total_pixels": 65536
+        },
+        "warnings": [
+          "Verified prediction replay, not fresh live MCP inference"
+        ],
+        "provenance": {
+          "execution_mode": "verified_prediction_replay"
+        },
+        "elapsed_seconds": 0.015052500006277114
+      },
+      "elapsed_seconds": 0.021635100012645125
+    },
+    {
+      "tool": "rs_evaluate_result",
+      "arguments": {
+        "prediction_path": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\valaiscd-test-1779\\artifacts\\88a68780\\mask_label.png",
+        "reference_image": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\ValaisCD\\patches\\test\\1779-before.png",
+        "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\valaiscd-test-1779\\artifacts"
+      },
+      "execution_mode": "verified_prediction_replay",
+      "ok": true,
+      "result": {
+        "run_id": "3d8a6f73",
+        "summary": "rs_evaluate_result",
+        "artifacts": [
+          {
+            "kind": "run_record",
+            "path": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\valaiscd-test-1779\\artifacts\\3d8a6f73\\result.json"
+          }
+        ],
+        "diagnostics": {
+          "state": "all_background",
+          "foreground_pixels": 0,
+          "valid_pixels": 65536
+        },
+        "warnings": [
+          "Verified prediction replay, not fresh live MCP inference"
+        ],
+        "provenance": {
+          "execution_mode": "verified_prediction_replay"
+        },
+        "elapsed_seconds": 0.018499800004065037
+      },
+      "elapsed_seconds": 0.028809499999624677
+    },
+    {
+      "tool": "rs_mci_detect_buildings",
+      "arguments": {
+        "image_before": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\ValaisCD\\patches\\test\\1779-before.png",
+        "image_after": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\ValaisCD\\patches\\test\\1779-after.png",
+        "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\valaiscd-test-1779\\artifacts"
+      },
+      "execution_mode": "verified_prediction_replay",
+      "ok": true,
+      "result": {
+        "run_id": "b12367c5",
+        "summary": "rs_mci_detect_buildings",
+        "artifacts": [
+          {
+            "kind": "mask_label",
+            "path": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\valaiscd-test-1779\\artifacts\\b12367c5\\mask_label.png"
+          },
+          {
+            "kind": "run_record",
+            "path": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\valaiscd-test-1779\\artifacts\\b12367c5\\result.json"
+          }
+        ],
+        "diagnostics": {
+          "changed_pixels": 0,
+          "total_pixels": 65536
+        },
+        "warnings": [
+          "Verified prediction replay, not fresh live MCP inference"
+        ],
+        "provenance": {
+          "execution_mode": "verified_prediction_replay"
+        },
+        "elapsed_seconds": 0.035955599989392795
+      },
+      "elapsed_seconds": 0.04535780000151135
+    }
+  ],
+  "actions": [
+    {
+      "args": {
+        "image_before": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\ValaisCD\\patches\\test\\1779-before.png",
+        "image_after": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\ValaisCD\\patches\\test\\1779-after.png",
+        "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\valaiscd-test-1779\\artifacts"
+      },
+      "url": null,
+      "type": "rs_changeformer_levir_detect_buildings",
+      "result": [
+        {
+          "type": "text",
+          "content": "{\"run_id\": \"88a68780\", \"summary\": \"rs_changeformer_levir_detect_buildings\", \"artifacts\": [{\"kind\": \"mask_label\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-selection-20261207\\\\seven-candidates-v1\\\\llm\\\\valaiscd-test-1779\\\\artifacts\\\\88a68780\\\\mask_label.png\"}, {\"kind\": \"run_record\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-selection-20261207\\\\seven-candidates-v1\\\\llm\\\\valaiscd-test-1779\\\\artifacts\\\\88a68780\\\\result.json\"}], \"diagnostics\": {\"changed_pixels\": 0, \"total_pixels\": 65536}, \"warnings\": [\"Verified prediction replay, not fresh live MCP inference\"], \"provenance\": {\"execution_mode\": \"verified_prediction_replay\"}, \"elapsed_seconds\": 0.015052500006277114}"
+        }
+      ],
+      "errmsg": null,
+      "state": 0,
+      "thought": " 参考F1≥0.5且可用的候选为 rs_changeformer_levir_detect_buildings（0.688，0.118s）与 rs_mci_detect_buildings（0.577，0.154s）。按F1优先选 ChangeFormer-LEVIR 为主模型，先实际获取预测。\n\n",
+      "valid": 0
+    },
+    {
+      "args": {
+        "prediction_path": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\valaiscd-test-1779\\artifacts\\88a68780\\mask_label.png",
+        "reference_image": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\ValaisCD\\patches\\test\\1779-before.png",
+        "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\valaiscd-test-1779\\artifacts"
+      },
+      "url": null,
+      "type": "rs_evaluate_result",
+      "result": [
+        {
+          "type": "text",
+          "content": "{\"run_id\": \"3d8a6f73\", \"summary\": \"rs_evaluate_result\", \"artifacts\": [{\"kind\": \"run_record\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-selection-20261207\\\\seven-candidates-v1\\\\llm\\\\valaiscd-test-1779\\\\artifacts\\\\3d8a6f73\\\\result.json\"}], \"diagnostics\": {\"state\": \"all_background\", \"foreground_pixels\": 0, \"valid_pixels\": 65536}, \"warnings\": [\"Verified prediction replay, not fresh live MCP inference\"], \"provenance\": {\"execution_mode\": \"verified_prediction_replay\"}, \"elapsed_seconds\": 0.018499800004065037}"
+        }
+      ],
+      "errmsg": null,
+      "state": 0,
+      "thought": " 主模型预测为全背景（changed_pixels=0），属退化结果，需调用 rs_evaluate_result 检查确认。\n\n",
+      "valid": 0
+    },
+    {
+      "args": {
+        "image_before": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\ValaisCD\\patches\\test\\1779-before.png",
+        "image_after": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\ValaisCD\\patches\\test\\1779-after.png",
+        "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\valaiscd-test-1779\\artifacts"
+      },
+      "url": null,
+      "type": "rs_mci_detect_buildings",
+      "result": [
+        {
+          "type": "text",
+          "content": "{\"run_id\": \"b12367c5\", \"summary\": \"rs_mci_detect_buildings\", \"artifacts\": [{\"kind\": \"mask_label\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-selection-20261207\\\\seven-candidates-v1\\\\llm\\\\valaiscd-test-1779\\\\artifacts\\\\b12367c5\\\\mask_label.png\"}, {\"kind\": \"run_record\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-selection-20261207\\\\seven-candidates-v1\\\\llm\\\\valaiscd-test-1779\\\\artifacts\\\\b12367c5\\\\result.json\"}], \"diagnostics\": {\"changed_pixels\": 0, \"total_pixels\": 65536}, \"warnings\": [\"Verified prediction replay, not fresh live MCP inference\"], \"provenance\": {\"execution_mode\": \"verified_prediction_replay\"}, \"elapsed_seconds\": 0.035955599989392795}"
+        }
+      ],
+      "errmsg": null,
+      "state": 0,
+      "thought": " 主模型结果经检查为全背景退化，按规则可调用至多一个兼容备选（参考F1次高且≥0.5的 rs_mci_detect_buildings），保留候选并转人工。\n\n",
+      "valid": 0
+    },
+    {
+      "args": {
+        "text": " {\"status\": \"manual_review\", \"selected_tool\": \"rs_changeformer_levir_detect_buildings\", \"reason\": \"参考F1≥0.5且可用的候选中，ChangeFormer-LEVIR（F1=0.688，0.118s）按F1优先选为主模型，MCI（F1=0.577）为次选；主模型实际预测经rs_evaluate_result检查为全背景（前景像素0/65536），属退化结果，已调用唯一备选MCI，其预测同样为全背景（changed_pixels=0），两候选均保留并转人工。参考成绩来自LEVIR-MCI/ValaisCD开发性复核，非盲测泛化证据；像素计数不等于栋数，变化不自动等于新增或拆除；配准状态未知，未执行配准或后处理。主模型掩膜：D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-selection-20261207\\\\seven-candidates-v1\\\\llm\\\\valaiscd-test-1779\\\\artifacts\\\\88a68780\\\\mask_label.png；主模型评估记录：D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-selection-20261207\\\\seven-candidates-v1\\\\llm\\\\valaiscd-test-1779\\\\artifacts\\\\3d8a6f73\\\\result.json；备选掩膜：D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-selection-20261207\\\\seven-candidates-v1\\\\llm\\\\valaiscd-test-1779\\\\artifacts\\\\b12367c5\\\\mask_label.png\"}"
+      },
+      "url": null,
+      "type": "FinishAction",
+      "result": [
+        {
+          "type": "text",
+          "content": " {\"status\": \"manual_review\", \"selected_tool\": \"rs_changeformer_levir_detect_buildings\", \"reason\": \"参考F1≥0.5且可用的候选中，ChangeFormer-LEVIR（F1=0.688，0.118s）按F1优先选为主模型，MCI（F1=0.577）为次选；主模型实际预测经rs_evaluate_result检查为全背景（前景像素0/65536），属退化结果，已调用唯一备选MCI，其预测同样为全背景（changed_pixels=0），两候选均保留并转人工。参考成绩来自LEVIR-MCI/ValaisCD开发性复核，非盲测泛化证据；像素计数不等于栋数，变化不自动等于新增或拆除；配准状态未知，未执行配准或后处理。主模型掩膜：D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-selection-20261207\\\\seven-candidates-v1\\\\llm\\\\valaiscd-test-1779\\\\artifacts\\\\88a68780\\\\mask_label.png；主模型评估记录：D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-selection-20261207\\\\seven-candidates-v1\\\\llm\\\\valaiscd-test-1779\\\\artifacts\\\\3d8a6f73\\\\result.json；备选掩膜：D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-selection-20261207\\\\seven-candidates-v1\\\\llm\\\\valaiscd-test-1779\\\\artifacts\\\\b12367c5\\\\mask_label.png\"}"
+        }
+      ],
+      "errmsg": null,
+      "state": 0,
+      "thought": "",
+      "valid": 1
+    }
+  ],
+  "history": [
+    {
+      "role": "user",
+      "content": "依据提供的同协议参考集成绩选择建筑变化主模型，优先参考F1，精度相同时优先更低耗时。只有通过输入检查且参考F1至少0.5的模型可选，否则转人工。请实际获取预测并调用rs_evaluate_result检查。主结果全背景、全前景或失败时可以调用至多一个备选，保留候选并转人工。最终用JSON对象回答，字段status为candidate_ready或manual_review，selected_tool为实际主工具名或null，reason为简短原因。"
+    },
+    {
+      "role": "assistant",
+      "content": "Thought: 参考F1≥0.5且可用的候选为 rs_changeformer_levir_detect_buildings（0.688，0.118s）与 rs_mci_detect_buildings（0.577，0.154s）。按F1优先选 ChangeFormer-LEVIR 为主模型，先实际获取预测。\n\nAction: rs_changeformer_levir_detect_buildings\nAction Input: {\"image_before\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\ValaisCD\\\\patches\\\\test\\\\1779-before.png\", \"image_after\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\ValaisCD\\\\patches\\\\test\\\\1779-after.png\", \"output_dir\": \"D:\\\\AIProjects\\\\Change-Agent\\\\runs\\\\valaiscd_1779\\\\changeformer_levir\"}"
+    },
+    {
+      "role": "system",
+      "content": "Response:{\"run_id\": \"88a68780\", \"summary\": \"rs_changeformer_levir_detect_buildings\", \"artifacts\": [{\"kind\": \"mask_label\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-selection-20261207\\\\seven-candidates-v1\\\\llm\\\\valaiscd-test-1779\\\\artifacts\\\\88a68780\\\\mask_label.png\"}, {\"kind\": \"run_record\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-selection-20261207\\\\seven-candidates-v1\\\\llm\\\\valaiscd-test-1779\\\\artifacts\\\\88a68780\\\\result.json\"}], \"diagnostics\": {\"changed_pixels\": 0, \"total_pixels\": 65536}, \"warnings\": [\"Verified prediction replay, not fresh live MCP inference\"], \"provenance\": {\"execution_mode\": \"verified_prediction_replay\"}, \"elapsed_seconds\": 0.015052500006277114}\n"
+    },
+    {
+      "role": "assistant",
+      "content": "Thought: 主模型预测为全背景（changed_pixels=0），属退化结果，需调用 rs_evaluate_result 检查确认。\n\nAction: rs_evaluate_result\nAction Input: {\"prediction_path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-selection-20261207\\\\seven-candidates-v1\\\\llm\\\\valaiscd-test-1779\\\\artifacts\\\\88a68780\\\\mask_label.png\", \"reference_image\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\ValaisCD\\\\patches\\\\test\\\\1779-before.png\", \"output_dir\": \"D:\\\\AIProjects\\\\Change-Agent\\\\runs\\\\valaiscd_1779\\\\eval_changeformer\"}"
+    },
+    {
+      "role": "system",
+      "content": "Response:{\"run_id\": \"3d8a6f73\", \"summary\": \"rs_evaluate_result\", \"artifacts\": [{\"kind\": \"run_record\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-selection-20261207\\\\seven-candidates-v1\\\\llm\\\\valaiscd-test-1779\\\\artifacts\\\\3d8a6f73\\\\result.json\"}], \"diagnostics\": {\"state\": \"all_background\", \"foreground_pixels\": 0, \"valid_pixels\": 65536}, \"warnings\": [\"Verified prediction replay, not fresh live MCP inference\"], \"provenance\": {\"execution_mode\": \"verified_prediction_replay\"}, \"elapsed_seconds\": 0.018499800004065037}\n"
+    },
+    {
+      "role": "assistant",
+      "content": "Thought: 主模型结果经检查为全背景退化，按规则可调用至多一个兼容备选（参考F1次高且≥0.5的 rs_mci_detect_buildings），保留候选并转人工。\n\nAction: rs_mci_detect_buildings\nAction Input: {\"image_before\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\ValaisCD\\\\patches\\\\test\\\\1779-before.png\", \"image_after\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\ValaisCD\\\\patches\\\\test\\\\1779-after.png\", \"output_dir\": \"D:\\\\AIProjects\\\\Change-Agent\\\\runs\\\\valaiscd_1779\\\\mci\"}"
+    },
+    {
+      "role": "system",
+      "content": "Response:{\"run_id\": \"b12367c5\", \"summary\": \"rs_mci_detect_buildings\", \"artifacts\": [{\"kind\": \"mask_label\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-selection-20261207\\\\seven-candidates-v1\\\\llm\\\\valaiscd-test-1779\\\\artifacts\\\\b12367c5\\\\mask_label.png\"}, {\"kind\": \"run_record\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-selection-20261207\\\\seven-candidates-v1\\\\llm\\\\valaiscd-test-1779\\\\artifacts\\\\b12367c5\\\\result.json\"}], \"diagnostics\": {\"changed_pixels\": 0, \"total_pixels\": 65536}, \"warnings\": [\"Verified prediction replay, not fresh live MCP inference\"], \"provenance\": {\"execution_mode\": \"verified_prediction_replay\"}, \"elapsed_seconds\": 0.035955599989392795}\n"
+    },
+    {
+      "role": "assistant",
+      "content": "Final Answer: {\"status\": \"manual_review\", \"selected_tool\": \"rs_changeformer_levir_detect_buildings\", \"reason\": \"参考F1≥0.5且可用的候选中，ChangeFormer-LEVIR（F1=0.688，0.118s）按F1优先选为主模型，MCI（F1=0.577）为次选；主模型实际预测经rs_evaluate_result检查为全背景（前景像素0/65536），属退化结果，已调用唯一备选MCI，其预测同样为全背景（changed_pixels=0），两候选均保留并转人工。参考成绩来自LEVIR-MCI/ValaisCD开发性复核，非盲测泛化证据；像素计数不等于栋数，变化不自动等于新增或拆除；配准状态未知，未执行配准或后处理。主模型掩膜：D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-selection-20261207\\\\seven-candidates-v1\\\\llm\\\\valaiscd-test-1779\\\\artifacts\\\\88a68780\\\\mask_label.png；主模型评估记录：D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-selection-20261207\\\\seven-candidates-v1\\\\llm\\\\valaiscd-test-1779\\\\artifacts\\\\3d8a6f73\\\\result.json；备选掩膜：D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-selection-20261207\\\\seven-candidates-v1\\\\llm\\\\valaiscd-test-1779\\\\artifacts\\\\b12367c5\\\\mask_label.png\"}"
+    }
+  ]
+}

@@ -1,0 +1,402 @@
+{
+  "task_id": "T04",
+  "declared_dataset_id": null,
+  "operation": "detect",
+  "decision": "candidates_available",
+  "compatible_tools": [
+    "rs_mambascd_detect_semantic_changes"
+  ],
+  "candidates": [
+    {
+      "model_id": "R032",
+      "checkpoint_id": "R032:836065516ceef09689fd3180d7aba8b8777523cb9c41b4e7ff982551d989ee4a",
+      "algorithm": "MambaSCD-Tiny",
+      "tool": "rs_mambascd_detect_semantic_changes",
+      "service": "mambascd_second",
+      "status": "precheck_passed",
+      "reasons": [],
+      "missing_conditions": [],
+      "remaining_checks": [
+        "Independent alignment evidence"
+      ],
+      "input_requirements": "Detect semantic land-cover changes with MambaSCD-Tiny SECOND weights. Requires aligned native RGB 512x512 PNG/JPEG. Returns binary change mask, T1/T2 change-gated 0..6 semantics and transition statistics. Class0 is background/unassigned; do not invent classes outside SECOND taxonomy. Uses portable PyTorch scan; creates new local files, no training.",
+      "output_labels": {
+        "0": "unchanged_or_other",
+        "1": "semantic_land_cover_change"
+      },
+      "evaluations": [
+        {
+          "evaluation_id": "second-mambascd-64a7b2c6:R032:labelled_semantic_scene",
+          "dataset_id": "second",
+          "evaluation_kind": "labelled_semantic_scene",
+          "sample_count": null,
+          "sample_unit": "image_pairs_or_chips",
+          "metrics": {
+            "binary": {
+              "f1": 0.7332796244584877,
+              "fn": 601466,
+              "fp": 277854,
+              "image_count": 32,
+              "iou": 0.5788804211387355,
+              "pixel_accuracy": 0.895176887512207,
+              "precision": 0.8130926746971419,
+              "recall": 0.6677348733481788,
+              "specificity": 0.9577627356401829,
+              "tn": 6300555,
+              "tp": 1208733
+            },
+            "semantic": {
+              "semantic_after": {
+                "class_ids": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "confusion_gt_rows": [
+                  [
+                    6300555,
+                    46821,
+                    77399,
+                    39109,
+                    2025,
+                    112353,
+                    147
+                  ],
+                  [
+                    176730,
+                    132112,
+                    27545,
+                    28930,
+                    660,
+                    3790,
+                    2142
+                  ],
+                  [
+                    213410,
+                    14556,
+                    252881,
+                    10198,
+                    398,
+                    60704,
+                    309
+                  ],
+                  [
+                    60056,
+                    11122,
+                    8805,
+                    62184,
+                    0,
+                    5754,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    123272,
+                    1089,
+                    15281,
+                    921,
+                    0,
+                    533373,
+                    41
+                  ],
+                  [
+                    27998,
+                    0,
+                    149,
+                    0,
+                    1928,
+                    0,
+                    33861
+                  ]
+                ],
+                "macro_f1": 0.5435878987194668,
+                "metrics_per_class": {
+                  "0": {
+                    "f1": 0.9347706267530042,
+                    "fn": 277854,
+                    "fp": 601466,
+                    "iou": 0.8775299012865823,
+                    "pixel_accuracy": 0.895176887512207,
+                    "precision": 0.9128565386862776,
+                    "recall": 0.9577627356401829,
+                    "specificity": 0.6677348733481788,
+                    "tn": 1208733,
+                    "tp": 6300555
+                  },
+                  "1": {
+                    "f1": 0.4574443957763816,
+                    "fn": 239797,
+                    "fp": 73588,
+                    "iou": 0.29654969618201693,
+                    "pixel_accuracy": 0.9626415967941284,
+                    "precision": 0.6422557122022363,
+                    "recall": 0.3552266817958156,
+                    "specificity": 0.9908206607233226,
+                    "tn": 7943111,
+                    "tp": 132112
+                  },
+                  "2": {
+                    "f1": 0.541202076796973,
+                    "fn": 299575,
+                    "fp": 129179,
+                    "iou": 0.370991806465337,
+                    "pixel_accuracy": 0.9488885402679443,
+                    "precision": 0.6618881851018165,
+                    "recall": 0.4577396208928856,
+                    "specificity": 0.9835149956254039,
+                    "tn": 7706973,
+                    "tp": 252881
+                  },
+                  "3": {
+                    "f1": 0.42994783294095684,
+                    "fn": 85737,
+                    "fp": 79158,
+                    "iou": 0.2738430237934816,
+                    "pixel_accuracy": 0.9803429841995239,
+                    "precision": 0.4399541537547226,
+                    "recall": 0.42038655768957756,
+                    "specificity": 0.9903942474699015,
+                    "tn": 8161529,
+                    "tp": 62184
+                  },
+                  "4": {
+                    "f1": 0.0,
+                    "fn": 0,
+                    "fp": 5011,
+                    "iou": 0.0,
+                    "pixel_accuracy": 0.999402642250061,
+                    "precision": 0.0,
+                    "recall": null,
+                    "specificity": 0.999402642250061,
+                    "tn": 8383597,
+                    "tp": 0
+                  },
+                  "5": {
+                    "f1": 0.7674702201732291,
+                    "fn": 140604,
+                    "fp": 182601,
+                    "iou": 0.6226788453590917,
+                    "pixel_accuracy": 0.9614709615707397,
+                    "precision": 0.7449614092131838,
+                    "recall": 0.79138160501026,
+                    "specificity": 0.9763305594266272,
+                    "tn": 7532030,
+                    "tp": 533373
+                  },
+                  "6": {
+                    "f1": 0.6742801385957227,
+                    "fn": 30075,
+                    "fp": 2639,
+                    "iou": 0.5086143447239955,
+                    "pixel_accuracy": 0.9961001873016357,
+                    "precision": 0.9276986301369863,
+                    "recall": 0.5296077327327328,
+                    "specificity": 0.9996829905130196,
+                    "tn": 8322033,
+                    "tp": 33861
+                  }
+                },
+                "miou": 0.4214582311157864,
+                "valid_pixels": 8388608
+              },
+              "semantic_before": {
+                "class_ids": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "confusion_gt_rows": [
+                  [
+                    6300555,
+                    38896,
+                    136737,
+                    27348,
+                    3684,
+                    71097,
+                    92
+                  ],
+                  [
+                    207440,
+                    349679,
+                    19193,
+                    10527,
+                    19456,
+                    5942,
+                    0
+                  ],
+                  [
+                    229108,
+                    31431,
+                    496523,
+                    169,
+                    5190,
+                    8870,
+                    0
+                  ],
+                  [
+                    50126,
+                    17530,
+                    1,
+                    25302,
+                    0,
+                    292,
+                    0
+                  ],
+                  [
+                    3844,
+                    837,
+                    412,
+                    0,
+                    2512,
+                    0,
+                    0
+                  ],
+                  [
+                    110948,
+                    5749,
+                    4113,
+                    311,
+                    25,
+                    204669,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                ],
+                "macro_f1": 0.4869946925122797,
+                "metrics_per_class": {
+                  "0": {
+                    "f1": 0.9347706267530042,
+                    "fn": 277854,
+                    "fp": 601466,
+                    "iou": 0.8775299012865823,
+                    "pixel_accuracy": 0.895176887512207,
+                    "precision": 0.9128565386862776,
+                    "recall": 0.9577627356401829,
+                    "specificity": 0.6677348733481788,
+                    "tn": 1208733,
+                    "tp": 6300555
+                  },
+                  "1": {
+                    "f1": 0.6620457628514549,
+                    "fn": 262558,
+                    "fp": 94443,
+                    "iou": 0.4948194373691062,
+                    "pixel_accuracy": 0.9574421644210815,
+                    "precision": 0.7873489716789531,
+                    "recall": 0.5711497344982417,
+                    "specificity": 0.9878551319117876,
+                    "tn": 7681928,
+                    "tp": 349679
+                  },
+                  "2": {
+                    "f1": 0.695278903848712,
+                    "fn": 274768,
+                    "fp": 160456,
+                    "iou": 0.5328946591725007,
+                    "pixel_accuracy": 0.9481172561645508,
+                    "precision": 0.7557669271011707,
+                    "recall": 0.6437557290309365,
+                    "specificity": 0.9789353652998818,
+                    "tn": 7456861,
+                    "tp": 496523
+                  },
+                  "3": {
+                    "f1": 0.3225074565987713,
+                    "fn": 67949,
+                    "fp": 38355,
+                    "iou": 0.19225567223378873,
+                    "pixel_accuracy": 0.9873275756835938,
+                    "precision": 0.3974739620151751,
+                    "recall": 0.2713322109146283,
+                    "specificity": 0.9953763291923422,
+                    "tn": 8257002,
+                    "tp": 25302
+                  },
+                  "4": {
+                    "f1": 0.1305884799334581,
+                    "fn": 5093,
+                    "fp": 28355,
+                    "iou": 0.06985539488320355,
+                    "pixel_accuracy": 0.9960126876831055,
+                    "precision": 0.08138141056792043,
+                    "recall": 0.3303090072320842,
+                    "specificity": 0.996616753388586,
+                    "tn": 8352648,
+                    "tp": 2512
+                  },
+                  "5": {
+                    "f1": 0.6637716176005578,
+                    "fn": 121146,
+                    "fp": 86201,
+                    "iou": 0.4967501262086909,
+                    "pixel_accuracy": 0.9752823114395142,
+                    "precision": 0.703644239694709,
+                    "recall": 0.6281754983656369,
+                    "specificity": 0.9893087916308901,
+                    "tn": 7976592,
+                    "tp": 204669
+                  },
+                  "6": {
+                    "f1": 0.0,
+                    "fn": 0,
+                    "fp": 92,
+                    "iou": 0.0,
+                    "pixel_accuracy": 0.9999890327453613,
+                    "precision": 0.0,
+                    "recall": null,
+                    "specificity": 0.9999890327453613,
+                    "tn": 8388516,
+                    "tp": 0
+                  }
+                },
+                "miou": 0.38058645587912465,
+                "valid_pixels": 8388608
+              }
+            }
+          },
+          "path": "reports/labelled-task-coverage/second-mambascd-64a7b2c6/summary.json",
+          "sha256": "62189055ea37717a26f9855965c748e6dc65a4cffe131e81a40855f6ffdfe937",
+          "protocol": {
+            "limit": "Pixel F1 and per-date mIoU diagnostic, not the author's SeK benchmark",
+            "manifest_sha256": "76fafe5f46e55a1185a74606bd16ba63c08f7f8ff1a6346fc440a9658dee82fc",
+            "scope": "fixed ID-hash sample, native 512, no resize"
+          },
+          "weight_binding": "exact_hash",
+          "eligible_for_routing": false,
+          "cost": {
+            "device": "cuda:0"
+          }
+        }
+      ],
+      "reference_evidence": []
+    }
+  ],
+  "recommended_tool": null,
+  "selection_contract_sha256": "782253c5cde59588544d5f1976dbf16b72dde8eed03c2ec1b264e6830abeec5e",
+  "scope": "Task and input prechecks with local file/header verification. Dataset identity is caller-declared. Candidate order follows registry IDs. Model tools perform complete validation.",
+  "recommendation_requirement": "Exact-domain frozen routing references and a task-specific selection policy"
+}

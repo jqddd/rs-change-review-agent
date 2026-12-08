@@ -1,0 +1,23 @@
+{
+  "study_sha256": "5da5fc7a58ed287d3f7c8768a9fb5836c029628469c00f8026df4db6b05fb713",
+  "row": {
+    "dataset_id": "s2looking",
+    "id": "scene-4600-cell-15",
+    "strategy": "llm_agent",
+    "selected_tool": null,
+    "accepted": false,
+    "model_calls": 0,
+    "model_seconds": 0,
+    "scheduler_seconds": 1.6298722000001362,
+    "estimated_inference_and_scheduler_seconds": 1.6298722000001362,
+    "reason": "上游输入检查显示 shared_gate_passed=false 且 known_alignment_failure=true（alignment_status=misaligned），按共同策略不允许候选推理，需转人工。此外，参考集中全部 7 个候选的 reference_f1 均为 0.0，虽达到 F1 下限 0.0，但无任何区分性精度证据；且当前可用工具仅有 rs_evaluate_result 与 rs_compare_predictions，没有可执行建筑变化预测的模型工具，无法实际获取预测并检查。未调用任何工具，未生成文件。"
+  },
+  "metadata": {
+    "sample": "s2looking-scene-4600-cell-15",
+    "execution_status": "completed",
+    "model_attempts": 0,
+    "accepted": false,
+    "agent_record": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\s2looking-scene-4600-cell-15\\agent_result.json",
+    "decision_parsing": "strict_json"
+  }
+}

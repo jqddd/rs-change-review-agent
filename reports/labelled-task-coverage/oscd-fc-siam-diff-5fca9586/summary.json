@@ -1,0 +1,48 @@
+{
+  "dataset": "OSCD",
+  "dataset_source": "https://rcdaudt.github.io/oscd/",
+  "label_zip_sha256": "2e195eaa1b788b99fa93ea8073e3780bc0b763000b0c49dbf70548acf1e5d67d",
+  "limit": "Exact weight publisher training-city list is unavailable; do not assert independent training exclusion.",
+  "manifest": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\OSCD\\test-manifest.json",
+  "manifest_sha256": "b9d0595ec60a9d25f5cf482301dd5f77a8e712d609ff79572c9bf474596a74ea",
+  "model": {
+    "algorithm": "FC-Siam-diff",
+    "checkpoint_path": "D:\\AIProjects\\Change-Agent\\RS-Weight\\fc_siam_diff\\net_final.pth.tar",
+    "checkpoint_sha256": "bae5c55b7c6c9cfd979538dc10930f5cf28d0a8825812d8e398487ab30bde96b",
+    "configuration": "published_OSCD_13_band_reproduction",
+    "device": "cuda:0",
+    "parameters": 1351586,
+    "random_weight_fallback": false,
+    "runtime_weights_only": true,
+    "state_dict_strict": true,
+    "upstream": {
+      "architecture_commit": "4dd83231f25319a7ebb16cbfa9912541ceabac9a",
+      "architecture_file": "siamunet_diff.py",
+      "architecture_repo": "https://github.com/rcdaudt/fully_convolutional_change_detection",
+      "architecture_sha256": "7fb2db177141865333d931ff24c00c35b9df60481ce2b978d3db674867f01e07",
+      "checked_client_date": "2026-11-29",
+      "license_notice": "Original architecture has author credit but no standalone license file in repository tree. Weight publisher README declares MIT, no standalone LICENSE found. No broader redistribution rights are inferred.",
+      "original_notebook_sha256": "2a7ba518088d15cbe958a8843f4a3455e12769e2b760a4af5d24c2ff3783fc31",
+      "publisher_reported_training": "OSCD, 50 epochs; not trained in this project",
+      "source_notice": "Publisher README refers to the original training notebook. Channel count is verified from the actual state_dict; complete training split and run metadata are not bundled.",
+      "weight_commit": "c0935a0377ea5ddad5303d65004889989e03646b",
+      "weight_path": "Trained models/FC-Siam-diff/net_final.pth.tar",
+      "weight_publisher": "smile-research/DeepEnsembles4ChangeDetection",
+      "weight_url": "https://raw.githubusercontent.com/smile-research/DeepEnsembles4ChangeDetection/c0935a0377ea5ddad5303d65004889989e03646b/Trained%20models/FC-Siam-diff/net_final.pth.tar"
+    }
+  },
+  "scope": "All ten official test cities, publisher rectified 13 bands, scalar z-score over each whole date scene. Native 96 windows, overlap scored once.",
+  "scores": {
+    "f1": 0.40967393834239646,
+    "fn": 110673,
+    "fp": 28824,
+    "image_count": 10,
+    "iou": 0.2576037381387007,
+    "pixel_accuracy": 0.954678394872408,
+    "precision": 0.6267674936551509,
+    "recall": 0.3042803170791504,
+    "specificity": 0.9901249083974252,
+    "tn": 2890035,
+    "tp": 48404
+  }
+}

@@ -53,6 +53,22 @@ def absolute_path(value: str, field: str) -> Path:
     return path.resolve()
 
 
+def operation_directory(output_dir: str, operation: str) -> Path:
+    directory = absolute_path(output_dir, "output_dir") / f"{operation}_{uuid4().hex}"
+    directory.mkdir(parents=True, exist_ok=False)
+    return directory
+
+
+def operation_result(directory, summary, diagnostics, started, *, artifacts=(), provenance=None, warnings=()):
+    path = directory / "result.json"
+    result = InferenceResult(run_id=directory.name, summary=summary,
+                             artifacts=[*artifacts, {"kind": "run_record", "path": str(path)}],
+                             diagnostics=diagnostics, warnings=list(warnings),
+                             elapsed_seconds=time.perf_counter() - started, provenance=provenance or {})
+    path.write_text(result.model_dump_json(indent=2), encoding="utf-8")
+    return result
+
+
 def validate_image(value: str, field: str, input_size: tuple[int, int] = (256, 256)) -> Path:
     path = absolute_path(value, field)
     if not path.is_file():
@@ -62,6 +78,8 @@ def validate_image(value: str, field: str, input_size: tuple[int, int] = (256, 2
             if image.format not in {"PNG", "JPEG"} or image.mode != "RGB" or image.size != input_size:
                 raise ValueError(f"{field}: expected RGB PNG/JPEG, exactly {input_size[0]}x{input_size[1]}; no automatic resizing or channel conversion")
             image.load()
+            if any("nodata" in key.casefold() for key in image.info) or image.info.get("fully_valid") == "false":
+                raise ValueError(f"{field}: image declares invalid coverage; use the grid/valid-mask tools before detection")
     except OSError as exc:
         raise ValueError(f"{field}: cannot decode image: {path}") from exc
     return path
@@ -227,7 +245,12 @@ def build_server(service: InferenceService, name: str, tool_name: str, descripti
         faulthandler.dump_traceback_later(int(os.environ["RS_MCP_DEBUG_STACK_SECONDS"]), repeat=True)
     width, height = service.input_size
     server = FastMCP(name, instructions=f"Local inference only. Inputs must be aligned RGB {width}x{height} PNG/JPEG files. No training or testing tools are exposed.")
+    register_detector(server, service, tool_name, description, resource_id=service.algorithm.lower())
+    return server
 
+
+def register_detector(server: FastMCP, service: InferenceService, tool_name: str, description: str, *, resource_id=None):
+    width, height = service.input_size
     @server.tool(name=tool_name, description=description, annotations=ToolAnnotations(
         title=description.split(".")[0], readOnlyHint=False, destructiveHint=False,
         idempotentHint=False, openWorldHint=False))
@@ -238,7 +261,7 @@ def build_server(service: InferenceService, name: str, tool_name: str, descripti
     ) -> InferenceResult:
         return service.run(image_before, image_after, output_dir)
 
-    @server.resource(f"rs://capabilities/{service.algorithm.lower()}")
+    @server.resource(f"rs://capabilities/{resource_id or tool_name}")
     def capability_profile() -> str:
         """Read the algorithm's supported task and limits, without loading its model."""
         profile = {
@@ -250,6 +273,7 @@ def build_server(service: InferenceService, name: str, tool_name: str, descripti
             "automatic_resize": False, "supported_devices": ["cpu", "cuda:0"],
             "device_selection": "server environment RS_DEVICE; auto prefers CUDA when available",
             "training_dataset": service.training_dataset,
+            "available_for_inference": service.weight_path.is_file(),
             "output_labels": {"0": "unchanged_or_other", "1": service.task},
             "original_target_class": 1 if service.algorithm == "MCI" else None,
             "output_artifacts": ["mask_label", "mask_viz", "run_record"] + (["semantic_before", "semantic_after", "transition_label"] if service.semantic_labels else []),

@@ -1,0 +1,734 @@
+{
+  "clean": [
+    {
+      "cost_basis": "fresh matched60 serial audit; unfiltered",
+      "cost_pairs": 60,
+      "f1": 0.9033214505526896,
+      "fn": 749523,
+      "fp": 538843,
+      "full_pass_max_ms": 2661442.5407,
+      "full_pass_mean_ms": 2681.7711110419887,
+      "full_pass_median_ms": 1292.2439999999965,
+      "full_pass_p95_ms": 1350.016860000028,
+      "image_count": 1929,
+      "iou": 0.8236884463619113,
+      "mean_ms": 1818.2828533333332,
+      "median_ms": 1819.8253500000021,
+      "model": "ddpm_cd",
+      "no_building_any_fp_images": 121,
+      "no_building_fp_pixel_rate": 0.0007520797250386537,
+      "no_building_images": 1051,
+      "p95_ms": 1838.7705499999968,
+      "peak_allocated_mib": 2693.912109375,
+      "peak_reserved_mib": 2866.0,
+      "precision": 0.9178317799421544,
+      "recall": 0.8892627786758126,
+      "tn": 119111618,
+      "tp": 6018960
+    },
+    {
+      "cost_basis": "fresh matched60 serial audit; unfiltered",
+      "cost_pairs": 60,
+      "f1": 0.8990222051957208,
+      "fn": 770250,
+      "fp": 577188,
+      "full_pass_max_ms": 190.2171999999993,
+      "full_pass_mean_ms": 68.56298133748072,
+      "full_pass_median_ms": 69.4105000000036,
+      "full_pass_p95_ms": 83.42135999999911,
+      "image_count": 1929,
+      "iou": 0.816567063784915,
+      "mean_ms": 75.98081833333326,
+      "median_ms": 75.85560000000058,
+      "model": "changeformer",
+      "no_building_any_fp_images": 80,
+      "no_building_fp_pixel_rate": 0.0006911171605539368,
+      "no_building_images": 1051,
+      "p95_ms": 79.54437999999779,
+      "peak_allocated_mib": 460.34326171875,
+      "peak_reserved_mib": 982.0,
+      "precision": 0.912220373417915,
+      "recall": 0.8862004972162891,
+      "tn": 119073273,
+      "tp": 5998233
+    },
+    {
+      "cost_basis": "fresh matched60 serial audit; unfiltered",
+      "cost_pairs": 60,
+      "f1": 0.894066888794211,
+      "fn": 719555,
+      "fp": 713854,
+      "full_pass_max_ms": 51.90929999999838,
+      "full_pass_mean_ms": 18.678264230171088,
+      "full_pass_median_ms": 18.355599999999583,
+      "full_pass_p95_ms": 22.317379999999073,
+      "image_count": 1929,
+      "iou": 0.8084276343073027,
+      "mean_ms": 21.25147333333339,
+      "median_ms": 20.95215000000028,
+      "model": "bit",
+      "no_building_any_fp_images": 139,
+      "no_building_fp_pixel_rate": 0.0008729595325880114,
+      "no_building_images": 1051,
+      "p95_ms": 24.08213999999953,
+      "peak_allocated_mib": 89.35595703125,
+      "peak_reserved_mib": 114.0,
+      "precision": 0.8944437363203487,
+      "recall": 0.8936903586815539,
+      "tn": 118936607,
+      "tp": 6048928
+    },
+    {
+      "cost_basis": "fresh matched60 serial audit; unfiltered",
+      "cost_pairs": 60,
+      "f1": 0.9041652304254829,
+      "fn": 728874,
+      "fp": 551433,
+      "full_pass_max_ms": 30.975499999996714,
+      "full_pass_mean_ms": 17.067327838258155,
+      "full_pass_median_ms": 16.87869999999947,
+      "full_pass_p95_ms": 19.86361999999957,
+      "image_count": 1929,
+      "iou": 0.8250926649977951,
+      "mean_ms": 18.28684666666659,
+      "median_ms": 18.097850000000193,
+      "model": "tinycd",
+      "no_building_any_fp_images": 61,
+      "no_building_fp_pixel_rate": 0.0005974011915735014,
+      "no_building_images": 1051,
+      "p95_ms": 20.126215000000332,
+      "peak_allocated_mib": 55.251953125,
+      "peak_reserved_mib": 80.0,
+      "precision": 0.9163359905763003,
+      "recall": 0.8923135361350542,
+      "tn": 119099028,
+      "tp": 6039609
+    }
+  ],
+  "created_utc": "2026-11-23T02:05:48.118084+00:00",
+  "ddpm_blur_repeat_audit": {
+    "conclusion": "Clean and blur predictions independently reproduced. Full official decoder features match adapter logits exactly on first blur case. This supports a model/profile sensitivity finding under this fixed perturbation; not a universal statement about diffusion models.",
+    "full_decoder_feature_vs_pruned_logits_max_abs_diff": 0.0,
+    "repeated_cases": [
+      {
+        "blur_repeated_mask_equal": true,
+        "blurred": {
+          "f1": 0.010558865676144506,
+          "fn": 13119,
+          "fp": 0,
+          "iou": 0.005307453180680871,
+          "pixel_accuracy": 0.7998199462890625,
+          "precision": 1.0,
+          "recall": 0.005307453180680871,
+          "specificity": 1.0,
+          "tn": 52347,
+          "tp": 70
+        },
+        "clean": {
+          "f1": 0.9241346980232831,
+          "fn": 1361,
+          "fp": 581,
+          "iou": 0.8589687726942629,
+          "pixel_accuracy": 0.970367431640625,
+          "precision": 0.9531791441695544,
+          "recall": 0.8968079460156191,
+          "specificity": 0.9889009876401704,
+          "tn": 51766,
+          "tp": 11828
+        },
+        "clean_repeated_mask_equal": true,
+        "name": "test_000004.png"
+      },
+      {
+        "blur_repeated_mask_equal": true,
+        "blurred": {
+          "f1": 0.01252559315909912,
+          "fn": 16398,
+          "fp": 0,
+          "iou": 0.00630226639195249,
+          "pixel_accuracy": 0.749786376953125,
+          "precision": 1.0,
+          "recall": 0.00630226639195249,
+          "specificity": 1.0,
+          "tn": 49034,
+          "tp": 104
+        },
+        "clean": {
+          "f1": 0.9421914925597474,
+          "fn": 831,
+          "fp": 1092,
+          "iou": 0.8907013754689098,
+          "pixel_accuracy": 0.9706573486328125,
+          "precision": 0.9348565292608721,
+          "recall": 0.9496424675796873,
+          "specificity": 0.9777297385487621,
+          "tn": 47942,
+          "tp": 15671
+        },
+        "clean_repeated_mask_equal": true,
+        "name": "test_000017.png"
+      },
+      {
+        "blur_repeated_mask_equal": true,
+        "blurred": {
+          "f1": 0.006036790250014238,
+          "fn": 17453,
+          "fp": 0,
+          "iou": 0.003027533417114132,
+          "pixel_accuracy": 0.7336883544921875,
+          "precision": 1.0,
+          "recall": 0.003027533417114132,
+          "specificity": 1.0,
+          "tn": 48030,
+          "tp": 53
+        },
+        "clean": {
+          "f1": 0.9528146888421295,
+          "fn": 978,
+          "fp": 659,
+          "iou": 0.9098816405174787,
+          "pixel_accuracy": 0.9750213623046875,
+          "precision": 0.9616570663873858,
+          "recall": 0.9441334399634411,
+          "specificity": 0.986279408702894,
+          "tn": 47371,
+          "tp": 16528
+        },
+        "clean_repeated_mask_equal": true,
+        "name": "test_000018.png"
+      }
+    ],
+    "seed": 0,
+    "selection": "first3 building-positive cases in predeclared blur subset, no outcome-based case selection"
+  },
+  "limitations": [
+    "Not the published LEVIR-CD evaluation or independent OOD generalization",
+    "LEVIR-CD training / LEVIR-MCI geographic and sample overlap not excluded",
+    "No training, threshold selection, checkpoint/seed selection on these labels",
+    "GT-derived scenarios and post-hoc oracle choices are descriptive, not deployable routing or Agent gains",
+    "Unannotated changes may exist; negative groups mean no annotated building change"
+  ],
+  "observations": {
+    "clean_iou_ranking": [
+      "tinycd",
+      "ddpm_cd",
+      "changeformer",
+      "bit"
+    ],
+    "fastest_measured_pipeline": "tinycd",
+    "fewest_negative_images_with_any_fp": "tinycd",
+    "interpretation": "Point estimates for these fixed pretrained profiles and tiles. Close scores are not evidence of statistical significance or universal model superiority. No deployment policy chosen or tuned.",
+    "leader_margin_over_second_pp": 0.14042186358838027,
+    "stress_iou_leaders": {
+      "blur_1_5": "changeformer",
+      "noise_10": "ddpm_cd",
+      "shift_4_4": "ddpm_cd"
+    }
+  },
+  "offline_per_image_oracle": {
+    "interpretation": "Select maximal image IoU on building-positive tiles, minimal FP on negatives, ties fixed MODEL_NAMES order. Uses GT: diagnostic only, not a global micro-IoU upper bound or deployable Agent.",
+    "selections": {
+      "bit": 150,
+      "changeformer": 249,
+      "ddpm_cd": 1333,
+      "tinycd": 197
+    },
+    "summary": {
+      "f1": 0.9177287021360674,
+      "fn": 615319,
+      "fp": 487902,
+      "image_count": 1929,
+      "iou": 0.8479654814346262,
+      "pixel_accuracy": 0.9912732936607982,
+      "precision": 0.9265325777518247,
+      "recall": 0.9090905598787793,
+      "specificity": 0.9959222722927913,
+      "tn": 119162559,
+      "tp": 6153164
+    }
+  },
+  "pair_diagnostics": [
+    {
+      "a": "ddpm_cd",
+      "a_adds_fp_pixels": 208162,
+      "a_corrects_b_fn_pixels": 242491,
+      "b": "changeformer",
+      "b_adds_fp_pixels": 246507,
+      "b_corrects_a_fn_pixels": 221764,
+      "disagreement_pixels": 918924,
+      "fixed_intersection_diagnostic": {
+        "f1": 0.8972714584207239,
+        "fn": 992014,
+        "fp": 330681,
+        "image_count": 1929,
+        "iou": 0.8136829914057486,
+        "pixel_accuracy": 0.9895372089170433,
+        "precision": 0.9458534668380505,
+        "recall": 0.8534362869789287,
+        "specificity": 0.9972362747520045,
+        "tn": 119319780,
+        "tp": 5776469
+      },
+      "fixed_union_diagnostic": {
+        "f1": 0.9048096288992825,
+        "fn": 527759,
+        "fp": 785350,
+        "image_count": 1929,
+        "iou": 0.8261665302899865,
+        "pixel_accuracy": 0.9896130361601502,
+        "precision": 0.8882234943725329,
+        "recall": 0.922026988913173,
+        "specificity": 0.9934362977506622,
+        "tn": 118865111,
+        "tp": 6240724
+      },
+      "interpretation": "Offline descriptive comparison only; OR/AND run both models and require summed cost. No learned or Agent policy evaluated.",
+      "negative_image_fewer_fp_wins": {
+        "changeformer": 95,
+        "ddpm_cd": 52,
+        "ties": 904
+      },
+      "positive_image_iou_wins": {
+        "changeformer": 307,
+        "ddpm_cd": 527,
+        "ties": 44
+      },
+      "shared_fn_pixels": 527759,
+      "shared_fp_pixels": 330681
+    },
+    {
+      "a": "ddpm_cd",
+      "a_adds_fp_pixels": 191782,
+      "a_corrects_b_fn_pixels": 239378,
+      "b": "bit",
+      "b_adds_fp_pixels": 366793,
+      "b_corrects_a_fn_pixels": 269346,
+      "disagreement_pixels": 1067299,
+      "fixed_intersection_diagnostic": {
+        "f1": 0.8963979103422487,
+        "fn": 988901,
+        "fp": 347061,
+        "image_count": 1929,
+        "iou": 0.8122473840369759,
+        "pixel_accuracy": 0.9894322642024284,
+        "precision": 0.9433521750818515,
+        "recall": 0.8538962127850509,
+        "specificity": 0.9970993759898676,
+        "tn": 119303400,
+        "tp": 5779582
+      },
+      "fixed_union_diagnostic": {
+        "f1": 0.9007469690974168,
+        "fn": 480177,
+        "fp": 905636,
+        "image_count": 1929,
+        "iou": 0.8194173168281597,
+        "pixel_accuracy": 0.9890379324794866,
+        "precision": 0.8741113008695371,
+        "recall": 0.9290569245723156,
+        "specificity": 0.9924309861204798,
+        "tn": 118744825,
+        "tp": 6288306
+      },
+      "interpretation": "Offline descriptive comparison only; OR/AND run both models and require summed cost. No learned or Agent policy evaluated.",
+      "negative_image_fewer_fp_wins": {
+        "bit": 85,
+        "ddpm_cd": 104,
+        "ties": 862
+      },
+      "positive_image_iou_wins": {
+        "bit": 273,
+        "ddpm_cd": 563,
+        "ties": 42
+      },
+      "shared_fn_pixels": 480177,
+      "shared_fp_pixels": 347061
+    },
+    {
+      "a": "ddpm_cd",
+      "a_adds_fp_pixels": 214779,
+      "a_corrects_b_fn_pixels": 222745,
+      "b": "tinycd",
+      "b_adds_fp_pixels": 227369,
+      "b_corrects_a_fn_pixels": 243394,
+      "disagreement_pixels": 908287,
+      "fixed_intersection_diagnostic": {
+        "f1": 0.8994215270636544,
+        "fn": 972268,
+        "fp": 324064,
+        "image_count": 1929,
+        "iou": 0.8172261671300874,
+        "pixel_accuracy": 0.9897457457008975,
+        "precision": 0.9470507798745776,
+        "recall": 0.8563536319733683,
+        "specificity": 0.9972915775059153,
+        "tn": 119326397,
+        "tp": 5796215
+      },
+      "fixed_union_diagnostic": {
+        "f1": 0.9077816567876218,
+        "fn": 506129,
+        "fp": 766212,
+        "image_count": 1929,
+        "iou": 0.8311356995870437,
+        "pixel_accuracy": 0.9899355194740433,
+        "precision": 0.8909860133631811,
+        "recall": 0.9252226828374984,
+        "specificity": 0.9935962469881332,
+        "tn": 118884249,
+        "tp": 6262354
+      },
+      "interpretation": "Offline descriptive comparison only; OR/AND run both models and require summed cost. No learned or Agent policy evaluated.",
+      "negative_image_fewer_fp_wins": {
+        "ddpm_cd": 34,
+        "ties": 917,
+        "tinycd": 100
+      },
+      "positive_image_iou_wins": {
+        "ddpm_cd": 499,
+        "ties": 44,
+        "tinycd": 335
+      },
+      "shared_fn_pixels": 506129,
+      "shared_fp_pixels": 324064
+    },
+    {
+      "a": "changeformer",
+      "a_adds_fp_pixels": 182156,
+      "a_corrects_b_fn_pixels": 203160,
+      "b": "bit",
+      "b_adds_fp_pixels": 318822,
+      "b_corrects_a_fn_pixels": 253855,
+      "disagreement_pixels": 957993,
+      "fixed_intersection_diagnostic": {
+        "f1": 0.8943988341939724,
+        "fn": 973410,
+        "fp": 395032,
+        "image_count": 1929,
+        "iou": 0.8089705961389067,
+        "pixel_accuracy": 0.9891753406831179,
+        "precision": 0.9361833119147414,
+        "recall": 0.856184908789754,
+        "specificity": 0.9966984498287892,
+        "tn": 119255429,
+        "tp": 5795073
+      },
+      "fixed_union_diagnostic": {
+        "f1": 0.8985091956134915,
+        "fn": 516395,
+        "fp": 896010,
+        "image_count": 1929,
+        "iou": 0.8157210137709043,
+        "pixel_accuracy": 0.988827584258258,
+        "precision": 0.874650571382765,
+        "recall": 0.9237059471080891,
+        "specificity": 0.992511437126849,
+        "tn": 118754451,
+        "tp": 6252088
+      },
+      "interpretation": "Offline descriptive comparison only; OR/AND run both models and require summed cost. No learned or Agent policy evaluated.",
+      "negative_image_fewer_fp_wins": {
+        "bit": 48,
+        "changeformer": 115,
+        "ties": 888
+      },
+      "positive_image_iou_wins": {
+        "bit": 330,
+        "changeformer": 500,
+        "ties": 48
+      },
+      "shared_fn_pixels": 516395,
+      "shared_fp_pixels": 395032
+    },
+    {
+      "a": "changeformer",
+      "a_adds_fp_pixels": 222938,
+      "a_corrects_b_fn_pixels": 194292,
+      "b": "tinycd",
+      "b_adds_fp_pixels": 197183,
+      "b_corrects_a_fn_pixels": 235668,
+      "disagreement_pixels": 850081,
+      "fixed_intersection_diagnostic": {
+        "f1": 0.8979790161026726,
+        "fn": 964542,
+        "fp": 354250,
+        "image_count": 1929,
+        "iou": 0.8148474749790565,
+        "pixel_accuracy": 0.9895680824544777,
+        "precision": 0.9424749898143789,
+        "recall": 0.8574950989756494,
+        "specificity": 0.9970392926442632,
+        "tn": 119296211,
+        "tp": 5803941
+      },
+      "fixed_union_diagnostic": {
+        "f1": 0.9049882936874467,
+        "fn": 534582,
+        "fp": 774371,
+        "image_count": 1929,
+        "iou": 0.8264644920874777,
+        "pixel_accuracy": 0.989645910979924,
+        "precision": 0.8895061435971663,
+        "recall": 0.9210189343756939,
+        "specificity": 0.9935280566950762,
+        "tn": 118876090,
+        "tp": 6233901
+      },
+      "interpretation": "Offline descriptive comparison only; OR/AND run both models and require summed cost. No learned or Agent policy evaluated.",
+      "negative_image_fewer_fp_wins": {
+        "changeformer": 41,
+        "ties": 946,
+        "tinycd": 64
+      },
+      "positive_image_iou_wins": {
+        "changeformer": 416,
+        "ties": 46,
+        "tinycd": 416
+      },
+      "shared_fn_pixels": 534582,
+      "shared_fp_pixels": 354250
+    },
+    {
+      "a": "bit",
+      "a_adds_fp_pixels": 329645,
+      "a_corrects_b_fn_pixels": 235589,
+      "b": "tinycd",
+      "b_adds_fp_pixels": 167224,
+      "b_corrects_a_fn_pixels": 226270,
+      "disagreement_pixels": 958728,
+      "fixed_intersection_diagnostic": {
+        "f1": 0.89670293091232,
+        "fn": 955144,
+        "fp": 384209,
+        "image_count": 1929,
+        "iou": 0.8127484029789064,
+        "pixel_accuracy": 0.9894054406909142,
+        "precision": 0.9380062889387868,
+        "recall": 0.8588835932660243,
+        "specificity": 0.9967889049754685,
+        "tn": 119266252,
+        "tp": 5813339
+      },
+      "fixed_union_diagnostic": {
+        "f1": 0.9013007693705866,
+        "fn": 493285,
+        "fp": 881078,
+        "image_count": 1929,
+        "iou": 0.8203343956600908,
+        "pixel_accuracy": 0.9891285043482091,
+        "precision": 0.8768803774477116,
+        "recall": 0.9271203015505838,
+        "specificity": 0.9926362339715515,
+        "tn": 118769383,
+        "tp": 6275198
+      },
+      "interpretation": "Offline descriptive comparison only; OR/AND run both models and require summed cost. No learned or Agent policy evaluated.",
+      "negative_image_fewer_fp_wins": {
+        "bit": 36,
+        "ties": 899,
+        "tinycd": 116
+      },
+      "positive_image_iou_wins": {
+        "bit": 281,
+        "ties": 50,
+        "tinycd": 547
+      },
+      "shared_fn_pixels": 493285,
+      "shared_fp_pixels": 384209
+    }
+  ],
+  "protocol_sha256": "daf1b124777a53c577f79d8c64466784d8782ca808a5600957d2326abd6f179f",
+  "raw_result_base": "D:\\AIProjects\\Change-Agent\\work\\model-suitability-eval-20261122",
+  "selected_cases": [
+    {
+      "name": "test_000538.png",
+      "reason": "Best model: median positive IoU",
+      "reference_model": "tinycd"
+    },
+    {
+      "name": "test_000092.png",
+      "reason": "Best model: lowest positive IoU",
+      "reference_model": "tinycd"
+    },
+    {
+      "name": "test_000242.png",
+      "reason": "Largest model disagreement",
+      "reference_model": "tinycd"
+    },
+    {
+      "name": "test_000740.png",
+      "reason": "Best model: largest negative FP",
+      "reference_model": "tinycd"
+    }
+  ],
+  "stress": [
+    {
+      "clean_matched_f1": 0.90946769225975,
+      "clean_matched_iou": 0.8339667571557842,
+      "f1": 0.11128235836924617,
+      "image_count": 60,
+      "iou": 0.058919531388060165,
+      "iou_delta_pp": -77.5047225767724,
+      "model": "ddpm_cd",
+      "no_building_any_fp_images": 3,
+      "no_building_fp_pixel_rate": 0.0005756378173828125,
+      "precision": 0.7811466372657111,
+      "recall": 0.05990846730295631,
+      "transform": "blur_1_5"
+    },
+    {
+      "clean_matched_f1": 0.90946769225975,
+      "clean_matched_iou": 0.8339667571557842,
+      "f1": 0.9078242173973714,
+      "image_count": 60,
+      "iou": 0.8312070564630615,
+      "iou_delta_pp": -0.27597006927226886,
+      "model": "ddpm_cd",
+      "no_building_any_fp_images": 5,
+      "no_building_fp_pixel_rate": 0.002526092529296875,
+      "precision": 0.8882360080098708,
+      "recall": 0.9282958641172803,
+      "transform": "noise_10"
+    },
+    {
+      "clean_matched_f1": 0.90946769225975,
+      "clean_matched_iou": 0.8339667571557842,
+      "f1": 0.7686633733091983,
+      "image_count": 60,
+      "iou": 0.6242512052735484,
+      "iou_delta_pp": -20.97155518822358,
+      "model": "ddpm_cd",
+      "no_building_any_fp_images": 5,
+      "no_building_fp_pixel_rate": 0.00224456787109375,
+      "precision": 0.7588579433091628,
+      "recall": 0.7787255181744195,
+      "transform": "shift_4_4"
+    },
+    {
+      "clean_matched_f1": 0.9013799058003609,
+      "clean_matched_iou": 0.8204655190264196,
+      "f1": 0.896383417568057,
+      "image_count": 60,
+      "iou": 0.812223585470939,
+      "iou_delta_pp": -0.824193355548064,
+      "model": "changeformer",
+      "no_building_any_fp_images": 4,
+      "no_building_fp_pixel_rate": 0.0023761749267578124,
+      "precision": 0.8902301726294721,
+      "recall": 0.902622316643942,
+      "transform": "blur_1_5"
+    },
+    {
+      "clean_matched_f1": 0.9013799058003609,
+      "clean_matched_iou": 0.8204655190264196,
+      "f1": 0.8994855764752155,
+      "image_count": 60,
+      "iou": 0.8173319288213385,
+      "iou_delta_pp": -0.31335902050810827,
+      "model": "changeformer",
+      "no_building_any_fp_images": 4,
+      "no_building_fp_pixel_rate": 0.002523040771484375,
+      "precision": 0.8812249657759975,
+      "recall": 0.9185189882783186,
+      "transform": "noise_10"
+    },
+    {
+      "clean_matched_f1": 0.9013799058003609,
+      "clean_matched_iou": 0.8204655190264196,
+      "f1": 0.7334734418917739,
+      "image_count": 60,
+      "iou": 0.5791220382992535,
+      "iou_delta_pp": -24.134348072716616,
+      "model": "changeformer",
+      "no_building_any_fp_images": 10,
+      "no_building_fp_pixel_rate": 0.0025119781494140625,
+      "precision": 0.71371,
+      "recall": 0.7543626005432772,
+      "transform": "shift_4_4"
+    },
+    {
+      "clean_matched_f1": 0.894556239371609,
+      "clean_matched_iou": 0.8092281771648857,
+      "f1": 0.8875347796178605,
+      "image_count": 60,
+      "iou": 0.7978090131330005,
+      "iou_delta_pp": -1.1419164031885254,
+      "model": "bit",
+      "no_building_any_fp_images": 8,
+      "no_building_fp_pixel_rate": 0.002547454833984375,
+      "precision": 0.862836495752942,
+      "recall": 0.9136886831340965,
+      "transform": "blur_1_5"
+    },
+    {
+      "clean_matched_f1": 0.894556239371609,
+      "clean_matched_iou": 0.8092281771648857,
+      "f1": 0.89376205983196,
+      "image_count": 60,
+      "iou": 0.8079293137389553,
+      "iou_delta_pp": -0.1298863425930441,
+      "model": "bit",
+      "no_building_any_fp_images": 7,
+      "no_building_fp_pixel_rate": 0.002619171142578125,
+      "precision": 0.8579957604869606,
+      "recall": 0.9326399678684296,
+      "transform": "noise_10"
+    },
+    {
+      "clean_matched_f1": 0.894556239371609,
+      "clean_matched_iou": 0.8092281771648857,
+      "f1": 0.7234469949326712,
+      "image_count": 60,
+      "iou": 0.5667191194262353,
+      "iou_delta_pp": -24.25090577386504,
+      "model": "bit",
+      "no_building_any_fp_images": 8,
+      "no_building_fp_pixel_rate": 0.002896881103515625,
+      "precision": 0.6923136368466302,
+      "recall": 0.7575123400027481,
+      "transform": "shift_4_4"
+    },
+    {
+      "clean_matched_f1": 0.8975743487642417,
+      "clean_matched_iou": 0.8141812989911024,
+      "f1": 0.8889088166098726,
+      "image_count": 60,
+      "iou": 0.8000322834869964,
+      "iou_delta_pp": -1.4149015504105966,
+      "model": "tinycd",
+      "no_building_any_fp_images": 3,
+      "no_building_fp_pixel_rate": 0.002254486083984375,
+      "precision": 0.8872613544222486,
+      "recall": 0.8905624081766391,
+      "transform": "blur_1_5"
+    },
+    {
+      "clean_matched_f1": 0.8975743487642417,
+      "clean_matched_iou": 0.8141812989911024,
+      "f1": 0.8974213277682501,
+      "image_count": 60,
+      "iou": 0.8139295184730564,
+      "iou_delta_pp": -0.025178051804597423,
+      "model": "tinycd",
+      "no_building_any_fp_images": 2,
+      "no_building_fp_pixel_rate": 0.0024600982666015624,
+      "precision": 0.8776281358295361,
+      "recall": 0.9181279132447602,
+      "transform": "noise_10"
+    },
+    {
+      "clean_matched_f1": 0.8975743487642417,
+      "clean_matched_iou": 0.8141812989911024,
+      "f1": 0.7317494870379435,
+      "image_count": 60,
+      "iou": 0.5769755104052035,
+      "iou_delta_pp": -23.720578858589892,
+      "model": "tinycd",
+      "no_building_any_fp_images": 4,
+      "no_building_fp_pixel_rate": 0.0022060394287109373,
+      "precision": 0.7212327149911201,
+      "recall": 0.7425775015590154,
+      "transform": "shift_4_4"
+    }
+  ]
+}

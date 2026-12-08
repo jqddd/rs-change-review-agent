@@ -1,0 +1,1119 @@
+{
+  "tools": {
+    "rs_analyze_image_pair": {
+      "server": "domain_review",
+      "name": "rs_analyze_image_pair",
+      "description": "Profile two existing PNG/JPEG or GeoTIFF paths. Inspects translation on RGB256 and preserves unknown metadata.",
+      "input_schema": {
+        "properties": {
+          "image_before": {
+            "title": "Image Before",
+            "type": "string"
+          },
+          "image_after": {
+            "title": "Image After",
+            "type": "string"
+          },
+          "output_dir": {
+            "title": "Output Dir",
+            "type": "string"
+          }
+        },
+        "required": [
+          "image_before",
+          "image_after",
+          "output_dir"
+        ],
+        "title": "analyzeArguments",
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "default": "0.1",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "artifacts": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Artifacts",
+            "type": "array"
+          },
+          "diagnostics": {
+            "additionalProperties": true,
+            "title": "Diagnostics",
+            "type": "object"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          },
+          "elapsed_seconds": {
+            "title": "Elapsed Seconds",
+            "type": "number"
+          },
+          "provenance": {
+            "additionalProperties": true,
+            "title": "Provenance",
+            "type": "object"
+          }
+        },
+        "required": [
+          "run_id",
+          "summary",
+          "artifacts",
+          "diagnostics",
+          "warnings",
+          "elapsed_seconds",
+          "provenance"
+        ],
+        "title": "InferenceResult",
+        "type": "object"
+      },
+      "capabilities": [
+        {
+          "schema_version": "0.1",
+          "scope": "profiling, registry search, reference matching and review",
+          "routing_task": "building_change",
+          "candidate_tools": [
+            "rs_tinycd_detect_buildings",
+            "rs_tinycd_whu_detect_buildings",
+            "rs_changer_s2looking_detect_buildings"
+          ],
+          "measured_evidence_records": 2,
+          "reports_calibrated_confidence": false
+        }
+      ],
+      "result_contract": "rs_inference"
+    },
+    "rs_search_dataset": {
+      "server": "domain_review",
+      "name": "rs_search_dataset",
+      "description": "Search the local dataset registry by name/id and optionally task ID such as T01.",
+      "input_schema": {
+        "properties": {
+          "query": {
+            "title": "Query",
+            "type": "string"
+          },
+          "output_dir": {
+            "title": "Output Dir",
+            "type": "string"
+          },
+          "task_id": {
+            "default": "",
+            "title": "Task Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query",
+          "output_dir"
+        ],
+        "title": "search_datasetArguments",
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "default": "0.1",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "artifacts": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Artifacts",
+            "type": "array"
+          },
+          "diagnostics": {
+            "additionalProperties": true,
+            "title": "Diagnostics",
+            "type": "object"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          },
+          "elapsed_seconds": {
+            "title": "Elapsed Seconds",
+            "type": "number"
+          },
+          "provenance": {
+            "additionalProperties": true,
+            "title": "Provenance",
+            "type": "object"
+          }
+        },
+        "required": [
+          "run_id",
+          "summary",
+          "artifacts",
+          "diagnostics",
+          "warnings",
+          "elapsed_seconds",
+          "provenance"
+        ],
+        "title": "InferenceResult",
+        "type": "object"
+      },
+      "capabilities": [
+        {
+          "schema_version": "0.1",
+          "scope": "profiling, registry search, reference matching and review",
+          "routing_task": "building_change",
+          "candidate_tools": [
+            "rs_tinycd_detect_buildings",
+            "rs_tinycd_whu_detect_buildings",
+            "rs_changer_s2looking_detect_buildings"
+          ],
+          "measured_evidence_records": 2,
+          "reports_calibrated_confidence": false
+        }
+      ],
+      "result_contract": "rs_inference"
+    },
+    "rs_match_dataset": {
+      "server": "domain_review",
+      "name": "rs_match_dataset",
+      "description": "Compare image statistics with compatible reference datasets. Distance is descriptive and never confirms dataset identity.",
+      "input_schema": {
+        "properties": {
+          "profile_path": {
+            "title": "Profile Path",
+            "type": "string"
+          },
+          "task_id": {
+            "title": "Task Id",
+            "type": "string"
+          },
+          "output_dir": {
+            "title": "Output Dir",
+            "type": "string"
+          },
+          "top_k": {
+            "default": 3,
+            "title": "Top K",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "profile_path",
+          "task_id",
+          "output_dir"
+        ],
+        "title": "matchArguments",
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "default": "0.1",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "artifacts": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Artifacts",
+            "type": "array"
+          },
+          "diagnostics": {
+            "additionalProperties": true,
+            "title": "Diagnostics",
+            "type": "object"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          },
+          "elapsed_seconds": {
+            "title": "Elapsed Seconds",
+            "type": "number"
+          },
+          "provenance": {
+            "additionalProperties": true,
+            "title": "Provenance",
+            "type": "object"
+          }
+        },
+        "required": [
+          "run_id",
+          "summary",
+          "artifacts",
+          "diagnostics",
+          "warnings",
+          "elapsed_seconds",
+          "provenance"
+        ],
+        "title": "InferenceResult",
+        "type": "object"
+      },
+      "capabilities": [
+        {
+          "schema_version": "0.1",
+          "scope": "profiling, registry search, reference matching and review",
+          "routing_task": "building_change",
+          "candidate_tools": [
+            "rs_tinycd_detect_buildings",
+            "rs_tinycd_whu_detect_buildings",
+            "rs_changer_s2looking_detect_buildings"
+          ],
+          "measured_evidence_records": 2,
+          "reports_calibrated_confidence": false
+        }
+      ],
+      "result_contract": "rs_inference"
+    },
+    "rs_search_model": {
+      "server": "domain_review",
+      "name": "rs_search_model",
+      "description": "Search local model/checkpoint research records. A survey hit alone has unknown operational status.",
+      "input_schema": {
+        "properties": {
+          "query": {
+            "title": "Query",
+            "type": "string"
+          },
+          "output_dir": {
+            "title": "Output Dir",
+            "type": "string"
+          },
+          "task_id": {
+            "default": "",
+            "title": "Task Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query",
+          "output_dir"
+        ],
+        "title": "search_modelArguments",
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "default": "0.1",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "artifacts": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Artifacts",
+            "type": "array"
+          },
+          "diagnostics": {
+            "additionalProperties": true,
+            "title": "Diagnostics",
+            "type": "object"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          },
+          "elapsed_seconds": {
+            "title": "Elapsed Seconds",
+            "type": "number"
+          },
+          "provenance": {
+            "additionalProperties": true,
+            "title": "Provenance",
+            "type": "object"
+          }
+        },
+        "required": [
+          "run_id",
+          "summary",
+          "artifacts",
+          "diagnostics",
+          "warnings",
+          "elapsed_seconds",
+          "provenance"
+        ],
+        "title": "InferenceResult",
+        "type": "object"
+      },
+      "capabilities": [
+        {
+          "schema_version": "0.1",
+          "scope": "profiling, registry search, reference matching and review",
+          "routing_task": "building_change",
+          "candidate_tools": [
+            "rs_tinycd_detect_buildings",
+            "rs_tinycd_whu_detect_buildings",
+            "rs_changer_s2looking_detect_buildings"
+          ],
+          "measured_evidence_records": 2,
+          "reports_calibrated_confidence": false
+        }
+      ],
+      "result_contract": "rs_inference"
+    },
+    "rs_route_building_change": {
+      "server": "domain_review",
+      "name": "rs_route_building_change",
+      "description": "Route a building-change task using the actual image profile, discovered tools and exact-checkpoint local evaluation evidence.",
+      "input_schema": {
+        "properties": {
+          "profile_path": {
+            "title": "Profile Path",
+            "type": "string"
+          },
+          "available_tools": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Available Tools",
+            "type": "array"
+          },
+          "output_dir": {
+            "title": "Output Dir",
+            "type": "string"
+          },
+          "dataset_id": {
+            "default": "",
+            "title": "Dataset Id",
+            "type": "string"
+          },
+          "allow_trial": {
+            "default": false,
+            "title": "Allow Trial",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "profile_path",
+          "available_tools",
+          "output_dir"
+        ],
+        "title": "routeArguments",
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "default": "0.1",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "artifacts": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Artifacts",
+            "type": "array"
+          },
+          "diagnostics": {
+            "additionalProperties": true,
+            "title": "Diagnostics",
+            "type": "object"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          },
+          "elapsed_seconds": {
+            "title": "Elapsed Seconds",
+            "type": "number"
+          },
+          "provenance": {
+            "additionalProperties": true,
+            "title": "Provenance",
+            "type": "object"
+          }
+        },
+        "required": [
+          "run_id",
+          "summary",
+          "artifacts",
+          "diagnostics",
+          "warnings",
+          "elapsed_seconds",
+          "provenance"
+        ],
+        "title": "InferenceResult",
+        "type": "object"
+      },
+      "capabilities": [
+        {
+          "schema_version": "0.1",
+          "scope": "profiling, registry search, reference matching and review",
+          "routing_task": "building_change",
+          "candidate_tools": [
+            "rs_tinycd_detect_buildings",
+            "rs_tinycd_whu_detect_buildings",
+            "rs_changer_s2looking_detect_buildings"
+          ],
+          "measured_evidence_records": 2,
+          "reports_calibrated_confidence": false
+        }
+      ],
+      "result_contract": "rs_inference"
+    },
+    "rs_evaluate_result": {
+      "server": "domain_review",
+      "name": "rs_evaluate_result",
+      "description": "Check a binary PNG/GeoTIFF label mask (0/1/255 ignore) against the reference image grid and flag degenerate results.",
+      "input_schema": {
+        "properties": {
+          "prediction_path": {
+            "title": "Prediction Path",
+            "type": "string"
+          },
+          "reference_image": {
+            "title": "Reference Image",
+            "type": "string"
+          },
+          "output_dir": {
+            "title": "Output Dir",
+            "type": "string"
+          }
+        },
+        "required": [
+          "prediction_path",
+          "reference_image",
+          "output_dir"
+        ],
+        "title": "evaluateArguments",
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "default": "0.1",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "artifacts": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Artifacts",
+            "type": "array"
+          },
+          "diagnostics": {
+            "additionalProperties": true,
+            "title": "Diagnostics",
+            "type": "object"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          },
+          "elapsed_seconds": {
+            "title": "Elapsed Seconds",
+            "type": "number"
+          },
+          "provenance": {
+            "additionalProperties": true,
+            "title": "Provenance",
+            "type": "object"
+          }
+        },
+        "required": [
+          "run_id",
+          "summary",
+          "artifacts",
+          "diagnostics",
+          "warnings",
+          "elapsed_seconds",
+          "provenance"
+        ],
+        "title": "InferenceResult",
+        "type": "object"
+      },
+      "capabilities": [
+        {
+          "schema_version": "0.1",
+          "scope": "profiling, registry search, reference matching and review",
+          "routing_task": "building_change",
+          "candidate_tools": [
+            "rs_tinycd_detect_buildings",
+            "rs_tinycd_whu_detect_buildings",
+            "rs_changer_s2looking_detect_buildings"
+          ],
+          "measured_evidence_records": 2,
+          "reports_calibrated_confidence": false
+        }
+      ],
+      "result_contract": "rs_inference"
+    },
+    "rs_compare_predictions": {
+      "server": "domain_review",
+      "name": "rs_compare_predictions",
+      "description": "Compare two binary 0/1 masks of the same task and grid. 255 is invalid. Produce a disagreement mask.",
+      "input_schema": {
+        "properties": {
+          "first_mask": {
+            "title": "First Mask",
+            "type": "string"
+          },
+          "second_mask": {
+            "title": "Second Mask",
+            "type": "string"
+          },
+          "output_dir": {
+            "title": "Output Dir",
+            "type": "string"
+          }
+        },
+        "required": [
+          "first_mask",
+          "second_mask",
+          "output_dir"
+        ],
+        "title": "compareArguments",
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "default": "0.1",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "artifacts": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Artifacts",
+            "type": "array"
+          },
+          "diagnostics": {
+            "additionalProperties": true,
+            "title": "Diagnostics",
+            "type": "object"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          },
+          "elapsed_seconds": {
+            "title": "Elapsed Seconds",
+            "type": "number"
+          },
+          "provenance": {
+            "additionalProperties": true,
+            "title": "Provenance",
+            "type": "object"
+          }
+        },
+        "required": [
+          "run_id",
+          "summary",
+          "artifacts",
+          "diagnostics",
+          "warnings",
+          "elapsed_seconds",
+          "provenance"
+        ],
+        "title": "InferenceResult",
+        "type": "object"
+      },
+      "capabilities": [
+        {
+          "schema_version": "0.1",
+          "scope": "profiling, registry search, reference matching and review",
+          "routing_task": "building_change",
+          "candidate_tools": [
+            "rs_tinycd_detect_buildings",
+            "rs_tinycd_whu_detect_buildings",
+            "rs_changer_s2looking_detect_buildings"
+          ],
+          "measured_evidence_records": 2,
+          "reports_calibrated_confidence": false
+        }
+      ],
+      "result_contract": "rs_inference"
+    },
+    "rs_score_label_masks": {
+      "server": "domain_review",
+      "name": "rs_score_label_masks",
+      "description": "Score same-taxonomy semantic or binary pixel labels on identical grids and shared valid pixels. Pass explicit class IDs and ignore label.",
+      "input_schema": {
+        "properties": {
+          "prediction_path": {
+            "title": "Prediction Path",
+            "type": "string"
+          },
+          "ground_truth_path": {
+            "title": "Ground Truth Path",
+            "type": "string"
+          },
+          "class_ids": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Class Ids",
+            "type": "array"
+          },
+          "output_dir": {
+            "title": "Output Dir",
+            "type": "string"
+          },
+          "ignore_id": {
+            "default": 255,
+            "title": "Ignore Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "prediction_path",
+          "ground_truth_path",
+          "class_ids",
+          "output_dir"
+        ],
+        "title": "scoreArguments",
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "default": "0.1",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "artifacts": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Artifacts",
+            "type": "array"
+          },
+          "diagnostics": {
+            "additionalProperties": true,
+            "title": "Diagnostics",
+            "type": "object"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          },
+          "elapsed_seconds": {
+            "title": "Elapsed Seconds",
+            "type": "number"
+          },
+          "provenance": {
+            "additionalProperties": true,
+            "title": "Provenance",
+            "type": "object"
+          }
+        },
+        "required": [
+          "run_id",
+          "summary",
+          "artifacts",
+          "diagnostics",
+          "warnings",
+          "elapsed_seconds",
+          "provenance"
+        ],
+        "title": "InferenceResult",
+        "type": "object"
+      },
+      "capabilities": [
+        {
+          "schema_version": "0.1",
+          "scope": "profiling, registry search, reference matching and review",
+          "routing_task": "building_change",
+          "candidate_tools": [
+            "rs_tinycd_detect_buildings",
+            "rs_tinycd_whu_detect_buildings",
+            "rs_changer_s2looking_detect_buildings"
+          ],
+          "measured_evidence_records": 2,
+          "reports_calibrated_confidence": false
+        }
+      ],
+      "result_contract": "rs_inference"
+    },
+    "rs_tinycd_detect_buildings": {
+      "server": "tinycd",
+      "name": "rs_tinycd_detect_buildings",
+      "description": "Detect binary building changes between two aligned RGB optical images using TinyCD (LEVIR-CD weights). Requires native 256x256 PNG/JPEG; no resizing. Returns a 0/1 label mask, separate colour preview, pixel statistics and provenance. Creates new local output files. Does not classify roads, vegetation, construction/demolition direction, or validate result quality.",
+      "input_schema": {
+        "properties": {
+          "image_before": {
+            "description": "Absolute local path of T1, before-change RGB PNG/JPEG, exactly 256x256.",
+            "title": "Image Before",
+            "type": "string"
+          },
+          "image_after": {
+            "description": "Absolute local path of T2, after-change RGB PNG/JPEG, exactly 256x256, aligned with T1.",
+            "title": "Image After",
+            "type": "string"
+          },
+          "output_dir": {
+            "description": "Absolute local output directory; a unique child directory is created, without modifying inputs.",
+            "title": "Output Dir",
+            "type": "string"
+          }
+        },
+        "required": [
+          "image_before",
+          "image_after",
+          "output_dir"
+        ],
+        "title": "detectArguments",
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "default": "0.1",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "artifacts": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Artifacts",
+            "type": "array"
+          },
+          "diagnostics": {
+            "additionalProperties": true,
+            "title": "Diagnostics",
+            "type": "object"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          },
+          "elapsed_seconds": {
+            "title": "Elapsed Seconds",
+            "type": "number"
+          },
+          "provenance": {
+            "additionalProperties": true,
+            "title": "Provenance",
+            "type": "object"
+          }
+        },
+        "required": [
+          "run_id",
+          "summary",
+          "artifacts",
+          "diagnostics",
+          "warnings",
+          "elapsed_seconds",
+          "provenance"
+        ],
+        "title": "InferenceResult",
+        "type": "object"
+      },
+      "capabilities": [
+        {
+          "schema_version": "0.1",
+          "algorithm": "TinyCD",
+          "tool_name": "rs_tinycd_detect_buildings",
+          "task": "building_change",
+          "input_modality": "RGB optical",
+          "input_formats": [
+            "PNG",
+            "JPEG"
+          ],
+          "input_size": [
+            256,
+            256
+          ],
+          "input_paths": "absolute paths on the MCP server computer",
+          "alignment": "inputs must already be aligned; not checked or corrected here",
+          "automatic_resize": false,
+          "supported_devices": [
+            "cpu",
+            "cuda:0"
+          ],
+          "device_selection": "server environment RS_DEVICE; auto prefers CUDA when available",
+          "training_dataset": "LEVIR-CD",
+          "output_labels": {
+            "0": "unchanged_or_other",
+            "1": "building_change"
+          },
+          "original_target_class": null,
+          "output_artifacts": [
+            "mask_label",
+            "mask_viz",
+            "run_record"
+          ],
+          "area_unit": "pixel",
+          "reports_construction_or_demolition": false,
+          "reports_calibrated_confidence": false,
+          "training_tool_exposed": false,
+          "model_loading": "lazy, cached within this service process",
+          "integration_validation_scope": "protocol and sample numerical compatibility; not autonomous scheduling or cross-dataset accuracy"
+        }
+      ],
+      "result_contract": "rs_inference"
+    },
+    "rs_tinycd_whu_detect_buildings": {
+      "server": "tinycd_whu",
+      "name": "rs_tinycd_whu_detect_buildings",
+      "description": "Detect binary building changes with the official TinyCD WHU-CD checkpoint (aerial building-change candidate). Distinct from TinyCD LEVIR weights. Requires native aligned RGB PNG/JPEG 256x256; no resizing. Returns 0/1 mask, red preview, pixel statistics and exact weight provenance. No road classes, construction/demolition direction, alignment check, calibrated confidence or guarantee of best domain accuracy.",
+      "input_schema": {
+        "properties": {
+          "image_before": {
+            "description": "Absolute local path of T1, before-change RGB PNG/JPEG, exactly 256x256.",
+            "title": "Image Before",
+            "type": "string"
+          },
+          "image_after": {
+            "description": "Absolute local path of T2, after-change RGB PNG/JPEG, exactly 256x256, aligned with T1.",
+            "title": "Image After",
+            "type": "string"
+          },
+          "output_dir": {
+            "description": "Absolute local output directory; a unique child directory is created, without modifying inputs.",
+            "title": "Output Dir",
+            "type": "string"
+          }
+        },
+        "required": [
+          "image_before",
+          "image_after",
+          "output_dir"
+        ],
+        "title": "detectArguments",
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "default": "0.1",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "artifacts": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Artifacts",
+            "type": "array"
+          },
+          "diagnostics": {
+            "additionalProperties": true,
+            "title": "Diagnostics",
+            "type": "object"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          },
+          "elapsed_seconds": {
+            "title": "Elapsed Seconds",
+            "type": "number"
+          },
+          "provenance": {
+            "additionalProperties": true,
+            "title": "Provenance",
+            "type": "object"
+          }
+        },
+        "required": [
+          "run_id",
+          "summary",
+          "artifacts",
+          "diagnostics",
+          "warnings",
+          "elapsed_seconds",
+          "provenance"
+        ],
+        "title": "InferenceResult",
+        "type": "object"
+      },
+      "capabilities": [
+        {
+          "schema_version": "0.1",
+          "algorithm": "TinyCD_WHU",
+          "tool_name": "rs_tinycd_whu_detect_buildings",
+          "task": "building_change",
+          "input_modality": "RGB optical",
+          "input_formats": [
+            "PNG",
+            "JPEG"
+          ],
+          "input_size": [
+            256,
+            256
+          ],
+          "input_paths": "absolute paths on the MCP server computer",
+          "alignment": "inputs must already be aligned; not checked or corrected here",
+          "automatic_resize": false,
+          "supported_devices": [
+            "cpu",
+            "cuda:0"
+          ],
+          "device_selection": "server environment RS_DEVICE; auto prefers CUDA when available",
+          "training_dataset": "WHU-CD",
+          "output_labels": {
+            "0": "unchanged_or_other",
+            "1": "building_change"
+          },
+          "original_target_class": null,
+          "output_artifacts": [
+            "mask_label",
+            "mask_viz",
+            "run_record"
+          ],
+          "area_unit": "pixel",
+          "reports_construction_or_demolition": false,
+          "reports_calibrated_confidence": false,
+          "training_tool_exposed": false,
+          "model_loading": "lazy, cached within this service process",
+          "integration_validation_scope": "protocol and sample numerical compatibility; not autonomous scheduling or cross-dataset accuracy",
+          "trained_on": "WHU-CD",
+          "target_object": "building",
+          "output_encoding": "binary",
+          "method_family": "cnn",
+          "checkpoint_id": "tinycd-whu-official",
+          "domain_notes": "WHU-CD aerial building-change checkpoint; task/domain candidate, not verified best on arbitrary aerial images",
+          "cross_dataset_accuracy_verified": false,
+          "warnings": [
+            "WHU training does not guarantee generalization; no independent target-domain accuracy validation is claimed.",
+            "Public WHU checkpoint needs a three-key namespace migration; all tensors load strictly, but the exact original training graph has not been independently recovered."
+          ]
+        }
+      ],
+      "result_contract": "rs_inference"
+    }
+  },
+  "discovery_errors": {}
+}

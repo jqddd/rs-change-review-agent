@@ -1,0 +1,95 @@
+{
+  "conclusion": "Clean and blur predictions independently reproduced. Full official decoder features match adapter logits exactly on first blur case. This supports a model/profile sensitivity finding under this fixed perturbation; not a universal statement about diffusion models.",
+  "full_decoder_feature_vs_pruned_logits_max_abs_diff": 0.0,
+  "repeated_cases": [
+    {
+      "blur_repeated_mask_equal": true,
+      "blurred": {
+        "f1": 0.010558865676144506,
+        "fn": 13119,
+        "fp": 0,
+        "iou": 0.005307453180680871,
+        "pixel_accuracy": 0.7998199462890625,
+        "precision": 1.0,
+        "recall": 0.005307453180680871,
+        "specificity": 1.0,
+        "tn": 52347,
+        "tp": 70
+      },
+      "clean": {
+        "f1": 0.9241346980232831,
+        "fn": 1361,
+        "fp": 581,
+        "iou": 0.8589687726942629,
+        "pixel_accuracy": 0.970367431640625,
+        "precision": 0.9531791441695544,
+        "recall": 0.8968079460156191,
+        "specificity": 0.9889009876401704,
+        "tn": 51766,
+        "tp": 11828
+      },
+      "clean_repeated_mask_equal": true,
+      "name": "test_000004.png"
+    },
+    {
+      "blur_repeated_mask_equal": true,
+      "blurred": {
+        "f1": 0.01252559315909912,
+        "fn": 16398,
+        "fp": 0,
+        "iou": 0.00630226639195249,
+        "pixel_accuracy": 0.749786376953125,
+        "precision": 1.0,
+        "recall": 0.00630226639195249,
+        "specificity": 1.0,
+        "tn": 49034,
+        "tp": 104
+      },
+      "clean": {
+        "f1": 0.9421914925597474,
+        "fn": 831,
+        "fp": 1092,
+        "iou": 0.8907013754689098,
+        "pixel_accuracy": 0.9706573486328125,
+        "precision": 0.9348565292608721,
+        "recall": 0.9496424675796873,
+        "specificity": 0.9777297385487621,
+        "tn": 47942,
+        "tp": 15671
+      },
+      "clean_repeated_mask_equal": true,
+      "name": "test_000017.png"
+    },
+    {
+      "blur_repeated_mask_equal": true,
+      "blurred": {
+        "f1": 0.006036790250014238,
+        "fn": 17453,
+        "fp": 0,
+        "iou": 0.003027533417114132,
+        "pixel_accuracy": 0.7336883544921875,
+        "precision": 1.0,
+        "recall": 0.003027533417114132,
+        "specificity": 1.0,
+        "tn": 48030,
+        "tp": 53
+      },
+      "clean": {
+        "f1": 0.9528146888421295,
+        "fn": 978,
+        "fp": 659,
+        "iou": 0.9098816405174787,
+        "pixel_accuracy": 0.9750213623046875,
+        "precision": 0.9616570663873858,
+        "recall": 0.9441334399634411,
+        "specificity": 0.986279408702894,
+        "tn": 47371,
+        "tp": 16528
+      },
+      "clean_repeated_mask_equal": true,
+      "name": "test_000018.png"
+    }
+  ],
+  "seed": 0,
+  "selection": "first3 building-positive cases in predeclared blur subset, no outcome-based case selection"
+}

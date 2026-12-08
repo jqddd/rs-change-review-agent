@@ -1,0 +1,70 @@
+{
+  "dataset": "s2looking",
+  "duplicate_image_pairs": 0,
+  "inference_seconds": 12.326699599980202,
+  "input_manifest": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\S2Looking\\annotated-test-48\\manifest.json",
+  "manifest_sha256": "d400e0f660d3c4c3cd9f1f9251e2788ea5621612c7960535f74d1595819149e1",
+  "model": "changer",
+  "native_size": 1024,
+  "negative_pair_scores": {
+    "f1": null,
+    "fn": 0,
+    "fp": 0,
+    "image_count": 0,
+    "iou": null,
+    "pixel_accuracy": null,
+    "precision": null,
+    "recall": null,
+    "specificity": null,
+    "tn": 0,
+    "tp": 0
+  },
+  "peak_cuda_bytes": 452478464,
+  "positive_pair_scores": {
+    "f1": 0.6072398701962871,
+    "fn": 251165,
+    "fp": 89056,
+    "image_count": 48,
+    "iou": 0.43599745369065657,
+    "pixel_accuracy": 0.9932404160499573,
+    "precision": 0.7470438361533939,
+    "recall": 0.5115137016939922,
+    "specificity": 0.9982123543066552,
+    "tn": 49728422,
+    "tp": 263005
+  },
+  "positive_pairs": 48,
+  "protocol": "whole_image",
+  "provenance": {
+    "device": "cuda:0",
+    "load_seconds": 7.069061499998497,
+    "model_input_size": 1024,
+    "training_dataset": "S2Looking",
+    "weight_path": "D:\\AIProjects\\Change-Agent\\RS-Weight\\changer_s2looking\\changer_r18_s2looking_state_dict.pt",
+    "weight_sha256": "cd61dfdec9c5511bb21de781325ccf2522b26ab5da69f1b72dd17c89e37d8022"
+  },
+  "sample_count": 48,
+  "scores": {
+    "f1": 0.6072398701962871,
+    "fn": 251165,
+    "fp": 89056,
+    "image_count": 48,
+    "iou": 0.43599745369065657,
+    "pixel_accuracy": 0.9932404160499573,
+    "precision": 0.7470438361533939,
+    "recall": 0.5115137016939922,
+    "specificity": 0.9982123543066552,
+    "tn": 49728422,
+    "tp": 263005
+  },
+  "source": {
+    "archive": "https://drive.usercontent.google.com/download?id=1YAUrUp3QtZ6VMM1nSuqOjveIVO9ADOY1&export=download&confirm=t",
+    "archive_bytes": 10959772884,
+    "url": "https://github.com/S2Looking/Dataset",
+    "verification": "official archive byte ranges and per-member ZIP CRC32"
+  },
+  "source_pairs": 1000,
+  "split_limit": "No new train/test overlap audit against the exact checkpoint's training files.",
+  "task": "building_change",
+  "tiles_per_pair": 1
+}

@@ -75,7 +75,11 @@ def server_parameters(name: str, spec: dict, device: str) -> StdioServerParamete
             cwd=expand(spec.get("cwd", ROOT)),
             env={key: expand(value) for key, value in spec.get("env", {}).items()})
     directory = ROOT / "mcp_services" / name
-    python = directory / (".venv/Scripts/python.exe" if os.name == "nt" else ".venv/bin/python")
+    runtime = spec.get("runtime_service", name)
+    if not isinstance(runtime, str) or not re.fullmatch(r"[a-z][a-z0-9_-]*", runtime):
+        raise ValueError("Invalid local MCP runtime service name")
+    runtime_dir = ROOT / "mcp_services" / runtime
+    python = runtime_dir / (".venv/Scripts/python.exe" if os.name == "nt" else ".venv/bin/python")
     if not python.is_file():
         raise FileNotFoundError(f"{name}: environment missing; run scripts/setup_mcp_services.ps1 -Service {name}")
     uv = ROOT / "work/mcp-tooling/bin" / ("uv.exe" if os.name == "nt" else "uv")
@@ -99,8 +103,8 @@ def server_parameters(name: str, spec: dict, device: str) -> StdioServerParamete
             raise ValueError(f"Unsupported server environment override: {key}")
         if key not in os.environ:
             env[key] = str(value).replace("${PROJECT_ROOT}", ROOT.as_posix())
-    return StdioServerParameters(command=str(uv), args=["--directory", str(directory),
-        "run", "--frozen", "--no-sync", "python", "server.py"], env=env, cwd=ROOT)
+    return StdioServerParameters(command=str(uv), args=["--directory", str(runtime_dir),
+        "run", "--frozen", "--no-sync", "python", str(directory / "server.py")], env=env, cwd=ROOT)
 
 
 class MCPBridge:
@@ -148,7 +152,9 @@ class MCPBridge:
                              "description": tool.description or "",
                              "input_schema": tool.inputSchema,
                              "output_schema": tool.outputSchema,
-                             "capabilities": capabilities,
+                             "capabilities": ([profile for profile in capabilities
+                                 if profile.get('tool_name') == tool.name
+                                 or tool.name in profile.get('tool_names', [])] or capabilities),
                              "result_contract": self.services[name].get("result_contract",
                                  "generic" if "command" in self.services[name] else "rs_inference")}
                             for tool in tools]
@@ -165,6 +171,9 @@ class MCPBridge:
                         raise ValueError(f"Duplicate MCP tool name: {entry['name']}")
                     Draft202012Validator.check_schema(entry["input_schema"])
                     pending[entry["name"]] = entry
+                expected = self.services[name].get("expected_tools")
+                if expected is not None and len(pending) != expected:
+                    raise ValueError(f"{name}: discovered {len(pending)} tools, expected {expected}")
                 self.tools.update(pending)
             except Exception as exc:
                 self.discovery_errors[name] = error_detail(exc)

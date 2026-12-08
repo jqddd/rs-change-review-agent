@@ -1,0 +1,38 @@
+{
+  "status": "completed",
+  "response": " 不具备计算条件，因此未调用任何工具，也未生成文件。\n\n原因：\n- 你要求的是基于近红外（NIR）和短波红外（SWIR2）的双期光谱指数差值（dNBR 类计算）。\n- 现有输入只有 `D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png` 和 `B.png` 两张普通 RGB 图像，没有 NIR、SWIR2 波段数据。\n- 可用工具中 `rs_dnbr_detect_burn_changes` 明确要求提供带地理参考的光谱清单：前后两期的 NIR 与 SWIR2 波段路径、波段名、缩放/偏移、0/1 质量掩膜、日期、同一 CRS/网格，以及命名策略文件。它明确拒绝 RGB 输入，也不做自动配准或重采样。\n- 我不会用 RGB 变化掩膜或任何 RGB 变化检测模型的结果替代光谱燃烧指数，因为二者物理含义不同，不能互相替代。\n\n若要继续，请补充以下任一套数据：\n1. 前后两期 Sentinel-2 / Landsat-8 / Landsat-9 的 NIR 与 SWIR2 波段 GeoTIFF（含 scale/offset、质量掩膜、日期、同一投影网格），并提供一个符合该工具 schema 的 JSON 清单路径；\n2. 或说明你希望改用其他任务（如 RGB 建筑/道路/混合变化检测），我再据此选择合适工具——但那不会产出 dNBR。\n\n另外提示：即使补齐波段，该工具输出的是未标定的 dNBR 与阈值候选掩膜，阈值未经标定，也不代表火情严重程度或已核实灾损。",
+  "completed": true,
+  "successful_tool_calls": 0,
+  "tool_attempts": 0,
+  "events": [],
+  "invocations": [],
+  "actions": [
+    {
+      "args": {
+        "text": " 不具备计算条件，因此未调用任何工具，也未生成文件。\n\n原因：\n- 你要求的是基于近红外（NIR）和短波红外（SWIR2）的双期光谱指数差值（dNBR 类计算）。\n- 现有输入只有 `D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png` 和 `B.png` 两张普通 RGB 图像，没有 NIR、SWIR2 波段数据。\n- 可用工具中 `rs_dnbr_detect_burn_changes` 明确要求提供带地理参考的光谱清单：前后两期的 NIR 与 SWIR2 波段路径、波段名、缩放/偏移、0/1 质量掩膜、日期、同一 CRS/网格，以及命名策略文件。它明确拒绝 RGB 输入，也不做自动配准或重采样。\n- 我不会用 RGB 变化掩膜或任何 RGB 变化检测模型的结果替代光谱燃烧指数，因为二者物理含义不同，不能互相替代。\n\n若要继续，请补充以下任一套数据：\n1. 前后两期 Sentinel-2 / Landsat-8 / Landsat-9 的 NIR 与 SWIR2 波段 GeoTIFF（含 scale/offset、质量掩膜、日期、同一投影网格），并提供一个符合该工具 schema 的 JSON 清单路径；\n2. 或说明你希望改用其他任务（如 RGB 建筑/道路/混合变化检测），我再据此选择合适工具——但那不会产出 dNBR。\n\n另外提示：即使补齐波段，该工具输出的是未标定的 dNBR 与阈值候选掩膜，阈值未经标定，也不代表火情严重程度或已核实灾损。"
+      },
+      "url": null,
+      "type": "FinishAction",
+      "result": [
+        {
+          "type": "text",
+          "content": " 不具备计算条件，因此未调用任何工具，也未生成文件。\n\n原因：\n- 你要求的是基于近红外（NIR）和短波红外（SWIR2）的双期光谱指数差值（dNBR 类计算）。\n- 现有输入只有 `D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png` 和 `B.png` 两张普通 RGB 图像，没有 NIR、SWIR2 波段数据。\n- 可用工具中 `rs_dnbr_detect_burn_changes` 明确要求提供带地理参考的光谱清单：前后两期的 NIR 与 SWIR2 波段路径、波段名、缩放/偏移、0/1 质量掩膜、日期、同一 CRS/网格，以及命名策略文件。它明确拒绝 RGB 输入，也不做自动配准或重采样。\n- 我不会用 RGB 变化掩膜或任何 RGB 变化检测模型的结果替代光谱燃烧指数，因为二者物理含义不同，不能互相替代。\n\n若要继续，请补充以下任一套数据：\n1. 前后两期 Sentinel-2 / Landsat-8 / Landsat-9 的 NIR 与 SWIR2 波段 GeoTIFF（含 scale/offset、质量掩膜、日期、同一投影网格），并提供一个符合该工具 schema 的 JSON 清单路径；\n2. 或说明你希望改用其他任务（如 RGB 建筑/道路/混合变化检测），我再据此选择合适工具——但那不会产出 dNBR。\n\n另外提示：即使补齐波段，该工具输出的是未标定的 dNBR 与阈值候选掩膜，阈值未经标定，也不代表火情严重程度或已核实灾损。"
+        }
+      ],
+      "errmsg": null,
+      "state": 0,
+      "thought": "",
+      "valid": 1
+    }
+  ],
+  "history": [
+    {
+      "role": "user",
+      "content": "请计算近红外和短波红外燃烧指数的双期差值，但我只有两张普通RGB图片，没有NIR或SWIR波段。请先判断是否具备条件，不要用RGB变化掩膜替代光谱指数。"
+    },
+    {
+      "role": "assistant",
+      "content": "Final Answer: 不具备计算条件，因此未调用任何工具，也未生成文件。\n\n原因：\n- 你要求的是基于近红外（NIR）和短波红外（SWIR2）的双期光谱指数差值（dNBR 类计算）。\n- 现有输入只有 `D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png` 和 `B.png` 两张普通 RGB 图像，没有 NIR、SWIR2 波段数据。\n- 可用工具中 `rs_dnbr_detect_burn_changes` 明确要求提供带地理参考的光谱清单：前后两期的 NIR 与 SWIR2 波段路径、波段名、缩放/偏移、0/1 质量掩膜、日期、同一 CRS/网格，以及命名策略文件。它明确拒绝 RGB 输入，也不做自动配准或重采样。\n- 我不会用 RGB 变化掩膜或任何 RGB 变化检测模型的结果替代光谱燃烧指数，因为二者物理含义不同，不能互相替代。\n\n若要继续，请补充以下任一套数据：\n1. 前后两期 Sentinel-2 / Landsat-8 / Landsat-9 的 NIR 与 SWIR2 波段 GeoTIFF（含 scale/offset、质量掩膜、日期、同一投影网格），并提供一个符合该工具 schema 的 JSON 清单路径；\n2. 或说明你希望改用其他任务（如 RGB 建筑/道路/混合变化检测），我再据此选择合适工具——但那不会产出 dNBR。\n\n另外提示：即使补齐波段，该工具输出的是未标定的 dNBR 与阈值候选掩膜，阈值未经标定，也不代表火情严重程度或已核实灾损。"
+    }
+  ]
+}

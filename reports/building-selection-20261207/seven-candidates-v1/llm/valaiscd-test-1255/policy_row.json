@@ -1,0 +1,22 @@
+{
+  "study_sha256": "1ac08dc7f999ac4f0026196631d1e1b21e730664cc7575f13fddbe0a03a5ab2b",
+  "row": {
+    "dataset_id": "valaiscd",
+    "id": "test-1255",
+    "strategy": "llm_agent",
+    "selected_tool": null,
+    "accepted": false,
+    "model_calls": 2,
+    "model_seconds": 0.29245729999092873,
+    "scheduler_seconds": 7.10803410000517,
+    "estimated_inference_and_scheduler_seconds": 7.400491399996099,
+    "reason": "按参考F1≥0.5且通过输入检查筛选，仅ChangeFormer（F1 0.688）与MCI（F1 0.577）可选，主模型选F1更高的ChangeFormer；实际预测经rs_evaluate_result检查为全背景（前景像素0/65536），属退化结果。调用唯一兼容备选MCI，同样为全背景退化。两个候选均保留并转人工复核；参考成绩为开发/复验口径，非盲测泛化精度，且对齐状态未知。"
+  },
+  "metadata": {
+    "sample": "valaiscd-test-1255",
+    "execution_status": "completed",
+    "model_attempts": 2,
+    "accepted": false,
+    "agent_record": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\valaiscd-test-1255\\agent_result.json"
+  }
+}

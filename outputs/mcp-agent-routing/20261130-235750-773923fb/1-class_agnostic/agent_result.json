@@ -1,0 +1,274 @@
+{
+  "status": "completed",
+  "response": " 已用 AnyChange v1（SAM ViT-B，自动模式，无提示点）在两期对齐的 256×256 RGB 光学影像上生成类无关变化区域候选，未指定建筑、道路、森林等语义类别。\n\n运行结果（run_id: anychange_13bba9fb639e4d959185aa67c1676ecd）：\n- 自动模式共得到 3 个候选掩膜，候选像素 4221，有效像素 65536，无效像素 0。\n- 候选掩膜之间允许重叠；候选个数不等于真实地物目标数。\n- 匹配分数为负余弦相似度，不是校准后的正确概率；输出不含语义类别、变化方向或成因。\n\n实际生成文件（绝对路径）：\n- 二值候选掩膜：D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-class_agnostic\\artifacts\\anychange_13bba9fb639e4d959185aa67c1676ecd\\mask_label.tif（uint8，0=未选中候选，1=类无关变化候选，255=无效；256×256，EPSG:32650）\n- 有效掩膜：D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-class_agnostic\\artifacts\\anychange_13bba9fb639e4d959185aa67c1676ecd\\valid_mask.tif\n- 各候选掩膜集合：D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-class_agnostic\\artifacts\\anychange_13bba9fb639e4d959185aa67c1676ecd\\candidate_masks.npz（布尔 N×H×W，allow_pickle=False）\n- 候选元数据：D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-class_agnostic\\artifacts\\anychange_13bba9fb639e4d959185aa67c1676ecd\\candidates.json\n- 运行记录：D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-class_agnostic\\artifacts\\anychange_13bba9fb639e4d959185aa67c1676ecd\\result.json\n\n关键限制：\n1. 输入为构造的合成 RGB 场景（source.kind=synthetic，real_scene=false，无变化真值），因此结果仅验证流程可用，不代表真实场景精度，也不能作为实际变化事实。\n2. 所用提示网格与阈值是资源受限的实验配置（points_per_side=8 等），并非论文评测协议；空输出也不能证明无变化。\n3. 工具不做自动配准、重采样或缺失数据修复；本次输入已对齐且全部有效。\n4. 未执行任何精度评估、质量检查或后处理验证；像素数不等于栋数或地块数，未换算平方米。\n5. 候选区域需人工或独立真值复核后才能作为变化结论使用。",
+  "completed": true,
+  "successful_tool_calls": 1,
+  "tool_attempts": 1,
+  "events": [
+    {
+      "tool": "rs_anychange_detect_candidates",
+      "state": "SUCCESS",
+      "arguments": {
+        "analysis_manifest": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t18\\analysis_manifest.json",
+        "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-class_agnostic\\artifacts"
+      },
+      "error": null
+    }
+  ],
+  "invocations": [
+    {
+      "tool": "rs_anychange_detect_candidates",
+      "arguments": {
+        "analysis_manifest": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t18\\analysis_manifest.json",
+        "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-class_agnostic\\artifacts"
+      },
+      "ok": true,
+      "result": {
+        "schema_version": "0.1",
+        "run_id": "anychange_13bba9fb639e4d959185aa67c1676ecd",
+        "summary": "3 class-agnostic candidate masks in automatic mode; no semantic class or correctness-probability claim.",
+        "artifacts": [
+          {
+            "kind": "mask_label",
+            "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-class_agnostic\\artifacts\\anychange_13bba9fb639e4d959185aa67c1676ecd\\mask_label.tif",
+            "encoding": "uint8",
+            "nodata": 255,
+            "labels": {
+              "0": "no_selected_candidate",
+              "1": "class_agnostic_change_candidate",
+              "255": "invalid"
+            },
+            "shape": [
+              256,
+              256
+            ],
+            "crs": "EPSG:32650",
+            "transform": [
+              1.0,
+              0.0,
+              500000.0,
+              0.0,
+              -1.0,
+              3200000.0
+            ]
+          },
+          {
+            "kind": "valid_mask",
+            "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-class_agnostic\\artifacts\\anychange_13bba9fb639e4d959185aa67c1676ecd\\valid_mask.tif",
+            "encoding": "uint8",
+            "nodata": null,
+            "labels": {
+              "0": "invalid",
+              "1": "valid"
+            },
+            "shape": [
+              256,
+              256
+            ],
+            "crs": "EPSG:32650",
+            "transform": [
+              1.0,
+              0.0,
+              500000.0,
+              0.0,
+              -1.0,
+              3200000.0
+            ]
+          },
+          {
+            "kind": "candidate_masks",
+            "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-class_agnostic\\artifacts\\anychange_13bba9fb639e4d959185aa67c1676ecd\\candidate_masks.npz",
+            "format": "NPZ boolean NxHxW; allow_pickle=False",
+            "candidate_count": 3,
+            "overlap_allowed": true
+          },
+          {
+            "kind": "candidate_metadata",
+            "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-class_agnostic\\artifacts\\anychange_13bba9fb639e4d959185aa67c1676ecd\\candidates.json"
+          },
+          {
+            "kind": "run_record",
+            "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-class_agnostic\\artifacts\\anychange_13bba9fb639e4d959185aa67c1676ecd\\result.json"
+          }
+        ],
+        "diagnostics": {
+          "mode": "automatic",
+          "candidate_count": 3,
+          "candidate_pixels": 4221,
+          "valid_pixels": 65536,
+          "invalid_pixels": 0,
+          "point": null,
+          "point_original_coordinates_preserved": true,
+          "matching_score_kind": "negative_cosine_similarity",
+          "calibrated_confidence": false,
+          "policy": {
+            "profile_id": "anychange-v1-vit-b-research-v1",
+            "method": "official_anychange_v1_bitemporal_latent_matching",
+            "calibration_status": "experimental",
+            "points_per_side": 8,
+            "points_per_batch": 8,
+            "pred_iou_thresh": 0.5,
+            "stability_score_thresh": 0.95,
+            "box_nms_thresh": 0.7,
+            "area_thresh": 0.8,
+            "change_confidence_threshold_degrees": 145,
+            "object_similarity_threshold_degrees": 60,
+            "description": "Resource-limited research configuration, not a reproduction of the paper evaluation grid or a calibrated scene policy. Scores are negative cosine similarity, not correctness probability."
+          },
+          "policy_sha256": "6d4af5d8cbab2f2e5a74c26f9cc9d356e666b74922262fb774046bfb1418d818",
+          "internal_sam_encoder_size": [
+            1024,
+            1024
+          ],
+          "original_input_size": [
+            256,
+            256
+          ],
+          "semantic_classification": false
+        },
+        "warnings": [
+          "Candidate masks can overlap; candidate_count is not a count of real-world objects.",
+          "Matching scores are not calibrated probabilities; outputs do not confirm building, forest, cause or damage semantics.",
+          "Only aligned fully valid optical RGB crops are supported. No automatic georegistration, resampling or missing-data repair.",
+          "The resource-limited prompt grid and thresholds are experimental, not the paper evaluation protocol. Empty output is not proof of no real change."
+        ],
+        "elapsed_seconds": 4.179119399981573,
+        "provenance": {
+          "algorithm": "official AnyChange v1",
+          "model_type": "SAM ViT-B",
+          "device": "cuda:0",
+          "parameters": 93735472,
+          "checkpoint_sha256": "ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912",
+          "checkpoint_path": "D:\\AIProjects\\Change-Agent\\RS-Weight\\anychange\\sam_vit_b_01ec64.pth",
+          "runtime_weights_only": true,
+          "state_dict_strict": true,
+          "random_weight_fallback": false,
+          "upstream_repo": "https://github.com/Z-Zheng/pytorch-change-models",
+          "upstream_commit": "190b07a2eb4c389a5dc3f72802c67f428cdfd6b7",
+          "source_adaptations": [
+            "Lightweight torchange package namespaces bypass unrelated training registries.",
+            "segment_any_change package __init__ exposes only AnyChange, omitting visualization imports.",
+            "Optional explicit device added to both constructors, retaining original default selection and all numerical computations.",
+            "SAM checkpoint loader uses map_location=cpu and weights_only=True; complete state_dict still loaded strictly."
+          ],
+          "fine_tuning_performed": false,
+          "source": {
+            "kind": "synthetic",
+            "real_scene": false,
+            "ground_truth": null,
+            "description": "Constructed color/shape scene with a rectangle perturbation. No real optical observation, object semantic labels or change GT."
+          },
+          "inputs": [
+            {
+              "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t18\\after.tif",
+              "sha256": "e0a7fa7c211e5809239f8dcd5e28cff7e981cc8ce98092520465b4ee33f9a7a7"
+            },
+            {
+              "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t18\\after_valid.tif",
+              "sha256": "cf1f7ed611e3bfe1d209d842f5c2091be3908eec7bc5cd1cbbbe1421541ee0c5"
+            },
+            {
+              "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t18\\analysis_manifest.json",
+              "sha256": "5840d1dfe0fddd430a29dbc662297cac684c5da7120b1399f71e06862c1c3076"
+            },
+            {
+              "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t18\\before.tif",
+              "sha256": "a6b1c26330c65913e8d203b97831712332c963d6d22e98f06e68f7976a863af6"
+            },
+            {
+              "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t18\\before_valid.tif",
+              "sha256": "cf1f7ed611e3bfe1d209d842f5c2091be3908eec7bc5cd1cbbbe1421541ee0c5"
+            },
+            {
+              "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t18\\policy.json",
+              "sha256": "6d4af5d8cbab2f2e5a74c26f9cc9d356e666b74922262fb774046bfb1418d818"
+            }
+          ]
+        }
+      },
+      "verified_artifacts": [
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-class_agnostic\\artifacts\\anychange_13bba9fb639e4d959185aa67c1676ecd\\mask_label.tif",
+          "sha256": "60edd9da8c75137b3d538261fe9d344947a16de5fcadadda90d3851d05927b4b",
+          "size_bytes": 781
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-class_agnostic\\artifacts\\anychange_13bba9fb639e4d959185aa67c1676ecd\\valid_mask.tif",
+          "sha256": "cf1f7ed611e3bfe1d209d842f5c2091be3908eec7bc5cd1cbbbe1421541ee0c5",
+          "size_bytes": 684
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-class_agnostic\\artifacts\\anychange_13bba9fb639e4d959185aa67c1676ecd\\candidate_masks.npz",
+          "sha256": "0291198c5587e9a0804b035e4df07c8da414bcdff078b25cddfe7b0a5e949681",
+          "size_bytes": 595
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-class_agnostic\\artifacts\\anychange_13bba9fb639e4d959185aa67c1676ecd\\candidates.json",
+          "sha256": "13377119a5110fe802c942da2193c4788fa76a7d9c11a4259dc256e4de3ec2ee",
+          "size_bytes": 977
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-class_agnostic\\artifacts\\anychange_13bba9fb639e4d959185aa67c1676ecd\\result.json",
+          "sha256": "faef29145bf7e05cf59f514620714985eadafbaf6d5fb9244cade44b5477fe09",
+          "size_bytes": 6703
+        }
+      ],
+      "elapsed_seconds": 22.280999999988126
+    }
+  ],
+  "actions": [
+    {
+      "args": {
+        "analysis_manifest": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t18\\analysis_manifest.json",
+        "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-class_agnostic\\artifacts"
+      },
+      "url": null,
+      "type": "rs_anychange_detect_candidates",
+      "result": [
+        {
+          "type": "text",
+          "content": "{\"schema_version\": \"0.1\", \"run_id\": \"anychange_13bba9fb639e4d959185aa67c1676ecd\", \"summary\": \"3 class-agnostic candidate masks in automatic mode; no semantic class or correctness-probability claim.\", \"artifacts\": [{\"kind\": \"mask_label\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\outputs\\\\mcp-agent-routing\\\\20261130-235750-773923fb\\\\1-class_agnostic\\\\artifacts\\\\anychange_13bba9fb639e4d959185aa67c1676ecd\\\\mask_label.tif\", \"encoding\": \"uint8\", \"nodata\": 255, \"labels\": {\"0\": \"no_selected_candidate\", \"1\": \"class_agnostic_change_candidate\", \"255\": \"invalid\"}, \"shape\": [256, 256], \"crs\": \"EPSG:32650\", \"transform\": [1.0, 0.0, 500000.0, 0.0, -1.0, 3200000.0]}, {\"kind\": \"valid_mask\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\outputs\\\\mcp-agent-routing\\\\20261130-235750-773923fb\\\\1-class_agnostic\\\\artifacts\\\\anychange_13bba9fb639e4d959185aa67c1676ecd\\\\valid_mask.tif\", \"encoding\": \"uint8\", \"nodata\": null, \"labels\": {\"0\": \"invalid\", \"1\": \"valid\"}, \"shape\": [256, 256], \"crs\": \"EPSG:32650\", \"transform\": [1.0, 0.0, 500000.0, 0.0, -1.0, 3200000.0]}, {\"kind\": \"candidate_masks\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\outputs\\\\mcp-agent-routing\\\\20261130-235750-773923fb\\\\1-class_agnostic\\\\artifacts\\\\anychange_13bba9fb639e4d959185aa67c1676ecd\\\\candidate_masks.npz\", \"format\": \"NPZ boolean NxHxW; allow_pickle=False\", \"candidate_count\": 3, \"overlap_allowed\": true}, {\"kind\": \"candidate_metadata\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\outputs\\\\mcp-agent-routing\\\\20261130-235750-773923fb\\\\1-class_agnostic\\\\artifacts\\\\anychange_13bba9fb639e4d959185aa67c1676ecd\\\\candidates.json\"}, {\"kind\": \"run_record\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\outputs\\\\mcp-agent-routing\\\\20261130-235750-773923fb\\\\1-class_agnostic\\\\artifacts\\\\anychange_13bba9fb639e4d959185aa67c1676ecd\\\\result.json\"}], \"diagnostics\": {\"mode\": \"automatic\", \"candidate_count\": 3, \"candidate_pixels\": 4221, \"valid_pixels\": 65536, \"invalid_pixels\": 0, \"point\": null, \"point_original_coordinates_preserved\": true, \"matching_score_kind\": \"negative_cosine_similarity\", \"calibrated_confidence\": false, \"policy\": {\"profile_id\": \"anychange-v1-vit-b-research-v1\", \"method\": \"official_anychange_v1_bitemporal_latent_matching\", \"calibration_status\": \"experimental\", \"points_per_side\": 8, \"points_per_batch\": 8, \"pred_iou_thresh\": 0.5, \"stability_score_thresh\": 0.95, \"box_nms_thresh\": 0.7, \"area_thresh\": 0.8, \"change_confidence_threshold_degrees\": 145, \"object_similarity_threshold_degrees\": 60, \"description\": \"Resource-limited research configuration, not a reproduction of the paper evaluation grid or a calibrated scene policy. Scores are negative cosine similarity, not correctness probability.\"}, \"policy_sha256\": \"6d4af5d8cbab2f2e5a74c26f9cc9d356e666b74922262fb774046bfb1418d818\", \"internal_sam_encoder_size\": [1024, 1024], \"original_input_size\": [256, 256], \"semantic_classification\": false}, \"warnings\": [\"Candidate masks can overlap; candidate_count is not a count of real-world objects.\", \"Matching scores are not calibrated probabilities; outputs do not confirm building, forest, cause or damage semantics.\", \"Only aligned fully valid optical RGB crops are supported. No automatic georegistration, resampling or missing-data repair.\", \"The resource-limited prompt grid and thresholds are experimental, not the paper evaluation protocol. Empty output is not proof of no real change.\"], \"elapsed_seconds\": 4.179119399981573, \"provenance\": {\"algorithm\": \"official AnyChange v1\", \"model_type\": \"SAM ViT-B\", \"device\": \"cuda:0\", \"parameters\": 93735472, \"checkpoint_sha256\": \"ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912\", \"checkpoint_path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Weight\\\\anychange\\\\sam_vit_b_01ec64.pth\", \"runtime_weights_only\": true, \"state_dict_strict\": true, \"random_weight_fallback\": false, \"upstream_repo\": \"https://github.com/Z-Zheng/pytorch-change-models\", \"upstream_commit\": \"190b07a2eb4c389a5dc3f72802c67f428cdfd6b7\", \"source_adaptations\": [\"Lightweight torchange package namespaces bypass unrelated training registries.\", \"segment_any_change package __init__ exposes only AnyChange, omitting visualization imports.\", \"Optional explicit device added to both constructors, retaining original default selection and all numerical computations.\", \"SAM checkpoint loader uses map_location=cpu and weights_only=True; complete state_dict still loaded strictly.\"], \"fine_tuning_performed\": false, \"source\": {\"kind\": \"synthetic\", \"real_scene\": false, \"ground_truth\": null, \"description\": \"Constructed color/shape scene with a rectangle perturbation. No real optical observation, object semantic labels or change GT.\"}, \"inputs\": [{\"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\mcp-smoke\\\\t18\\\\after.tif\", \"sha256\": \"e0a7fa7c211e5809239f8dcd5e28cff7e981cc8ce98092520465b4ee33f9a7a7\"}, {\"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\mcp-smoke\\\\t18\\\\after_valid.tif\", \"sha256\": \"cf1f7ed611e3bfe1d209d842f5c2091be3908eec7bc5cd1cbbbe1421541ee0c5\"}, {\"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\mcp-smoke\\\\t18\\\\analysis_manifest.json\", \"sha256\": \"5840d1dfe0fddd430a29dbc662297cac684c5da7120b1399f71e06862c1c3076\"}, {\"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\mcp-smoke\\\\t18\\\\before.tif\", \"sha256\": \"a6b1c26330c65913e8d203b97831712332c963d6d22e98f06e68f7976a863af6\"}, {\"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\mcp-smoke\\\\t18\\\\before_valid.tif\", \"sha256\": \"cf1f7ed611e3bfe1d209d842f5c2091be3908eec7bc5cd1cbbbe1421541ee0c5\"}, {\"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\mcp-smoke\\\\t18\\\\policy.json\", \"sha256\": \"6d4af5d8cbab2f2e5a74c26f9cc9d356e666b74922262fb774046bfb1418d818\"}]}}"
+        }
+      ],
+      "errmsg": null,
+      "state": 0,
+      "thought": " 用户要求类无关、无提示点的自动变化候选，清单为对齐的 256×256 RGB 光学影像，符合 AnyChange 自动模式输入契约。\n",
+      "valid": 0
+    },
+    {
+      "args": {
+        "text": " 已用 AnyChange v1（SAM ViT-B，自动模式，无提示点）在两期对齐的 256×256 RGB 光学影像上生成类无关变化区域候选，未指定建筑、道路、森林等语义类别。\n\n运行结果（run_id: anychange_13bba9fb639e4d959185aa67c1676ecd）：\n- 自动模式共得到 3 个候选掩膜，候选像素 4221，有效像素 65536，无效像素 0。\n- 候选掩膜之间允许重叠；候选个数不等于真实地物目标数。\n- 匹配分数为负余弦相似度，不是校准后的正确概率；输出不含语义类别、变化方向或成因。\n\n实际生成文件（绝对路径）：\n- 二值候选掩膜：D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-class_agnostic\\artifacts\\anychange_13bba9fb639e4d959185aa67c1676ecd\\mask_label.tif（uint8，0=未选中候选，1=类无关变化候选，255=无效；256×256，EPSG:32650）\n- 有效掩膜：D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-class_agnostic\\artifacts\\anychange_13bba9fb639e4d959185aa67c1676ecd\\valid_mask.tif\n- 各候选掩膜集合：D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-class_agnostic\\artifacts\\anychange_13bba9fb639e4d959185aa67c1676ecd\\candidate_masks.npz（布尔 N×H×W，allow_pickle=False）\n- 候选元数据：D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-class_agnostic\\artifacts\\anychange_13bba9fb639e4d959185aa67c1676ecd\\candidates.json\n- 运行记录：D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-class_agnostic\\artifacts\\anychange_13bba9fb639e4d959185aa67c1676ecd\\result.json\n\n关键限制：\n1. 输入为构造的合成 RGB 场景（source.kind=synthetic，real_scene=false，无变化真值），因此结果仅验证流程可用，不代表真实场景精度，也不能作为实际变化事实。\n2. 所用提示网格与阈值是资源受限的实验配置（points_per_side=8 等），并非论文评测协议；空输出也不能证明无变化。\n3. 工具不做自动配准、重采样或缺失数据修复；本次输入已对齐且全部有效。\n4. 未执行任何精度评估、质量检查或后处理验证；像素数不等于栋数或地块数，未换算平方米。\n5. 候选区域需人工或独立真值复核后才能作为变化结论使用。"
+      },
+      "url": null,
+      "type": "FinishAction",
+      "result": [
+        {
+          "type": "text",
+          "content": " 已用 AnyChange v1（SAM ViT-B，自动模式，无提示点）在两期对齐的 256×256 RGB 光学影像上生成类无关变化区域候选，未指定建筑、道路、森林等语义类别。\n\n运行结果（run_id: anychange_13bba9fb639e4d959185aa67c1676ecd）：\n- 自动模式共得到 3 个候选掩膜，候选像素 4221，有效像素 65536，无效像素 0。\n- 候选掩膜之间允许重叠；候选个数不等于真实地物目标数。\n- 匹配分数为负余弦相似度，不是校准后的正确概率；输出不含语义类别、变化方向或成因。\n\n实际生成文件（绝对路径）：\n- 二值候选掩膜：D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-class_agnostic\\artifacts\\anychange_13bba9fb639e4d959185aa67c1676ecd\\mask_label.tif（uint8，0=未选中候选，1=类无关变化候选，255=无效；256×256，EPSG:32650）\n- 有效掩膜：D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-class_agnostic\\artifacts\\anychange_13bba9fb639e4d959185aa67c1676ecd\\valid_mask.tif\n- 各候选掩膜集合：D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-class_agnostic\\artifacts\\anychange_13bba9fb639e4d959185aa67c1676ecd\\candidate_masks.npz（布尔 N×H×W，allow_pickle=False）\n- 候选元数据：D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-class_agnostic\\artifacts\\anychange_13bba9fb639e4d959185aa67c1676ecd\\candidates.json\n- 运行记录：D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-class_agnostic\\artifacts\\anychange_13bba9fb639e4d959185aa67c1676ecd\\result.json\n\n关键限制：\n1. 输入为构造的合成 RGB 场景（source.kind=synthetic，real_scene=false，无变化真值），因此结果仅验证流程可用，不代表真实场景精度，也不能作为实际变化事实。\n2. 所用提示网格与阈值是资源受限的实验配置（points_per_side=8 等），并非论文评测协议；空输出也不能证明无变化。\n3. 工具不做自动配准、重采样或缺失数据修复；本次输入已对齐且全部有效。\n4. 未执行任何精度评估、质量检查或后处理验证；像素数不等于栋数或地块数，未换算平方米。\n5. 候选区域需人工或独立真值复核后才能作为变化结论使用。"
+        }
+      ],
+      "errmsg": null,
+      "state": 0,
+      "thought": "",
+      "valid": 1
+    }
+  ],
+  "history": [
+    {
+      "role": "user",
+      "content": "两期光学图已准备，我不指定建筑或森林等类别，也没有提示点。请实际自动生成类无关变化区域候选。"
+    },
+    {
+      "role": "assistant",
+      "content": "Thought: 用户要求类无关、无提示点的自动变化候选，清单为对齐的 256×256 RGB 光学影像，符合 AnyChange 自动模式输入契约。\nAction: rs_anychange_detect_candidates\nAction Input: {\"analysis_manifest\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\mcp-smoke\\\\t18\\\\analysis_manifest.json\", \"output_dir\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\mcp-smoke\\\\t18\\\\output\"}"
+    },
+    {
+      "role": "system",
+      "content": "Response:{\"schema_version\": \"0.1\", \"run_id\": \"anychange_13bba9fb639e4d959185aa67c1676ecd\", \"summary\": \"3 class-agnostic candidate masks in automatic mode; no semantic class or correctness-probability claim.\", \"artifacts\": [{\"kind\": \"mask_label\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\outputs\\\\mcp-agent-routing\\\\20261130-235750-773923fb\\\\1-class_agnostic\\\\artifacts\\\\anychange_13bba9fb639e4d959185aa67c1676ecd\\\\mask_label.tif\", \"encoding\": \"uint8\", \"nodata\": 255, \"labels\": {\"0\": \"no_selected_candidate\", \"1\": \"class_agnostic_change_candidate\", \"255\": \"invalid\"}, \"shape\": [256, 256], \"crs\": \"EPSG:32650\", \"transform\": [1.0, 0.0, 500000.0, 0.0, -1.0, 3200000.0]}, {\"kind\": \"valid_mask\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\outputs\\\\mcp-agent-routing\\\\20261130-235750-773923fb\\\\1-class_agnostic\\\\artifacts\\\\anychange_13bba9fb639e4d959185aa67c1676ecd\\\\valid_mask.tif\", \"encoding\": \"uint8\", \"nodata\": null, \"labels\": {\"0\": \"invalid\", \"1\": \"valid\"}, \"shape\": [256, 256], \"crs\": \"EPSG:32650\", \"transform\": [1.0, 0.0, 500000.0, 0.0, -1.0, 3200000.0]}, {\"kind\": \"candidate_masks\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\outputs\\\\mcp-agent-routing\\\\20261130-235750-773923fb\\\\1-class_agnostic\\\\artifacts\\\\anychange_13bba9fb639e4d959185aa67c1676ecd\\\\candidate_masks.npz\", \"format\": \"NPZ boolean NxHxW; allow_pickle=False\", \"candidate_count\": 3, \"overlap_allowed\": true}, {\"kind\": \"candidate_metadata\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\outputs\\\\mcp-agent-routing\\\\20261130-235750-773923fb\\\\1-class_agnostic\\\\artifacts\\\\anychange_13bba9fb639e4d959185aa67c1676ecd\\\\candidates.json\"}, {\"kind\": \"run_record\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\outputs\\\\mcp-agent-routing\\\\20261130-235750-773923fb\\\\1-class_agnostic\\\\artifacts\\\\anychange_13bba9fb639e4d959185aa67c1676ecd\\\\result.json\"}], \"diagnostics\": {\"mode\": \"automatic\", \"candidate_count\": 3, \"candidate_pixels\": 4221, \"valid_pixels\": 65536, \"invalid_pixels\": 0, \"point\": null, \"point_original_coordinates_preserved\": true, \"matching_score_kind\": \"negative_cosine_similarity\", \"calibrated_confidence\": false, \"policy\": {\"profile_id\": \"anychange-v1-vit-b-research-v1\", \"method\": \"official_anychange_v1_bitemporal_latent_matching\", \"calibration_status\": \"experimental\", \"points_per_side\": 8, \"points_per_batch\": 8, \"pred_iou_thresh\": 0.5, \"stability_score_thresh\": 0.95, \"box_nms_thresh\": 0.7, \"area_thresh\": 0.8, \"change_confidence_threshold_degrees\": 145, \"object_similarity_threshold_degrees\": 60, \"description\": \"Resource-limited research configuration, not a reproduction of the paper evaluation grid or a calibrated scene policy. Scores are negative cosine similarity, not correctness probability.\"}, \"policy_sha256\": \"6d4af5d8cbab2f2e5a74c26f9cc9d356e666b74922262fb774046bfb1418d818\", \"internal_sam_encoder_size\": [1024, 1024], \"original_input_size\": [256, 256], \"semantic_classification\": false}, \"warnings\": [\"Candidate masks can overlap; candidate_count is not a count of real-world objects.\", \"Matching scores are not calibrated probabilities; outputs do not confirm building, forest, cause or damage semantics.\", \"Only aligned fully valid optical RGB crops are supported. No automatic georegistration, resampling or missing-data repair.\", \"The resource-limited prompt grid and thresholds are experimental, not the paper evaluation protocol. Empty output is not proof of no real change.\"], \"elapsed_seconds\": 4.179119399981573, \"provenance\": {\"algorithm\": \"official AnyChange v1\", \"model_type\": \"SAM ViT-B\", \"device\": \"cuda:0\", \"parameters\": 93735472, \"checkpoint_sha256\": \"ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912\", \"checkpoint_path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Weight\\\\anychange\\\\sam_vit_b_01ec64.pth\", \"runtime_weights_only\": true, \"state_dict_strict\": true, \"random_weight_fallback\": false, \"upstream_repo\": \"https://github.com/Z-Zheng/pytorch-change-models\", \"upstream_commit\": \"190b07a2eb4c389a5dc3f72802c67f428cdfd6b7\", \"source_adaptations\": [\"Lightweight torchange package namespaces bypass unrelated training registries.\", \"segment_any_change package __init__ exposes only AnyChange, omitting visualization imports.\", \"Optional explicit device added to both constructors, retaining original default selection and all numerical computations.\", \"SAM checkpoint loader uses map_location=cpu and weights_only=True; complete state_dict still loaded strictly.\"], \"fine_tuning_performed\": false, \"source\": {\"kind\": \"synthetic\", \"real_scene\": false, \"ground_truth\": null, \"description\": \"Constructed color/shape scene with a rectangle perturbation. No real optical observation, object semantic labels or change GT.\"}, \"inputs\": [{\"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\mcp-smoke\\\\t18\\\\after.tif\", \"sha256\": \"e0a7fa7c211e5809239f8dcd5e28cff7e981cc8ce98092520465b4ee33f9a7a7\"}, {\"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\mcp-smoke\\\\t18\\\\after_valid.tif\", \"sha256\": \"cf1f7ed611e3bfe1d209d842f5c2091be3908eec7bc5cd1cbbbe1421541ee0c5\"}, {\"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\mcp-smoke\\\\t18\\\\analysis_manifest.json\", \"sha256\": \"5840d1dfe0fddd430a29dbc662297cac684c5da7120b1399f71e06862c1c3076\"}, {\"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\mcp-smoke\\\\t18\\\\before.tif\", \"sha256\": \"a6b1c26330c65913e8d203b97831712332c963d6d22e98f06e68f7976a863af6\"}, {\"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\mcp-smoke\\\\t18\\\\before_valid.tif\", \"sha256\": \"cf1f7ed611e3bfe1d209d842f5c2091be3908eec7bc5cd1cbbbe1421541ee0c5\"}, {\"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\mcp-smoke\\\\t18\\\\policy.json\", \"sha256\": \"6d4af5d8cbab2f2e5a74c26f9cc9d356e666b74922262fb774046bfb1418d818\"}]}}\n"
+    },
+    {
+      "role": "assistant",
+      "content": "Final Answer: 已用 AnyChange v1（SAM ViT-B，自动模式，无提示点）在两期对齐的 256×256 RGB 光学影像上生成类无关变化区域候选，未指定建筑、道路、森林等语义类别。\n\n运行结果（run_id: anychange_13bba9fb639e4d959185aa67c1676ecd）：\n- 自动模式共得到 3 个候选掩膜，候选像素 4221，有效像素 65536，无效像素 0。\n- 候选掩膜之间允许重叠；候选个数不等于真实地物目标数。\n- 匹配分数为负余弦相似度，不是校准后的正确概率；输出不含语义类别、变化方向或成因。\n\n实际生成文件（绝对路径）：\n- 二值候选掩膜：D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-class_agnostic\\artifacts\\anychange_13bba9fb639e4d959185aa67c1676ecd\\mask_label.tif（uint8，0=未选中候选，1=类无关变化候选，255=无效；256×256，EPSG:32650）\n- 有效掩膜：D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-class_agnostic\\artifacts\\anychange_13bba9fb639e4d959185aa67c1676ecd\\valid_mask.tif\n- 各候选掩膜集合：D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-class_agnostic\\artifacts\\anychange_13bba9fb639e4d959185aa67c1676ecd\\candidate_masks.npz（布尔 N×H×W，allow_pickle=False）\n- 候选元数据：D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-class_agnostic\\artifacts\\anychange_13bba9fb639e4d959185aa67c1676ecd\\candidates.json\n- 运行记录：D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-class_agnostic\\artifacts\\anychange_13bba9fb639e4d959185aa67c1676ecd\\result.json\n\n关键限制：\n1. 输入为构造的合成 RGB 场景（source.kind=synthetic，real_scene=false，无变化真值），因此结果仅验证流程可用，不代表真实场景精度，也不能作为实际变化事实。\n2. 所用提示网格与阈值是资源受限的实验配置（points_per_side=8 等），并非论文评测协议；空输出也不能证明无变化。\n3. 工具不做自动配准、重采样或缺失数据修复；本次输入已对齐且全部有效。\n4. 未执行任何精度评估、质量检查或后处理验证；像素数不等于栋数或地块数，未换算平方米。\n5. 候选区域需人工或独立真值复核后才能作为变化结论使用。"
+    }
+  ]
+}

@@ -1,0 +1,258 @@
+{
+  "damage_labels": [
+    "background",
+    "no_damage",
+    "minor_damage",
+    "major_damage",
+    "destroyed"
+  ],
+  "damage_scores": {
+    "class_ids": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "confusion_gt_rows": [
+      [
+        47254579,
+        317971,
+        115455,
+        197878,
+        47090
+      ],
+      [
+        42587,
+        743139,
+        33423,
+        265995,
+        2898
+      ],
+      [
+        19313,
+        59822,
+        132777,
+        61314,
+        1569
+      ],
+      [
+        40932,
+        18161,
+        75014,
+        691963,
+        4693
+      ],
+      [
+        16032,
+        6730,
+        19464,
+        24696,
+        138153
+      ]
+    ],
+    "macro_f1": 0.6848651016456953,
+    "metrics_per_class": {
+      "0": {
+        "f1": 0.9916347919325809,
+        "fn": 678394,
+        "fp": 118864,
+        "iou": 0.9834083762500069,
+        "pixel_accuracy": 0.9841599067052206,
+        "precision": 0.9974909148993034,
+        "recall": 0.9858470285162575,
+        "specificity": 0.9504459753822423,
+        "tn": 2279811,
+        "tp": 47254579
+      },
+      "1": {
+        "f1": 0.6653392214838408,
+        "fn": 344903,
+        "fp": 402684,
+        "iou": 0.49850810947149243,
+        "pixel_accuracy": 0.9851467808087667,
+        "precision": 0.648563521591031,
+        "recall": 0.6830058030848074,
+        "specificity": 0.9918226134779813,
+        "tn": 48840922,
+        "tp": 743139
+      },
+      "2": {
+        "f1": 0.40796217093134723,
+        "fn": 142018,
+        "fp": 243356,
+        "iou": 0.2562515560135945,
+        "pixel_accuracy": 0.9923433065414429,
+        "precision": 0.3530054528584304,
+        "recall": 0.4831856474826689,
+        "specificity": 0.9951384079218883,
+        "tn": 49813497,
+        "tp": 132777
+      },
+      "3": {
+        "f1": 0.667721697628448,
+        "fn": 138800,
+        "fp": 549883,
+        "iou": 0.5011878497456987,
+        "pixel_accuracy": 0.9863170981407166,
+        "precision": 0.5572051607043064,
+        "recall": 0.8329246728609724,
+        "specificity": 0.9888914511326413,
+        "tn": 48951002,
+        "tp": 691963
+      },
+      "4": {
+        "f1": 0.6916676262522592,
+        "fn": 66922,
+        "fp": 56250,
+        "iou": 0.5286635415670142,
+        "pixel_accuracy": 0.9975527922312418,
+        "precision": 0.7106526133855959,
+        "recall": 0.6736706083140315,
+        "specificity": 0.9988778407013781,
+        "tn": 50070323,
+        "tp": 138153
+      }
+    },
+    "miou": 0.5536038866095614,
+    "valid_pixels": 50331648
+  },
+  "dataset": "xview2",
+  "events": {
+    "hurricane-florence": {
+      "f1": 0.8699813548788067,
+      "fn": 908,
+      "fp": 9552,
+      "image_count": 6,
+      "iou": 0.7698823011769882,
+      "pixel_accuracy": 0.9983374277750651,
+      "precision": 0.7855747861808876,
+      "recall": 0.974709634292399,
+      "specificity": 0.9984730366763738,
+      "tn": 6246001,
+      "tp": 34995
+    },
+    "hurricane-harvey": {
+      "f1": 0.8664564975503146,
+      "fn": 45664,
+      "fp": 262425,
+      "image_count": 6,
+      "iou": 0.7643786900792315,
+      "pixel_accuracy": 0.9510305722554525,
+      "precision": 0.7920391220829609,
+      "recall": 0.9563080367608012,
+      "specificity": 0.9499792330663717,
+      "tn": 4983896,
+      "tp": 999471
+    },
+    "hurricane-matthew": {
+      "f1": 0.7516408391486201,
+      "fn": 10071,
+      "fp": 35413,
+      "image_count": 5,
+      "iou": 0.6021030347035718,
+      "pixel_accuracy": 0.9913246154785156,
+      "precision": 0.6602743668457406,
+      "recall": 0.8723541788131511,
+      "specificity": 0.9931423076222962,
+      "tn": 5128569,
+      "tp": 68827
+    },
+    "hurricane-michael": {
+      "f1": 0.8668573583746925,
+      "fn": 32340,
+      "fp": 127224,
+      "image_count": 7,
+      "iou": 0.7650028571260258,
+      "pixel_accuracy": 0.9782611301967076,
+      "precision": 0.8032610443754408,
+      "recall": 0.9413896842944652,
+      "specificity": 0.9812582090352568,
+      "tn": 6661028,
+      "tp": 519440
+    },
+    "midwest-flooding": {
+      "f1": 0.8744034566489816,
+      "fn": 5527,
+      "fp": 46766,
+      "image_count": 5,
+      "iou": 0.7768355915928732,
+      "pixel_accuracy": 0.9900259017944336,
+      "precision": 0.7956013601517495,
+      "recall": 0.9705319392831055,
+      "specificity": 0.9907491532189548,
+      "tn": 5008555,
+      "tp": 182032
+    },
+    "palu-tsunami": {
+      "f1": 0.8964636624683024,
+      "fn": 9974,
+      "fp": 41839,
+      "image_count": 3,
+      "iou": 0.8123553633706717,
+      "pixel_accuracy": 0.9835290908813477,
+      "precision": 0.8427985827487611,
+      "recall": 0.9574277372761264,
+      "specificity": 0.9856294677143026,
+      "tn": 2869605,
+      "tp": 224310
+    },
+    "santa-rosa-wildfire": {
+      "f1": 0.8541101034625523,
+      "fn": 9362,
+      "fp": 60761,
+      "image_count": 4,
+      "iou": 0.7453683866516576,
+      "pixel_accuracy": 0.9832813739776611,
+      "precision": 0.7715992301562241,
+      "recall": 0.956380545033523,
+      "specificity": 0.9847321703405428,
+      "tn": 3918914,
+      "tp": 205267
+    },
+    "socal-fire": {
+      "f1": 0.5502575552813522,
+      "fn": 8156,
+      "fp": 83694,
+      "image_count": 12,
+      "iou": 0.3795553874316903,
+      "pixel_accuracy": 0.9927004178365072,
+      "precision": 0.4016856944732384,
+      "recall": 0.8732457844432356,
+      "specificity": 0.993314410507209,
+      "tn": 12434873,
+      "tp": 56189
+    }
+  },
+  "limit": "Pixel-level sample diagnostic, separate from official challenge score and exact training-overlap audit",
+  "localization_scores": {
+    "f1": 0.8529669479315506,
+    "fn": 122002,
+    "fp": 667674,
+    "image_count": 48,
+    "iou": 0.7436289184460655,
+    "pixel_accuracy": 0.9843105475107828,
+    "precision": 0.7742975892475336,
+    "recall": 0.9494299145338115,
+    "specificity": 0.9860666458468609,
+    "tn": 47251441,
+    "tp": 2290531
+  },
+  "manifest": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\xView2\\annotated-test-48\\manifest.json",
+  "manifest_sha256": "07ff22241583f380c379b4f3dab78ce0445d1f4695bc5c44b35568e3bd81121c",
+  "model": "changeos-r18",
+  "provenance": {
+    "algorithm": "ChangeOS-r18",
+    "checkpoint_format": "official_torchscript",
+    "checkpoint_path": "D:\\AIProjects\\Change-Agent\\RS-Weight\\changeos\\changeos_r18.pt",
+    "checkpoint_sha256": "bc7154bc630b18a1995a28a5c4778279cb4e0088195ae403cab6285047a85752",
+    "device": "cuda:0",
+    "normalization": "RGB uint8 0..255; subtract [123.675,116.28,103.53] twice, divide [58.395,57.12,57.375] twice",
+    "online_download": false,
+    "parameters": 25247350,
+    "release": "v0.2",
+    "source_commit": "7936b84aceb9c4b89e959690f3da28749b38d10c"
+  },
+  "samples": 48,
+  "scope": "first published test shard, sampled by fixed ID hash"
+}

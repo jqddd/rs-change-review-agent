@@ -1,0 +1,193 @@
+[
+  {
+    "tool": "rs_mci_detect_roads",
+    "arguments": {
+      "image_before": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+      "image_after": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\B.png",
+      "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-231549-7bc7de6b\\1-road\\artifacts"
+    },
+    "ok": true,
+    "result": {
+      "schema_version": "0.1",
+      "run_id": "mci_569882b38efd430daf3727659d641c7a",
+      "summary": "MCI: 11936 predicted road_change pixels; not an object count or a quality guarantee.",
+      "artifacts": [
+        {
+          "kind": "mask_label",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-231549-7bc7de6b\\1-road\\artifacts\\mci_569882b38efd430daf3727659d641c7a\\mask_label.png",
+          "encoding": "uint8",
+          "labels": {
+            "0": "unchanged_or_other",
+            "1": "road_change"
+          },
+          "shape": [
+            256,
+            256
+          ],
+          "reference": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+          "coordinate_system": "pixel",
+          "origin": "top_left",
+          "x_direction": "right",
+          "y_direction": "down",
+          "valid_region": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "alignment_verified": false,
+          "georeferencing": null
+        },
+        {
+          "kind": "mask_viz",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-231549-7bc7de6b\\1-road\\artifacts\\mci_569882b38efd430daf3727659d641c7a\\mask_viz.png",
+          "encoding": "RGB",
+          "foreground_color": "yellow",
+          "shape": [
+            256,
+            256
+          ],
+          "reference": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+          "coordinate_system": "pixel",
+          "origin": "top_left",
+          "x_direction": "right",
+          "y_direction": "down",
+          "valid_region": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "alignment_verified": false,
+          "georeferencing": null
+        },
+        {
+          "kind": "run_record",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-231549-7bc7de6b\\1-road\\artifacts\\mci_569882b38efd430daf3727659d641c7a\\result.json"
+        }
+      ],
+      "diagnostics": {
+        "changed_pixels": 11936,
+        "total_pixels": 65536,
+        "changed_fraction": 0.18212890625,
+        "area_unit": "pixel",
+        "model_loaded_this_call": true,
+        "elapsed_includes_first_load_when_needed": true,
+        "elapsed_includes_weight_hash_and_image_writes": true,
+        "elapsed_excludes_final_record_write": true
+      },
+      "warnings": [
+        "Inputs must already share a spatial grid; this tool does not check or correct alignment.",
+        "Binary change does not distinguish construction from demolition; no calibrated confidence or square-metre area is returned."
+      ],
+      "elapsed_seconds": 19.02811980000115,
+      "provenance": {
+        "algorithm": "MCI",
+        "task": "road_change",
+        "device": "cuda:0",
+        "weight_path": "D:\\AIProjects\\Change-Agent\\RS-Weight\\mci\\MCI_model.pth",
+        "weight_sha256": "34c6926342c40fdd6d50b43d50257cb46cb6b61763448de9ee551828a64b3eb9",
+        "python_executable": "D:\\AIProjects\\Change-Agent\\mcp_services\\mci_road\\.venv\\Scripts\\python.exe",
+        "inputs": {
+          "image_before": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+          "image_after": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\B.png"
+        },
+        "algorithm_details": {
+          "implementation": "original MCI networks with inference-only construction adapter",
+          "torch": "2.1.2+cu121",
+          "cuda_runtime": "12.1",
+          "training_dataset": "LEVIR-MCI",
+          "target_class": 1,
+          "original_classes": {
+            "0": "background",
+            "1": "road",
+            "2": "building"
+          },
+          "prediction": "numpy argmax over all three original logits, then class==1",
+          "preprocessing": {
+            "mean": [
+              99.63615,
+              98.48865,
+              84.12195
+            ],
+            "std": [
+              39.088950000000004,
+              37.3014,
+              34.8024
+            ],
+            "method": "imageio RGB -> float32 CHW -> in-place channel subtract/divide; no resize"
+          },
+          "resident_modules": [
+            "encoder",
+            "encoder_trans",
+            "caption_decoder"
+          ],
+          "caption_inference": false,
+          "num_threads": 4,
+          "checkpoint_loading": {
+            "encoder": {
+              "current_tensor_count": 176,
+              "loaded_tensor_count": 176,
+              "missing_keys": [],
+              "ignored_checkpoint_tensor_count": 0,
+              "ignored_checkpoint_key_roots": {}
+            },
+            "encoder_trans": {
+              "current_tensor_count": 966,
+              "loaded_tensor_count": 966,
+              "missing_keys": [],
+              "ignored_checkpoint_tensor_count": 942,
+              "ignored_checkpoint_key_roots": {
+                "BI_fus_cap": 12,
+                "Dynamic_DIF_aware_TR": 90,
+                "Q_transformer_CC": 188,
+                "Q_transformer_CD": 188,
+                "Transformer_aug_CC": 12,
+                "Transformer_aug_CD": 84,
+                "Transformer_aug_CD2": 24,
+                "Transformer_fused": 340,
+                "linear_fus": 4
+              }
+            },
+            "decoder": {
+              "current_tensor_count": 52,
+              "loaded_tensor_count": 52,
+              "missing_keys": [],
+              "ignored_checkpoint_tensor_count": 0,
+              "ignored_checkpoint_key_roots": {}
+            }
+          },
+          "compatibility_adaptations": [
+            "Instance-only positional index placement uses input device, preserving original embedding arithmetic",
+            "Skipped redundant ImageNet initialization; every current encoder tensor strictly loaded from MCI weight",
+            "Exactly two unused OpenMMLab initialization imports removed from loaded AST; unavailable helper names raise if called; network code unchanged"
+          ],
+          "source_sha256": {
+            "Multi_change/model/model_encoder_att.py": "a93c1d2d4516a565684cf8a9711f98a6860b55ba58a5b4c67462b66286a5dc10",
+            "Multi_change/model/model_decoder.py": "b9a23acd40ddbbcda39ccdaf5d97277a2369f46951c0452fc85da87cf9d3d4f7",
+            "Multi_change/model/segformer.py": "661dad3a812d3a69aee25ef38877c0d5fd63a9982dd78c0bbbcbe59ac11a2d27",
+            "Multi_change/data/LEVIR_MCI/vocab.json": "c9323565663797aac437e1ad4cd5f0f0a7da8b08d8d438bcfa70708ddcca8fc5"
+          }
+        }
+      }
+    },
+    "verified_artifacts": [
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-231549-7bc7de6b\\1-road\\artifacts\\mci_569882b38efd430daf3727659d641c7a\\mask_label.png",
+        "sha256": "30e65029e4c18b558763b9668b05be09c2cd1047f71624ad3ee520c728688ecc",
+        "size_bytes": 1661
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-231549-7bc7de6b\\1-road\\artifacts\\mci_569882b38efd430daf3727659d641c7a\\mask_viz.png",
+        "sha256": "202db19fa0369934ddce06532ed1b685d0a0c2955edb874c0383d60bcde255c0",
+        "size_bytes": 2086
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-231549-7bc7de6b\\1-road\\artifacts\\mci_569882b38efd430daf3727659d641c7a\\result.json",
+        "sha256": "8f317ac0b281b397c65a3fddbde7b85f1623a7703e2a153296a7afa3ae970886",
+        "size_bytes": 6096
+      }
+    ],
+    "elapsed_seconds": 24.453000000008615
+  }
+]

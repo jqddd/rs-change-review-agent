@@ -1,0 +1,64 @@
+{
+  "task_id": "T12",
+  "declared_dataset_id": null,
+  "operation": "detect",
+  "decision": "candidates_available",
+  "compatible_tools": [
+    "rs_sar_detect_general_changes"
+  ],
+  "candidates": [
+    {
+      "model_id": "A_SAR_GENERAL",
+      "checkpoint_id": null,
+      "algorithm": "prepared SAR log-power-ratio/dB difference with experimental threshold policy",
+      "tool": "rs_sar_detect_general_changes",
+      "service": "sar_change",
+      "status": "precheck_passed",
+      "reasons": [],
+      "missing_conditions": [],
+      "remaining_checks": [
+        "Complete algorithm-specific validation, radiometry, quality masks and physical alignment"
+      ],
+      "input_requirements": "Compute signed after-minus-before dB change, magnitude, directional/Otsu-or-fixed threshold candidates and validity GeoTIFFs. Preserve CRS/grid/NoData. No raw SAR processing, learned weights, semantic change causes or accuracy guarantee.",
+      "output_labels": null,
+      "evaluations": [
+        {
+          "evaluation_id": "kuro-siwo-grd-fc20072a:A_SAR_GENERAL:general_sar_against_flood_labels",
+          "dataset_id": "kuro",
+          "evaluation_kind": "general_sar_against_flood_labels",
+          "sample_count": 69,
+          "sample_unit": "image_pairs_or_chips",
+          "metrics": {
+            "f1": 0.2992586993750439,
+            "fn": 103897,
+            "fp": 604406,
+            "image_count": 69,
+            "iou": 0.17595780102775066,
+            "pixel_accuracy": 0.7837879830828474,
+            "precision": 0.2001508634950043,
+            "recall": 0.5927859497297573,
+            "specificity": 0.7999201542360628,
+            "tn": 2416418,
+            "tp": 151244
+          },
+          "path": "reports/labelled-task-coverage/kuro-siwo-grd-fc20072a/summary.json",
+          "sha256": "be9d50f2a65892232e4fed9250db56c34e6ef230971beee83eaa60ef76c8ccb2",
+          "protocol": {
+            "limit": "Shared scores use the published flood class; generic SAR change has no reference for non-flood changes. Undocumented code 3 is excluded from scoring only. Offline array scoring, without adding CRS or acquisition metadata.",
+            "scope": "All complete source records in four fixed test-shard prefixes, not the full benchmark or a geographically representative sample."
+          },
+          "weight_binding": "not_applicable",
+          "eligible_for_routing": false,
+          "cost": {
+            "device": "cuda"
+          }
+        }
+      ],
+      "reference_evidence": []
+    }
+  ],
+  "recommended_tool": null,
+  "selection_contract_sha256": "782253c5cde59588544d5f1976dbf16b72dde8eed03c2ec1b264e6830abeec5e",
+  "scope": "Task and input prechecks with local file/header verification. Dataset identity is caller-declared. Candidate order follows registry IDs. Model tools perform complete validation.",
+  "recommendation_requirement": "Exact-domain frozen routing references and a task-specific selection policy"
+}

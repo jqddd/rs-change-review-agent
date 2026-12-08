@@ -1,0 +1,48 @@
+{
+  "cuda": "12.1",
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "implementation_files": {
+    "algorithms\\ddpm_cd\\__init__.py": "38893ec1ccfc6e99893a5575cdc6e8396d14a16bb69ebccd6fad2199181e828a",
+    "algorithms\\ddpm_cd\\inference.py": "11355d40be07f7e929f8eb80f0eb836683cc67816a574c9184f49f2e7721443a",
+    "algorithms\\ddpm_cd\\models\\__init__.py": "a0999a30d38fb8db38c0c15741c0e9498da68db5671565c9a3216f3d6b36c8c6",
+    "algorithms\\ddpm_cd\\models\\cd_modules\\__init__.py": "a0999a30d38fb8db38c0c15741c0e9498da68db5671565c9a3216f3d6b36c8c6",
+    "algorithms\\ddpm_cd\\models\\cd_modules\\cd_head_v2.py": "1164f57567f33af353340b6ad95aebdc3573792f3e9140664300276b27390a37",
+    "algorithms\\ddpm_cd\\models\\cd_modules\\psp.py": "a32762b49518946d5713d613b283c6be50271fb2540ce069d6c247ea361fd1b7",
+    "algorithms\\ddpm_cd\\models\\cd_modules\\se.py": "daa774f2dd6621aec316c250e11eabf95119c4757e1407582d46c8f00d2f5247",
+    "algorithms\\ddpm_cd\\models\\sr3_modules\\__init__.py": "a0999a30d38fb8db38c0c15741c0e9498da68db5671565c9a3216f3d6b36c8c6",
+    "algorithms\\ddpm_cd\\models\\sr3_modules\\diffusion.py": "390c4b105458a5c818eee3eb4efed8d5d930a659c25fd091146f075ff86510e0",
+    "algorithms\\ddpm_cd\\models\\sr3_modules\\unet.py": "1caac90960fd3ac092208c4540829a00dd76a6059a009a81147b45c0996a65fa",
+    "mcp_services\\common.py": "6b5b9b6b593e29fa0a44b88a8f4871371ea7e178a785d78cccdf7c7545f40abe",
+    "mcp_services\\ddpm_cd\\server.py": "aaad77db3f8bca200d4d205f61fd03c8bd73d327b0e62a5b52c549bb49380264",
+    "mcp_services\\legacy_backend.py": "0da7450176a98bdbb601eef462ecc19f53f5f9c63dec7ebce184986c5f261f98",
+    "scripts\\evaluate_official_building_baselines.py": "a7da2e36bfca90ac79077e415a3ccdc4553d6e3292b792571aac2f4587c895cd"
+  },
+  "precision_flags": {
+    "cudnn_deterministic": false,
+    "cudnn_tf32": true,
+    "matmul_tf32": false
+  },
+  "protocol": "deployed native RGB256 evaluation",
+  "study_sha256": "79541da65ce320f97fa004ed121245b3a2dc96fd91252a1d16e402a3bc1d75dc",
+  "torch": "2.1.2+cu121",
+  "variant": "ddpm_cd",
+  "weights": [
+    {
+      "checked_date": "2026-12-07",
+      "path": "algorithms/ddpm_cd/checkpoints/diffusion-model-I190000_E97_gen.pth",
+      "reviewer": "Codex local source audit",
+      "sha256": "fbc657dad536ec4ee7a43599d9d6f497d68dda7ebff49fa6d3af66f3432d56df",
+      "size_bytes": 1564451029,
+      "verification": "local_file_sha256_verified"
+    },
+    {
+      "checked_date": "2026-12-07",
+      "path": "algorithms/ddpm_cd/checkpoints/cd-levir-50-100-400-best_cd_model_gen.pth",
+      "reviewer": "Codex local source audit",
+      "sha256": "ed871000590ca88986b33b568705782643f4e972cb3374a28c35cb120e55197c",
+      "size_bytes": 185642343,
+      "verification": "local_file_sha256_verified"
+    }
+  ],
+  "worker_code_sha256": "a7da2e36bfca90ac79077e415a3ccdc4553d6e3292b792571aac2f4587c895cd"
+}

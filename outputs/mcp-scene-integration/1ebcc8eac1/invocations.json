@@ -1,0 +1,1195 @@
+[
+  {
+    "tool": "rs_check_image_quality",
+    "arguments": {
+      "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts",
+      "image_before": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\fixtures\\a.png",
+      "image_after": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\fixtures\\b.png"
+    },
+    "ok": true,
+    "result": {
+      "schema_version": "0.1",
+      "run_id": "image_quality_897ec55f17e84cde9076ecfcefae4fa2",
+      "summary": "Image quality measurements",
+      "artifacts": [
+        {
+          "kind": "quality_measurements",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\image_quality_897ec55f17e84cde9076ecfcefae4fa2\\quality_metrics.json"
+        },
+        {
+          "kind": "run_record",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\image_quality_897ec55f17e84cde9076ecfcefae4fa2\\result.json"
+        }
+      ],
+      "diagnostics": {
+        "assessment": "metrics_only",
+        "threshold_profile": "uncalibrated_v1",
+        "heuristic_flags": [],
+        "pair": {
+          "sharpness_comparison": {
+            "laplacian_variance_after_over_before": 0.9998461912404367,
+            "tenengrad_energy_after_over_before": 1.0004321600446051,
+            "direction": "mixed_or_similar",
+            "assessment": "metrics_only",
+            "heuristic_flags": [],
+            "interpretation": "Relative gradient measurements are review clues, not a blur diagnosis or quality ranking. Texture, noise, compression, exposure, and scene content can change these values."
+          }
+        }
+      },
+      "warnings": [
+        "Thresholds are uncalibrated screening settings; no confidence or probability is estimated.",
+        "Low gradients can reflect blur or low texture; noise can increase gradient measurements.",
+        "Black and white samples remain valid pixels; NoData is not inferred.",
+        "The pair is not tested for unchanged content or against a change-detection ground truth."
+      ],
+      "elapsed_seconds": 0.08192439994309098,
+      "provenance": {}
+    },
+    "verified_artifacts": [
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\image_quality_897ec55f17e84cde9076ecfcefae4fa2\\quality_metrics.json",
+        "sha256": "59f071c94e21673577e4b6419302090bc94fcdce087484f548aeec903e5df9fb",
+        "size_bytes": 32402
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\image_quality_897ec55f17e84cde9076ecfcefae4fa2\\result.json",
+        "sha256": "730fdc2ed02ad2d885c3f3c057c264938587833181ab688c44b78ae131fc2fc2",
+        "size_bytes": 1696
+      }
+    ],
+    "elapsed_seconds": 5.797000000020489
+  },
+  {
+    "tool": "rs_check_image_alignment",
+    "arguments": {
+      "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts",
+      "image_before": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\fixtures\\a.png",
+      "image_after": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\fixtures\\b.png"
+    },
+    "ok": true,
+    "result": {
+      "schema_version": "0.1",
+      "run_id": "image_alignment_b1f8dd33b573461cbe5f9a76e5ed08f3",
+      "summary": "image_alignment",
+      "artifacts": [
+        {
+          "kind": "run_record",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\image_alignment_b1f8dd33b573461cbe5f9a76e5ed08f3\\result.json"
+        }
+      ],
+      "diagnostics": {
+        "status": "misaligned",
+        "method": "phase",
+        "reason": "translation_supported_by_internal_checks",
+        "diagnostics": {
+          "reference_texture": {
+            "std_0_to_1": 0.06859717518091202,
+            "gradient_rms_0_to_1_per_px": 0.06089338660240173,
+            "periodic_autocorrelation": 0.033714394492682244
+          },
+          "moving_texture": {
+            "std_0_to_1": 0.06856802850961685,
+            "gradient_rms_0_to_1_per_px": 0.060910191386938095,
+            "periodic_autocorrelation": 0.03285336690478552
+          },
+          "phase_shift_reference_to_moving_px": [
+            4.001901924323121,
+            3.996444318209882
+          ],
+          "phase_response": 0.9701127248408739,
+          "estimated_shift_reference_to_moving_px": [
+            4.001902103424072,
+            3.9964442253112793
+          ],
+          "estimated_displacement_px": 5.6556862440745315,
+          "candidate_valid_overlap_fraction": 0.96514892578125,
+          "correlation_before_same_candidate_support": 0.0016705413298398815,
+          "correlation_after_candidate": 0.9982292867000921,
+          "correlation_gain": 0.9965587453702522,
+          "output_valid_overlap_fraction": 0.96514892578125
+        },
+        "transform": {
+          "model": "translation",
+          "units": "pixels",
+          "reference": "image_before",
+          "moving": "image_after",
+          "output_grid": "image_before",
+          "output_shape": [
+            256,
+            256,
+            3
+          ],
+          "coordinate_system": "raw pixel centers; origin top-left; x right; y down; no georeferencing",
+          "sampling_matrix_reference_to_moving": [
+            [
+              1.0,
+              0.0,
+              4.001902103424072
+            ],
+            [
+              0.0,
+              1.0,
+              3.9964442253112793
+            ]
+          ],
+          "forward_matrix_moving_to_reference": [
+            [
+              1.0,
+              0.0,
+              -4.001902103424072
+            ],
+            [
+              0.0,
+              1.0,
+              -3.9964442253112793
+            ]
+          ],
+          "sampling_equation": "output_B_on_A[y,x] = B[y+dy,x+dx]",
+          "opencv_flags": "INTER_LINEAR | WARP_INVERSE_MAP",
+          "valid_mask_definition": "1 iff 0 <= x+dx <= 255 and 0 <= y+dy <= 255; 0 otherwise"
+        },
+        "input_metadata": {
+          "image_before": {
+            "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\fixtures\\a.png",
+            "format": "PNG",
+            "mode": "RGB",
+            "shape": [
+              256,
+              256,
+              3
+            ],
+            "dtype": "uint8",
+            "bits_per_channel": 8,
+            "exif_orientation": 1,
+            "exif_transposed": false
+          },
+          "image_after": {
+            "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\fixtures\\b.png",
+            "format": "PNG",
+            "mode": "RGB",
+            "shape": [
+              256,
+              256,
+              3
+            ],
+            "dtype": "uint8",
+            "bits_per_channel": 8,
+            "exif_orientation": 1,
+            "exif_transposed": false
+          }
+        },
+        "config": {
+          "method": "phase",
+          "max_displacement_px": 24.0,
+          "min_overlap_fraction": 0.8,
+          "noop_displacement_px": 0.5,
+          "min_texture_std": 0.02,
+          "min_gradient_rms": 0.008,
+          "max_periodic_autocorrelation": 0.95,
+          "min_phase_response": 0.15,
+          "min_correlation": 0.65,
+          "min_correlation_gain": 0.03,
+          "ecc_max_iterations": 200,
+          "ecc_epsilon": 1e-06,
+          "ecc_stability_px": 0.02,
+          "ecc_max_refinement_px": 2.0
+        },
+        "warnings": [
+          "Internal image-similarity checks are not independent accuracy validation, TRE, or calibrated confidence.",
+          "Only global translation is modeled; real temporal changes, rotation, scale and parallax may invalidate the estimate.",
+          "No georeferencing or NoData mask is interpreted. Explicit NoData and transparent inputs are unsupported.",
+          "Raw stored pixels are used; EXIF orientation is recorded but not applied."
+        ]
+      },
+      "warnings": [],
+      "elapsed_seconds": 0.06619369995314628,
+      "provenance": {}
+    },
+    "verified_artifacts": [
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\image_alignment_b1f8dd33b573461cbe5f9a76e5ed08f3\\result.json",
+        "sha256": "25d174edf38c92290e42f8301ea11f77e24d7f972e3d9f3984da360732134227",
+        "size_bytes": 4470
+      }
+    ],
+    "elapsed_seconds": 5.827999999979511
+  },
+  {
+    "tool": "rs_correct_image_registration",
+    "arguments": {
+      "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts",
+      "image_before": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\fixtures\\a.png",
+      "image_after": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\fixtures\\b.png"
+    },
+    "ok": true,
+    "result": {
+      "schema_version": "0.1",
+      "run_id": "registration_3d3e7beeac6245bd8ac06699244533ea",
+      "summary": "Registration attempt",
+      "artifacts": [
+        {
+          "kind": "registered_image",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\registration_3d3e7beeac6245bd8ac06699244533ea\\aligned_after.png"
+        },
+        {
+          "kind": "valid_mask",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\registration_3d3e7beeac6245bd8ac06699244533ea\\valid_mask.png"
+        },
+        {
+          "kind": "registered_pair",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\registration_3d3e7beeac6245bd8ac06699244533ea\\pair.json"
+        },
+        {
+          "kind": "run_record",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\registration_3d3e7beeac6245bd8ac06699244533ea\\result.json"
+        }
+      ],
+      "diagnostics": {
+        "status": "registered",
+        "method": "ecc",
+        "reason": "translation_supported_by_internal_checks",
+        "diagnostics": {
+          "reference_texture": {
+            "std_0_to_1": 0.06859717518091202,
+            "gradient_rms_0_to_1_per_px": 0.06089338660240173,
+            "periodic_autocorrelation": 0.033714394492682244
+          },
+          "moving_texture": {
+            "std_0_to_1": 0.06856802850961685,
+            "gradient_rms_0_to_1_per_px": 0.060910191386938095,
+            "periodic_autocorrelation": 0.03285336690478552
+          },
+          "phase_shift_reference_to_moving_px": [
+            4.001901924323121,
+            3.996444318209882
+          ],
+          "phase_response": 0.9701127248408739,
+          "ecc_objective": 0.9950155171795912,
+          "ecc_iteration_budget_used": 40,
+          "ecc_last_update_px": 0.008731230162084103,
+          "ecc_refinement_from_phase_px": 0.0207046028226614,
+          "ecc_converged": true,
+          "estimated_shift_reference_to_moving_px": [
+            4.017614364624023,
+            4.009927749633789
+          ],
+          "estimated_displacement_px": 5.6763320674636715,
+          "candidate_valid_overlap_fraction": 0.9613189697265625,
+          "correlation_before_same_candidate_support": 0.0015105438539994315,
+          "correlation_after_candidate": 0.998628983813266,
+          "correlation_gain": 0.9971184399592666,
+          "output_valid_overlap_fraction": 0.9613189697265625
+        },
+        "transform": {
+          "model": "translation",
+          "units": "pixels",
+          "reference": "image_before",
+          "moving": "image_after",
+          "output_grid": "image_before",
+          "output_shape": [
+            256,
+            256,
+            3
+          ],
+          "coordinate_system": "raw pixel centers; origin top-left; x right; y down; no georeferencing",
+          "sampling_matrix_reference_to_moving": [
+            [
+              1.0,
+              0.0,
+              4.017614364624023
+            ],
+            [
+              0.0,
+              1.0,
+              4.009927749633789
+            ]
+          ],
+          "forward_matrix_moving_to_reference": [
+            [
+              1.0,
+              0.0,
+              -4.017614364624023
+            ],
+            [
+              0.0,
+              1.0,
+              -4.009927749633789
+            ]
+          ],
+          "sampling_equation": "output_B_on_A[y,x] = B[y+dy,x+dx]",
+          "opencv_flags": "INTER_LINEAR | WARP_INVERSE_MAP",
+          "valid_mask_definition": "1 iff 0 <= x+dx <= 255 and 0 <= y+dy <= 255; 0 otherwise"
+        },
+        "input_metadata": {
+          "image_before": {
+            "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\fixtures\\a.png",
+            "format": "PNG",
+            "mode": "RGB",
+            "shape": [
+              256,
+              256,
+              3
+            ],
+            "dtype": "uint8",
+            "bits_per_channel": 8,
+            "exif_orientation": 1,
+            "exif_transposed": false
+          },
+          "image_after": {
+            "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\fixtures\\b.png",
+            "format": "PNG",
+            "mode": "RGB",
+            "shape": [
+              256,
+              256,
+              3
+            ],
+            "dtype": "uint8",
+            "bits_per_channel": 8,
+            "exif_orientation": 1,
+            "exif_transposed": false
+          }
+        },
+        "config": {
+          "method": "ecc",
+          "max_displacement_px": 24.0,
+          "min_overlap_fraction": 0.8,
+          "noop_displacement_px": 0.5,
+          "min_texture_std": 0.02,
+          "min_gradient_rms": 0.008,
+          "max_periodic_autocorrelation": 0.95,
+          "min_phase_response": 0.15,
+          "min_correlation": 0.65,
+          "min_correlation_gain": 0.03,
+          "ecc_max_iterations": 200,
+          "ecc_epsilon": 1e-06,
+          "ecc_stability_px": 0.02,
+          "ecc_max_refinement_px": 2.0
+        },
+        "warnings": [
+          "Internal image-similarity checks are not independent accuracy validation, TRE, or calibrated confidence.",
+          "Only global translation is modeled; real temporal changes, rotation, scale and parallax may invalidate the estimate.",
+          "No georeferencing or NoData mask is interpreted. Explicit NoData and transparent inputs are unsupported.",
+          "Raw stored pixels are used; EXIF orientation is recorded but not applied."
+        ],
+        "direct_full_valid_detector_input": false
+      },
+      "warnings": [
+        "Internal image-similarity checks are not independent accuracy validation, TRE, or calibrated confidence.",
+        "Only global translation is modeled; real temporal changes, rotation, scale and parallax may invalidate the estimate.",
+        "No georeferencing or NoData mask is interpreted. Explicit NoData and transparent inputs are unsupported.",
+        "Raw stored pixels are used; EXIF orientation is recorded but not applied."
+      ],
+      "elapsed_seconds": 0.08257650001905859,
+      "provenance": {}
+    },
+    "verified_artifacts": [
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\registration_3d3e7beeac6245bd8ac06699244533ea\\aligned_after.png",
+        "sha256": "cdcfc58cab0d2ab6bfdfe4409f6f55c8a739a4ce8c4ee2baa95be9479751241e",
+        "size_bytes": 192168
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\registration_3d3e7beeac6245bd8ac06699244533ea\\valid_mask.png",
+        "sha256": "6ce123d5da101555f46d3c2c45a803b25c4fad8c25e7be55ef5f6f290237d55f",
+        "size_bytes": 561
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\registration_3d3e7beeac6245bd8ac06699244533ea\\pair.json",
+        "sha256": "f4bd49d56a11e04725b413fcd49cb4f4b65eb9a5008719e0d531c0621b818611",
+        "size_bytes": 1406
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\registration_3d3e7beeac6245bd8ac06699244533ea\\result.json",
+        "sha256": "80b2d5c6eb1cf69d308c458d895b4fbd2e4b06de0c042bbe0841e348b2fa2cf9",
+        "size_bytes": 5806
+      }
+    ],
+    "elapsed_seconds": 5.75
+  },
+  {
+    "tool": "rs_inspect_pair_grid",
+    "arguments": {
+      "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts",
+      "image_before": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\fixtures\\wide.png",
+      "image_after": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\fixtures\\wide.png"
+    },
+    "ok": true,
+    "result": {
+      "schema_version": "0.1",
+      "run_id": "pair_grid_dcbdafbef89e4022a17d918f422da41c",
+      "summary": "pair_grid",
+      "artifacts": [
+        {
+          "kind": "run_record",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\pair_grid_dcbdafbef89e4022a17d918f422da41c\\result.json"
+        }
+      ],
+      "diagnostics": {
+        "before": {
+          "width": 384,
+          "height": 256,
+          "bands": 3,
+          "dtype": [
+            "uint8",
+            "uint8",
+            "uint8"
+          ],
+          "nodata": [
+            null,
+            null,
+            null
+          ],
+          "crs": null,
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "after": {
+          "width": 384,
+          "height": 256,
+          "bands": 3,
+          "dtype": [
+            "uint8",
+            "uint8",
+            "uint8"
+          ],
+          "nodata": [
+            null,
+            null,
+            null
+          ],
+          "crs": null,
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "same_grid_metadata": true
+      },
+      "warnings": [],
+      "elapsed_seconds": 0.024896299932152033,
+      "provenance": {}
+    },
+    "verified_artifacts": [
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\pair_grid_dcbdafbef89e4022a17d918f422da41c\\result.json",
+        "sha256": "170a349be2de97008fc367dcf59fc97049b0b6412540d7218e7e43dc87731b16",
+        "size_bytes": 1233
+      }
+    ],
+    "elapsed_seconds": 6.0
+  },
+  {
+    "tool": "rs_prepare_pair_tiles",
+    "arguments": {
+      "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts",
+      "image_before": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\fixtures\\wide.png",
+      "image_after": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\fixtures\\wide.png",
+      "pixel_aligned": true
+    },
+    "ok": true,
+    "result": {
+      "schema_version": "0.1",
+      "run_id": "prepared_pair_94d4b04cd30341ec8feba42b3e71665a",
+      "summary": "Prepared paired tiles",
+      "artifacts": [
+        {
+          "kind": "tile_manifest",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\prepared_pair_94d4b04cd30341ec8feba42b3e71665a\\tiles\\manifest.json"
+        },
+        {
+          "kind": "run_record",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\prepared_pair_94d4b04cd30341ec8feba42b3e71665a\\result.json"
+        }
+      ],
+      "diagnostics": {
+        "batch": "4753d923cb5c4fa68420d3402ada2243",
+        "tiles": 2,
+        "valid_pixels": 98304
+      },
+      "warnings": [],
+      "elapsed_seconds": 0.11410589993465692,
+      "provenance": {}
+    },
+    "verified_artifacts": [
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\prepared_pair_94d4b04cd30341ec8feba42b3e71665a\\tiles\\manifest.json",
+        "sha256": "3dcc6e7d55290a5151637084b095a2af7098a2409cfbfd43db1e3b9e3b351d98",
+        "size_bytes": 971
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\prepared_pair_94d4b04cd30341ec8feba42b3e71665a\\result.json",
+        "sha256": "abc7fb375cb80fc23ee06537b7a41d5ad2011e27c64976c0b0ca8bc6907580b3",
+        "size_bytes": 783
+      }
+    ],
+    "elapsed_seconds": 5.937000000034459
+  },
+  {
+    "tool": "rs_tinycd_detect_tiles",
+    "arguments": {
+      "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts",
+      "tile_manifest": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\prepared_pair_94d4b04cd30341ec8feba42b3e71665a\\tiles\\manifest.json"
+    },
+    "ok": true,
+    "result": {
+      "schema_version": "0.1",
+      "run_id": "tinycd_tiles_8421421596044c0fb39d09354b6795a6",
+      "summary": "TinyCD tile predictions",
+      "artifacts": [
+        {
+          "kind": "prediction_manifest",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\tinycd_tiles_8421421596044c0fb39d09354b6795a6\\predictions\\coverage.json"
+        },
+        {
+          "kind": "run_record",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\tinycd_tiles_8421421596044c0fb39d09354b6795a6\\result.json"
+        }
+      ],
+      "diagnostics": {
+        "batch": "4753d923cb5c4fa68420d3402ada2243",
+        "detected_tiles": 1,
+        "skipped_tiles": 1
+      },
+      "warnings": [],
+      "elapsed_seconds": 9.32496140000876,
+      "provenance": {
+        "weight_sha256": "743645b87199c96bd0c3271ae5df6f0918b3f1d84618dfb9396843ca08ee4a3e",
+        "input_manifest_sha256": "3dcc6e7d55290a5151637084b095a2af7098a2409cfbfd43db1e3b9e3b351d98"
+      }
+    },
+    "verified_artifacts": [
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\tinycd_tiles_8421421596044c0fb39d09354b6795a6\\predictions\\coverage.json",
+        "sha256": "bd277238c3670bbf88fbba3306f265330a811826313a4e8ba85cb3bee1e6dfdc",
+        "size_bytes": 262
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\tinycd_tiles_8421421596044c0fb39d09354b6795a6\\result.json",
+        "sha256": "cc4d23acce62434939cc19b59fd000a0263fc9c6218ce0b8a86237929693af52",
+        "size_bytes": 988
+      }
+    ],
+    "elapsed_seconds": 13.187999999965541
+  },
+  {
+    "tool": "rs_restore_change_mask",
+    "arguments": {
+      "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts",
+      "tile_manifest": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\prepared_pair_94d4b04cd30341ec8feba42b3e71665a\\tiles\\manifest.json",
+      "prediction_manifest": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\tinycd_tiles_8421421596044c0fb39d09354b6795a6\\predictions\\coverage.json"
+    },
+    "ok": true,
+    "result": {
+      "schema_version": "0.1",
+      "run_id": "restored_mask_9bb2ea8daca04fe3b34b04d2b13f3c7d",
+      "summary": "Restored T1 mask",
+      "artifacts": [
+        {
+          "kind": "mask_label",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\restored_mask_9bb2ea8daca04fe3b34b04d2b13f3c7d\\mask_label.tif"
+        },
+        {
+          "kind": "run_record",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\restored_mask_9bb2ea8daca04fe3b34b04d2b13f3c7d\\result.json"
+        }
+      ],
+      "diagnostics": {
+        "batch": "4753d923cb5c4fa68420d3402ada2243",
+        "skipped_tiles": 1,
+        "nodata": 255
+      },
+      "warnings": [],
+      "elapsed_seconds": 0.09554400003980845,
+      "provenance": {}
+    },
+    "verified_artifacts": [
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\restored_mask_9bb2ea8daca04fe3b34b04d2b13f3c7d\\mask_label.tif",
+        "sha256": "52c81435eafb3f41265da6ee7c4a26991d83aa81e24e155230979d4d4ca6e3c8",
+        "size_bytes": 98680
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\restored_mask_9bb2ea8daca04fe3b34b04d2b13f3c7d\\result.json",
+        "sha256": "0bd2994722ea815740bc992e6d05dcae425263598cc139b9e046d208d74980d9",
+        "size_bytes": 769
+      }
+    ],
+    "elapsed_seconds": 7.077999999979511
+  },
+  {
+    "tool": "rs_prepare_pair_tiles",
+    "arguments": {
+      "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts",
+      "image_before": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\fixtures\\a.png",
+      "image_after": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\registration_3d3e7beeac6245bd8ac06699244533ea\\aligned_after.png",
+      "valid_after": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\registration_3d3e7beeac6245bd8ac06699244533ea\\valid_mask.png",
+      "pixel_aligned": true
+    },
+    "ok": true,
+    "result": {
+      "schema_version": "0.1",
+      "run_id": "prepared_pair_4d38f32b32e440e2ae27bb4860337e66",
+      "summary": "Prepared paired tiles",
+      "artifacts": [
+        {
+          "kind": "tile_manifest",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\prepared_pair_4d38f32b32e440e2ae27bb4860337e66\\tiles\\manifest.json"
+        },
+        {
+          "kind": "run_record",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\prepared_pair_4d38f32b32e440e2ae27bb4860337e66\\result.json"
+        }
+      ],
+      "diagnostics": {
+        "batch": "d0f673ddcc6a430d98117e720c20928c",
+        "tiles": 1,
+        "valid_pixels": 63001
+      },
+      "warnings": [],
+      "elapsed_seconds": 0.10971989994868636,
+      "provenance": {}
+    },
+    "verified_artifacts": [
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\prepared_pair_4d38f32b32e440e2ae27bb4860337e66\\tiles\\manifest.json",
+        "sha256": "b207433487e1a88133cc65176a25bcc92531d7a408afa66a841700f9be03c4ca",
+        "size_bytes": 868
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\prepared_pair_4d38f32b32e440e2ae27bb4860337e66\\result.json",
+        "sha256": "7e3704944dcbbc745b0cc71fc803cd561361f4d559a20b7b58c35e942b9f9af6",
+        "size_bytes": 783
+      }
+    ],
+    "elapsed_seconds": 6.5
+  },
+  {
+    "tool": "rs_tinycd_detect_tiles",
+    "arguments": {
+      "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts",
+      "tile_manifest": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\prepared_pair_4d38f32b32e440e2ae27bb4860337e66\\tiles\\manifest.json"
+    },
+    "ok": true,
+    "result": {
+      "schema_version": "0.1",
+      "run_id": "tinycd_tiles_7b96637026ae4e42b95559d5cfa97a89",
+      "summary": "TinyCD tile predictions",
+      "artifacts": [
+        {
+          "kind": "prediction_manifest",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\tinycd_tiles_7b96637026ae4e42b95559d5cfa97a89\\predictions\\coverage.json"
+        },
+        {
+          "kind": "run_record",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\tinycd_tiles_7b96637026ae4e42b95559d5cfa97a89\\result.json"
+        }
+      ],
+      "diagnostics": {
+        "batch": "d0f673ddcc6a430d98117e720c20928c",
+        "detected_tiles": 0,
+        "skipped_tiles": 1
+      },
+      "warnings": [],
+      "elapsed_seconds": 0.10407430003397167,
+      "provenance": {
+        "weight_sha256": null,
+        "input_manifest_sha256": "b207433487e1a88133cc65176a25bcc92531d7a408afa66a841700f9be03c4ca"
+      }
+    },
+    "verified_artifacts": [
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\tinycd_tiles_7b96637026ae4e42b95559d5cfa97a89\\predictions\\coverage.json",
+        "sha256": "f3a06a160f04b5e6729f683b3aeec608a188272bad65f0d9a15c7a60c9171ba6",
+        "size_bytes": 176
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\tinycd_tiles_7b96637026ae4e42b95559d5cfa97a89\\result.json",
+        "sha256": "f51def2546fa863437b901978699909cb465c915c3efb750f208d6a1585f654c",
+        "size_bytes": 929
+      }
+    ],
+    "elapsed_seconds": 3.75
+  },
+  {
+    "tool": "rs_review_change_mask",
+    "arguments": {
+      "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts",
+      "mask_path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\restored_mask_9bb2ea8daca04fe3b34b04d2b13f3c7d\\mask_label.tif",
+      "methods": [
+        "remove_specks"
+      ]
+    },
+    "ok": true,
+    "result": {
+      "schema_version": "0.1",
+      "run_id": "88b89eda47be486daf0e6c2cc0c2badc",
+      "summary": "Mask review candidates",
+      "artifacts": [
+        {
+          "kind": "mask_review_report",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\88b89eda47be486daf0e6c2cc0c2badc\\report.json"
+        },
+        {
+          "kind": "candidate_mask",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\88b89eda47be486daf0e6c2cc0c2badc\\remove_specks.tif",
+          "method": "remove_specks"
+        },
+        {
+          "kind": "run_record",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\88b89eda47be486daf0e6c2cc0c2badc\\result.json"
+        }
+      ],
+      "diagnostics": {
+        "valid_pixels": 65536,
+        "region_count": 0,
+        "suspect_regions": [],
+        "candidates": {
+          "remove_specks": {
+            "mask": "remove_specks.tif",
+            "edits": 0,
+            "added": 0,
+            "removed": 0,
+            "quality": "unverified"
+          }
+        },
+        "applied": false,
+        "peer_agreement": null
+      },
+      "warnings": [],
+      "elapsed_seconds": 0.07781859999522567,
+      "provenance": {}
+    },
+    "verified_artifacts": [
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\88b89eda47be486daf0e6c2cc0c2badc\\report.json",
+        "sha256": "ae1b7ddddcca157a3fd65b432446cf61d320e1a6eaf80bb9d3ed65578c7dc27b",
+        "size_bytes": 637
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\88b89eda47be486daf0e6c2cc0c2badc\\remove_specks.tif",
+        "sha256": "fc74b637ef257a1c71540abd9c9bc81590d298de1c3edd862a12e9d3b6672e20",
+        "size_bytes": 98680
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\88b89eda47be486daf0e6c2cc0c2badc\\result.json",
+        "sha256": "859553e030e5cf2f7793fe940ceea0d038513a2c43f689659be43c44715e1407",
+        "size_bytes": 1211
+      }
+    ],
+    "elapsed_seconds": 5.952999999979511
+  },
+  {
+    "tool": "rs_match_image_histograms",
+    "arguments": {
+      "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts",
+      "image_before": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+      "image_after": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\B.png"
+    },
+    "ok": true,
+    "result": {
+      "schema_version": "0.1",
+      "run_id": "histogram_matching_9a3c59e566a2464bb034422a9e9f1ad8",
+      "summary": "histogram_matching",
+      "artifacts": [
+        {
+          "kind": "derived_image",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\histogram_matching_9a3c59e566a2464bb034422a9e9f1ad8\\derived.png"
+        },
+        {
+          "kind": "run_record",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\histogram_matching_9a3c59e566a2464bb034422a9e9f1ad8\\result.json"
+        }
+      ],
+      "diagnostics": {
+        "reference_image": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+        "reference_sha256": "8daa481c2b006e5e57cc995c29cf26418e2a731956f834a74604926d617a4890"
+      },
+      "warnings": [],
+      "elapsed_seconds": 0.05527710006572306,
+      "provenance": {
+        "source": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\B.png",
+        "source_sha256": "2c8812020691a0960bac4620fd4051fe1cd96f4172cff07501f533c426a6ca1f"
+      }
+    },
+    "verified_artifacts": [
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\histogram_matching_9a3c59e566a2464bb034422a9e9f1ad8\\derived.png",
+        "sha256": "70fbb042cc05d13a63a580dc73de5ae8678419196c58ba742845e0754b4d54e3",
+        "size_bytes": 138396
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\histogram_matching_9a3c59e566a2464bb034422a9e9f1ad8\\result.json",
+        "sha256": "a558d325038466c9faf1af8ea3bef85e58ebf4e2ecd7ad954fc1b65645d7456b",
+        "size_bytes": 1048
+      }
+    ],
+    "elapsed_seconds": 5.719000000040978
+  },
+  {
+    "tool": "rs_denoise_image",
+    "arguments": {
+      "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts",
+      "image_path": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\B.png"
+    },
+    "ok": true,
+    "result": {
+      "schema_version": "0.1",
+      "run_id": "denoise_85be1134412c4521b38f856d7e31ad26",
+      "summary": "denoise",
+      "artifacts": [
+        {
+          "kind": "derived_image",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\denoise_85be1134412c4521b38f856d7e31ad26\\derived.png"
+        },
+        {
+          "kind": "run_record",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\denoise_85be1134412c4521b38f856d7e31ad26\\result.json"
+        }
+      ],
+      "diagnostics": {
+        "method": "nlmeans"
+      },
+      "warnings": [],
+      "elapsed_seconds": 0.5724341000895947,
+      "provenance": {
+        "source": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\B.png",
+        "source_sha256": "2c8812020691a0960bac4620fd4051fe1cd96f4172cff07501f533c426a6ca1f"
+      }
+    },
+    "verified_artifacts": [
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\denoise_85be1134412c4521b38f856d7e31ad26\\derived.png",
+        "sha256": "1646d784e38355f3f3857445868f6984e64353114a842626338151fbac2f5ac5",
+        "size_bytes": 105098
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\denoise_85be1134412c4521b38f856d7e31ad26\\result.json",
+        "sha256": "a58b25eb629f741530febf3659f92021e208d1d72fc228bfbb202dbfc70aeb6a",
+        "size_bytes": 846
+      }
+    ],
+    "elapsed_seconds": 5.812999999965541
+  },
+  {
+    "tool": "rs_sharpen_image",
+    "arguments": {
+      "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts",
+      "image_path": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\B.png"
+    },
+    "ok": true,
+    "result": {
+      "schema_version": "0.1",
+      "run_id": "unsharp_f2788ee5d9d64ccdb377a43302780373",
+      "summary": "unsharp",
+      "artifacts": [
+        {
+          "kind": "derived_image",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\unsharp_f2788ee5d9d64ccdb377a43302780373\\derived.png"
+        },
+        {
+          "kind": "run_record",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\unsharp_f2788ee5d9d64ccdb377a43302780373\\result.json"
+        }
+      ],
+      "diagnostics": {
+        "sigma": 1.0,
+        "amount": 1.5
+      },
+      "warnings": [],
+      "elapsed_seconds": 0.0450884000165388,
+      "provenance": {
+        "source": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\B.png",
+        "source_sha256": "2c8812020691a0960bac4620fd4051fe1cd96f4172cff07501f533c426a6ca1f"
+      }
+    },
+    "verified_artifacts": [
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\unsharp_f2788ee5d9d64ccdb377a43302780373\\derived.png",
+        "sha256": "f2611ba5111d501a027e2567549d4627832d494535fa49bae6c869cfdc3031e4",
+        "size_bytes": 163872
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\unsharp_f2788ee5d9d64ccdb377a43302780373\\result.json",
+        "sha256": "20193c2d675599720097841f2099e05aedc97cf8590bb303783b443743f33856",
+        "size_bytes": 859
+      }
+    ],
+    "elapsed_seconds": 5.266000000061467
+  },
+  {
+    "tool": "rs_tinycd_measure_flip_stability",
+    "arguments": {
+      "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts",
+      "image_before": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+      "image_after": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\B.png"
+    },
+    "ok": true,
+    "result": {
+      "schema_version": "0.1",
+      "run_id": "tinycd_flip_775ef2641cb749a7903412671990f521",
+      "summary": "TinyCD flip stability candidates",
+      "artifacts": [
+        {
+          "kind": "probability",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\tinycd_flip_775ef2641cb749a7903412671990f521\\probability.npy"
+        },
+        {
+          "kind": "mask_label",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\tinycd_flip_775ef2641cb749a7903412671990f521\\mask_label.png"
+        },
+        {
+          "kind": "peer_mask",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\tinycd_flip_775ef2641cb749a7903412671990f521\\flipped_peer.png"
+        },
+        {
+          "kind": "run_record",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\tinycd_flip_775ef2641cb749a7903412671990f521\\result.json"
+        }
+      ],
+      "diagnostics": {
+        "disagreement_pixels": 2196,
+        "threshold": 0.5,
+        "score_calibrated": false
+      },
+      "warnings": [],
+      "elapsed_seconds": 8.018212900031358,
+      "provenance": {
+        "weight_sha256": "743645b87199c96bd0c3271ae5df6f0918b3f1d84618dfb9396843ca08ee4a3e"
+      }
+    },
+    "verified_artifacts": [
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\tinycd_flip_775ef2641cb749a7903412671990f521\\probability.npy",
+        "sha256": "b6f22c81deab2e66b4dae6fad0014c144f3ca4dd254fab4af107acddf3e70d72",
+        "size_bytes": 262272
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\tinycd_flip_775ef2641cb749a7903412671990f521\\mask_label.png",
+        "sha256": "628610940f2b1c2d2cfeeea6ad0c5354a127af8b1885048dc16de8ac2467f67f",
+        "size_bytes": 2188
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\tinycd_flip_775ef2641cb749a7903412671990f521\\flipped_peer.png",
+        "sha256": "4abcbb010b7ab823a5d7f6676fdb9f59478ec4a52d16db141a32801fc6973111",
+        "size_bytes": 2147
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\tinycd_flip_775ef2641cb749a7903412671990f521\\result.json",
+        "sha256": "a31b442ec7d73498cc1fa6b63056992f6aa6dd6d8863515731da5183735fd763",
+        "size_bytes": 1281
+      }
+    ],
+    "elapsed_seconds": 11.546999999904074
+  },
+  {
+    "tool": "rs_review_change_mask",
+    "arguments": {
+      "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts",
+      "mask_path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\tinycd_flip_775ef2641cb749a7903412671990f521\\mask_label.png",
+      "fully_valid": true,
+      "probability_path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\tinycd_flip_775ef2641cb749a7903412671990f521\\probability.npy",
+      "peer_mask": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\tinycd_flip_775ef2641cb749a7903412671990f521\\flipped_peer.png",
+      "methods": [
+        "sieve",
+        "remove_specks",
+        "fill_holes"
+      ]
+    },
+    "ok": true,
+    "result": {
+      "schema_version": "0.1",
+      "run_id": "c124c77db8ed4300a624eeff586d9ec3",
+      "summary": "Mask review candidates",
+      "artifacts": [
+        {
+          "kind": "mask_review_report",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\c124c77db8ed4300a624eeff586d9ec3\\report.json"
+        },
+        {
+          "kind": "candidate_mask",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\c124c77db8ed4300a624eeff586d9ec3\\sieve.png",
+          "method": "sieve"
+        },
+        {
+          "kind": "candidate_mask",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\c124c77db8ed4300a624eeff586d9ec3\\remove_specks.png",
+          "method": "remove_specks"
+        },
+        {
+          "kind": "candidate_mask",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\c124c77db8ed4300a624eeff586d9ec3\\fill_holes.png",
+          "method": "fill_holes"
+        },
+        {
+          "kind": "disagreement",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\c124c77db8ed4300a624eeff586d9ec3\\disagreement.png"
+        },
+        {
+          "kind": "entropy",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\c124c77db8ed4300a624eeff586d9ec3\\entropy_bits.npy"
+        },
+        {
+          "kind": "run_record",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\c124c77db8ed4300a624eeff586d9ec3\\result.json"
+        }
+      ],
+      "diagnostics": {
+        "valid_pixels": 65536,
+        "region_count": 14,
+        "suspect_regions": [],
+        "candidates": {
+          "sieve": {
+            "mask": "sieve.png",
+            "edits": 31,
+            "added": 31,
+            "removed": 0,
+            "quality": "unverified"
+          },
+          "remove_specks": {
+            "mask": "remove_specks.png",
+            "edits": 0,
+            "added": 0,
+            "removed": 0,
+            "quality": "unverified"
+          },
+          "fill_holes": {
+            "mask": "fill_holes.png",
+            "edits": 25,
+            "added": 25,
+            "removed": 0,
+            "quality": "unverified"
+          }
+        },
+        "applied": false,
+        "peer_agreement": {
+          "intersection": 20727,
+          "only_first": 639,
+          "only_second": 1557,
+          "iou": 0.9042010208087946,
+          "f1": 0.9496907216494845
+        }
+      },
+      "warnings": [],
+      "elapsed_seconds": 0.11221890000160784,
+      "provenance": {}
+    },
+    "verified_artifacts": [
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\c124c77db8ed4300a624eeff586d9ec3\\report.json",
+        "sha256": "5bca843d519199b5ffe9ead3af12427519c281d8762ebc4b5c43166fbdf436b9",
+        "size_bytes": 6628
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\c124c77db8ed4300a624eeff586d9ec3\\sieve.png",
+        "sha256": "3c8120e14766dcf6f0af44b2bdb4684b91c771312add4d2a345510c64fde5b1c",
+        "size_bytes": 2153
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\c124c77db8ed4300a624eeff586d9ec3\\remove_specks.png",
+        "sha256": "628610940f2b1c2d2cfeeea6ad0c5354a127af8b1885048dc16de8ac2467f67f",
+        "size_bytes": 2188
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\c124c77db8ed4300a624eeff586d9ec3\\fill_holes.png",
+        "sha256": "2cb1aa0c39857349fc876252a65db0c69cfd648546f1a14e19e42fb5d7b2e60b",
+        "size_bytes": 2164
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\c124c77db8ed4300a624eeff586d9ec3\\disagreement.png",
+        "sha256": "01fd93658965eb535c9f41ab54a4830543c6d59df3c2c1308b990c7648aae783",
+        "size_bytes": 2075
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\c124c77db8ed4300a624eeff586d9ec3\\entropy_bits.npy",
+        "sha256": "6c652bea9d701421671df13e3bd3c84cb0630b9f47502b52ee26fbf92fbf47ad",
+        "size_bytes": 262272
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\c124c77db8ed4300a624eeff586d9ec3\\result.json",
+        "sha256": "190294eb6b8786c9c11cb124bdbd8c0c8501314e646a1fa1573c1a960f91f511",
+        "size_bytes": 2535
+      }
+    ],
+    "elapsed_seconds": 5.594000000040978
+  },
+  {
+    "tool": "rs_summarize_change_statistics",
+    "arguments": {
+      "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts",
+      "analysis_manifest": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\fixtures\\statistics.json"
+    },
+    "ok": true,
+    "result": {
+      "schema_version": "0.1",
+      "run_id": "change_statistics_6dfefc5178a54e1fb52e7e1052a08826",
+      "summary": "Change statistics",
+      "artifacts": [
+        {
+          "kind": "change_statistics",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\change_statistics_6dfefc5178a54e1fb52e7e1052a08826\\statistics.json"
+        },
+        {
+          "kind": "vectors",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\change_statistics_6dfefc5178a54e1fb52e7e1052a08826\\regions-1ce636362ae34bffa02987a6eab57b6b.pixels.json"
+        },
+        {
+          "kind": "run_record",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\change_statistics_6dfefc5178a54e1fb52e7e1052a08826\\result.json"
+        }
+      ],
+      "diagnostics": {
+        "building": {
+          "status": "ok",
+          "mask": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\restored_mask_9bb2ea8daca04fe3b34b04d2b13f3c7d\\mask_label.tif",
+          "scheme": "tinycd",
+          "pixels": {
+            "changed": 0,
+            "valid": 65536,
+            "share": 0.0
+          },
+          "roi": {
+            "changed": 0,
+            "valid": 65536,
+            "share": 0.0
+          },
+          "vectors": {
+            "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\change_statistics_6dfefc5178a54e1fb52e7e1052a08826\\regions-1ce636362ae34bffa02987a6eab57b6b.pixels.json",
+            "coordinates": "pixel_xy"
+          }
+        }
+      },
+      "warnings": [],
+      "elapsed_seconds": 0.0414835000410676,
+      "provenance": {}
+    },
+    "verified_artifacts": [
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\change_statistics_6dfefc5178a54e1fb52e7e1052a08826\\statistics.json",
+        "sha256": "4b807e3eb39ef907aa5575f3c3293f71b37b1fe5ba57a01238eacf34c5b45337",
+        "size_bytes": 677
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\change_statistics_6dfefc5178a54e1fb52e7e1052a08826\\regions-1ce636362ae34bffa02987a6eab57b6b.pixels.json",
+        "sha256": "7d09e532fc380630caac6b4b1b5174a7a9f7a308f6544bcb79eefb97b1e12306",
+        "size_bytes": 45
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\1ebcc8eac1\\artifacts\\change_statistics_6dfefc5178a54e1fb52e7e1052a08826\\result.json",
+        "sha256": "29ddade09f7be93a12f83f88c633c08ff97dd10379087efdc24057b602505c50",
+        "size_bytes": 1654
+      }
+    ],
+    "elapsed_seconds": 5.859000000054948
+  }
+]

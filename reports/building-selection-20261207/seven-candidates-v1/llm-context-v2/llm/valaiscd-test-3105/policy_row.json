@@ -1,0 +1,23 @@
+{
+  "study_sha256": "1ac08dc7f999ac4f0026196631d1e1b21e730664cc7575f13fddbe0a03a5ab2b",
+  "row": {
+    "dataset_id": "valaiscd",
+    "id": "test-3105",
+    "strategy": "llm_agent",
+    "selected_tool": null,
+    "accepted": false,
+    "model_calls": 2,
+    "model_seconds": 0.21871570001530927,
+    "scheduler_seconds": 7.178214600018691,
+    "estimated_inference_and_scheduler_seconds": 7.3969303000340005,
+    "reason": "主模型 rs_changeformer_levir_detect_buildings（参考F1 0.688，耗时0.118s，为通过输入检查且F1≥0.5的最高F1候选）实际预测经 rs_evaluate_result 判定为 all_background（前景像素0/65536），属退化结果；按策略调用唯一备选 rs_mci_detect_buildings（参考F1 0.577，耗时0.154s），同样为 all_background（0/65536）。两个候选均退化，无可用主结果，转人工复核。限制：配准状态 unknown 保留为限制；预测为已验证回放而非新实时推理；参考F1来自开发/复验协议（LEVIR-MCI 24/48 与 ValaisCD 地理划分），非盲测泛化精度；像素计数不等于栋数。产物路径：主模型掩膜 D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm-context-v2\\llm\\valaiscd-test-3105\\artifacts\\c88869bc\\mask_label.png，其评估 D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm-context-v2\\llm\\valaiscd-test-3105\\artifacts\\b3857eb7\\result.json；备选掩膜 D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm-context-v2\\llm\\valaiscd-test-3105\\artifacts\\cf0ccfb9\\mask_label.png，其评估 D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm-context-v2\\llm\\valaiscd-test-3105\\artifacts\\483a0dfc\\result.json。"
+  },
+  "metadata": {
+    "sample": "valaiscd-test-3105",
+    "execution_status": "completed",
+    "model_attempts": 2,
+    "accepted": false,
+    "agent_record": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm-context-v2\\llm\\valaiscd-test-3105\\agent_result.json",
+    "decision_parsing": "strict_json"
+  }
+}

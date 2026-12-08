@@ -1,0 +1,158 @@
+{
+  "checkpoints": [
+    {
+      "declared_task_training": "LEVIR-CD",
+      "exact_training_image_audit": "unavailable",
+      "model_id": "R003",
+      "name": "bit",
+      "upstream_evidence": [
+        "https://github.com/justchenhao/BIT_CD/blob/master/README.md"
+      ],
+      "weights": [
+        {
+          "checked_date": "2026-12-07",
+          "path": "algorithms/bit/checkpoints/best_ckpt.pt",
+          "reviewer": "Codex local source audit",
+          "sha256": "c159ba76143447f58c9f367ce8126a0014f2e4ba218cdb97cca173952c38cb3b",
+          "size_bytes": 60048699,
+          "verification": "local_file_sha256_verified"
+        }
+      ]
+    },
+    {
+      "declared_task_training": "LEVIR-CD",
+      "exact_training_image_audit": "unavailable",
+      "model_id": "R006",
+      "name": "changeformer",
+      "upstream_evidence": [
+        "https://github.com/wgcban/ChangeFormer/blob/main/README.md"
+      ],
+      "weights": [
+        {
+          "checked_date": "2026-12-07",
+          "path": "algorithms/changeformer/checkpoints/best_ckpt.pt",
+          "reviewer": "Codex local source audit",
+          "sha256": "db0dd783c3c3f27d02f55f24fa8199d2b2b47c422c7f7bd2e4d96e2fa65d69f2",
+          "size_bytes": 492671152,
+          "verification": "local_file_sha256_verified"
+        }
+      ]
+    },
+    {
+      "declared_task_training": "LEVIR-CD",
+      "exact_training_image_audit": "unavailable",
+      "model_id": "R012",
+      "name": "ddpm_cd",
+      "upstream_evidence": [
+        "https://github.com/wgcban/ddpm-cd/blob/master/README.md"
+      ],
+      "weights": [
+        {
+          "checked_date": "2026-12-07",
+          "path": "algorithms/ddpm_cd/checkpoints/diffusion-model-I190000_E97_gen.pth",
+          "reviewer": "Codex local source audit",
+          "sha256": "fbc657dad536ec4ee7a43599d9d6f497d68dda7ebff49fa6d3af66f3432d56df",
+          "size_bytes": 1564451029,
+          "verification": "local_file_sha256_verified"
+        },
+        {
+          "checked_date": "2026-12-07",
+          "path": "algorithms/ddpm_cd/checkpoints/cd-levir-50-100-400-best_cd_model_gen.pth",
+          "reviewer": "Codex local source audit",
+          "sha256": "ed871000590ca88986b33b568705782643f4e972cb3374a28c35cb120e55197c",
+          "size_bytes": 185642343,
+          "verification": "local_file_sha256_verified"
+        }
+      ]
+    },
+    {
+      "declared_task_training": "LEVIR-MCI (LEVIR lineage)",
+      "exact_training_image_audit": "unavailable",
+      "model_id": "R031",
+      "name": "mci",
+      "upstream_evidence": [
+        "https://github.com/Chen-Yang-Liu/Change-Agent/blob/main/README.md"
+      ],
+      "weights": [
+        {
+          "checked_date": "2026-12-07",
+          "path": "Multi_change/models_ckpt/MCI_model.pth",
+          "reviewer": "Codex local source audit",
+          "sha256": "34c6926342c40fdd6d50b43d50257cb46cb6b61763448de9ee551828a64b3eb9",
+          "size_bytes": 913762855,
+          "verification": "local_file_sha256_verified"
+        }
+      ]
+    },
+    {
+      "declared_task_training": "LEVIR-CD (Open-CD C16)",
+      "exact_training_image_audit": "unavailable",
+      "model_id": "R009",
+      "name": "snunet",
+      "upstream_evidence": [
+        "https://github.com/likyoo/Siam-NestedUNet/blob/master/README.md",
+        "https://github.com/likyoo/open-cd/blob/main/README.md",
+        "D:/AIProjects/Change-Agent/reports/six-model-suitability-20261123/model_sources.json"
+      ],
+      "weights": [
+        {
+          "checked_date": "2026-12-07",
+          "path": "algorithms/snunet/checkpoints/snunet_levir_c16.pth",
+          "reviewer": "Codex local source audit",
+          "sha256": "314d74b0b16261e6d0917b995673de660c7b13e02e475aeec019dca9e98ef671",
+          "size_bytes": 12143386,
+          "verification": "local_file_sha256_verified"
+        }
+      ]
+    },
+    {
+      "declared_task_training": "LEVIR-CD",
+      "exact_training_image_audit": "unavailable",
+      "model_id": "R001",
+      "name": "tinycd",
+      "upstream_evidence": [
+        "https://github.com/AndreaCodegoni/Tiny_model_4_CD/blob/main/README.md"
+      ],
+      "weights": [
+        {
+          "checked_date": "2026-12-07",
+          "path": "RS-Weight/tinycd/levir_best.pth",
+          "reviewer": "Codex local source audit",
+          "sha256": "743645b87199c96bd0c3271ae5df6f0918b3f1d84618dfb9396843ca08ee4a3e",
+          "size_bytes": 1276499,
+          "verification": "local_file_sha256_verified"
+        }
+      ]
+    },
+    {
+      "declared_task_training": "WHU-CD",
+      "exact_training_image_audit": "unavailable",
+      "model_id": "R002",
+      "name": "tinycd_whu",
+      "upstream_evidence": [
+        "https://github.com/AndreaCodegoni/Tiny_model_4_CD/blob/main/README.md"
+      ],
+      "weights": [
+        {
+          "checked_date": "2026-12-07",
+          "path": "RS-Weight/tinycd_whu/whu_best.pth",
+          "reviewer": "Codex local source audit",
+          "sha256": "13759cd8ccaa1397ad086a848f6d306ccc51df1ae468aecdfc2a7722fc5a8fb4",
+          "size_bytes": 1276627,
+          "verification": "local_file_sha256_verified"
+        }
+      ]
+    }
+  ],
+  "excluded_final_data": [
+    "LEVIR-CD",
+    "LEVIR-CC",
+    "LEVIR-MCI",
+    "WHU-CD (TinyCD-WHU training source)"
+  ],
+  "limits": "Declared checkpoint task-training sources differ. Exact upstream training image and geographic lists are unavailable; no absolute image-overlap guarantee. S2Looking scene holdout, geographic holdout unverified. Valais Sion geographic holdout from previous Sierre/Martigny experiments.",
+  "test_domains": [
+    "S2Looking new source scenes",
+    "ValaisCD Sion (publisher train partition, not used to train these checkpoints)"
+  ]
+}

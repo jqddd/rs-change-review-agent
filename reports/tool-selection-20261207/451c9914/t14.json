@@ -1,0 +1,63 @@
+{
+  "task_id": "T14",
+  "declared_dataset_id": null,
+  "operation": "detect",
+  "decision": "candidates_available",
+  "compatible_tools": [
+    "rs_fc_siam_diff_detect_urban_changes"
+  ],
+  "candidates": [
+    {
+      "model_id": "R076",
+      "checkpoint_id": "R076:bae5c55b7c6c9cfd979538dc10930f5cf28d0a8825812d8e398487ab30bde96b",
+      "algorithm": "FC-Siam-diff OSCD13band复现",
+      "tool": "rs_fc_siam_diff_detect_urban_changes",
+      "service": "fc_siam_diff",
+      "status": "precheck_passed",
+      "reasons": [],
+      "missing_conditions": [],
+      "remaining_checks": [
+        "Complete algorithm-specific validation, radiometry, quality masks and physical alignment"
+      ],
+      "input_requirements": "Run the pinned published OSCD FC-Siam-diff checkpoint, using full-scene scalar normalization before cropping. Return georeferenced probability, binary Mask and valid area. Does not implement multisensor fusion or the planned 10-band model.",
+      "output_labels": null,
+      "evaluations": [
+        {
+          "evaluation_id": "oscd-fc-siam-diff-5fca9586:R076:labelled_scene",
+          "dataset_id": "oscd",
+          "evaluation_kind": "labelled_scene",
+          "sample_count": 10,
+          "sample_unit": "image_pairs_or_chips",
+          "metrics": {
+            "f1": 0.40967393834239646,
+            "fn": 110673,
+            "fp": 28824,
+            "image_count": 10,
+            "iou": 0.2576037381387007,
+            "pixel_accuracy": 0.954678394872408,
+            "precision": 0.6267674936551509,
+            "recall": 0.3042803170791504,
+            "specificity": 0.9901249083974252,
+            "tn": 2890035,
+            "tp": 48404
+          },
+          "path": "reports/labelled-task-coverage/oscd-fc-siam-diff-5fca9586/summary.json",
+          "sha256": "68ca0e7046ab3876d9efc8046453565729708768bfd01bdbdad337ff9a5b8d19",
+          "protocol": {
+            "limit": "Exact weight publisher training-city list is unavailable; do not assert independent training exclusion.",
+            "manifest_sha256": "b9d0595ec60a9d25f5cf482301dd5f77a8e712d609ff79572c9bf474596a74ea",
+            "scope": "All ten official test cities, publisher rectified 13 bands, scalar z-score over each whole date scene. Native 96 windows, overlap scored once."
+          },
+          "weight_binding": "exact_hash",
+          "eligible_for_routing": false,
+          "cost": {}
+        }
+      ],
+      "reference_evidence": []
+    }
+  ],
+  "recommended_tool": null,
+  "selection_contract_sha256": "782253c5cde59588544d5f1976dbf16b72dde8eed03c2ec1b264e6830abeec5e",
+  "scope": "Task and input prechecks with local file/header verification. Dataset identity is caller-declared. Candidate order follows registry IDs. Model tools perform complete validation.",
+  "recommendation_requirement": "Exact-domain frozen routing references and a task-specific selection policy"
+}

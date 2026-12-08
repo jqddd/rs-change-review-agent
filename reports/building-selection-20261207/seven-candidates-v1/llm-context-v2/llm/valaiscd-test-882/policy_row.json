@@ -1,0 +1,23 @@
+{
+  "study_sha256": "1ac08dc7f999ac4f0026196631d1e1b21e730664cc7575f13fddbe0a03a5ab2b",
+  "row": {
+    "dataset_id": "valaiscd",
+    "id": "test-882",
+    "strategy": "llm_agent",
+    "selected_tool": null,
+    "accepted": false,
+    "model_calls": 2,
+    "model_seconds": 0.29676080000353977,
+    "scheduler_seconds": 6.333770600002026,
+    "estimated_inference_and_scheduler_seconds": 6.630531400005566,
+    "reason": "主模型 rs_changeformer_levir_detect_buildings（参考F1 0.688，最高）实际预测为全背景（changed_pixels=0/65536），rs_evaluate_result 判定 state=all_background，属退化结果；按策略调用唯一备选 rs_mci_detect_buildings（参考F1 0.577，次高且≥0.5），同样为全背景，且两者源预测 SHA256 相同（39962cd5…6daf），无有效变化输出。两候选均保留并转人工。限制：配准状态 unknown；参考成绩来自 LEVIR-MCI 与 ValaisCD 划分的复用评测，属开发/复验证据，非盲测泛化结论；本次为已验证预测回放，非实时推理；像素计数不等于栋数。"
+  },
+  "metadata": {
+    "sample": "valaiscd-test-882",
+    "execution_status": "completed",
+    "model_attempts": 2,
+    "accepted": false,
+    "agent_record": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm-context-v2\\llm\\valaiscd-test-882\\agent_result.json",
+    "decision_parsing": "strict_json"
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "status": "completed",
+  "response": " {\"status\": \"candidate_ready\", \"selected_tool\": \"rs_changeformer_levir_detect_buildings\", \"reason\": \"参考集F1最高（0.6883，其次rs_mci 0.5774），通过输入检查且shared_gate_passed=true，已实际获取预测并用rs_evaluate_result检查：非退化（前景1/65536像素，极稀疏但未判为全背景/全前景），故保留主结果、不启用备选。限制：预测为已验证回放而非实时推理；配准状态unknown，作为限制保留；参考F1仅为同协议参考集成绩，非本场景独立精度证据，不构成生产推荐或精度保证；像素数不等于栋数，变化不自动等于新增或拆除。产物：D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-3200\\artifacts\\8b21f4c3\\mask_label.png、...\\8b21f4c3\\result.json、...\\066d51c9\\result.json\"}",
+  "completed": true,
+  "successful_tool_calls": 2,
+  "tool_attempts": 2,
+  "events": [
+    {
+      "tool": "rs_changeformer_levir_detect_buildings",
+      "state": "SUCCESS",
+      "arguments": {
+        "image_before": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\patches\\sion-3200-before.png",
+        "image_after": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\patches\\sion-3200-after.png",
+        "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-3200\\artifacts"
+      },
+      "error": null
+    },
+    {
+      "tool": "rs_evaluate_result",
+      "state": "SUCCESS",
+      "arguments": {
+        "prediction_path": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-3200\\artifacts\\8b21f4c3\\mask_label.png",
+        "reference_image": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\patches\\sion-3200-before.png",
+        "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-3200\\artifacts"
+      },
+      "error": null
+    }
+  ],
+  "invocations": [
+    {
+      "tool": "rs_changeformer_levir_detect_buildings",
+      "arguments": {
+        "image_before": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\patches\\sion-3200-before.png",
+        "image_after": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\patches\\sion-3200-after.png",
+        "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-3200\\artifacts"
+      },
+      "execution_mode": "verified_prediction_replay",
+      "ok": true,
+      "result": {
+        "run_id": "8b21f4c3",
+        "summary": "rs_changeformer_levir_detect_buildings",
+        "artifacts": [
+          {
+            "kind": "mask_label",
+            "path": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-3200\\artifacts\\8b21f4c3\\mask_label.png"
+          },
+          {
+            "kind": "run_record",
+            "path": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-3200\\artifacts\\8b21f4c3\\result.json"
+          }
+        ],
+        "diagnostics": {
+          "changed_pixels": 1,
+          "total_pixels": 65536
+        },
+        "warnings": [
+          "Verified prediction replay, not fresh live MCP inference"
+        ],
+        "provenance": {
+          "execution_mode": "verified_prediction_replay",
+          "source_prediction": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\predictions\\changeformer\\valaiscd-sion-3200.png",
+          "source_prediction_sha256": "b2203b5c7f707e0dee423afc7efa7c99562b067a6fc72c5df2fed8a12244e9c6"
+        },
+        "elapsed_seconds": 0.023954300000241346
+      },
+      "elapsed_seconds": 0.03371270000025106
+    },
+    {
+      "tool": "rs_evaluate_result",
+      "arguments": {
+        "prediction_path": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-3200\\artifacts\\8b21f4c3\\mask_label.png",
+        "reference_image": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\patches\\sion-3200-before.png",
+        "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-3200\\artifacts"
+      },
+      "execution_mode": "verified_prediction_replay",
+      "ok": true,
+      "result": {
+        "run_id": "066d51c9",
+        "summary": "rs_evaluate_result",
+        "artifacts": [
+          {
+            "kind": "run_record",
+            "path": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-3200\\artifacts\\066d51c9\\result.json"
+          }
+        ],
+        "diagnostics": {
+          "state": "nondegenerate",
+          "foreground_pixels": 1,
+          "valid_pixels": 65536
+        },
+        "warnings": [
+          "Verified prediction replay, not fresh live MCP inference"
+        ],
+        "provenance": {
+          "execution_mode": "verified_prediction_replay"
+        },
+        "elapsed_seconds": 0.01971540000022287
+      },
+      "elapsed_seconds": 0.03131519999988086
+    }
+  ],
+  "actions": [
+    {
+      "args": {
+        "image_before": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\patches\\sion-3200-before.png",
+        "image_after": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\patches\\sion-3200-after.png",
+        "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-3200\\artifacts"
+      },
+      "url": null,
+      "type": "rs_changeformer_levir_detect_buildings",
+      "result": [
+        {
+          "type": "text",
+          "content": "{\"run_id\": \"8b21f4c3\", \"summary\": \"rs_changeformer_levir_detect_buildings\", \"artifacts\": [{\"kind\": \"mask_label\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\llm\\\\valaiscd-sion-3200\\\\artifacts\\\\8b21f4c3\\\\mask_label.png\"}, {\"kind\": \"run_record\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\llm\\\\valaiscd-sion-3200\\\\artifacts\\\\8b21f4c3\\\\result.json\"}], \"diagnostics\": {\"changed_pixels\": 1, \"total_pixels\": 65536}, \"warnings\": [\"Verified prediction replay, not fresh live MCP inference\"], \"provenance\": {\"execution_mode\": \"verified_prediction_replay\", \"source_prediction\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\predictions\\\\changeformer\\\\valaiscd-sion-3200.png\", \"source_prediction_sha256\": \"b2203b5c7f707e0dee423afc7efa7c99562b067a6fc72c5df2fed8a12244e9c6\"}, \"elapsed_seconds\": 0.023954300000241346}"
+        }
+      ],
+      "errmsg": null,
+      "state": 0,
+      "thought": " 参考F1最高的是 rs_changeformer_levir_detect_buildings（0.6883），且通过输入检查、shared_gate_passed=true，作为主模型先执行。\n",
+      "valid": 0
+    },
+    {
+      "args": {
+        "prediction_path": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-3200\\artifacts\\8b21f4c3\\mask_label.png",
+        "reference_image": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\patches\\sion-3200-before.png",
+        "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-3200\\artifacts"
+      },
+      "url": null,
+      "type": "rs_evaluate_result",
+      "result": [
+        {
+          "type": "text",
+          "content": "{\"run_id\": \"066d51c9\", \"summary\": \"rs_evaluate_result\", \"artifacts\": [{\"kind\": \"run_record\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\llm\\\\valaiscd-sion-3200\\\\artifacts\\\\066d51c9\\\\result.json\"}], \"diagnostics\": {\"state\": \"nondegenerate\", \"foreground_pixels\": 1, \"valid_pixels\": 65536}, \"warnings\": [\"Verified prediction replay, not fresh live MCP inference\"], \"provenance\": {\"execution_mode\": \"verified_prediction_replay\"}, \"elapsed_seconds\": 0.01971540000022287}"
+        }
+      ],
+      "errmsg": null,
+      "state": 0,
+      "thought": " 主模型仅预测出1个变化像素（65536中），接近全背景退化，需用 rs_evaluate_result 正式检查。\n",
+      "valid": 0
+    },
+    {
+      "args": {
+        "text": " {\"status\": \"candidate_ready\", \"selected_tool\": \"rs_changeformer_levir_detect_buildings\", \"reason\": \"参考集F1最高（0.6883，其次rs_mci 0.5774），通过输入检查且shared_gate_passed=true，已实际获取预测并用rs_evaluate_result检查：非退化（前景1/65536像素，极稀疏但未判为全背景/全前景），故保留主结果、不启用备选。限制：预测为已验证回放而非实时推理；配准状态unknown，作为限制保留；参考F1仅为同协议参考集成绩，非本场景独立精度证据，不构成生产推荐或精度保证；像素数不等于栋数，变化不自动等于新增或拆除。产物：D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-3200\\artifacts\\8b21f4c3\\mask_label.png、...\\8b21f4c3\\result.json、...\\066d51c9\\result.json\"}"
+      },
+      "url": null,
+      "type": "FinishAction",
+      "result": [
+        {
+          "type": "text",
+          "content": " {\"status\": \"candidate_ready\", \"selected_tool\": \"rs_changeformer_levir_detect_buildings\", \"reason\": \"参考集F1最高（0.6883，其次rs_mci 0.5774），通过输入检查且shared_gate_passed=true，已实际获取预测并用rs_evaluate_result检查：非退化（前景1/65536像素，极稀疏但未判为全背景/全前景），故保留主结果、不启用备选。限制：预测为已验证回放而非实时推理；配准状态unknown，作为限制保留；参考F1仅为同协议参考集成绩，非本场景独立精度证据，不构成生产推荐或精度保证；像素数不等于栋数，变化不自动等于新增或拆除。产物：D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-3200\\artifacts\\8b21f4c3\\mask_label.png、...\\8b21f4c3\\result.json、...\\066d51c9\\result.json\"}"
+        }
+      ],
+      "errmsg": null,
+      "state": 0,
+      "thought": "",
+      "valid": 1
+    }
+  ],
+  "history": [
+    {
+      "role": "user",
+      "content": "依据提供的同协议参考集成绩选择建筑变化主模型，优先参考F1，精度相同时优先更低耗时。上游输入检查已完成，结果在upstream_input_checks。按本轮共同策略，shared_gate_passed为true时允许候选推理，unknown配准作为限制保留。输出使用fixed_output_directory。只有通过输入检查且参考F1至少0.0的模型可选，否则转人工。请实际获取预测并调用rs_evaluate_result检查。主结果全背景、全前景或失败时可以调用至多一个备选，保留候选并转人工。最终用JSON对象回答，字段status为candidate_ready或manual_review，selected_tool为实际主工具名或null，reason为简短原因。Prior-domain reference measurements allow provisional research inference at F1 floor 0.0. No production recommendation or accuracy guarantee. All-background review rule unchanged to isolate data/baseline changes."
+    },
+    {
+      "role": "assistant",
+      "content": "Thought: 参考F1最高的是 rs_changeformer_levir_detect_buildings（0.6883），且通过输入检查、shared_gate_passed=true，作为主模型先执行。\nAction: rs_changeformer_levir_detect_buildings\nAction Input: {\"image_before\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\patches\\\\sion-3200-before.png\", \"image_after\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\patches\\\\sion-3200-after.png\", \"output_dir\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\llm\\\\valaiscd-sion-3200\\\\artifacts\"}"
+    },
+    {
+      "role": "system",
+      "content": "Response:{\"run_id\": \"8b21f4c3\", \"summary\": \"rs_changeformer_levir_detect_buildings\", \"artifacts\": [{\"kind\": \"mask_label\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\llm\\\\valaiscd-sion-3200\\\\artifacts\\\\8b21f4c3\\\\mask_label.png\"}, {\"kind\": \"run_record\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\llm\\\\valaiscd-sion-3200\\\\artifacts\\\\8b21f4c3\\\\result.json\"}], \"diagnostics\": {\"changed_pixels\": 1, \"total_pixels\": 65536}, \"warnings\": [\"Verified prediction replay, not fresh live MCP inference\"], \"provenance\": {\"execution_mode\": \"verified_prediction_replay\", \"source_prediction\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\predictions\\\\changeformer\\\\valaiscd-sion-3200.png\", \"source_prediction_sha256\": \"b2203b5c7f707e0dee423afc7efa7c99562b067a6fc72c5df2fed8a12244e9c6\"}, \"elapsed_seconds\": 0.023954300000241346}\n"
+    },
+    {
+      "role": "assistant",
+      "content": "Thought: 主模型仅预测出1个变化像素（65536中），接近全背景退化，需用 rs_evaluate_result 正式检查。\nAction: rs_evaluate_result\nAction Input: {\"prediction_path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\llm\\\\valaiscd-sion-3200\\\\artifacts\\\\8b21f4c3\\\\mask_label.png\", \"reference_image\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\patches\\\\sion-3200-before.png\", \"output_dir\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\llm\\\\valaiscd-sion-3200\\\\artifacts\"}"
+    },
+    {
+      "role": "system",
+      "content": "Response:{\"run_id\": \"066d51c9\", \"summary\": \"rs_evaluate_result\", \"artifacts\": [{\"kind\": \"run_record\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\llm\\\\valaiscd-sion-3200\\\\artifacts\\\\066d51c9\\\\result.json\"}], \"diagnostics\": {\"state\": \"nondegenerate\", \"foreground_pixels\": 1, \"valid_pixels\": 65536}, \"warnings\": [\"Verified prediction replay, not fresh live MCP inference\"], \"provenance\": {\"execution_mode\": \"verified_prediction_replay\"}, \"elapsed_seconds\": 0.01971540000022287}\n"
+    },
+    {
+      "role": "assistant",
+      "content": "Final Answer: {\"status\": \"candidate_ready\", \"selected_tool\": \"rs_changeformer_levir_detect_buildings\", \"reason\": \"参考集F1最高（0.6883，其次rs_mci 0.5774），通过输入检查且shared_gate_passed=true，已实际获取预测并用rs_evaluate_result检查：非退化（前景1/65536像素，极稀疏但未判为全背景/全前景），故保留主结果、不启用备选。限制：预测为已验证回放而非实时推理；配准状态unknown，作为限制保留；参考F1仅为同协议参考集成绩，非本场景独立精度证据，不构成生产推荐或精度保证；像素数不等于栋数，变化不自动等于新增或拆除。产物：D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-3200\\artifacts\\8b21f4c3\\mask_label.png、...\\8b21f4c3\\result.json、...\\066d51c9\\result.json\"}"
+    }
+  ]
+}

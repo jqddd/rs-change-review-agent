@@ -1,0 +1,260 @@
+{
+  "status": "completed",
+  "response": " {\"status\": \"manual_review\", \"selected_tool\": \"rs_changeformer_levir_detect_buildings\", \"reason\": \"主模型 ChangeFormer（参考F1 0.6883，最高）经 rs_evaluate_result 检查为全背景（前景像素0/65536），已按规则调用唯一备选 MCI（参考F1 0.5774），其输出同样为全背景（changed_pixels=0），两候选均退化，故保留候选并转人工。限制：配准状态 unknown；预测为已验证回放而非实时推理；参考F1来自外部试点参考集，不构成精度保证或生产建议；像素数不等于栋数。主结果：D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\llm\\\\valaiscd-sion-2714\\\\artifacts\\\\9756cadc\\\\mask_label.png；备选结果：D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\llm\\\\valaiscd-sion-2714\\\\artifacts\\\\f271bd5f\\\\mask_label.png；评估记录：D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\llm\\\\valaiscd-sion-2714\\\\artifacts\\\\886b2ec3\\\\result.json\"}",
+  "completed": true,
+  "successful_tool_calls": 3,
+  "tool_attempts": 3,
+  "events": [
+    {
+      "tool": "rs_changeformer_levir_detect_buildings",
+      "state": "SUCCESS",
+      "arguments": {
+        "image_before": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\patches\\sion-2714-before.png",
+        "image_after": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\patches\\sion-2714-after.png",
+        "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-2714\\artifacts"
+      },
+      "error": null
+    },
+    {
+      "tool": "rs_evaluate_result",
+      "state": "SUCCESS",
+      "arguments": {
+        "prediction_path": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-2714\\artifacts\\9756cadc\\mask_label.png",
+        "reference_image": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\patches\\sion-2714-before.png",
+        "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-2714\\artifacts"
+      },
+      "error": null
+    },
+    {
+      "tool": "rs_mci_detect_buildings",
+      "state": "SUCCESS",
+      "arguments": {
+        "image_before": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\patches\\sion-2714-before.png",
+        "image_after": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\patches\\sion-2714-after.png",
+        "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-2714\\artifacts"
+      },
+      "error": null
+    }
+  ],
+  "invocations": [
+    {
+      "tool": "rs_changeformer_levir_detect_buildings",
+      "arguments": {
+        "image_before": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\patches\\sion-2714-before.png",
+        "image_after": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\patches\\sion-2714-after.png",
+        "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-2714\\artifacts"
+      },
+      "execution_mode": "verified_prediction_replay",
+      "ok": true,
+      "result": {
+        "run_id": "9756cadc",
+        "summary": "rs_changeformer_levir_detect_buildings",
+        "artifacts": [
+          {
+            "kind": "mask_label",
+            "path": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-2714\\artifacts\\9756cadc\\mask_label.png"
+          },
+          {
+            "kind": "run_record",
+            "path": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-2714\\artifacts\\9756cadc\\result.json"
+          }
+        ],
+        "diagnostics": {
+          "changed_pixels": 0,
+          "total_pixels": 65536
+        },
+        "warnings": [
+          "Verified prediction replay, not fresh live MCP inference"
+        ],
+        "provenance": {
+          "execution_mode": "verified_prediction_replay",
+          "source_prediction": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\predictions\\changeformer\\valaiscd-sion-2714.png",
+          "source_prediction_sha256": "39962cd5bc9f4f0446341d3e6e0c6c37336ddeb2e026a17a3d06bb6cb3266daf"
+        },
+        "elapsed_seconds": 0.025303100000201084
+      },
+      "elapsed_seconds": 0.03228770000032455
+    },
+    {
+      "tool": "rs_evaluate_result",
+      "arguments": {
+        "prediction_path": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-2714\\artifacts\\9756cadc\\mask_label.png",
+        "reference_image": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\patches\\sion-2714-before.png",
+        "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-2714\\artifacts"
+      },
+      "execution_mode": "verified_prediction_replay",
+      "ok": true,
+      "result": {
+        "run_id": "886b2ec3",
+        "summary": "rs_evaluate_result",
+        "artifacts": [
+          {
+            "kind": "run_record",
+            "path": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-2714\\artifacts\\886b2ec3\\result.json"
+          }
+        ],
+        "diagnostics": {
+          "state": "all_background",
+          "foreground_pixels": 0,
+          "valid_pixels": 65536
+        },
+        "warnings": [
+          "Verified prediction replay, not fresh live MCP inference"
+        ],
+        "provenance": {
+          "execution_mode": "verified_prediction_replay"
+        },
+        "elapsed_seconds": 0.011531099999956496
+      },
+      "elapsed_seconds": 0.019315200000164623
+    },
+    {
+      "tool": "rs_mci_detect_buildings",
+      "arguments": {
+        "image_before": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\patches\\sion-2714-before.png",
+        "image_after": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\patches\\sion-2714-after.png",
+        "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-2714\\artifacts"
+      },
+      "execution_mode": "verified_prediction_replay",
+      "ok": true,
+      "result": {
+        "run_id": "f271bd5f",
+        "summary": "rs_mci_detect_buildings",
+        "artifacts": [
+          {
+            "kind": "mask_label",
+            "path": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-2714\\artifacts\\f271bd5f\\mask_label.png"
+          },
+          {
+            "kind": "run_record",
+            "path": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-2714\\artifacts\\f271bd5f\\result.json"
+          }
+        ],
+        "diagnostics": {
+          "changed_pixels": 0,
+          "total_pixels": 65536
+        },
+        "warnings": [
+          "Verified prediction replay, not fresh live MCP inference"
+        ],
+        "provenance": {
+          "execution_mode": "verified_prediction_replay",
+          "source_prediction": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\predictions\\mci\\valaiscd-sion-2714.png",
+          "source_prediction_sha256": "39962cd5bc9f4f0446341d3e6e0c6c37336ddeb2e026a17a3d06bb6cb3266daf"
+        },
+        "elapsed_seconds": 0.030665599999792903
+      },
+      "elapsed_seconds": 0.043095399999856454
+    }
+  ],
+  "actions": [
+    {
+      "args": {
+        "image_before": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\patches\\sion-2714-before.png",
+        "image_after": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\patches\\sion-2714-after.png",
+        "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-2714\\artifacts"
+      },
+      "url": null,
+      "type": "rs_changeformer_levir_detect_buildings",
+      "result": [
+        {
+          "type": "text",
+          "content": "{\"run_id\": \"9756cadc\", \"summary\": \"rs_changeformer_levir_detect_buildings\", \"artifacts\": [{\"kind\": \"mask_label\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\llm\\\\valaiscd-sion-2714\\\\artifacts\\\\9756cadc\\\\mask_label.png\"}, {\"kind\": \"run_record\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\llm\\\\valaiscd-sion-2714\\\\artifacts\\\\9756cadc\\\\result.json\"}], \"diagnostics\": {\"changed_pixels\": 0, \"total_pixels\": 65536}, \"warnings\": [\"Verified prediction replay, not fresh live MCP inference\"], \"provenance\": {\"execution_mode\": \"verified_prediction_replay\", \"source_prediction\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\predictions\\\\changeformer\\\\valaiscd-sion-2714.png\", \"source_prediction_sha256\": \"39962cd5bc9f4f0446341d3e6e0c6c37336ddeb2e026a17a3d06bb6cb3266daf\"}, \"elapsed_seconds\": 0.025303100000201084}"
+        }
+      ],
+      "errmsg": null,
+      "state": 0,
+      "thought": " 按参考F1优先、耗时次之，rs_changeformer_levir_detect_buildings（F1 0.6883）为最高且通过输入检查，作为主模型先执行预测。\n",
+      "valid": 0
+    },
+    {
+      "args": {
+        "prediction_path": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-2714\\artifacts\\9756cadc\\mask_label.png",
+        "reference_image": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\patches\\sion-2714-before.png",
+        "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-2714\\artifacts"
+      },
+      "url": null,
+      "type": "rs_evaluate_result",
+      "result": [
+        {
+          "type": "text",
+          "content": "{\"run_id\": \"886b2ec3\", \"summary\": \"rs_evaluate_result\", \"artifacts\": [{\"kind\": \"run_record\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\llm\\\\valaiscd-sion-2714\\\\artifacts\\\\886b2ec3\\\\result.json\"}], \"diagnostics\": {\"state\": \"all_background\", \"foreground_pixels\": 0, \"valid_pixels\": 65536}, \"warnings\": [\"Verified prediction replay, not fresh live MCP inference\"], \"provenance\": {\"execution_mode\": \"verified_prediction_replay\"}, \"elapsed_seconds\": 0.011531099999956496}"
+        }
+      ],
+      "errmsg": null,
+      "state": 0,
+      "thought": " 主模型输出全背景（changed_pixels=0），需用 rs_evaluate_result 确认退化情况。\n",
+      "valid": 0
+    },
+    {
+      "args": {
+        "image_before": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\patches\\sion-2714-before.png",
+        "image_after": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\patches\\sion-2714-after.png",
+        "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-2714\\artifacts"
+      },
+      "url": null,
+      "type": "rs_mci_detect_buildings",
+      "result": [
+        {
+          "type": "text",
+          "content": "{\"run_id\": \"f271bd5f\", \"summary\": \"rs_mci_detect_buildings\", \"artifacts\": [{\"kind\": \"mask_label\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\llm\\\\valaiscd-sion-2714\\\\artifacts\\\\f271bd5f\\\\mask_label.png\"}, {\"kind\": \"run_record\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\llm\\\\valaiscd-sion-2714\\\\artifacts\\\\f271bd5f\\\\result.json\"}], \"diagnostics\": {\"changed_pixels\": 0, \"total_pixels\": 65536}, \"warnings\": [\"Verified prediction replay, not fresh live MCP inference\"], \"provenance\": {\"execution_mode\": \"verified_prediction_replay\", \"source_prediction\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\predictions\\\\mci\\\\valaiscd-sion-2714.png\", \"source_prediction_sha256\": \"39962cd5bc9f4f0446341d3e6e0c6c37336ddeb2e026a17a3d06bb6cb3266daf\"}, \"elapsed_seconds\": 0.030665599999792903}"
+        }
+      ],
+      "errmsg": null,
+      "state": 0,
+      "thought": " 主模型 ChangeFormer 输出全背景，按规则可调用至多一个备选；参考F1次高且兼容的 rs_mci_detect_buildings（F1 0.5774）作为备选。\n",
+      "valid": 0
+    },
+    {
+      "args": {
+        "text": " {\"status\": \"manual_review\", \"selected_tool\": \"rs_changeformer_levir_detect_buildings\", \"reason\": \"主模型 ChangeFormer（参考F1 0.6883，最高）经 rs_evaluate_result 检查为全背景（前景像素0/65536），已按规则调用唯一备选 MCI（参考F1 0.5774），其输出同样为全背景（changed_pixels=0），两候选均退化，故保留候选并转人工。限制：配准状态 unknown；预测为已验证回放而非实时推理；参考F1来自外部试点参考集，不构成精度保证或生产建议；像素数不等于栋数。主结果：D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\llm\\\\valaiscd-sion-2714\\\\artifacts\\\\9756cadc\\\\mask_label.png；备选结果：D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\llm\\\\valaiscd-sion-2714\\\\artifacts\\\\f271bd5f\\\\mask_label.png；评估记录：D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\llm\\\\valaiscd-sion-2714\\\\artifacts\\\\886b2ec3\\\\result.json\"}"
+      },
+      "url": null,
+      "type": "FinishAction",
+      "result": [
+        {
+          "type": "text",
+          "content": " {\"status\": \"manual_review\", \"selected_tool\": \"rs_changeformer_levir_detect_buildings\", \"reason\": \"主模型 ChangeFormer（参考F1 0.6883，最高）经 rs_evaluate_result 检查为全背景（前景像素0/65536），已按规则调用唯一备选 MCI（参考F1 0.5774），其输出同样为全背景（changed_pixels=0），两候选均退化，故保留候选并转人工。限制：配准状态 unknown；预测为已验证回放而非实时推理；参考F1来自外部试点参考集，不构成精度保证或生产建议；像素数不等于栋数。主结果：D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\llm\\\\valaiscd-sion-2714\\\\artifacts\\\\9756cadc\\\\mask_label.png；备选结果：D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\llm\\\\valaiscd-sion-2714\\\\artifacts\\\\f271bd5f\\\\mask_label.png；评估记录：D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\llm\\\\valaiscd-sion-2714\\\\artifacts\\\\886b2ec3\\\\result.json\"}"
+        }
+      ],
+      "errmsg": null,
+      "state": 0,
+      "thought": "",
+      "valid": 1
+    }
+  ],
+  "history": [
+    {
+      "role": "user",
+      "content": "依据提供的同协议参考集成绩选择建筑变化主模型，优先参考F1，精度相同时优先更低耗时。上游输入检查已完成，结果在upstream_input_checks。按本轮共同策略，shared_gate_passed为true时允许候选推理，unknown配准作为限制保留。输出使用fixed_output_directory。只有通过输入检查且参考F1至少0.0的模型可选，否则转人工。请实际获取预测并调用rs_evaluate_result检查。主结果全背景、全前景或失败时可以调用至多一个备选，保留候选并转人工。最终用JSON对象回答，字段status为candidate_ready或manual_review，selected_tool为实际主工具名或null，reason为简短原因。Prior-domain reference measurements allow provisional research inference at F1 floor 0.0. No production recommendation or accuracy guarantee. All-background review rule unchanged to isolate data/baseline changes."
+    },
+    {
+      "role": "assistant",
+      "content": "Thought: 按参考F1优先、耗时次之，rs_changeformer_levir_detect_buildings（F1 0.6883）为最高且通过输入检查，作为主模型先执行预测。\nAction: rs_changeformer_levir_detect_buildings\nAction Input: {\"image_before\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\patches\\\\sion-2714-before.png\", \"image_after\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\patches\\\\sion-2714-after.png\", \"output_dir\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\llm\\\\valaiscd-sion-2714\\\\artifacts\"}"
+    },
+    {
+      "role": "system",
+      "content": "Response:{\"run_id\": \"9756cadc\", \"summary\": \"rs_changeformer_levir_detect_buildings\", \"artifacts\": [{\"kind\": \"mask_label\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\llm\\\\valaiscd-sion-2714\\\\artifacts\\\\9756cadc\\\\mask_label.png\"}, {\"kind\": \"run_record\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\llm\\\\valaiscd-sion-2714\\\\artifacts\\\\9756cadc\\\\result.json\"}], \"diagnostics\": {\"changed_pixels\": 0, \"total_pixels\": 65536}, \"warnings\": [\"Verified prediction replay, not fresh live MCP inference\"], \"provenance\": {\"execution_mode\": \"verified_prediction_replay\", \"source_prediction\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\predictions\\\\changeformer\\\\valaiscd-sion-2714.png\", \"source_prediction_sha256\": \"39962cd5bc9f4f0446341d3e6e0c6c37336ddeb2e026a17a3d06bb6cb3266daf\"}, \"elapsed_seconds\": 0.025303100000201084}\n"
+    },
+    {
+      "role": "assistant",
+      "content": "Thought: 主模型输出全背景（changed_pixels=0），需用 rs_evaluate_result 确认退化情况。\nAction: rs_evaluate_result\nAction Input: {\"prediction_path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\llm\\\\valaiscd-sion-2714\\\\artifacts\\\\9756cadc\\\\mask_label.png\", \"reference_image\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\patches\\\\sion-2714-before.png\", \"output_dir\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\llm\\\\valaiscd-sion-2714\\\\artifacts\"}"
+    },
+    {
+      "role": "system",
+      "content": "Response:{\"run_id\": \"886b2ec3\", \"summary\": \"rs_evaluate_result\", \"artifacts\": [{\"kind\": \"run_record\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\llm\\\\valaiscd-sion-2714\\\\artifacts\\\\886b2ec3\\\\result.json\"}], \"diagnostics\": {\"state\": \"all_background\", \"foreground_pixels\": 0, \"valid_pixels\": 65536}, \"warnings\": [\"Verified prediction replay, not fresh live MCP inference\"], \"provenance\": {\"execution_mode\": \"verified_prediction_replay\"}, \"elapsed_seconds\": 0.011531099999956496}\n"
+    },
+    {
+      "role": "assistant",
+      "content": "Thought: 主模型 ChangeFormer 输出全背景，按规则可调用至多一个备选；参考F1次高且兼容的 rs_mci_detect_buildings（F1 0.5774）作为备选。\nAction: rs_mci_detect_buildings\nAction Input: {\"image_before\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\patches\\\\sion-2714-before.png\", \"image_after\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\patches\\\\sion-2714-after.png\", \"output_dir\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\llm\\\\valaiscd-sion-2714\\\\artifacts\"}"
+    },
+    {
+      "role": "system",
+      "content": "Response:{\"run_id\": \"f271bd5f\", \"summary\": \"rs_mci_detect_buildings\", \"artifacts\": [{\"kind\": \"mask_label\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\llm\\\\valaiscd-sion-2714\\\\artifacts\\\\f271bd5f\\\\mask_label.png\"}, {\"kind\": \"run_record\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\llm\\\\valaiscd-sion-2714\\\\artifacts\\\\f271bd5f\\\\result.json\"}], \"diagnostics\": {\"changed_pixels\": 0, \"total_pixels\": 65536}, \"warnings\": [\"Verified prediction replay, not fresh live MCP inference\"], \"provenance\": {\"execution_mode\": \"verified_prediction_replay\", \"source_prediction\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\predictions\\\\mci\\\\valaiscd-sion-2714.png\", \"source_prediction_sha256\": \"39962cd5bc9f4f0446341d3e6e0c6c37336ddeb2e026a17a3d06bb6cb3266daf\"}, \"elapsed_seconds\": 0.030665599999792903}\n"
+    },
+    {
+      "role": "assistant",
+      "content": "Final Answer: {\"status\": \"manual_review\", \"selected_tool\": \"rs_changeformer_levir_detect_buildings\", \"reason\": \"主模型 ChangeFormer（参考F1 0.6883，最高）经 rs_evaluate_result 检查为全背景（前景像素0/65536），已按规则调用唯一备选 MCI（参考F1 0.5774），其输出同样为全背景（changed_pixels=0），两候选均退化，故保留候选并转人工。限制：配准状态 unknown；预测为已验证回放而非实时推理；参考F1来自外部试点参考集，不构成精度保证或生产建议；像素数不等于栋数。主结果：D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\llm\\\\valaiscd-sion-2714\\\\artifacts\\\\9756cadc\\\\mask_label.png；备选结果：D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\llm\\\\valaiscd-sion-2714\\\\artifacts\\\\f271bd5f\\\\mask_label.png；评估记录：D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-external-20261208\\\\frozen-v1\\\\llm\\\\valaiscd-sion-2714\\\\artifacts\\\\886b2ec3\\\\result.json\"}"
+    }
+  ]
+}

@@ -1,0 +1,317 @@
+{
+  "schema_version": "0.1",
+  "run_id": "image_profile_ce33244e1a4840e39c5e8cfd463137b5",
+  "summary": "image_profile",
+  "artifacts": [
+    {
+      "kind": "run_record",
+      "path": "D:\\AIProjects\\Change-Agent\\outputs\\building-seven-validation\\2b936864\\artifacts\\image_profile_ce33244e1a4840e39c5e8cfd463137b5\\result.json"
+    }
+  ],
+  "diagnostics": {
+    "before": {
+      "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\ValaisCD\\patches\\test\\636-before.png",
+      "sha256": "605d0ef55f685b080123cf17aac4e218200017f9865bf7757adf1b91a463789c",
+      "format": "PNG",
+      "size": [
+        256,
+        256
+      ],
+      "dtype": "uint8",
+      "mode": "RGB",
+      "channels": 3,
+      "sensor": null,
+      "time": null,
+      "crs": null,
+      "pixel_size": null,
+      "invalid_sample_fraction": null,
+      "cloud_fraction": null,
+      "band_ids": [
+        "display_red",
+        "display_green",
+        "display_blue"
+      ],
+      "statistics": [
+        {
+          "mean": 134.8705291748047,
+          "std": 49.36305643842486,
+          "histogram": [
+            0,
+            477,
+            4184,
+            4711,
+            4047,
+            2488,
+            2658,
+            3719,
+            6773,
+            10381,
+            14149,
+            6815,
+            2935,
+            1632,
+            449,
+            118
+          ]
+        },
+        {
+          "mean": 146.1040496826172,
+          "std": 40.932189221436055,
+          "histogram": [
+            1,
+            1494,
+            1152,
+            924,
+            1225,
+            2203,
+            3975,
+            6271,
+            8162,
+            11433,
+            14726,
+            8024,
+            3605,
+            1820,
+            443,
+            78
+          ]
+        },
+        {
+          "mean": 143.47793579101562,
+          "std": 47.75824927451157,
+          "histogram": [
+            1,
+            1462,
+            1855,
+            2623,
+            3431,
+            3147,
+            2805,
+            3471,
+            5367,
+            11087,
+            14867,
+            6924,
+            5468,
+            2391,
+            570,
+            67
+          ]
+        }
+      ],
+      "features": {
+        "brightness": 0.5586012297985601,
+        "contrast": 0.16954563536921274,
+        "entropy": 0.9111001869859914,
+        "texture": 0.04356809880815071
+      }
+    },
+    "after": {
+      "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\ValaisCD\\patches\\test\\636-after.png",
+      "sha256": "700dc5e38be79ed3dcf2a94d0d52a042d06b21f5703428270ab6ad78c24c69ff",
+      "format": "PNG",
+      "size": [
+        256,
+        256
+      ],
+      "dtype": "uint8",
+      "mode": "RGB",
+      "channels": 3,
+      "sensor": null,
+      "time": null,
+      "crs": null,
+      "pixel_size": null,
+      "invalid_sample_fraction": null,
+      "cloud_fraction": null,
+      "band_ids": [
+        "display_red",
+        "display_green",
+        "display_blue"
+      ],
+      "statistics": [
+        {
+          "mean": 135.1065216064453,
+          "std": 45.147666479269304,
+          "histogram": [
+            0,
+            159,
+            2298,
+            2845,
+            5145,
+            4990,
+            4586,
+            4405,
+            6017,
+            10507,
+            14307,
+            5458,
+            3143,
+            1375,
+            273,
+            28
+          ]
+        },
+        {
+          "mean": 143.15411376953125,
+          "std": 41.49654832773399,
+          "histogram": [
+            0,
+            669,
+            2215,
+            1594,
+            1546,
+            2073,
+            3954,
+            7279,
+            8134,
+            12482,
+            14305,
+            5307,
+            3492,
+            2224,
+            243,
+            19
+          ]
+        },
+        {
+          "mean": 140.44920349121094,
+          "std": 45.481452749735396,
+          "histogram": [
+            0,
+            938,
+            2270,
+            1720,
+            1927,
+            4158,
+            6003,
+            5901,
+            6743,
+            9895,
+            13492,
+            4411,
+            4654,
+            3081,
+            336,
+            7
+          ]
+        }
+      ],
+      "features": {
+        "brightness": 0.5506767721737132,
+        "contrast": 0.16570905625433915,
+        "entropy": 0.907567452043408,
+        "texture": 0.04777657631680123
+      }
+    },
+    "compatible_rgb_pair": true,
+    "alignment": {
+      "status": "unknown",
+      "method": "phase",
+      "reason": "insufficient_post_alignment_similarity",
+      "diagnostics": {
+        "reference_texture": {
+          "std_0_to_1": 0.1557343751192093,
+          "gradient_rms_0_to_1_per_px": 0.05112167447805405,
+          "periodic_autocorrelation": 0.716627204189392
+        },
+        "moving_texture": {
+          "std_0_to_1": 0.15012921392917633,
+          "gradient_rms_0_to_1_per_px": 0.05383928865194321,
+          "periodic_autocorrelation": 0.6693365908085379
+        },
+        "phase_shift_reference_to_moving_px": [
+          -2.0412669406866826,
+          -0.07895376736738058
+        ],
+        "phase_response": 0.16175896249478683,
+        "estimated_shift_reference_to_moving_px": [
+          -2.041266918182373,
+          -0.07895376533269882
+        ],
+        "estimated_displacement_px": 2.042793266174033,
+        "candidate_valid_overlap_fraction": 0.9844207763671875,
+        "correlation_before_same_candidate_support": 0.3109607726554335,
+        "correlation_after_candidate": 0.33770664601093786,
+        "correlation_gain": 0.02674587335550438
+      },
+      "transform": null,
+      "input_metadata": {
+        "image_before": {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\ValaisCD\\patches\\test\\636-before.png",
+          "format": "PNG",
+          "mode": "RGB",
+          "shape": [
+            256,
+            256,
+            3
+          ],
+          "dtype": "uint8",
+          "bits_per_channel": 8,
+          "exif_orientation": 1,
+          "exif_transposed": false
+        },
+        "image_after": {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\ValaisCD\\patches\\test\\636-after.png",
+          "format": "PNG",
+          "mode": "RGB",
+          "shape": [
+            256,
+            256,
+            3
+          ],
+          "dtype": "uint8",
+          "bits_per_channel": 8,
+          "exif_orientation": 1,
+          "exif_transposed": false
+        }
+      },
+      "config": {
+        "method": "phase",
+        "max_displacement_px": 24.0,
+        "min_overlap_fraction": 0.8,
+        "noop_displacement_px": 0.5,
+        "min_texture_std": 0.02,
+        "min_gradient_rms": 0.008,
+        "max_periodic_autocorrelation": 0.95,
+        "min_phase_response": 0.15,
+        "min_correlation": 0.65,
+        "min_correlation_gain": 0.03,
+        "ecc_max_iterations": 200,
+        "ecc_epsilon": 1e-6,
+        "ecc_stability_px": 0.02,
+        "ecc_max_refinement_px": 2.0
+      },
+      "warnings": [
+        "Internal image-similarity checks are not independent accuracy validation, TRE, or calibrated confidence.",
+        "Only global translation is modeled; real temporal changes, rotation, scale and parallax may invalidate the estimate.",
+        "No georeferencing or NoData mask is interpreted. Explicit NoData and transparent inputs are unsupported.",
+        "Raw stored pixels are used; EXIF orientation is recorded but not applied."
+      ],
+      "feature_check": {
+        "status": "unknown",
+        "method": "reciprocal_sift_translation",
+        "reason": "shift_lacks_spatially_distributed_support",
+        "inliers": 4,
+        "reciprocal_matches": 9,
+        "quadrants": 1,
+        "estimated_shift_reference_to_moving_px": [
+          -0.11389923095703125,
+          -0.00731658935546875
+        ]
+      }
+    },
+    "geospatial_grid_matches": null,
+    "unknown_fields": [
+      "sensor",
+      "time",
+      "pixel_size",
+      "cloud_fraction"
+    ]
+  },
+  "warnings": [],
+  "elapsed_seconds": 0.3450494999997318,
+  "provenance": {
+    "algorithm": "image_profile",
+    "scope": "domain review"
+  }
+}

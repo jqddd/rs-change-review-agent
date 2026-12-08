@@ -1,0 +1,201 @@
+{
+  "task_id": "T18",
+  "declared_dataset_id": null,
+  "operation": "detect",
+  "decision": "candidates_available",
+  "compatible_tools": [
+    "rs_anychange_detect_candidates"
+  ],
+  "candidates": [
+    {
+      "model_id": "R090",
+      "checkpoint_id": "R090:ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912",
+      "algorithm": "AnyChange v1＋SAM ViT-B",
+      "tool": "rs_anychange_detect_candidates",
+      "service": "anychange",
+      "status": "precheck_passed",
+      "reasons": [],
+      "missing_conditions": [],
+      "remaining_checks": [
+        "Complete algorithm-specific validation, radiometry, quality masks and physical alignment"
+      ],
+      "input_requirements": "Run official automatic AnyChange latent matching. Return overlapping candidate Mask set, union GeoTIFF and raw matching scores; no building/forest labels or calibrated probability.",
+      "output_labels": null,
+      "evaluations": [
+        {
+          "evaluation_id": "sysu-anychange-a8020062:R090:class_agnostic_proposals",
+          "dataset_id": "sysu",
+          "evaluation_kind": "class_agnostic_proposals",
+          "sample_count": 24,
+          "sample_unit": "image_pairs_or_chips",
+          "metrics": {
+            "f1": 0.25414331948054314,
+            "fn": 305177,
+            "fp": 22539,
+            "image_count": 24,
+            "iou": 0.14556940573433902,
+            "pixel_accuracy": 0.7916437784830729,
+            "precision": 0.7124100444036136,
+            "recall": 0.15465776571286113,
+            "specificity": 0.9814012249000292,
+            "tn": 1189315,
+            "tp": 55833
+          },
+          "path": "reports/labelled-task-coverage/sysu-anychange-a8020062/summary.json",
+          "sha256": "2b06fcf5732659ec039db57313d90941e71d008097082d08659c60be21c2d8a5",
+          "protocol": {
+            "limit": "Automatic class-agnostic proposals scored against connected binary GT regions, not instance masks or point-query evaluation",
+            "manifest_sha256": "9daf14a93335ef35ce7995b6b2c54690ac05dff64168ebfb51f4f29f182314db",
+            "policy": {
+              "area_thresh": 0.8,
+              "box_nms_thresh": 0.7,
+              "calibration_status": "experimental",
+              "change_confidence_threshold_degrees": 145,
+              "description": "Resource-limited research configuration, not a reproduction of the paper evaluation grid or a calibrated scene policy. Scores are negative cosine similarity, not correctness probability.",
+              "method": "official_anychange_v1_bitemporal_latent_matching",
+              "object_similarity_threshold_degrees": 60,
+              "points_per_batch": 8,
+              "points_per_side": 8,
+              "pred_iou_thresh": 0.5,
+              "profile_id": "anychange-v1-vit-b-research-v1",
+              "stability_score_thresh": 0.95
+            },
+            "policy_sha256": "6d4af5d8cbab2f2e5a74c26f9cc9d356e666b74922262fb774046bfb1418d818",
+            "scope": "No new train/test overlap audit against the exact checkpoint's training files."
+          },
+          "weight_binding": "exact_hash",
+          "eligible_for_routing": false,
+          "cost": {}
+        },
+        {
+          "evaluation_id": "sysu-anychange-point-2429976d:R090:point_query_diagnostic",
+          "dataset_id": "sysu",
+          "evaluation_kind": "point_query_diagnostic",
+          "sample_count": 24,
+          "sample_unit": "image_pairs_or_chips",
+          "metrics": {
+            "background_queries_with_candidate_at_point": 1,
+            "background_query_count": 24,
+            "no_query_proposal": 38,
+            "positive_matches_iou_0_5": 1,
+            "positive_query_count": 24
+          },
+          "path": "reports/labelled-task-coverage/sysu-anychange-point-2429976d/summary.json",
+          "sha256": "9c441a7b4901a6efeca5ae8b08c735d93ba57bf71341cafe045c2b041cf23ac9",
+          "protocol": {
+            "limit": "Label-guided benchmark points in the largest labeled region or the background. No semantic instance labels or autonomous point-selection evaluation.",
+            "manifest_sha256": "9daf14a93335ef35ce7995b6b2c54690ac05dff64168ebfb51f4f29f182314db",
+            "policy": {
+              "area_thresh": 0.8,
+              "box_nms_thresh": 0.7,
+              "calibration_status": "experimental",
+              "change_confidence_threshold_degrees": 145,
+              "description": "Resource-limited research configuration, not a reproduction of the paper evaluation grid or a calibrated scene policy. Scores are negative cosine similarity, not correctness probability.",
+              "method": "official_anychange_v1_bitemporal_latent_matching",
+              "object_similarity_threshold_degrees": 60,
+              "points_per_batch": 8,
+              "points_per_side": 8,
+              "pred_iou_thresh": 0.5,
+              "profile_id": "anychange-v1-vit-b-research-v1",
+              "stability_score_thresh": 0.95
+            },
+            "policy_sha256": "6d4af5d8cbab2f2e5a74c26f9cc9d356e666b74922262fb774046bfb1418d818",
+            "scope": "No new train/test overlap audit against the exact checkpoint's training files."
+          },
+          "weight_binding": "exact_hash",
+          "eligible_for_routing": false,
+          "cost": {}
+        },
+        {
+          "evaluation_id": "whu-anychange-2ea3021a:R090:class_agnostic_proposals",
+          "dataset_id": "whu",
+          "evaluation_kind": "class_agnostic_proposals",
+          "sample_count": 24,
+          "sample_unit": "image_pairs_or_chips",
+          "metrics": {
+            "f1": 0.3348144812028261,
+            "fn": 59217,
+            "fp": 106202,
+            "image_count": 24,
+            "iou": 0.20106737503018596,
+            "pixel_accuracy": 0.8948294321695963,
+            "precision": 0.2816083012588529,
+            "recall": 0.41280937648738697,
+            "specificity": 0.9278526863838437,
+            "tn": 1365814,
+            "tp": 41631
+          },
+          "path": "reports/labelled-task-coverage/whu-anychange-2ea3021a/summary.json",
+          "sha256": "299c958419e576ecb4a89c4b6944a2e67c5c04154f16303d6fc353bcdf75a21f",
+          "protocol": {
+            "limit": "Automatic class-agnostic proposals scored against connected binary GT regions, not instance masks or point-query evaluation",
+            "manifest_sha256": "c4b9d75ff7ff238646b0c26ccc6fced8f9b5b5b390d1ce7875d40d200658b274",
+            "policy": {
+              "area_thresh": 0.8,
+              "box_nms_thresh": 0.7,
+              "calibration_status": "experimental",
+              "change_confidence_threshold_degrees": 145,
+              "description": "Resource-limited research configuration, not a reproduction of the paper evaluation grid or a calibrated scene policy. Scores are negative cosine similarity, not correctness probability.",
+              "method": "official_anychange_v1_bitemporal_latent_matching",
+              "object_similarity_threshold_degrees": 60,
+              "points_per_batch": 8,
+              "points_per_side": 8,
+              "pred_iou_thresh": 0.5,
+              "profile_id": "anychange-v1-vit-b-research-v1",
+              "stability_score_thresh": 0.95
+            },
+            "policy_sha256": "6d4af5d8cbab2f2e5a74c26f9cc9d356e666b74922262fb774046bfb1418d818",
+            "scope": "No new train/test overlap audit against the exact checkpoint's training files."
+          },
+          "weight_binding": "exact_hash",
+          "eligible_for_routing": false,
+          "cost": {}
+        },
+        {
+          "evaluation_id": "whu-anychange-point-1daf9a56:R090:point_query_diagnostic",
+          "dataset_id": "whu",
+          "evaluation_kind": "point_query_diagnostic",
+          "sample_count": 24,
+          "sample_unit": "image_pairs_or_chips",
+          "metrics": {
+            "background_queries_with_candidate_at_point": 0,
+            "background_query_count": 24,
+            "no_query_proposal": 21,
+            "positive_matches_iou_0_5": 1,
+            "positive_query_count": 7
+          },
+          "path": "reports/labelled-task-coverage/whu-anychange-point-1daf9a56/summary.json",
+          "sha256": "36c88951c2d88acb97f76aa058e3d7eae5a16c3f5026d88dbd7e0a559757a442",
+          "protocol": {
+            "limit": "Label-guided benchmark points in the largest labeled region or the background. No semantic instance labels or autonomous point-selection evaluation.",
+            "manifest_sha256": "c4b9d75ff7ff238646b0c26ccc6fced8f9b5b5b390d1ce7875d40d200658b274",
+            "policy": {
+              "area_thresh": 0.8,
+              "box_nms_thresh": 0.7,
+              "calibration_status": "experimental",
+              "change_confidence_threshold_degrees": 145,
+              "description": "Resource-limited research configuration, not a reproduction of the paper evaluation grid or a calibrated scene policy. Scores are negative cosine similarity, not correctness probability.",
+              "method": "official_anychange_v1_bitemporal_latent_matching",
+              "object_similarity_threshold_degrees": 60,
+              "points_per_batch": 8,
+              "points_per_side": 8,
+              "pred_iou_thresh": 0.5,
+              "profile_id": "anychange-v1-vit-b-research-v1",
+              "stability_score_thresh": 0.95
+            },
+            "policy_sha256": "6d4af5d8cbab2f2e5a74c26f9cc9d356e666b74922262fb774046bfb1418d818",
+            "scope": "No new train/test overlap audit against the exact checkpoint's training files."
+          },
+          "weight_binding": "exact_hash",
+          "eligible_for_routing": false,
+          "cost": {}
+        }
+      ],
+      "reference_evidence": []
+    }
+  ],
+  "recommended_tool": null,
+  "selection_contract_sha256": "782253c5cde59588544d5f1976dbf16b72dde8eed03c2ec1b264e6830abeec5e",
+  "scope": "Task and input prechecks with local file/header verification. Dataset identity is caller-declared. Candidate order follows registry IDs. Model tools perform complete validation.",
+  "recommendation_requirement": "Exact-domain frozen routing references and a task-specific selection policy"
+}

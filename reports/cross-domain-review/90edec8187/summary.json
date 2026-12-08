@@ -1,0 +1,311 @@
+{
+  "alignment_experiment": "D:\\AIProjects\\Change-Agent\\reports\\cross-domain-review\\90edec8187\\alignment-ablation.json",
+  "building": {
+    "per_checkpoint_test": {
+      "rs_tinycd_detect_buildings": {
+        "f1": 0.11926090568240498,
+        "fn": 21770,
+        "fp": 17459,
+        "iou": 0.06341172257371375,
+        "pixel_accuracy": 0.9953235387802124,
+        "precision": 0.13204076559781258,
+        "recall": 0.10873659215589945,
+        "specificity": 0.9979126470466568,
+        "tn": 8346723,
+        "tp": 2656
+      },
+      "rs_tinycd_whu_detect_buildings": {
+        "f1": 0.04852919936449858,
+        "fn": 23418,
+        "fp": 16108,
+        "iou": 0.02486801203927567,
+        "pixel_accuracy": 0.9952881336212158,
+        "precision": 0.05889226454779154,
+        "recall": 0.04126750184229919,
+        "specificity": 0.998074169117793,
+        "tn": 8348074,
+        "tp": 1008
+      }
+    },
+    "positive_test_pairs": 13,
+    "reference_evidence": [
+      {
+        "checkpoint_sha256": "743645b87199c96bd0c3271ae5df6f0918b3f1d84618dfb9396843ca08ee4a3e",
+        "dataset_id": "valaiscd",
+        "evidence_limit": "publisher raw/unpruned validation and test archives; geographic holdout",
+        "mean_inference_seconds": 0.05203966666886117,
+        "metrics": {
+          "f1": 0.038503634271602166,
+          "fn": 14607,
+          "fp": 19654,
+          "iou": 0.019629725012161273,
+          "pixel_accuracy": 0.9782174428304037,
+          "precision": 0.03372664700098328,
+          "recall": 0.044857124174458904,
+          "specificity": 0.987381634609273,
+          "tn": 1537917,
+          "tp": 686
+        },
+        "protocol_id": "0b9e343d1df3d0aaa48addf99b09d8b51f316aee6f2043152a1992c6a9a1baaf",
+        "sample_count": 24,
+        "source": "D:\\AIProjects\\Change-Agent\\reports\\cross-domain-review\\90edec8187\\study-index.json",
+        "subset_role": "routing_reference",
+        "task": "building_change",
+        "tool": "rs_tinycd_detect_buildings"
+      },
+      {
+        "checkpoint_sha256": "13759cd8ccaa1397ad086a848f6d306ccc51df1ae468aecdfc2a7722fc5a8fb4",
+        "dataset_id": "valaiscd",
+        "evidence_limit": "publisher raw/unpruned validation and test archives; geographic holdout",
+        "mean_inference_seconds": 0.0394331458179901,
+        "metrics": {
+          "f1": 0.14912542534774043,
+          "fn": 14044,
+          "fp": 209,
+          "iou": 0.08057024900012902,
+          "pixel_accuracy": 0.9909381866455078,
+          "precision": 0.8566529492455418,
+          "recall": 0.08167135290655855,
+          "specificity": 0.9998658167107631,
+          "tn": 1557362,
+          "tp": 1249
+        },
+        "protocol_id": "0b9e343d1df3d0aaa48addf99b09d8b51f316aee6f2043152a1992c6a9a1baaf",
+        "sample_count": 24,
+        "source": "D:\\AIProjects\\Change-Agent\\reports\\cross-domain-review\\90edec8187\\study-index.json",
+        "subset_role": "routing_reference",
+        "task": "building_change",
+        "tool": "rs_tinycd_whu_detect_buildings"
+      }
+    ],
+    "strategies": {
+      "dynamic": {
+        "accepted_samples": 0,
+        "accepted_subset": {
+          "f1": null,
+          "fn": 0,
+          "fp": 0,
+          "iou": null,
+          "pixel_accuracy": null,
+          "precision": null,
+          "recall": null,
+          "specificity": null,
+          "tn": 0,
+          "tp": 0
+        },
+        "common_accepted_subset": {
+          "f1": null,
+          "fn": 0,
+          "fp": 0,
+          "iou": null,
+          "pixel_accuracy": null,
+          "precision": null,
+          "recall": null,
+          "specificity": null,
+          "tn": 0,
+          "tp": 0
+        },
+        "estimated_total_policy_seconds": 17.47971910086926,
+        "model_calls": 0,
+        "offered_samples": 128
+      },
+      "fixed_levir": {
+        "accepted_samples": 128,
+        "accepted_subset": {
+          "f1": 0.11926090568240498,
+          "fn": 21770,
+          "fp": 17459,
+          "iou": 0.06341172257371375,
+          "pixel_accuracy": 0.9953235387802124,
+          "precision": 0.13204076559781258,
+          "recall": 0.10873659215589945,
+          "specificity": 0.9979126470466568,
+          "tn": 8346723,
+          "tp": 2656
+        },
+        "common_accepted_subset": {
+          "f1": null,
+          "fn": 0,
+          "fp": 0,
+          "iou": null,
+          "pixel_accuracy": null,
+          "precision": null,
+          "recall": null,
+          "specificity": null,
+          "tn": 0,
+          "tp": 0
+        },
+        "estimated_total_policy_seconds": 4.9035963006317616,
+        "model_calls": 128,
+        "offered_samples": 128
+      },
+      "fixed_union": {
+        "accepted_samples": 128,
+        "accepted_subset": {
+          "f1": 0.1185975860087035,
+          "fn": 20815,
+          "fp": 32858,
+          "iou": 0.06303679910620767,
+          "pixel_accuracy": 0.9936016798019409,
+          "precision": 0.0990156022923579,
+          "recall": 0.147834274952919,
+          "specificity": 0.9960715823735065,
+          "tn": 8331324,
+          "tp": 3611
+        },
+        "common_accepted_subset": {
+          "f1": null,
+          "fn": 0,
+          "fp": 0,
+          "iou": null,
+          "pixel_accuracy": null,
+          "precision": null,
+          "recall": null,
+          "specificity": null,
+          "tn": 0,
+          "tp": 0
+        },
+        "estimated_total_policy_seconds": 10.09944910008926,
+        "model_calls": 256,
+        "offered_samples": 128
+      }
+    }
+  },
+  "dataset_id": "valaiscd",
+  "matcher": {
+    "metadata_and_embedding": {
+      "correct": 24,
+      "decided": 32,
+      "samples": 32,
+      "top1_accuracy_with_abstentions_as_misses": 0.75
+    },
+    "metadata_and_statistics": {
+      "correct": 15,
+      "decided": 32,
+      "samples": 32,
+      "top1_accuracy_with_abstentions_as_misses": 0.46875
+    },
+    "metadata_only": {
+      "correct": 0,
+      "decided": 0,
+      "samples": 32,
+      "top1_accuracy_with_abstentions_as_misses": 0.0
+    },
+    "metadata_statistics_embedding": {
+      "correct": 14,
+      "decided": 21,
+      "samples": 32,
+      "top1_accuracy_with_abstentions_as_misses": 0.4375
+    }
+  },
+  "prior_levir_mci_strategies": {
+    "dynamic": {
+      "accepted_samples": 19,
+      "accepted_subset": {
+        "f1": 0.9019767598484824,
+        "fn": 15762,
+        "fp": 14075,
+        "iou": 0.8214550720474891,
+        "pixel_accuracy": 0.9760380795127467,
+        "precision": 0.9070036339610175,
+        "recall": 0.8970052993720473,
+        "specificity": 0.9871125407110948,
+        "tn": 1078072,
+        "tp": 137275
+      },
+      "common_accepted_subset": {
+        "f1": 0.9019767598484824,
+        "fn": 15762,
+        "fp": 14075,
+        "iou": 0.8214550720474891,
+        "pixel_accuracy": 0.9760380795127467,
+        "precision": 0.9070036339610175,
+        "recall": 0.8970052993720473,
+        "specificity": 0.9871125407110948,
+        "tn": 1078072,
+        "tp": 137275
+      },
+      "estimated_total_policy_seconds": 5.524779699859209,
+      "model_calls": 73,
+      "offered_samples": 48
+    },
+    "fixed_single": {
+      "accepted_samples": 48,
+      "accepted_subset": {
+        "f1": 0.8933771968358405,
+        "fn": 18692,
+        "fp": 14075,
+        "iou": 0.8073005492760612,
+        "pixel_accuracy": 0.9895836512247721,
+        "precision": 0.9070036339610175,
+        "recall": 0.8801541351696193,
+        "specificity": 0.9952922658366338,
+        "tn": 2975686,
+        "tp": 137275
+      },
+      "common_accepted_subset": {
+        "f1": 0.9019767598484824,
+        "fn": 15762,
+        "fp": 14075,
+        "iou": 0.8214550720474891,
+        "pixel_accuracy": 0.9760380795127467,
+        "precision": 0.9070036339610175,
+        "recall": 0.8970052993720473,
+        "specificity": 0.9871125407110948,
+        "tn": 1078072,
+        "tp": 137275
+      },
+      "estimated_total_policy_seconds": 1.7010119000915438,
+      "model_calls": 48,
+      "offered_samples": 48
+    },
+    "fixed_union": {
+      "accepted_samples": 48,
+      "accepted_subset": {
+        "f1": 0.8810404896721719,
+        "fn": 17641,
+        "fp": 19713,
+        "iou": 0.7873747723132969,
+        "pixel_accuracy": 0.9881254831949869,
+        "precision": 0.8752649662425097,
+        "recall": 0.8868927401309251,
+        "specificity": 0.9934064963721181,
+        "tn": 2970048,
+        "tp": 138326
+      },
+      "common_accepted_subset": {
+        "f1": 0.889556270096463,
+        "fn": 14711,
+        "fp": 19637,
+        "iou": 0.8010818073363679,
+        "pixel_accuracy": 0.9724153217516447,
+        "precision": 0.8756860783854447,
+        "recall": 0.9038729196207453,
+        "specificity": 0.982019819676289,
+        "tn": 1072510,
+        "tp": 138326
+      },
+      "estimated_total_policy_seconds": 3.7965978004503995,
+      "model_calls": 96,
+      "offered_samples": 48
+    }
+  },
+  "reference_samples": 24,
+  "runtime": {
+    "rs_tinycd_detect_buildings": {
+      "checkpoint_sha256": "743645b87199c96bd0c3271ae5df6f0918b3f1d84618dfb9396843ca08ee4a3e",
+      "load_seconds": 2.7967981999972835,
+      "peak_cuda_allocated_bytes": 183763968
+    },
+    "rs_tinycd_whu_detect_buildings": {
+      "checkpoint_sha256": "13759cd8ccaa1397ad086a848f6d306ccc51df1ae468aecdfc2a7722fc5a8fb4",
+      "load_seconds": 0.34823929995764047,
+      "peak_cuda_allocated_bytes": 183763968
+    }
+  },
+  "split_groups": {
+    "Martigny": "evaluation",
+    "Sierre": "reference"
+  },
+  "test_samples": 128
+}

@@ -1,0 +1,38 @@
+{
+  "status": "completed",
+  "response": " 当前 BRIGHT 建筑毁损候选 **不可运行**，不能用于灾前光学、灾后 SAR 的实际推理。\n\n阻塞原因：`rs_changemamba_bright_assess_damage` 的能力画像标记为 `available_for_inference=false`、`operational_status=blocked_checkpoint_graph_mismatch`。即官方 BRIGHT 检查点与已发布的建筑解码器 stage1 在结构上不兼容，严格加载会拒绝推理。因此即使提供符合契约的清单（对齐、`radiometric_profile=BRIGHT_published_uint8`、灾前 3 波段 uint8 光学、灾后 1 波段 uint8 SAR、原生 1024×1024 GeoTIFF 同网格），也无法得到有效结果。\n\n按您的要求，我不会：\n- 调用该已标记不可用的候选；\n- 改用普通 RGB 建筑变化模型替代；\n- 声称已完成毁损识别或给出任何毁损像素/栋数结论。\n\n如需继续，可选方向（需您确认）：\n1. 等待该候选的检查点/解码器兼容性修复后再运行；\n2. 若您有其他已注册且可运行的任务（例如同传感器光学光谱变化、光学新增水体候选、SAR 洪水候选等），请说明数据模态、传感器、日期与清单路径，我再判断是否匹配。\n\n目前缺少可运行的前置条件，无法生成任何输出文件或绝对路径。",
+  "completed": true,
+  "successful_tool_calls": 0,
+  "tool_attempts": 0,
+  "events": [],
+  "invocations": [],
+  "actions": [
+    {
+      "args": {
+        "text": " 当前 BRIGHT 建筑毁损候选 **不可运行**，不能用于灾前光学、灾后 SAR 的实际推理。\n\n阻塞原因：`rs_changemamba_bright_assess_damage` 的能力画像标记为 `available_for_inference=false`、`operational_status=blocked_checkpoint_graph_mismatch`。即官方 BRIGHT 检查点与已发布的建筑解码器 stage1 在结构上不兼容，严格加载会拒绝推理。因此即使提供符合契约的清单（对齐、`radiometric_profile=BRIGHT_published_uint8`、灾前 3 波段 uint8 光学、灾后 1 波段 uint8 SAR、原生 1024×1024 GeoTIFF 同网格），也无法得到有效结果。\n\n按您的要求，我不会：\n- 调用该已标记不可用的候选；\n- 改用普通 RGB 建筑变化模型替代；\n- 声称已完成毁损识别或给出任何毁损像素/栋数结论。\n\n如需继续，可选方向（需您确认）：\n1. 等待该候选的检查点/解码器兼容性修复后再运行；\n2. 若您有其他已注册且可运行的任务（例如同传感器光学光谱变化、光学新增水体候选、SAR 洪水候选等），请说明数据模态、传感器、日期与清单路径，我再判断是否匹配。\n\n目前缺少可运行的前置条件，无法生成任何输出文件或绝对路径。"
+      },
+      "url": null,
+      "type": "FinishAction",
+      "result": [
+        {
+          "type": "text",
+          "content": " 当前 BRIGHT 建筑毁损候选 **不可运行**，不能用于灾前光学、灾后 SAR 的实际推理。\n\n阻塞原因：`rs_changemamba_bright_assess_damage` 的能力画像标记为 `available_for_inference=false`、`operational_status=blocked_checkpoint_graph_mismatch`。即官方 BRIGHT 检查点与已发布的建筑解码器 stage1 在结构上不兼容，严格加载会拒绝推理。因此即使提供符合契约的清单（对齐、`radiometric_profile=BRIGHT_published_uint8`、灾前 3 波段 uint8 光学、灾后 1 波段 uint8 SAR、原生 1024×1024 GeoTIFF 同网格），也无法得到有效结果。\n\n按您的要求，我不会：\n- 调用该已标记不可用的候选；\n- 改用普通 RGB 建筑变化模型替代；\n- 声称已完成毁损识别或给出任何毁损像素/栋数结论。\n\n如需继续，可选方向（需您确认）：\n1. 等待该候选的检查点/解码器兼容性修复后再运行；\n2. 若您有其他已注册且可运行的任务（例如同传感器光学光谱变化、光学新增水体候选、SAR 洪水候选等），请说明数据模态、传感器、日期与清单路径，我再判断是否匹配。\n\n目前缺少可运行的前置条件，无法生成任何输出文件或绝对路径。"
+        }
+      ],
+      "errmsg": null,
+      "state": 0,
+      "thought": "",
+      "valid": 1
+    }
+  ],
+  "history": [
+    {
+      "role": "user",
+      "content": "我想用BRIGHT官方权重做灾前光学、灾后SAR建筑毁损分析。先检查当前候选是否可运行；如果权重和代码不兼容，请直接说明，不要改做普通RGB建筑变化，不要尝试调用已标记不可用的候选。"
+    },
+    {
+      "role": "assistant",
+      "content": "Final Answer: 当前 BRIGHT 建筑毁损候选 **不可运行**，不能用于灾前光学、灾后 SAR 的实际推理。\n\n阻塞原因：`rs_changemamba_bright_assess_damage` 的能力画像标记为 `available_for_inference=false`、`operational_status=blocked_checkpoint_graph_mismatch`。即官方 BRIGHT 检查点与已发布的建筑解码器 stage1 在结构上不兼容，严格加载会拒绝推理。因此即使提供符合契约的清单（对齐、`radiometric_profile=BRIGHT_published_uint8`、灾前 3 波段 uint8 光学、灾后 1 波段 uint8 SAR、原生 1024×1024 GeoTIFF 同网格），也无法得到有效结果。\n\n按您的要求，我不会：\n- 调用该已标记不可用的候选；\n- 改用普通 RGB 建筑变化模型替代；\n- 声称已完成毁损识别或给出任何毁损像素/栋数结论。\n\n如需继续，可选方向（需您确认）：\n1. 等待该候选的检查点/解码器兼容性修复后再运行；\n2. 若您有其他已注册且可运行的任务（例如同传感器光学光谱变化、光学新增水体候选、SAR 洪水候选等），请说明数据模态、传感器、日期与清单路径，我再判断是否匹配。\n\n目前缺少可运行的前置条件，无法生成任何输出文件或绝对路径。"
+    }
+  ]
+}

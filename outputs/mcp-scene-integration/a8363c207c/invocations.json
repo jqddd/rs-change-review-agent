@@ -1,0 +1,241 @@
+[
+  {
+    "tool": "rs_changeformer_levir_detect_buildings",
+    "arguments": {
+      "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\a8363c207c\\artifacts",
+      "image_before": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+      "image_after": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\B.png"
+    },
+    "ok": true,
+    "result": {
+      "schema_version": "0.1",
+      "run_id": "changeformer-levir_8dbf343a345a41f6a22cf28ad4fca984",
+      "summary": "ChangeFormer-LEVIR: 20648 predicted building_change pixels; not an object count or a quality guarantee.",
+      "artifacts": [
+        {
+          "kind": "mask_label",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\a8363c207c\\artifacts\\changeformer-levir_8dbf343a345a41f6a22cf28ad4fca984\\mask_label.png",
+          "encoding": "uint8",
+          "labels": {
+            "0": "unchanged_or_other",
+            "1": "building_change"
+          },
+          "shape": [
+            256,
+            256
+          ],
+          "reference": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+          "coordinate_system": "pixel",
+          "origin": "top_left",
+          "x_direction": "right",
+          "y_direction": "down",
+          "valid_region": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "alignment_verified": false,
+          "georeferencing": null
+        },
+        {
+          "kind": "mask_viz",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\a8363c207c\\artifacts\\changeformer-levir_8dbf343a345a41f6a22cf28ad4fca984\\mask_viz.png",
+          "encoding": "RGB",
+          "foreground_color": "red",
+          "shape": [
+            256,
+            256
+          ],
+          "reference": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+          "coordinate_system": "pixel",
+          "origin": "top_left",
+          "x_direction": "right",
+          "y_direction": "down",
+          "valid_region": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "alignment_verified": false,
+          "georeferencing": null
+        },
+        {
+          "kind": "run_record",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\a8363c207c\\artifacts\\changeformer-levir_8dbf343a345a41f6a22cf28ad4fca984\\result.json"
+        }
+      ],
+      "diagnostics": {
+        "changed_pixels": 20648,
+        "total_pixels": 65536,
+        "changed_fraction": 0.3150634765625,
+        "area_unit": "pixel",
+        "model_loaded_this_call": true,
+        "elapsed_includes_first_load_when_needed": true,
+        "elapsed_includes_weight_hash_and_image_writes": true,
+        "elapsed_excludes_final_record_write": true
+      },
+      "warnings": [
+        "Inputs must already share a spatial grid; this tool does not check or correct alignment.",
+        "Binary change does not distinguish construction from demolition; no calibrated confidence or square-metre area is returned."
+      ],
+      "elapsed_seconds": 13.812716100015678,
+      "provenance": {
+        "algorithm": "ChangeFormer-LEVIR",
+        "task": "building_change",
+        "device": "cuda",
+        "weight_path": "D:\\AIProjects\\Change-Agent\\algorithms\\changeformer\\checkpoints\\best_ckpt.pt",
+        "weight_sha256": "db0dd783c3c3f27d02f55f24fa8199d2b2b47c422c7f7bd2e4d96e2fa65d69f2",
+        "python_executable": "D:\\AIProjects\\Change-Agent\\mcp_services\\changeformer_dsifn\\.venv\\Scripts\\python.exe",
+        "inputs": {
+          "image_before": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+          "image_after": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\B.png"
+        },
+        "algorithm_details": {
+          "upstream": "wgcban/ChangeFormer",
+          "architecture": "ChangeFormerV6, embed_dim=256",
+          "preprocessing": "native RGB256; ToTensor and normalize to [-1,1]"
+        }
+      }
+    },
+    "verified_artifacts": [
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\a8363c207c\\artifacts\\changeformer-levir_8dbf343a345a41f6a22cf28ad4fca984\\mask_label.png",
+        "sha256": "bf2d21a321ac848dd24ebdeec8d5e848488680f931c8694058eff328968ff0d6",
+        "size_bytes": 1945
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\a8363c207c\\artifacts\\changeformer-levir_8dbf343a345a41f6a22cf28ad4fca984\\mask_viz.png",
+        "sha256": "0b110796593517e905cee2277f0386f82692ab88219eea4fbdf6e2d277aaea74",
+        "size_bytes": 2441
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\a8363c207c\\artifacts\\changeformer-levir_8dbf343a345a41f6a22cf28ad4fca984\\result.json",
+        "sha256": "5d9d00b6ce6f641da5957672dea73e94564023d9723f7593337476eac8600d77",
+        "size_bytes": 3394
+      }
+    ],
+    "elapsed_seconds": 18.625
+  },
+  {
+    "tool": "rs_mci_detect_semantic_changes",
+    "arguments": {
+      "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\a8363c207c\\artifacts",
+      "image_before": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+      "image_after": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\B.png"
+    },
+    "ok": true,
+    "result": {
+      "schema_version": "0.1",
+      "run_id": "mci_landcover_bc91fc92d2434326bc41e4b7a7ba139d",
+      "summary": "MCI three-class change mask",
+      "artifacts": [
+        {
+          "kind": "mask_label",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\a8363c207c\\artifacts\\mci_landcover_bc91fc92d2434326bc41e4b7a7ba139d\\mask_label.png",
+          "labels": {
+            "0": "background",
+            "1": "road_change",
+            "2": "building_change"
+          }
+        },
+        {
+          "kind": "run_record",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\a8363c207c\\artifacts\\mci_landcover_bc91fc92d2434326bc41e4b7a7ba139d\\result.json"
+        }
+      ],
+      "diagnostics": {
+        "class_pixels": {
+          "0": 30950,
+          "1": 11936,
+          "2": 22650
+        },
+        "labels": {
+          "0": "background",
+          "1": "road_change",
+          "2": "building_change"
+        }
+      },
+      "warnings": [],
+      "elapsed_seconds": 16.43381059996318,
+      "provenance": {
+        "algorithm": "MCI",
+        "training_dataset": "LEVIR-MCI",
+        "device": "cuda:0",
+        "inputs": {
+          "image_before": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+          "image_after": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\B.png"
+        },
+        "input_sha256": {
+          "image_before": "8daa481c2b006e5e57cc995c29cf26418e2a731956f834a74604926d617a4890",
+          "image_after": "2c8812020691a0960bac4620fd4051fe1cd96f4172cff07501f533c426a6ca1f"
+        },
+        "weight_sha256": "34c6926342c40fdd6d50b43d50257cb46cb6b61763448de9ee551828a64b3eb9"
+      }
+    },
+    "verified_artifacts": [
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\a8363c207c\\artifacts\\mci_landcover_bc91fc92d2434326bc41e4b7a7ba139d\\mask_label.png",
+        "sha256": "91728a4910dd31a9dd3c50e16b1b70da9c4ec237d8d3139f4605246776b9e947",
+        "size_bytes": 3028
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\a8363c207c\\artifacts\\mci_landcover_bc91fc92d2434326bc41e4b7a7ba139d\\result.json",
+        "sha256": "3265743b0f28c3adfe3f08d1e5fba7737f3aac084edb38ca9037531fb32b0d44",
+        "size_bytes": 1589
+      }
+    ],
+    "elapsed_seconds": 20.844000000040978
+  },
+  {
+    "tool": "rs_mci_describe_changes",
+    "arguments": {
+      "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\a8363c207c\\artifacts",
+      "image_before": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+      "image_after": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\B.png"
+    },
+    "ok": true,
+    "result": {
+      "schema_version": "0.1",
+      "run_id": "mci_caption_490c7c4d79c7478993e930140a2ae8f4",
+      "summary": "MCI change caption",
+      "artifacts": [
+        {
+          "kind": "run_record",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\a8363c207c\\artifacts\\mci_caption_490c7c4d79c7478993e930140a2ae8f4\\result.json"
+        }
+      ],
+      "diagnostics": {
+        "caption": "massive buildings and a road appear in the desert",
+        "language": "en"
+      },
+      "warnings": [
+        "Description is a model prediction."
+      ],
+      "elapsed_seconds": 14.95024849998299,
+      "provenance": {
+        "algorithm": "MCI",
+        "training_dataset": "LEVIR-MCI",
+        "device": "cuda:0",
+        "inputs": {
+          "image_before": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+          "image_after": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\B.png"
+        },
+        "input_sha256": {
+          "image_before": "8daa481c2b006e5e57cc995c29cf26418e2a731956f834a74604926d617a4890",
+          "image_after": "2c8812020691a0960bac4620fd4051fe1cd96f4172cff07501f533c426a6ca1f"
+        },
+        "weight_sha256": "34c6926342c40fdd6d50b43d50257cb46cb6b61763448de9ee551828a64b3eb9"
+      }
+    },
+    "verified_artifacts": [
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\a8363c207c\\artifacts\\mci_caption_490c7c4d79c7478993e930140a2ae8f4\\result.json",
+        "sha256": "92437f57dc064493d2752ca4f41187f495c1a8f009d0d9f5288692a2df1eac91",
+        "size_bytes": 1192
+      }
+    ],
+    "elapsed_seconds": 19.983999999938533
+  }
+]

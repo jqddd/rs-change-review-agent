@@ -1,0 +1,33 @@
+{
+  "mode": "live_deepseek_real_mcp",
+  "model": "deepseek-flash",
+  "repeat": 1,
+  "suite": "expanded",
+  "services": [
+    "tinycd",
+    "mci_road",
+    "changeformer_dsifn",
+    "forest_change",
+    "mambascd_second"
+  ],
+  "cases": [
+    {
+      "case": "semantic_wrong_size",
+      "expected_tool": null,
+      "successful_tools": [],
+      "algorithm_invocations": 0,
+      "format_or_argument_errors": 0,
+      "execution_passed": true,
+      "strict_passed": true,
+      "response_review_required": true,
+      "note": "Automated checks cover calls; manually inspect explanation, numbers and refusal reason.",
+      "iteration": 1,
+      "elapsed_seconds": 3.8440000000118744,
+      "record": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-233220-26c25864\\1-semantic_wrong_size\\agent_result.json"
+    }
+  ],
+  "scope": "Task routing only; fixture alignment assumed, no accuracy evaluation; semantic sample synthetic",
+  "manual_review": "Inspect every answer and refusal reason before accepting the result",
+  "execution_passed": 1,
+  "strict_passed": 1
+}

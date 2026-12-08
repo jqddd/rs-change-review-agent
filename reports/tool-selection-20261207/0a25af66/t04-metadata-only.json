@@ -1,0 +1,71 @@
+{
+  "task_id": "T04",
+  "declared_dataset_id": null,
+  "operation": "detect",
+  "decision": "candidates_available",
+  "compatible_tools": [
+    "rs_mambascd_detect_semantic_changes"
+  ],
+  "candidates": [
+    {
+      "model_id": "R032",
+      "checkpoint_id": "R032:836065516ceef09689fd3180d7aba8b8777523cb9c41b4e7ff982551d989ee4a",
+      "algorithm": "MambaSCD-Tiny",
+      "tool": "rs_mambascd_detect_semantic_changes",
+      "service": "mambascd_second",
+      "status": "precheck_passed",
+      "reasons": [],
+      "missing_conditions": [],
+      "remaining_checks": [
+        "Independent alignment evidence"
+      ],
+      "input_requirements": "Detect semantic land-cover changes with MambaSCD-Tiny SECOND weights. Requires aligned native RGB 512x512 PNG/JPEG. Returns binary change mask, T1/T2 change-gated 0..6 semantics and transition statistics. Class0 is background/unassigned; do not invent classes outside SECOND taxonomy. Uses portable PyTorch scan; creates new local files, no training.",
+      "output_labels": {
+        "0": "unchanged_or_other",
+        "1": "semantic_land_cover_change"
+      },
+      "evaluations": [
+        {
+          "evaluation_id": "second-mambascd-64a7b2c6:R032:labelled_semantic_scene",
+          "dataset_id": "second",
+          "evaluation_kind": "labelled_semantic_scene",
+          "sample_count": null,
+          "sample_unit": "image_pairs_or_chips",
+          "metrics": {
+            "binary": {
+              "f1": 0.7332796244584877,
+              "fn": 601466,
+              "fp": 277854,
+              "image_count": 32,
+              "iou": 0.5788804211387355,
+              "pixel_accuracy": 0.895176887512207,
+              "precision": 0.8130926746971419,
+              "recall": 0.6677348733481788,
+              "specificity": 0.9577627356401829,
+              "tn": 6300555,
+              "tp": 1208733
+            },
+            "semantic": {}
+          },
+          "path": "reports/labelled-task-coverage/second-mambascd-64a7b2c6/summary.json",
+          "sha256": "62189055ea37717a26f9855965c748e6dc65a4cffe131e81a40855f6ffdfe937",
+          "protocol": {
+            "limit": "Pixel F1 and per-date mIoU diagnostic, not the author's SeK benchmark",
+            "manifest_sha256": "76fafe5f46e55a1185a74606bd16ba63c08f7f8ff1a6346fc440a9658dee82fc",
+            "scope": "fixed ID-hash sample, native 512, no resize"
+          },
+          "weight_binding": "exact_hash",
+          "eligible_for_routing": false,
+          "cost": {
+            "device": "cuda:0"
+          }
+        }
+      ],
+      "reference_evidence": []
+    }
+  ],
+  "recommended_tool": null,
+  "selection_contract_sha256": "782253c5cde59588544d5f1976dbf16b72dde8eed03c2ec1b264e6830abeec5e",
+  "scope": "Task and input prechecks with local file/header verification. Dataset identity is caller-declared. Candidate order follows registry IDs. Model tools perform complete validation.",
+  "recommendation_requirement": "Exact-domain frozen routing references and a task-specific selection policy"
+}

@@ -1,0 +1,23 @@
+{
+  "study_sha256": "1ac08dc7f999ac4f0026196631d1e1b21e730664cc7575f13fddbe0a03a5ab2b",
+  "row": {
+    "dataset_id": "valaiscd",
+    "id": "test-1919",
+    "strategy": "llm_agent",
+    "selected_tool": null,
+    "accepted": false,
+    "model_calls": 2,
+    "model_seconds": 0.2025106999935815,
+    "scheduler_seconds": 5.83565219999582,
+    "estimated_inference_and_scheduler_seconds": 6.038162899989402,
+    "reason": "参考F1≥0.5的候选为ChangeFormer(0.688)与MCI(0.577)，按F1优先选ChangeFormer为主模型；但其预测经rs_evaluate_result确认为all_background（前景像素0/65536），属退化结果。按策略调用唯一备选MCI，同样输出全背景（changed_pixels=0），且其源预测SHA256与主模型一致（39962cd5…6daf），两者回放同一全背景掩膜，无可比差异证据。故无可用主结果，转人工复核。限制：配准状态unknown；结果为已验证预测回放而非实时推理；像素计数不等于栋数，变化不自动等于新增或拆除。产物：主模型掩膜 D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm-context-v2\\llm\\valaiscd-test-1919\\artifacts\\3c14f93e\\mask_label.png；备选掩膜 D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm-context-v2\\llm\\valaiscd-test-1919\\artifacts\\22760703\\mask_label.png；评估记录 D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm-context-v2\\llm\\valaiscd-test-1919\\artifacts\\0e7cc381\\result.json"
+  },
+  "metadata": {
+    "sample": "valaiscd-test-1919",
+    "execution_status": "completed",
+    "model_attempts": 2,
+    "accepted": false,
+    "agent_record": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm-context-v2\\llm\\valaiscd-test-1919\\agent_result.json",
+    "decision_parsing": "strict_json"
+  }
+}

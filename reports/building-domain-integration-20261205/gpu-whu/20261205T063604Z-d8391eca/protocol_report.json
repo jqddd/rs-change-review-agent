@@ -1,0 +1,402 @@
+{
+  "started_at": "2026-12-05T06:36:04.223781+00:00",
+  "client_python": "3.11.18 (main, Nov 24 2026, 16:57:14) [MSC v.1944 64 bit (AMD64)]",
+  "mcp_sdk_version": "1.30.0",
+  "scope": "stdio interface and inference artifact contract; not model accuracy or autonomous routing",
+  "services": [
+    {
+      "server": "tinycd_whu",
+      "command": [
+        "D:\\AIProjects\\Change-Agent\\work\\mcp-tooling\\bin\\uv.exe",
+        "--directory",
+        "D:\\AIProjects\\Change-Agent\\mcp_services\\tinycd_whu",
+        "run",
+        "--frozen",
+        "--no-sync",
+        "python",
+        "server.py"
+      ],
+      "requested_device": "cuda",
+      "inference_requested": true,
+      "stderr_log": "D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\gpu-whu\\20261205T063604Z-d8391eca\\tinycd_whu\\server_stderr.log",
+      "calls": [
+        {
+          "case": "missing_before",
+          "wall_seconds": 0.004824800067581236,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_tinycd_whu_detect_buildings: image_before: image file does not exist: D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\gpu-whu\\20261205T063604Z-d8391eca\\tinycd_whu\\fixtures\\missing_image.png"
+          ]
+        },
+        {
+          "case": "missing_after",
+          "wall_seconds": 0.08907480002380908,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_tinycd_whu_detect_buildings: image_after: image file does not exist: D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\gpu-whu\\20261205T063604Z-d8391eca\\tinycd_whu\\fixtures\\missing_image.png"
+          ]
+        },
+        {
+          "case": "grayscale_before",
+          "wall_seconds": 0.008216400048695505,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_tinycd_whu_detect_buildings: image_before: expected RGB PNG/JPEG, exactly 256x256; no automatic resizing or channel conversion"
+          ]
+        },
+        {
+          "case": "grayscale_after",
+          "wall_seconds": 0.00921709998510778,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_tinycd_whu_detect_buildings: image_after: expected RGB PNG/JPEG, exactly 256x256; no automatic resizing or channel conversion"
+          ]
+        },
+        {
+          "case": "wrong_size",
+          "wall_seconds": 0.00780220003798604,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_tinycd_whu_detect_buildings: image_before: expected RGB PNG/JPEG, exactly 256x256; no automatic resizing or channel conversion"
+          ]
+        },
+        {
+          "case": "corrupt_image",
+          "wall_seconds": 0.6647203000029549,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_tinycd_whu_detect_buildings: image_after: cannot decode image: D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\gpu-whu\\20261205T063604Z-d8391eca\\tinycd_whu\\fixtures\\invalid_bytes.png"
+          ]
+        },
+        {
+          "case": "missing_required_argument",
+          "wall_seconds": 0.002313300035893917,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_tinycd_whu_detect_buildings: 1 validation error for detectArguments\nimage_after\n  Field required [type=missing, input_value={'image_before': 'D:\\\\AIP...\\\\invalid_call_outputs'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+          ]
+        },
+        {
+          "case": "valid_inference_1",
+          "wall_seconds": 19.354182900046,
+          "result": {
+            "schema_version": "0.1",
+            "run_id": "tinycd_whu_f088908b10134018bc7335d907dd9f3b",
+            "summary": "TinyCD_WHU: 98 predicted building_change pixels; not an object count or a quality guarantee.",
+            "artifacts": [
+              {
+                "kind": "mask_label",
+                "path": "D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\gpu-whu\\20261205T063604Z-d8391eca\\tinycd_whu\\inference\\tinycd_whu_f088908b10134018bc7335d907dd9f3b\\mask_label.png",
+                "encoding": "uint8",
+                "labels": {
+                  "0": "unchanged_or_other",
+                  "1": "building_change"
+                },
+                "shape": [
+                  256,
+                  256
+                ],
+                "reference": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+                "coordinate_system": "pixel",
+                "origin": "top_left",
+                "x_direction": "right",
+                "y_direction": "down",
+                "valid_region": [
+                  0,
+                  0,
+                  256,
+                  256
+                ],
+                "alignment_verified": false,
+                "georeferencing": null
+              },
+              {
+                "kind": "mask_viz",
+                "path": "D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\gpu-whu\\20261205T063604Z-d8391eca\\tinycd_whu\\inference\\tinycd_whu_f088908b10134018bc7335d907dd9f3b\\mask_viz.png",
+                "encoding": "RGB",
+                "foreground_color": "red",
+                "shape": [
+                  256,
+                  256
+                ],
+                "reference": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+                "coordinate_system": "pixel",
+                "origin": "top_left",
+                "x_direction": "right",
+                "y_direction": "down",
+                "valid_region": [
+                  0,
+                  0,
+                  256,
+                  256
+                ],
+                "alignment_verified": false,
+                "georeferencing": null
+              },
+              {
+                "kind": "run_record",
+                "path": "D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\gpu-whu\\20261205T063604Z-d8391eca\\tinycd_whu\\inference\\tinycd_whu_f088908b10134018bc7335d907dd9f3b\\result.json"
+              }
+            ],
+            "diagnostics": {
+              "changed_pixels": 98,
+              "total_pixels": 65536,
+              "changed_fraction": 0.001495361328125,
+              "area_unit": "pixel",
+              "model_loaded_this_call": true,
+              "elapsed_includes_first_load_when_needed": true,
+              "elapsed_includes_weight_hash_and_image_writes": true,
+              "elapsed_excludes_final_record_write": true
+            },
+            "warnings": [
+              "Inputs must already share a spatial grid; this tool does not check or correct alignment.",
+              "Binary change does not distinguish construction from demolition; no calibrated confidence or square-metre area is returned.",
+              "WHU training does not guarantee generalization; no independent target-domain accuracy validation is claimed.",
+              "Public WHU checkpoint needs a three-key namespace migration; all tensors load strictly, but the exact original training graph has not been independently recovered."
+            ],
+            "elapsed_seconds": 19.278042800026014,
+            "provenance": {
+              "algorithm": "TinyCD_WHU",
+              "task": "building_change",
+              "device": "cuda:0",
+              "weight_path": "D:\\AIProjects\\Change-Agent\\RS-Weight\\tinycd_whu\\whu_best.pth",
+              "weight_sha256": "13759cd8ccaa1397ad086a848f6d306ccc51df1ae468aecdfc2a7722fc5a8fb4",
+              "python_executable": "D:\\AIProjects\\Change-Agent\\mcp_services\\tinycd_whu\\.venv\\Scripts\\python.exe",
+              "inputs": {
+                "image_before": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+                "image_after": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\B.png"
+              },
+              "algorithm_details": {
+                "implementation": "algorithms/tinycd_whu/inference.py",
+                "torch": "2.1.2+cu121",
+                "torchvision": "0.16.2+cu121",
+                "cuda_runtime": "12.1",
+                "preprocessing": "RGB 256x256; ToTensor; ImageNet mean/std; no resizing",
+                "prediction": "sigmoid > 0.5",
+                "training_dataset": "WHU-CD",
+                "checkpoint": "official whu_best.pth",
+                "pretrained_downloads": false,
+                "load_report": {
+                  "strict": true,
+                  "tensor_count": 279,
+                  "renamed_keys": {
+                    "_mixing_mask.2._mixing._convmix.0.weight": "_mixing_mask.2._convmix.0.weight",
+                    "_mixing_mask.2._mixing._convmix.0.bias": "_mixing_mask.2._convmix.0.bias",
+                    "_mixing_mask.2._mixing._convmix.1.weight": "_mixing_mask.2._convmix.1.weight"
+                  },
+                  "ignored_tensors": 0,
+                  "missing_tensors": 0,
+                  "checkpoint_namespace_adaptation": true,
+                  "original_training_graph_not_independently_recovered": true
+                }
+              }
+            }
+          },
+          "artifacts_verified": [
+            {
+              "kind": "mask_label",
+              "path": "D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\gpu-whu\\20261205T063604Z-d8391eca\\tinycd_whu\\inference\\tinycd_whu_f088908b10134018bc7335d907dd9f3b\\mask_label.png",
+              "sha256": "3b82e797a5612fbba038582fc69ecdf4a8f6de46a57f3f09a974c43f70a93fc5",
+              "size_bytes": 253
+            },
+            {
+              "kind": "mask_viz",
+              "path": "D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\gpu-whu\\20261205T063604Z-d8391eca\\tinycd_whu\\inference\\tinycd_whu_f088908b10134018bc7335d907dd9f3b\\mask_viz.png",
+              "sha256": "06b00daa877a1f2d5789c31ad3e28cde7d43d89712d4bdbe15bf6e43206ee559",
+              "size_bytes": 395
+            },
+            {
+              "kind": "run_record",
+              "path": "D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\gpu-whu\\20261205T063604Z-d8391eca\\tinycd_whu\\inference\\tinycd_whu_f088908b10134018bc7335d907dd9f3b\\result.json",
+              "sha256": "1ea01c5ab84e6cf967450f11abfd433456440dc9a39c61d99f97a1ab7ed1b195",
+              "size_bytes": 4569
+            }
+          ],
+          "mask_verified": {
+            "mode": "L",
+            "size": [
+              256,
+              256
+            ],
+            "values": [
+              0,
+              1
+            ],
+            "foreground_pixels": 98
+          }
+        }
+      ],
+      "status": "passed",
+      "initialize": {
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "experimental": {},
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "subscribe": false,
+            "listChanged": false
+          },
+          "tools": {
+            "listChanged": false
+          }
+        },
+        "serverInfo": {
+          "name": "rs_tinycd_whu_mcp",
+          "version": "1.30.0"
+        },
+        "instructions": "Local inference only. Inputs must be aligned RGB 256x256 PNG/JPEG files. No training or testing tools are exposed."
+      },
+      "tool": {
+        "name": "rs_tinycd_whu_detect_buildings",
+        "description": "Detect binary building changes with the official TinyCD WHU-CD checkpoint (aerial building-change candidate). Distinct from TinyCD LEVIR weights. Requires native aligned RGB PNG/JPEG 256x256; no resizing. Returns 0/1 mask, red preview, pixel statistics and exact weight provenance. No road classes, construction/demolition direction, alignment check, calibrated confidence or guarantee of best domain accuracy.",
+        "inputSchema": {
+          "properties": {
+            "image_before": {
+              "description": "Absolute local path of T1, before-change RGB PNG/JPEG, exactly 256x256.",
+              "title": "Image Before",
+              "type": "string"
+            },
+            "image_after": {
+              "description": "Absolute local path of T2, after-change RGB PNG/JPEG, exactly 256x256, aligned with T1.",
+              "title": "Image After",
+              "type": "string"
+            },
+            "output_dir": {
+              "description": "Absolute local output directory; a unique child directory is created, without modifying inputs.",
+              "title": "Output Dir",
+              "type": "string"
+            }
+          },
+          "required": [
+            "image_before",
+            "image_after",
+            "output_dir"
+          ],
+          "title": "detectArguments",
+          "type": "object"
+        },
+        "outputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "schema_version": {
+              "default": "0.1",
+              "title": "Schema Version",
+              "type": "string"
+            },
+            "run_id": {
+              "title": "Run Id",
+              "type": "string"
+            },
+            "summary": {
+              "title": "Summary",
+              "type": "string"
+            },
+            "artifacts": {
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "title": "Artifacts",
+              "type": "array"
+            },
+            "diagnostics": {
+              "additionalProperties": true,
+              "title": "Diagnostics",
+              "type": "object"
+            },
+            "warnings": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Warnings",
+              "type": "array"
+            },
+            "elapsed_seconds": {
+              "title": "Elapsed Seconds",
+              "type": "number"
+            },
+            "provenance": {
+              "additionalProperties": true,
+              "title": "Provenance",
+              "type": "object"
+            }
+          },
+          "required": [
+            "run_id",
+            "summary",
+            "artifacts",
+            "diagnostics",
+            "warnings",
+            "elapsed_seconds",
+            "provenance"
+          ],
+          "title": "InferenceResult",
+          "type": "object"
+        },
+        "annotations": {
+          "title": "Detect binary building changes with the official TinyCD WHU-CD checkpoint (aerial building-change candidate)",
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "idempotentHint": false,
+          "openWorldHint": false
+        }
+      },
+      "capability_profile": {
+        "schema_version": "0.1",
+        "algorithm": "TinyCD_WHU",
+        "tool_name": "rs_tinycd_whu_detect_buildings",
+        "task": "building_change",
+        "input_modality": "RGB optical",
+        "input_formats": [
+          "PNG",
+          "JPEG"
+        ],
+        "input_size": [
+          256,
+          256
+        ],
+        "input_paths": "absolute paths on the MCP server computer",
+        "alignment": "inputs must already be aligned; not checked or corrected here",
+        "automatic_resize": false,
+        "supported_devices": [
+          "cpu",
+          "cuda:0"
+        ],
+        "device_selection": "server environment RS_DEVICE; auto prefers CUDA when available",
+        "training_dataset": "WHU-CD",
+        "output_labels": {
+          "0": "unchanged_or_other",
+          "1": "building_change"
+        },
+        "original_target_class": null,
+        "output_artifacts": [
+          "mask_label",
+          "mask_viz",
+          "run_record"
+        ],
+        "area_unit": "pixel",
+        "reports_construction_or_demolition": false,
+        "reports_calibrated_confidence": false,
+        "training_tool_exposed": false,
+        "model_loading": "lazy, cached within this service process",
+        "integration_validation_scope": "protocol and sample numerical compatibility; not autonomous scheduling or cross-dataset accuracy",
+        "trained_on": "WHU-CD",
+        "target_object": "building",
+        "output_encoding": "binary",
+        "method_family": "cnn",
+        "checkpoint_id": "tinycd-whu-official",
+        "domain_notes": "WHU-CD aerial building-change checkpoint; task/domain candidate, not verified best on arbitrary aerial images",
+        "cross_dataset_accuracy_verified": false,
+        "warnings": [
+          "WHU training does not guarantee generalization; no independent target-domain accuracy validation is claimed.",
+          "Public WHU checkpoint needs a three-key namespace migration; all tensors load strictly, but the exact original training graph has not been independently recovered."
+        ]
+      },
+      "input_files_unchanged": true,
+      "wall_seconds": 26.179282100056298
+    }
+  ],
+  "status": "passed"
+}

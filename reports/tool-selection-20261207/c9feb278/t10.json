@@ -1,0 +1,80 @@
+{
+  "task_id": "T10",
+  "declared_dataset_id": null,
+  "operation": "detect",
+  "decision": "candidates_available",
+  "compatible_tools": [
+    "rs_bbunet_detect_new_landslides"
+  ],
+  "candidates": [
+    {
+      "model_id": "R063",
+      "checkpoint_id": "R063:c59a3902b021ba66470fc046868790fa9a377201fa7222767fd5bd65415911a6",
+      "algorithm": "BBUnet-R18",
+      "tool": "rs_bbunet_detect_new_landslides",
+      "service": "bbunet",
+      "status": "precheck_passed",
+      "reasons": [],
+      "missing_conditions": [],
+      "remaining_checks": [
+        "Complete algorithm-specific validation, radiometry, quality masks and physical alignment"
+      ],
+      "input_requirements": "Run the pinned BBUnet landslide checkpoint, preserve GeoTIFF grid and NoData, and return probability and threshold Mask. No RGB fallback, training, download, resampling or guaranteed real-scene accuracy.",
+      "output_labels": null,
+      "evaluations": [
+        {
+          "evaluation_id": "gbmt-bbunet-acd6224e:R063:labelled_scene",
+          "dataset_id": "gbmt-slid",
+          "evaluation_kind": "labelled_scene",
+          "sample_count": 22,
+          "sample_unit": "image_pairs_or_chips",
+          "metrics": {
+            "f1": 0.1931228647349108,
+            "fn": 43025,
+            "fp": 7989,
+            "image_count": 22,
+            "iou": 0.1068821232864721,
+            "pixel_accuracy": 0.9552544489869669,
+            "precision": 0.4331630481055768,
+            "recall": 0.12426216161204967,
+            "specificity": 0.9926770984480655,
+            "tn": 1082972,
+            "tp": 6105
+          },
+          "path": "reports/labelled-task-coverage/gbmt-bbunet-acd6224e/summary.json",
+          "sha256": "292b735ca193544a9bf9c05fbe7ab05522bcadf862b091995efd98cdef680026",
+          "protocol": {
+            "limit": "New event diagnostic under selected acquisition dates/DSM. Population-wide performance and exact checkpoint training overlap have not been certified.",
+            "policy_sha256": "c66b0e8614c96e2e9869b50bd9fbeb3892d76f9dbb066d2e6eab7a60bc963860",
+            "scope": "Public annotated event windows, all eligible non-overlapping 256 crops of each centered study area."
+          },
+          "weight_binding": "exact_hash",
+          "eligible_for_routing": false,
+          "cost": {}
+        }
+      ],
+      "reference_evidence": []
+    },
+    {
+      "model_id": "R064",
+      "checkpoint_id": null,
+      "algorithm": "Landslide4Sense官方U-Net",
+      "tool": "rs_landslide4sense_segment_landslides",
+      "service": "multidomain",
+      "status": "blocked",
+      "reasons": [
+        "blocked_missing_checkpoint"
+      ],
+      "missing_conditions": [],
+      "remaining_checks": [],
+      "input_requirements": "Single-date Landslide4Sense official14-channel U-Net segmentation on benchmark-prepared HDF5128x128 patches. Does not identify NEW landslides. Official checkpoint is currently unavailable locally; report missing weights instead of fabricating predictions.",
+      "output_labels": null,
+      "evaluations": [],
+      "reference_evidence": []
+    }
+  ],
+  "recommended_tool": null,
+  "selection_contract_sha256": "782253c5cde59588544d5f1976dbf16b72dde8eed03c2ec1b264e6830abeec5e",
+  "scope": "Task and input prechecks with local file/header verification. Dataset identity is caller-declared. Candidate order follows registry IDs. Model tools perform complete validation.",
+  "recommendation_requirement": "Exact-domain frozen routing references and a task-specific selection policy"
+}

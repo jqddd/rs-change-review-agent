@@ -30,6 +30,8 @@ samples_*/predict*/
 
 # MCP local runtimes, shared package cache, central large files and inference outputs
 work/mcp-tooling/
+work/building-domain-integration/
+work/multidomain-integration/
 work/uv-cache/
 work/uv-python/
 work/pip-cache/
@@ -57,3 +59,30 @@ RS-Weight/
 RS-Dataset/
 outputs/mcp/
 outputs/mcp-*/
+
+# Regenerable images and range-download caches for external building experiments
+reports/building-external-*/**/source-scenes/
+reports/building-external-*/**/patches/
+reports/building-external-*/**/predictions/
+reports/building-external-*/**/llm/*/artifacts/
+reports/building-external-*/**/*directory.bin
+reports/official-baselines-*/**/predictions/
+reports/official-baselines-*/**/*dataset-folder.html
+reports/building-generalization-*/**/predictions/
+reports/building-generalization-*/**/parents/
+
+# Machine-local client settings and credentials
+.codex/
+.env.*
+!.env.example
+*.bak
+work/git-publication-*/
+
+# Bulk regenerable evaluation outputs; summaries, traces and figures stay versioned.
+reports/**/predictions/
+reports/**/native_runs/
+reports/**/controlled_shift/
+reports/**/llm/*/artifacts/
+reports/**/*.xyz
+reports/**/*.asc
+reports/**/matlab_input.mat

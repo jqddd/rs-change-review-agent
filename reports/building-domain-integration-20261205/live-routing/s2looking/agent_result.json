@@ -1,0 +1,211 @@
+{
+  "status": "completed",
+  "response": " 已完成本轮接口验收调用，工具真实返回结果如下。\n\n**调用情况**\n- 工具：`rs_changer_s2looking_detect_buildings`（ChangerEx-R18，S2Looking 训练域权重）\n- 输入：两期 1024×1024 合成 RGB 图，符合该工具原生 1024×1024 契约，未做缩放\n- 运行 ID：`changer_s2looking_9d3c970d837d47079274a9c01a9b2f9e`\n- 设备：cpu；权重 SHA256：`cd61dfdec9c5511bb21de781325ccf2522b26ab5da69f1b72dd17c89e37d8022`\n- 权重加载：strict=true，173 个张量，无缺失/多余/形状不匹配\n\n**实际输出文件（绝对路径）**\n- 标签 Mask：`D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\live-routing\\s2looking\\artifacts\\changer_s2looking_9d3c970d837d47079274a9c01a9b2f9e\\mask_label.png`（uint8，0/1，1024×1024）\n- 红色叠加预览：`D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\live-routing\\s2looking\\artifacts\\changer_s2looking_9d3c970d837d47079274a9c01a9b2f9e\\mask_viz.png`\n- 运行记录：`D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\live-routing\\s2looking\\artifacts\\changer_s2looking_9d3c970d837d47079274a9c01a9b2f9e\\result.json`\n\n**像素统计**\n- 预测建筑变化像素：0\n- 总像素：1,048,576；变化占比：0.0%\n- 单位为像素，不是栋数，也不换算平方米\n\n**关键限制**\n- 本次为合成输入下的接口/数值通路检查，不能据此声称真实侧视遥感影像上的建筑变化精度；工具本身也声明“推理移植，协议/数值检查不等于 S2Looking 测试精度复现”。\n- 工具不检查也不校正配准，`alignment_verified=false`，两图须已共享同一空间网格。\n- 二值变化不区分新建与拆除，不提供标定置信度或面积。\n- 0 个变化像素只是本次模型输出，不代表该区域确实无变化，也不构成质量保证。",
+  "completed": true,
+  "successful_tool_calls": 1,
+  "tool_attempts": 1,
+  "events": [
+    {
+      "tool": "rs_changer_s2looking_detect_buildings",
+      "state": "SUCCESS",
+      "arguments": {
+        "image_before": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\building-domains\\A.png",
+        "image_after": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\building-domains\\B.png",
+        "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\live-routing\\s2looking\\artifacts"
+      },
+      "error": null
+    }
+  ],
+  "invocations": [
+    {
+      "tool": "rs_changer_s2looking_detect_buildings",
+      "arguments": {
+        "image_before": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\building-domains\\A.png",
+        "image_after": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\building-domains\\B.png",
+        "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\live-routing\\s2looking\\artifacts"
+      },
+      "ok": true,
+      "result": {
+        "schema_version": "0.1",
+        "run_id": "changer_s2looking_9d3c970d837d47079274a9c01a9b2f9e",
+        "summary": "Changer_S2Looking: 0 predicted building_change pixels; not an object count or a quality guarantee.",
+        "artifacts": [
+          {
+            "kind": "mask_label",
+            "path": "D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\live-routing\\s2looking\\artifacts\\changer_s2looking_9d3c970d837d47079274a9c01a9b2f9e\\mask_label.png",
+            "encoding": "uint8",
+            "labels": {
+              "0": "unchanged_or_other",
+              "1": "building_change"
+            },
+            "shape": [
+              1024,
+              1024
+            ],
+            "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\building-domains\\A.png",
+            "coordinate_system": "pixel",
+            "origin": "top_left",
+            "x_direction": "right",
+            "y_direction": "down",
+            "valid_region": [
+              0,
+              0,
+              1024,
+              1024
+            ],
+            "alignment_verified": false,
+            "georeferencing": null
+          },
+          {
+            "kind": "mask_viz",
+            "path": "D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\live-routing\\s2looking\\artifacts\\changer_s2looking_9d3c970d837d47079274a9c01a9b2f9e\\mask_viz.png",
+            "encoding": "RGB",
+            "foreground_color": "red",
+            "shape": [
+              1024,
+              1024
+            ],
+            "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\building-domains\\A.png",
+            "coordinate_system": "pixel",
+            "origin": "top_left",
+            "x_direction": "right",
+            "y_direction": "down",
+            "valid_region": [
+              0,
+              0,
+              1024,
+              1024
+            ],
+            "alignment_verified": false,
+            "georeferencing": null
+          },
+          {
+            "kind": "run_record",
+            "path": "D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\live-routing\\s2looking\\artifacts\\changer_s2looking_9d3c970d837d47079274a9c01a9b2f9e\\result.json"
+          }
+        ],
+        "diagnostics": {
+          "changed_pixels": 0,
+          "total_pixels": 1048576,
+          "changed_fraction": 0.0,
+          "area_unit": "pixel",
+          "model_loaded_this_call": true,
+          "elapsed_includes_first_load_when_needed": true,
+          "elapsed_includes_weight_hash_and_image_writes": true,
+          "elapsed_excludes_final_record_write": true
+        },
+        "warnings": [
+          "Inputs must already share a spatial grid; this tool does not check or correct alignment.",
+          "Binary change does not distinguish construction from demolition; no calibrated confidence or square-metre area is returned.",
+          "Inference port; protocol/numerical checks are not S2Looking test accuracy reproduction."
+        ],
+        "elapsed_seconds": 16.52809099992737,
+        "provenance": {
+          "algorithm": "Changer_S2Looking",
+          "task": "building_change",
+          "device": "cpu",
+          "weight_path": "D:\\AIProjects\\Change-Agent\\RS-Weight\\changer_s2looking\\changer_r18_s2looking_state_dict.pt",
+          "weight_sha256": "cd61dfdec9c5511bb21de781325ccf2522b26ab5da69f1b72dd17c89e37d8022",
+          "python_executable": "D:\\AIProjects\\Change-Agent\\mcp_services\\changer_s2looking\\.venv\\Scripts\\python.exe",
+          "inputs": {
+            "image_before": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\building-domains\\A.png",
+            "image_after": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\building-domains\\B.png"
+          },
+          "algorithm_details": {
+            "training_dataset": "S2Looking",
+            "checkpoint_id": "changer-r18-s2looking-official-20220726",
+            "architecture": "ChangerEx, IA_ResNetV1c18, exchange stages 1/2/3, FDAF, MixFFN",
+            "upstream_reference_commit": "6c1ee51605311338f860eec7bc8a06b9f4f39abb",
+            "implementation": "algorithms/changer_s2looking/model.py; inference-only port, eval BN for SyncBN",
+            "preprocessing": "PIL RGB; (uint8 - RGB mean) / std; native 1024; no image resize/TTA",
+            "prediction": "whole-image; bilinear resize logits align_corners=False; two-class argmax",
+            "load_report": {
+              "strict": true,
+              "tensor_count": 173,
+              "missing": [],
+              "unexpected": [],
+              "shape_mismatches": []
+            },
+            "pretrained_downloads": false,
+            "paper_metrics_reproduced": false,
+            "torch": "2.1.2+cu121"
+          }
+        }
+      },
+      "verified_artifacts": [
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\live-routing\\s2looking\\artifacts\\changer_s2looking_9d3c970d837d47079274a9c01a9b2f9e\\mask_label.png",
+          "sha256": "c8b6bb3e837f846489438b47ae42f3960b820a17095ea66df3c5fa00fcd60665",
+          "size_bytes": 1097
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\live-routing\\s2looking\\artifacts\\changer_s2looking_9d3c970d837d47079274a9c01a9b2f9e\\mask_viz.png",
+          "sha256": "79238174f0b3e2441720c46339b8cce2c8be2c19a1507831e726b51b8bbe3b82",
+          "size_bytes": 3129
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\live-routing\\s2looking\\artifacts\\changer_s2looking_9d3c970d837d47079274a9c01a9b2f9e\\result.json",
+          "sha256": "2ec09ed9efb93607516f00327815ce02a038bc828e491645d8c9504b30679bf1",
+          "size_bytes": 4311
+        }
+      ],
+      "elapsed_seconds": 23.29700000002049
+    }
+  ],
+  "actions": [
+    {
+      "args": {
+        "image_before": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\building-domains\\A.png",
+        "image_after": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\building-domains\\B.png",
+        "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\live-routing\\s2looking\\artifacts"
+      },
+      "url": null,
+      "type": "rs_changer_s2looking_detect_buildings",
+      "result": [
+        {
+          "type": "text",
+          "content": "{\"schema_version\": \"0.1\", \"run_id\": \"changer_s2looking_9d3c970d837d47079274a9c01a9b2f9e\", \"summary\": \"Changer_S2Looking: 0 predicted building_change pixels; not an object count or a quality guarantee.\", \"artifacts\": [{\"kind\": \"mask_label\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-domain-integration-20261205\\\\live-routing\\\\s2looking\\\\artifacts\\\\changer_s2looking_9d3c970d837d47079274a9c01a9b2f9e\\\\mask_label.png\", \"encoding\": \"uint8\", \"labels\": {\"0\": \"unchanged_or_other\", \"1\": \"building_change\"}, \"shape\": [1024, 1024], \"reference\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\mcp-smoke\\\\building-domains\\\\A.png\", \"coordinate_system\": \"pixel\", \"origin\": \"top_left\", \"x_direction\": \"right\", \"y_direction\": \"down\", \"valid_region\": [0, 0, 1024, 1024], \"alignment_verified\": false, \"georeferencing\": null}, {\"kind\": \"mask_viz\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-domain-integration-20261205\\\\live-routing\\\\s2looking\\\\artifacts\\\\changer_s2looking_9d3c970d837d47079274a9c01a9b2f9e\\\\mask_viz.png\", \"encoding\": \"RGB\", \"foreground_color\": \"red\", \"shape\": [1024, 1024], \"reference\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\mcp-smoke\\\\building-domains\\\\A.png\", \"coordinate_system\": \"pixel\", \"origin\": \"top_left\", \"x_direction\": \"right\", \"y_direction\": \"down\", \"valid_region\": [0, 0, 1024, 1024], \"alignment_verified\": false, \"georeferencing\": null}, {\"kind\": \"run_record\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-domain-integration-20261205\\\\live-routing\\\\s2looking\\\\artifacts\\\\changer_s2looking_9d3c970d837d47079274a9c01a9b2f9e\\\\result.json\"}], \"diagnostics\": {\"changed_pixels\": 0, \"total_pixels\": 1048576, \"changed_fraction\": 0.0, \"area_unit\": \"pixel\", \"model_loaded_this_call\": true, \"elapsed_includes_first_load_when_needed\": true, \"elapsed_includes_weight_hash_and_image_writes\": true, \"elapsed_excludes_final_record_write\": true}, \"warnings\": [\"Inputs must already share a spatial grid; this tool does not check or correct alignment.\", \"Binary change does not distinguish construction from demolition; no calibrated confidence or square-metre area is returned.\", \"Inference port; protocol/numerical checks are not S2Looking test accuracy reproduction.\"], \"elapsed_seconds\": 16.52809099992737, \"provenance\": {\"algorithm\": \"Changer_S2Looking\", \"task\": \"building_change\", \"device\": \"cpu\", \"weight_path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Weight\\\\changer_s2looking\\\\changer_r18_s2looking_state_dict.pt\", \"weight_sha256\": \"cd61dfdec9c5511bb21de781325ccf2522b26ab5da69f1b72dd17c89e37d8022\", \"python_executable\": \"D:\\\\AIProjects\\\\Change-Agent\\\\mcp_services\\\\changer_s2looking\\\\.venv\\\\Scripts\\\\python.exe\", \"inputs\": {\"image_before\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\mcp-smoke\\\\building-domains\\\\A.png\", \"image_after\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\mcp-smoke\\\\building-domains\\\\B.png\"}, \"algorithm_details\": {\"training_dataset\": \"S2Looking\", \"checkpoint_id\": \"changer-r18-s2looking-official-20220726\", \"architecture\": \"ChangerEx, IA_ResNetV1c18, exchange stages 1/2/3, FDAF, MixFFN\", \"upstream_reference_commit\": \"6c1ee51605311338f860eec7bc8a06b9f4f39abb\", \"implementation\": \"algorithms/changer_s2looking/model.py; inference-only port, eval BN for SyncBN\", \"preprocessing\": \"PIL RGB; (uint8 - RGB mean) / std; native 1024; no image resize/TTA\", \"prediction\": \"whole-image; bilinear resize logits align_corners=False; two-class argmax\", \"load_report\": {\"strict\": true, \"tensor_count\": 173, \"missing\": [], \"unexpected\": [], \"shape_mismatches\": []}, \"pretrained_downloads\": false, \"paper_metrics_reproduced\": false, \"torch\": \"2.1.2+cu121\"}}}"
+        }
+      ],
+      "errmsg": null,
+      "state": 0,
+      "thought": " 用户已提供两期1024×1024合成RGB图，要求调用S2Looking训练域的建筑变化检测候选工具，输入尺寸符合该工具原生1024×1024契约。\n",
+      "valid": 0
+    },
+    {
+      "args": {
+        "text": " 已完成本轮接口验收调用，工具真实返回结果如下。\n\n**调用情况**\n- 工具：`rs_changer_s2looking_detect_buildings`（ChangerEx-R18，S2Looking 训练域权重）\n- 输入：两期 1024×1024 合成 RGB 图，符合该工具原生 1024×1024 契约，未做缩放\n- 运行 ID：`changer_s2looking_9d3c970d837d47079274a9c01a9b2f9e`\n- 设备：cpu；权重 SHA256：`cd61dfdec9c5511bb21de781325ccf2522b26ab5da69f1b72dd17c89e37d8022`\n- 权重加载：strict=true，173 个张量，无缺失/多余/形状不匹配\n\n**实际输出文件（绝对路径）**\n- 标签 Mask：`D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\live-routing\\s2looking\\artifacts\\changer_s2looking_9d3c970d837d47079274a9c01a9b2f9e\\mask_label.png`（uint8，0/1，1024×1024）\n- 红色叠加预览：`D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\live-routing\\s2looking\\artifacts\\changer_s2looking_9d3c970d837d47079274a9c01a9b2f9e\\mask_viz.png`\n- 运行记录：`D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\live-routing\\s2looking\\artifacts\\changer_s2looking_9d3c970d837d47079274a9c01a9b2f9e\\result.json`\n\n**像素统计**\n- 预测建筑变化像素：0\n- 总像素：1,048,576；变化占比：0.0%\n- 单位为像素，不是栋数，也不换算平方米\n\n**关键限制**\n- 本次为合成输入下的接口/数值通路检查，不能据此声称真实侧视遥感影像上的建筑变化精度；工具本身也声明“推理移植，协议/数值检查不等于 S2Looking 测试精度复现”。\n- 工具不检查也不校正配准，`alignment_verified=false`，两图须已共享同一空间网格。\n- 二值变化不区分新建与拆除，不提供标定置信度或面积。\n- 0 个变化像素只是本次模型输出，不代表该区域确实无变化，也不构成质量保证。"
+      },
+      "url": null,
+      "type": "FinishAction",
+      "result": [
+        {
+          "type": "text",
+          "content": " 已完成本轮接口验收调用，工具真实返回结果如下。\n\n**调用情况**\n- 工具：`rs_changer_s2looking_detect_buildings`（ChangerEx-R18，S2Looking 训练域权重）\n- 输入：两期 1024×1024 合成 RGB 图，符合该工具原生 1024×1024 契约，未做缩放\n- 运行 ID：`changer_s2looking_9d3c970d837d47079274a9c01a9b2f9e`\n- 设备：cpu；权重 SHA256：`cd61dfdec9c5511bb21de781325ccf2522b26ab5da69f1b72dd17c89e37d8022`\n- 权重加载：strict=true，173 个张量，无缺失/多余/形状不匹配\n\n**实际输出文件（绝对路径）**\n- 标签 Mask：`D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\live-routing\\s2looking\\artifacts\\changer_s2looking_9d3c970d837d47079274a9c01a9b2f9e\\mask_label.png`（uint8，0/1，1024×1024）\n- 红色叠加预览：`D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\live-routing\\s2looking\\artifacts\\changer_s2looking_9d3c970d837d47079274a9c01a9b2f9e\\mask_viz.png`\n- 运行记录：`D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\live-routing\\s2looking\\artifacts\\changer_s2looking_9d3c970d837d47079274a9c01a9b2f9e\\result.json`\n\n**像素统计**\n- 预测建筑变化像素：0\n- 总像素：1,048,576；变化占比：0.0%\n- 单位为像素，不是栋数，也不换算平方米\n\n**关键限制**\n- 本次为合成输入下的接口/数值通路检查，不能据此声称真实侧视遥感影像上的建筑变化精度；工具本身也声明“推理移植，协议/数值检查不等于 S2Looking 测试精度复现”。\n- 工具不检查也不校正配准，`alignment_verified=false`，两图须已共享同一空间网格。\n- 二值变化不区分新建与拆除，不提供标定置信度或面积。\n- 0 个变化像素只是本次模型输出，不代表该区域确实无变化，也不构成质量保证。"
+        }
+      ],
+      "errmsg": null,
+      "state": 0,
+      "thought": "",
+      "valid": 1
+    }
+  ],
+  "history": [
+    {
+      "role": "user",
+      "content": "这是一轮接口验收：已提供两期1024×1024合成RGB图。请调用S2Looking训练域的建筑检测候选，返回真实工具结果和Mask路径。明确这是合成输入调用检查，不能声称真实侧视遥感精度。"
+    },
+    {
+      "role": "assistant",
+      "content": "Thought: 用户已提供两期1024×1024合成RGB图，要求调用S2Looking训练域的建筑变化检测候选工具，输入尺寸符合该工具原生1024×1024契约。\nAction: rs_changer_s2looking_detect_buildings\nAction Input: {\"image_before\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\mcp-smoke\\\\building-domains\\\\A.png\", \"image_after\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\mcp-smoke\\\\building-domains\\\\B.png\", \"output_dir\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-domain-integration-20261205\\\\live-routing\\\\s2looking\\\\artifacts\"}"
+    },
+    {
+      "role": "system",
+      "content": "Response:{\"schema_version\": \"0.1\", \"run_id\": \"changer_s2looking_9d3c970d837d47079274a9c01a9b2f9e\", \"summary\": \"Changer_S2Looking: 0 predicted building_change pixels; not an object count or a quality guarantee.\", \"artifacts\": [{\"kind\": \"mask_label\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-domain-integration-20261205\\\\live-routing\\\\s2looking\\\\artifacts\\\\changer_s2looking_9d3c970d837d47079274a9c01a9b2f9e\\\\mask_label.png\", \"encoding\": \"uint8\", \"labels\": {\"0\": \"unchanged_or_other\", \"1\": \"building_change\"}, \"shape\": [1024, 1024], \"reference\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\mcp-smoke\\\\building-domains\\\\A.png\", \"coordinate_system\": \"pixel\", \"origin\": \"top_left\", \"x_direction\": \"right\", \"y_direction\": \"down\", \"valid_region\": [0, 0, 1024, 1024], \"alignment_verified\": false, \"georeferencing\": null}, {\"kind\": \"mask_viz\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-domain-integration-20261205\\\\live-routing\\\\s2looking\\\\artifacts\\\\changer_s2looking_9d3c970d837d47079274a9c01a9b2f9e\\\\mask_viz.png\", \"encoding\": \"RGB\", \"foreground_color\": \"red\", \"shape\": [1024, 1024], \"reference\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\mcp-smoke\\\\building-domains\\\\A.png\", \"coordinate_system\": \"pixel\", \"origin\": \"top_left\", \"x_direction\": \"right\", \"y_direction\": \"down\", \"valid_region\": [0, 0, 1024, 1024], \"alignment_verified\": false, \"georeferencing\": null}, {\"kind\": \"run_record\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\building-domain-integration-20261205\\\\live-routing\\\\s2looking\\\\artifacts\\\\changer_s2looking_9d3c970d837d47079274a9c01a9b2f9e\\\\result.json\"}], \"diagnostics\": {\"changed_pixels\": 0, \"total_pixels\": 1048576, \"changed_fraction\": 0.0, \"area_unit\": \"pixel\", \"model_loaded_this_call\": true, \"elapsed_includes_first_load_when_needed\": true, \"elapsed_includes_weight_hash_and_image_writes\": true, \"elapsed_excludes_final_record_write\": true}, \"warnings\": [\"Inputs must already share a spatial grid; this tool does not check or correct alignment.\", \"Binary change does not distinguish construction from demolition; no calibrated confidence or square-metre area is returned.\", \"Inference port; protocol/numerical checks are not S2Looking test accuracy reproduction.\"], \"elapsed_seconds\": 16.52809099992737, \"provenance\": {\"algorithm\": \"Changer_S2Looking\", \"task\": \"building_change\", \"device\": \"cpu\", \"weight_path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Weight\\\\changer_s2looking\\\\changer_r18_s2looking_state_dict.pt\", \"weight_sha256\": \"cd61dfdec9c5511bb21de781325ccf2522b26ab5da69f1b72dd17c89e37d8022\", \"python_executable\": \"D:\\\\AIProjects\\\\Change-Agent\\\\mcp_services\\\\changer_s2looking\\\\.venv\\\\Scripts\\\\python.exe\", \"inputs\": {\"image_before\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\mcp-smoke\\\\building-domains\\\\A.png\", \"image_after\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\mcp-smoke\\\\building-domains\\\\B.png\"}, \"algorithm_details\": {\"training_dataset\": \"S2Looking\", \"checkpoint_id\": \"changer-r18-s2looking-official-20220726\", \"architecture\": \"ChangerEx, IA_ResNetV1c18, exchange stages 1/2/3, FDAF, MixFFN\", \"upstream_reference_commit\": \"6c1ee51605311338f860eec7bc8a06b9f4f39abb\", \"implementation\": \"algorithms/changer_s2looking/model.py; inference-only port, eval BN for SyncBN\", \"preprocessing\": \"PIL RGB; (uint8 - RGB mean) / std; native 1024; no image resize/TTA\", \"prediction\": \"whole-image; bilinear resize logits align_corners=False; two-class argmax\", \"load_report\": {\"strict\": true, \"tensor_count\": 173, \"missing\": [], \"unexpected\": [], \"shape_mismatches\": []}, \"pretrained_downloads\": false, \"paper_metrics_reproduced\": false, \"torch\": \"2.1.2+cu121\"}}}\n"
+    },
+    {
+      "role": "assistant",
+      "content": "Final Answer: 已完成本轮接口验收调用，工具真实返回结果如下。\n\n**调用情况**\n- 工具：`rs_changer_s2looking_detect_buildings`（ChangerEx-R18，S2Looking 训练域权重）\n- 输入：两期 1024×1024 合成 RGB 图，符合该工具原生 1024×1024 契约，未做缩放\n- 运行 ID：`changer_s2looking_9d3c970d837d47079274a9c01a9b2f9e`\n- 设备：cpu；权重 SHA256：`cd61dfdec9c5511bb21de781325ccf2522b26ab5da69f1b72dd17c89e37d8022`\n- 权重加载：strict=true，173 个张量，无缺失/多余/形状不匹配\n\n**实际输出文件（绝对路径）**\n- 标签 Mask：`D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\live-routing\\s2looking\\artifacts\\changer_s2looking_9d3c970d837d47079274a9c01a9b2f9e\\mask_label.png`（uint8，0/1，1024×1024）\n- 红色叠加预览：`D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\live-routing\\s2looking\\artifacts\\changer_s2looking_9d3c970d837d47079274a9c01a9b2f9e\\mask_viz.png`\n- 运行记录：`D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\live-routing\\s2looking\\artifacts\\changer_s2looking_9d3c970d837d47079274a9c01a9b2f9e\\result.json`\n\n**像素统计**\n- 预测建筑变化像素：0\n- 总像素：1,048,576；变化占比：0.0%\n- 单位为像素，不是栋数，也不换算平方米\n\n**关键限制**\n- 本次为合成输入下的接口/数值通路检查，不能据此声称真实侧视遥感影像上的建筑变化精度；工具本身也声明“推理移植，协议/数值检查不等于 S2Looking 测试精度复现”。\n- 工具不检查也不校正配准，`alignment_verified=false`，两图须已共享同一空间网格。\n- 二值变化不区分新建与拆除，不提供标定置信度或面积。\n- 0 个变化像素只是本次模型输出，不代表该区域确实无变化，也不构成质量保证。"
+    }
+  ]
+}

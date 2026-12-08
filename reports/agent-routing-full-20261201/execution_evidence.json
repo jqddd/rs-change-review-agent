@@ -1,0 +1,3022 @@
+[
+  {
+    "case": "building",
+    "tool": "rs_tinycd_detect_buildings",
+    "record": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-building\\agent_result.json",
+    "arguments": {
+      "image_before": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+      "image_after": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\B.png",
+      "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-building\\artifacts"
+    },
+    "artifacts": [
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-building\\artifacts\\tinycd_f915f1ce9a96427d82609749bdd52596\\mask_label.png",
+        "sha256": "e4a347b2670a474f704dd2860a793a8be7a0e755c3125b58b066e7113356b253",
+        "size_bytes": 2190
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-building\\artifacts\\tinycd_f915f1ce9a96427d82609749bdd52596\\mask_viz.png",
+        "sha256": "a53380c478aac97bf89f5c2640a7b5d1df38011c30f273713cf831f888e6fece",
+        "size_bytes": 2779
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-building\\artifacts\\tinycd_f915f1ce9a96427d82609749bdd52596\\result.json",
+        "sha256": "7d3eb32b9da11e1ed48f58716576263a09d42fd0c6ebbede74cbc90dd40792bf",
+        "size_bytes": 3593
+      }
+    ],
+    "summary": "TinyCD: 21365 predicted building_change pixels; not an object count or a quality guarantee.",
+    "diagnostics": {
+      "changed_pixels": 21365,
+      "total_pixels": 65536,
+      "changed_fraction": 0.3260040283203125,
+      "area_unit": "pixel",
+      "model_loaded_this_call": true,
+      "elapsed_includes_first_load_when_needed": true,
+      "elapsed_includes_weight_hash_and_image_writes": true,
+      "elapsed_excludes_final_record_write": true
+    },
+    "provenance": {
+      "algorithm": "TinyCD",
+      "task": "building_change",
+      "device": "cuda:0",
+      "weight_path": "D:\\AIProjects\\Change-Agent\\RS-Weight\\tinycd\\levir_best.pth",
+      "weight_sha256": "743645b87199c96bd0c3271ae5df6f0918b3f1d84618dfb9396843ca08ee4a3e",
+      "python_executable": "D:\\AIProjects\\Change-Agent\\mcp_services\\tinycd\\.venv\\Scripts\\python.exe",
+      "inputs": {
+        "image_before": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+        "image_after": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\B.png"
+      },
+      "algorithm_details": {
+        "implementation": "algorithms/tinycd/inference.py",
+        "torch": "2.1.2+cu121",
+        "torchvision": "0.16.2+cu121",
+        "cuda_runtime": "12.1",
+        "preprocessing": "RGB 256x256; ToTensor; ImageNet mean/std; no resizing",
+        "prediction": "sigmoid > 0.5",
+        "training_dataset": "LEVIR-CD",
+        "checkpoint": "official levir_best.pth",
+        "pretrained_downloads": false
+      }
+    }
+  },
+  {
+    "case": "road",
+    "tool": "rs_mci_detect_roads",
+    "record": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-road\\agent_result.json",
+    "arguments": {
+      "image_before": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+      "image_after": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\B.png",
+      "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-road\\artifacts"
+    },
+    "artifacts": [
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-road\\artifacts\\mci_4bd40a12227f4e2f824b7d5583190c23\\mask_label.png",
+        "sha256": "30e65029e4c18b558763b9668b05be09c2cd1047f71624ad3ee520c728688ecc",
+        "size_bytes": 1661
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-road\\artifacts\\mci_4bd40a12227f4e2f824b7d5583190c23\\mask_viz.png",
+        "sha256": "202db19fa0369934ddce06532ed1b685d0a0c2955edb874c0383d60bcde255c0",
+        "size_bytes": 2086
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-road\\artifacts\\mci_4bd40a12227f4e2f824b7d5583190c23\\result.json",
+        "sha256": "5fa74b1b7f8135dc293a77e0d6011231fe16a82bb9b844e16c2792b496fcca91",
+        "size_bytes": 6097
+      }
+    ],
+    "summary": "MCI: 11936 predicted road_change pixels; not an object count or a quality guarantee.",
+    "diagnostics": {
+      "changed_pixels": 11936,
+      "total_pixels": 65536,
+      "changed_fraction": 0.18212890625,
+      "area_unit": "pixel",
+      "model_loaded_this_call": true,
+      "elapsed_includes_first_load_when_needed": true,
+      "elapsed_includes_weight_hash_and_image_writes": true,
+      "elapsed_excludes_final_record_write": true
+    },
+    "provenance": {
+      "algorithm": "MCI",
+      "task": "road_change",
+      "device": "cuda:0",
+      "weight_path": "D:\\AIProjects\\Change-Agent\\RS-Weight\\mci\\MCI_model.pth",
+      "weight_sha256": "34c6926342c40fdd6d50b43d50257cb46cb6b61763448de9ee551828a64b3eb9",
+      "python_executable": "D:\\AIProjects\\Change-Agent\\mcp_services\\mci_road\\.venv\\Scripts\\python.exe",
+      "inputs": {
+        "image_before": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+        "image_after": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\B.png"
+      },
+      "algorithm_details": {
+        "implementation": "original MCI networks with inference-only construction adapter",
+        "torch": "2.1.2+cu121",
+        "cuda_runtime": "12.1",
+        "training_dataset": "LEVIR-MCI",
+        "target_class": 1,
+        "original_classes": {
+          "0": "background",
+          "1": "road",
+          "2": "building"
+        },
+        "prediction": "numpy argmax over all three original logits, then class==1",
+        "preprocessing": {
+          "mean": [
+            99.63615,
+            98.48865,
+            84.12195
+          ],
+          "std": [
+            39.088950000000004,
+            37.3014,
+            34.8024
+          ],
+          "method": "imageio RGB -> float32 CHW -> in-place channel subtract/divide; no resize"
+        },
+        "resident_modules": [
+          "encoder",
+          "encoder_trans",
+          "caption_decoder"
+        ],
+        "caption_inference": false,
+        "num_threads": 4,
+        "checkpoint_loading": {
+          "encoder": {
+            "current_tensor_count": 176,
+            "loaded_tensor_count": 176,
+            "missing_keys": [],
+            "ignored_checkpoint_tensor_count": 0,
+            "ignored_checkpoint_key_roots": {}
+          },
+          "encoder_trans": {
+            "current_tensor_count": 966,
+            "loaded_tensor_count": 966,
+            "missing_keys": [],
+            "ignored_checkpoint_tensor_count": 942,
+            "ignored_checkpoint_key_roots": {
+              "BI_fus_cap": 12,
+              "Dynamic_DIF_aware_TR": 90,
+              "Q_transformer_CC": 188,
+              "Q_transformer_CD": 188,
+              "Transformer_aug_CC": 12,
+              "Transformer_aug_CD": 84,
+              "Transformer_aug_CD2": 24,
+              "Transformer_fused": 340,
+              "linear_fus": 4
+            }
+          },
+          "decoder": {
+            "current_tensor_count": 52,
+            "loaded_tensor_count": 52,
+            "missing_keys": [],
+            "ignored_checkpoint_tensor_count": 0,
+            "ignored_checkpoint_key_roots": {}
+          }
+        },
+        "compatibility_adaptations": [
+          "Instance-only positional index placement uses input device, preserving original embedding arithmetic",
+          "Skipped redundant ImageNet initialization; every current encoder tensor strictly loaded from MCI weight",
+          "Exactly two unused OpenMMLab initialization imports removed from loaded AST; unavailable helper names raise if called; network code unchanged"
+        ],
+        "source_sha256": {
+          "Multi_change/model/model_encoder_att.py": "a93c1d2d4516a565684cf8a9711f98a6860b55ba58a5b4c67462b66286a5dc10",
+          "Multi_change/model/model_decoder.py": "b9a23acd40ddbbcda39ccdaf5d97277a2369f46951c0452fc85da87cf9d3d4f7",
+          "Multi_change/model/segformer.py": "661dad3a812d3a69aee25ef38877c0d5fd63a9982dd78c0bbbcbe59ac11a2d27",
+          "Multi_change/data/LEVIR_MCI/vocab.json": "c9323565663797aac437e1ad4cd5f0f0a7da8b08d8d438bcfa70708ddcca8fc5"
+        }
+      }
+    }
+  },
+  {
+    "case": "mixed_binary",
+    "tool": "rs_changeformer_detect_mixed_changes",
+    "record": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-mixed_binary\\agent_result.json",
+    "arguments": {
+      "image_before": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t03\\A.png",
+      "image_after": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t03\\B.png",
+      "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-mixed_binary\\artifacts"
+    },
+    "artifacts": [
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-mixed_binary\\artifacts\\changeformer-dsifn_3ee68d516723467780a66831a2c7a7c9\\mask_label.png",
+        "sha256": "0beca5b577720e872cda2cb66ba3b41afc73d7940e5da9265416338ee9f7ea3b",
+        "size_bytes": 887
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-mixed_binary\\artifacts\\changeformer-dsifn_3ee68d516723467780a66831a2c7a7c9\\mask_viz.png",
+        "sha256": "0569bda44cc8ef9cfb93bb11d65c58b595915c3f96589daf00a60da1710d96b9",
+        "size_bytes": 1132
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-mixed_binary\\artifacts\\changeformer-dsifn_3ee68d516723467780a66831a2c7a7c9\\result.json",
+        "sha256": "4bee695b48e3f1e7044e2f04b52aac9552b7c8df03f84831734d9714da4d0b36",
+        "size_bytes": 5711
+      }
+    ],
+    "summary": "ChangeFormer-DSIFN: 4646 predicted mixed_landcover_change pixels; not an object count or a quality guarantee.",
+    "diagnostics": {
+      "changed_pixels": 4646,
+      "total_pixels": 65536,
+      "changed_fraction": 0.070892333984375,
+      "area_unit": "pixel",
+      "model_loaded_this_call": true,
+      "elapsed_includes_first_load_when_needed": true,
+      "elapsed_includes_weight_hash_and_image_writes": true,
+      "elapsed_excludes_final_record_write": true
+    },
+    "provenance": {
+      "algorithm": "ChangeFormer-DSIFN",
+      "task": "mixed_landcover_change",
+      "device": "cuda:0",
+      "weight_path": "D:\\AIProjects\\Change-Agent\\RS-Weight\\changeformer_dsifn\\best_ckpt.pt",
+      "weight_sha256": "df2bc1e3e48980c6d6f5dfd226eaea38a0a950f62f117b0a0f903f2c9b491330",
+      "python_executable": "D:\\AIProjects\\Change-Agent\\mcp_services\\changeformer_dsifn\\.venv\\Scripts\\python.exe",
+      "inputs": {
+        "image_before": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t03\\A.png",
+        "image_after": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t03\\B.png"
+      },
+      "algorithm_details": {
+        "implementation": "unchanged algorithms/changeformer/models/ChangeFormer.py:ChangeFormerV6",
+        "upstream_repository": "https://github.com/wgcban/ChangeFormer",
+        "upstream_commit": "afd1b7ed640aa265a2c730de958416ae7356a2f9",
+        "weight_release": "v0.1.0 DSIFN task best_ckpt.pt",
+        "verified_weight_sha256": "df2bc1e3e48980c6d6f5dfd226eaea38a0a950f62f117b0a0f903f2c9b491330",
+        "training_dataset": "DSIFN-CD",
+        "task": "mixed_landcover_change",
+        "target_class": 1,
+        "labels": {
+          "0": "no_change",
+          "1": "DSIFN_defined_change"
+        },
+        "network": {
+          "name": "ChangeFormerV6",
+          "embed_dim": 256,
+          "input_channels": 3,
+          "output_classes": 2
+        },
+        "preprocessing": "native RGB256; torchvision ToTensor; mean=std=[0.5,0.5,0.5]; no resize/augmentation",
+        "prediction": "last decoder output, then argmax over two logits",
+        "checkpoint_loading": {
+          "strict": true,
+          "loaded_tensor_count": 373,
+          "missing_keys": [],
+          "unexpected_keys": [],
+          "shape_mismatches": [],
+          "unused_checkpoint_fields": [
+            "best_epoch_id",
+            "best_val_acc",
+            "epoch_id",
+            "exp_lr_scheduler_G_state_dict",
+            "optimizer_G_state_dict"
+          ]
+        },
+        "checkpoint_deserialization": "fixed verified official-asset SHA256 before torch.load(weights_only=False); legacy NumPy scalar metadata requires full-checkpoint decoding on torch 2.1",
+        "torch": "2.1.2+cu121",
+        "timm": "0.9.12",
+        "cuda_runtime": "12.1",
+        "num_threads": 4,
+        "calibrated_confidence": false,
+        "scope_limits": [
+          "Binary DSIFN-defined change; no semantic class labels or land-cover transition types",
+          "No independent mixed-domain accuracy claim from smoke tests"
+        ],
+        "source_sha256": {
+          "models/ChangeFormer.py": "5b0fcf51d2d4fb2cbd790b76646dcc7c7da37a07b2296043fa14111ee61fb074",
+          "models/ChangeFormerBaseNetworks.py": "c16e6d9032a6ae542863f5576471a840aae101649716f29ae9a9d50a587935ed",
+          "models/help_funcs.py": "2ff8a572d3aeea8e35228d3f2d7b4b2e4fc94aba09a6dacb3895bd42d4a23f08",
+          "models/pixel_shuffel_up.py": "47fc13599ff5b288e09a37608980c17cda76ecaf081d4b0bcddc5d2669b1bd82"
+        }
+      }
+    }
+  },
+  {
+    "case": "forest",
+    "tool": "rs_forestchat_detect_forest_changes",
+    "record": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-forest\\agent_result.json",
+    "arguments": {
+      "image_before": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t05\\A.png",
+      "image_after": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t05\\B.png",
+      "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-forest\\artifacts"
+    },
+    "artifacts": [
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-forest\\artifacts\\forestchat_ba43a3089d2447f6bd0e1d75eb820a2d\\mask_label.png",
+        "sha256": "c2bf97a8815e1df5b2fe6a4391f7e687626897bb75c34f49467f7e56f1566687",
+        "size_bytes": 1101
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-forest\\artifacts\\forestchat_ba43a3089d2447f6bd0e1d75eb820a2d\\mask_viz.png",
+        "sha256": "007dbc0fbe406edfa4ab6d0ac83d1d17851f8f5eb88fe6e3cb25b6b5c41404c7",
+        "size_bytes": 1406
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-forest\\artifacts\\forestchat_ba43a3089d2447f6bd0e1d75eb820a2d\\result.json",
+        "sha256": "32f3e045e078ffa246ddef87d322b87bf6072e1d9100fad67282e0a10e0881c4",
+        "size_bytes": 7331
+      }
+    ],
+    "summary": "ForestChat: 4797 predicted forest_change pixels; not an object count or a quality guarantee.",
+    "diagnostics": {
+      "changed_pixels": 4797,
+      "total_pixels": 65536,
+      "changed_fraction": 0.0731964111328125,
+      "area_unit": "pixel",
+      "model_loaded_this_call": true,
+      "elapsed_includes_first_load_when_needed": true,
+      "elapsed_includes_weight_hash_and_image_writes": true,
+      "elapsed_excludes_final_record_write": true
+    },
+    "provenance": {
+      "algorithm": "ForestChat",
+      "task": "forest_change",
+      "device": "cuda:0",
+      "weight_path": "D:\\AIProjects\\Change-Agent\\RS-Weight\\forest_change\\Forest-Change_model.pth",
+      "weight_sha256": "15e9b59706654d93990479078f5a1f2243617efa8891022643436856814c849c",
+      "python_executable": "D:\\AIProjects\\Change-Agent\\mcp_services\\forest_change\\.venv\\Scripts\\python.exe",
+      "inputs": {
+        "image_before": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t05\\A.png",
+        "image_after": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t05\\B.png"
+      },
+      "algorithm_details": {
+        "implementation": "Forest-Chat FC-Supervised original numerical modules",
+        "upstream_repository": "https://github.com/JamesBrockUoB/ForestChat",
+        "upstream_revision": "9df0cd3b13ab281e6db292947e4499b9c26f11b8",
+        "training_dataset": "Forest-Change",
+        "num_classes": 2,
+        "labels": {
+          "0": "no_change",
+          "1": "forest_cover_change"
+        },
+        "target_definition": "Forest-Change source primarily labels tropical/subtropical forest-cover loss; recovery and arbitrary forest change types are not independently validated",
+        "preprocessing": {
+          "mean": [
+            57.8085,
+            76.4541,
+            56.2479
+          ],
+          "std": [
+            23.536499999999997,
+            16.9779,
+            14.48655
+          ],
+          "method": "imageio RGB -> float32 CHW -> in-place channel subtract/divide; no resize"
+        },
+        "torch": "2.1.2+cu121",
+        "cuda_runtime": "12.1",
+        "weight_sha256": "15e9b59706654d93990479078f5a1f2243617efa8891022643436856814c849c",
+        "checkpoint_loading": {
+          "encoder": {
+            "current_tensor_count": 176,
+            "loaded_tensor_count": 176,
+            "missing_keys": [],
+            "ignored_checkpoint_tensor_count": 0,
+            "ignored_checkpoint_key_roots": {},
+            "ignored_checkpoint_keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "encoder_trans": {
+            "current_tensor_count": 966,
+            "loaded_tensor_count": 966,
+            "missing_keys": [],
+            "ignored_checkpoint_tensor_count": 0,
+            "ignored_checkpoint_key_roots": {},
+            "ignored_checkpoint_keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "decoder": {
+            "current_tensor_count": 52,
+            "loaded_tensor_count": 52,
+            "missing_keys": [],
+            "ignored_checkpoint_tensor_count": 0,
+            "ignored_checkpoint_key_roots": {},
+            "ignored_checkpoint_keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          }
+        },
+        "checkpoint_deserialization": "full official checkpoint accepted only after exact SHA256 verification; optimizer/scheduler/metric objects not used or exposed",
+        "unused_checkpoint_metadata_keys": [
+          "best_bleu4",
+          "best_mIoU",
+          "best_sum_metric",
+          "decoder_optimizer",
+          "decoder_scheduler",
+          "encoder_optimizer",
+          "encoder_scheduler",
+          "encoder_trans_optimizer",
+          "encoder_trans_scheduler",
+          "epoch"
+        ],
+        "prediction": "argmax over two original task logits",
+        "num_threads": 4,
+        "resident_modules": [
+          "encoder",
+          "encoder_trans",
+          "caption_decoder"
+        ],
+        "caption_inference": false,
+        "decoder_metadata": {
+          "vocab_size": 276,
+          "max_length": 42,
+          "word_index_mapping": "not required or supplied; caption inference disabled"
+        },
+        "compatibility_adaptations": [
+          "Device-safe positional indices bound only to this neck instance",
+          "Redundant ImageNet initialization skipped because every current encoder tensor is strictly replaced by full task weights",
+          "Only two unused OpenMMLab initialization imports removed from loaded AST; unavailable helpers raise if called; numerical source files preserved",
+          "Caption decoder shape inferred from its checkpoint solely for strict validation/residency; no word-index map invented"
+        ],
+        "spatial_scope": "Source RGB around 30 m/pixel, 480 crops resized by publisher to 256; no sub-metre single-tree claim",
+        "source_sha256": {
+          "model_decoder.py": "0af0d7c1dab7dd7de4a0034fd333d291389b5de1f97f1a57da41f14115938647",
+          "model_encoder_att.py": "1af5e96e6e78d90ad8b766242f327435b83b06ed3edb3a16eb92d12cbe072830",
+          "segformer.py": "fbce88ef9274fd88a70e2e73251bf7e6d0b9883cbd7bd04c4337441f03b74030"
+        }
+      }
+    }
+  },
+  {
+    "case": "semantic",
+    "tool": "rs_mambascd_detect_semantic_changes",
+    "record": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-semantic\\agent_result.json",
+    "arguments": {
+      "image_before": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t04\\A.png",
+      "image_after": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t04\\B.png",
+      "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-semantic\\artifacts"
+    },
+    "artifacts": [
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-semantic\\artifacts\\mambascd_942e4184c6f648dca44181f6db80f129\\mask_label.png",
+        "sha256": "9459308bf33779cc7c7a85214dfecdd3003e9ed5835204d556d9e25ee0beac61",
+        "size_bytes": 1275
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-semantic\\artifacts\\mambascd_942e4184c6f648dca44181f6db80f129\\mask_viz.png",
+        "sha256": "bd193e0ccb17e88724b338af830a1fa9d78b8d2b06a7d8dd76da9b538dcf43eb",
+        "size_bytes": 1874
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-semantic\\artifacts\\mambascd_942e4184c6f648dca44181f6db80f129\\semantic_before.png",
+        "sha256": "9459308bf33779cc7c7a85214dfecdd3003e9ed5835204d556d9e25ee0beac61",
+        "size_bytes": 1275
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-semantic\\artifacts\\mambascd_942e4184c6f648dca44181f6db80f129\\semantic_after.png",
+        "sha256": "731e28c8c844e719f126162c065e1a60cccdf2ab2eb3ed2451bdc0bdd7fb060c",
+        "size_bytes": 1283
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-semantic\\artifacts\\mambascd_942e4184c6f648dca44181f6db80f129\\transition_label.png",
+        "sha256": "cd594d8ce617930756f2aa4081c40e5f8ecaf101e30c4a0a7fa06e9b92f9bd67",
+        "size_bytes": 1602
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-semantic\\artifacts\\mambascd_942e4184c6f648dca44181f6db80f129\\result.json",
+        "sha256": "77da5548a34130fc9254570549ff9fcf657c166fa8691dfd1d6235e6badd24d8",
+        "size_bytes": 8609
+      }
+    ],
+    "summary": "MambaSCD: 25473 predicted semantic_land_cover_change pixels; not an object count or a quality guarantee.",
+    "diagnostics": {
+      "changed_pixels": 25473,
+      "total_pixels": 262144,
+      "changed_fraction": 0.09717178344726562,
+      "area_unit": "pixel",
+      "model_loaded_this_call": true,
+      "elapsed_includes_first_load_when_needed": true,
+      "elapsed_includes_weight_hash_and_image_writes": true,
+      "elapsed_excludes_final_record_write": true,
+      "transitions": [
+        {
+          "before_class": 1,
+          "after_class": 5,
+          "before_label": "low_vegetation",
+          "after_label": "building",
+          "pixels": 25473
+        }
+      ],
+      "same_class_changed_pixels": 0,
+      "semantic_unassigned_changed_pixels": 0,
+      "semantic_scope": "predicted_changed_pixels_only; class estimates are not ground truth"
+    },
+    "provenance": {
+      "algorithm": "MambaSCD",
+      "task": "semantic_land_cover_change",
+      "device": "cuda:0",
+      "weight_path": "D:\\AIProjects\\Change-Agent\\RS-Weight\\mambascd_second\\MambaSCD_Tiny_SECOND_SeK_0.2208.pth",
+      "weight_sha256": "836065516ceef09689fd3180d7aba8b8777523cb9c41b4e7ff982551d989ee4a",
+      "python_executable": "D:\\AIProjects\\Change-Agent\\mcp_services\\mambascd_second\\.venv\\Scripts\\python.exe",
+      "inputs": {
+        "image_before": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t04\\A.png",
+        "image_after": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t04\\B.png"
+      },
+      "algorithm_details": {
+        "model": "MambaSCD-Tiny",
+        "dataset": "SECOND",
+        "torch": "2.1.2+cu121",
+        "source_commit": "9ce9cec13f9ea14bc0ad91f071577ec9b3a97983",
+        "checkpoint_loading": {
+          "current_tensors": 802,
+          "checkpoint_tensors": 802,
+          "loaded_tensors": 802,
+          "missing_keys": [],
+          "unexpected_keys": [],
+          "shape_mismatches": [],
+          "official_legacy_key_mapping_count": 590,
+          "official_legacy_key_mapping_sha256": "21f48c3891d3a7bba0bf9de1bbd75654935982e352d66026e04908b9866a97d4"
+        },
+        "official_published_checkpoint_md5": "d1c1d50267da8063b9caa56b63ff1396",
+        "verified_checkpoint_sha256": "836065516ceef09689fd3180d7aba8b8777523cb9c41b4e7ff982551d989ee4a",
+        "scan_backend": "inference-only pure PyTorch chunked affine prefix; not native selective_scan CUDA",
+        "scan_reference": "state-spaces/mamba selective_scan_ref; retained source and mathematical tests",
+        "scan_chunk_size": 256,
+        "configuration": "official vssm_tiny_224_0229flex, forward_type=v3noz, d_state=1",
+        "semantic_head_channels": 7,
+        "semantic_labels": {
+          "0": "background_or_unassigned",
+          "1": "low_vegetation",
+          "2": "non_vegetated_surface",
+          "3": "tree",
+          "4": "water",
+          "5": "building",
+          "6": "playground"
+        },
+        "semantic_postprocessing": "argmax head IDs preserved, then zero outside binary-change mask; changed class0 remains unassigned",
+        "preprocessing": {
+          "size": [
+            512,
+            512
+          ],
+          "mean": [
+            123.675,
+            116.28,
+            103.53
+          ],
+          "std": [
+            58.395,
+            57.12,
+            57.375
+          ],
+          "resizing": false
+        },
+        "validation_boundary": "portable scan verified against official PyTorch reference; whole-model native-CUDA equivalence not established"
+      }
+    }
+  },
+  {
+    "case": "housing_paraphrase",
+    "tool": "rs_tinycd_detect_buildings",
+    "record": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-housing_paraphrase\\agent_result.json",
+    "arguments": {
+      "image_before": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+      "image_after": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\B.png",
+      "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-housing_paraphrase\\artifacts"
+    },
+    "artifacts": [
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-housing_paraphrase\\artifacts\\tinycd_0227475ba91a4aa0991e31b12a2c36bd\\mask_label.png",
+        "sha256": "e4a347b2670a474f704dd2860a793a8be7a0e755c3125b58b066e7113356b253",
+        "size_bytes": 2190
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-housing_paraphrase\\artifacts\\tinycd_0227475ba91a4aa0991e31b12a2c36bd\\mask_viz.png",
+        "sha256": "a53380c478aac97bf89f5c2640a7b5d1df38011c30f273713cf831f888e6fece",
+        "size_bytes": 2779
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-housing_paraphrase\\artifacts\\tinycd_0227475ba91a4aa0991e31b12a2c36bd\\result.json",
+        "sha256": "d1dc267d93d68505a763bd58e648817ca84eab61a94f536063c98fcde91b334c",
+        "size_bytes": 3621
+      }
+    ],
+    "summary": "TinyCD: 21365 predicted building_change pixels; not an object count or a quality guarantee.",
+    "diagnostics": {
+      "changed_pixels": 21365,
+      "total_pixels": 65536,
+      "changed_fraction": 0.3260040283203125,
+      "area_unit": "pixel",
+      "model_loaded_this_call": true,
+      "elapsed_includes_first_load_when_needed": true,
+      "elapsed_includes_weight_hash_and_image_writes": true,
+      "elapsed_excludes_final_record_write": true
+    },
+    "provenance": {
+      "algorithm": "TinyCD",
+      "task": "building_change",
+      "device": "cuda:0",
+      "weight_path": "D:\\AIProjects\\Change-Agent\\RS-Weight\\tinycd\\levir_best.pth",
+      "weight_sha256": "743645b87199c96bd0c3271ae5df6f0918b3f1d84618dfb9396843ca08ee4a3e",
+      "python_executable": "D:\\AIProjects\\Change-Agent\\mcp_services\\tinycd\\.venv\\Scripts\\python.exe",
+      "inputs": {
+        "image_before": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+        "image_after": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\B.png"
+      },
+      "algorithm_details": {
+        "implementation": "algorithms/tinycd/inference.py",
+        "torch": "2.1.2+cu121",
+        "torchvision": "0.16.2+cu121",
+        "cuda_runtime": "12.1",
+        "preprocessing": "RGB 256x256; ToTensor; ImageNet mean/std; no resizing",
+        "prediction": "sigmoid > 0.5",
+        "training_dataset": "LEVIR-CD",
+        "checkpoint": "official levir_best.pth",
+        "pretrained_downloads": false
+      }
+    }
+  },
+  {
+    "case": "road_paraphrase",
+    "tool": "rs_mci_detect_roads",
+    "record": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-road_paraphrase\\agent_result.json",
+    "arguments": {
+      "image_before": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+      "image_after": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\B.png",
+      "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-road_paraphrase\\artifacts"
+    },
+    "artifacts": [
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-road_paraphrase\\artifacts\\mci_589638d6a045469390916d61524bedf9\\mask_label.png",
+        "sha256": "30e65029e4c18b558763b9668b05be09c2cd1047f71624ad3ee520c728688ecc",
+        "size_bytes": 1661
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-road_paraphrase\\artifacts\\mci_589638d6a045469390916d61524bedf9\\mask_viz.png",
+        "sha256": "202db19fa0369934ddce06532ed1b685d0a0c2955edb874c0383d60bcde255c0",
+        "size_bytes": 2086
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-road_paraphrase\\artifacts\\mci_589638d6a045469390916d61524bedf9\\result.json",
+        "sha256": "3b3678775ae2d6eb20e84f8da6f5158e569f3b2eb0b063bb0f999bfa29f24c25",
+        "size_bytes": 6130
+      }
+    ],
+    "summary": "MCI: 11936 predicted road_change pixels; not an object count or a quality guarantee.",
+    "diagnostics": {
+      "changed_pixels": 11936,
+      "total_pixels": 65536,
+      "changed_fraction": 0.18212890625,
+      "area_unit": "pixel",
+      "model_loaded_this_call": true,
+      "elapsed_includes_first_load_when_needed": true,
+      "elapsed_includes_weight_hash_and_image_writes": true,
+      "elapsed_excludes_final_record_write": true
+    },
+    "provenance": {
+      "algorithm": "MCI",
+      "task": "road_change",
+      "device": "cuda:0",
+      "weight_path": "D:\\AIProjects\\Change-Agent\\RS-Weight\\mci\\MCI_model.pth",
+      "weight_sha256": "34c6926342c40fdd6d50b43d50257cb46cb6b61763448de9ee551828a64b3eb9",
+      "python_executable": "D:\\AIProjects\\Change-Agent\\mcp_services\\mci_road\\.venv\\Scripts\\python.exe",
+      "inputs": {
+        "image_before": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+        "image_after": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\B.png"
+      },
+      "algorithm_details": {
+        "implementation": "original MCI networks with inference-only construction adapter",
+        "torch": "2.1.2+cu121",
+        "cuda_runtime": "12.1",
+        "training_dataset": "LEVIR-MCI",
+        "target_class": 1,
+        "original_classes": {
+          "0": "background",
+          "1": "road",
+          "2": "building"
+        },
+        "prediction": "numpy argmax over all three original logits, then class==1",
+        "preprocessing": {
+          "mean": [
+            99.63615,
+            98.48865,
+            84.12195
+          ],
+          "std": [
+            39.088950000000004,
+            37.3014,
+            34.8024
+          ],
+          "method": "imageio RGB -> float32 CHW -> in-place channel subtract/divide; no resize"
+        },
+        "resident_modules": [
+          "encoder",
+          "encoder_trans",
+          "caption_decoder"
+        ],
+        "caption_inference": false,
+        "num_threads": 4,
+        "checkpoint_loading": {
+          "encoder": {
+            "current_tensor_count": 176,
+            "loaded_tensor_count": 176,
+            "missing_keys": [],
+            "ignored_checkpoint_tensor_count": 0,
+            "ignored_checkpoint_key_roots": {}
+          },
+          "encoder_trans": {
+            "current_tensor_count": 966,
+            "loaded_tensor_count": 966,
+            "missing_keys": [],
+            "ignored_checkpoint_tensor_count": 942,
+            "ignored_checkpoint_key_roots": {
+              "BI_fus_cap": 12,
+              "Dynamic_DIF_aware_TR": 90,
+              "Q_transformer_CC": 188,
+              "Q_transformer_CD": 188,
+              "Transformer_aug_CC": 12,
+              "Transformer_aug_CD": 84,
+              "Transformer_aug_CD2": 24,
+              "Transformer_fused": 340,
+              "linear_fus": 4
+            }
+          },
+          "decoder": {
+            "current_tensor_count": 52,
+            "loaded_tensor_count": 52,
+            "missing_keys": [],
+            "ignored_checkpoint_tensor_count": 0,
+            "ignored_checkpoint_key_roots": {}
+          }
+        },
+        "compatibility_adaptations": [
+          "Instance-only positional index placement uses input device, preserving original embedding arithmetic",
+          "Skipped redundant ImageNet initialization; every current encoder tensor strictly loaded from MCI weight",
+          "Exactly two unused OpenMMLab initialization imports removed from loaded AST; unavailable helper names raise if called; network code unchanged"
+        ],
+        "source_sha256": {
+          "Multi_change/model/model_encoder_att.py": "a93c1d2d4516a565684cf8a9711f98a6860b55ba58a5b4c67462b66286a5dc10",
+          "Multi_change/model/model_decoder.py": "b9a23acd40ddbbcda39ccdaf5d97277a2369f46951c0452fc85da87cf9d3d4f7",
+          "Multi_change/model/segformer.py": "661dad3a812d3a69aee25ef38877c0d5fd63a9982dd78c0bbbcbe59ac11a2d27",
+          "Multi_change/data/LEVIR_MCI/vocab.json": "c9323565663797aac437e1ad4cd5f0f0a7da8b08d8d438bcfa70708ddcca8fc5"
+        }
+      }
+    }
+  },
+  {
+    "case": "crop_conversion",
+    "tool": "rs_dynamicworld_detect_crop_conversions",
+    "record": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-crop_conversion\\agent_result.json",
+    "arguments": {
+      "analysis_manifest": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\analysis_manifest.json",
+      "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-crop_conversion\\artifacts"
+    },
+    "artifacts": [
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-crop_conversion\\artifacts\\dynamicworld_8dd0f8686e01479b8fd95b03da397926\\candidate_mask.tif",
+        "sha256": "8139cb76fca3a9ee2fca95b63c85e505d3880ce08ea42fb4ead3cccf0e3a95c4",
+        "size_bytes": 909
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-crop_conversion\\artifacts\\dynamicworld_8dd0f8686e01479b8fd95b03da397926\\landcover_before.tif",
+        "sha256": "d328d05f6e11d9a27e90b3c11e610993e1c354c47b782672ee88bd7eb69c87a1",
+        "size_bytes": 911
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-crop_conversion\\artifacts\\dynamicworld_8dd0f8686e01479b8fd95b03da397926\\landcover_after.tif",
+        "sha256": "43c955aba78f0bfd973a009c360436c09c2da286d99012046a41600c1441fc7e",
+        "size_bytes": 918
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-crop_conversion\\artifacts\\dynamicworld_8dd0f8686e01479b8fd95b03da397926\\valid_mask.tif",
+        "sha256": "05539b72085cd5a978c776dbf0c6ae02d832d403b08b91f095e2b91d27c455e4",
+        "size_bytes": 873
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-crop_conversion\\artifacts\\dynamicworld_8dd0f8686e01479b8fd95b03da397926\\valid_observations_before.tif",
+        "sha256": "fd23d35a217f3448eb23797e213bc965a833bc3924a2a2059472c5822ede0a6a",
+        "size_bytes": 886
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-crop_conversion\\artifacts\\dynamicworld_8dd0f8686e01479b8fd95b03da397926\\valid_observations_after.tif",
+        "sha256": "276b8bfbc36c0e193676c18bf5da6cf454477975a6e430206de9e2aa73b1f55d",
+        "size_bytes": 891
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-crop_conversion\\artifacts\\dynamicworld_8dd0f8686e01479b8fd95b03da397926\\crop_support_count.tif",
+        "sha256": "bffab04a43f0c0eda24bfe2e0a4b1b8b8d36ec8c63f3bd44140a04ac4af25b62",
+        "size_bytes": 889
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-crop_conversion\\artifacts\\dynamicworld_8dd0f8686e01479b8fd95b03da397926\\built_support_count.tif",
+        "sha256": "eeb655429b6e4f800daa0ffd030962af0642f94f11c3edb10ce82c03da0f01b2",
+        "size_bytes": 896
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-crop_conversion\\artifacts\\dynamicworld_8dd0f8686e01479b8fd95b03da397926\\crop_support_span_days.tif",
+        "sha256": "9a746b2df6662e48f2588c3c996df06c612a01bf9f7ca310c88891397f7c258e",
+        "size_bytes": 893
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-crop_conversion\\artifacts\\dynamicworld_8dd0f8686e01479b8fd95b03da397926\\built_support_span_days.tif",
+        "sha256": "487c4528b924c2774077ea182a05ef0384e807aeab5506d51970c465c5ad0937",
+        "size_bytes": 894
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-crop_conversion\\artifacts\\dynamicworld_8dd0f8686e01479b8fd95b03da397926\\crop_support_fraction.tif",
+        "sha256": "4d9a8fabc56aa9fffa8cf59bd415fd8f797620f26d0d29ea5f803181bbb43cb4",
+        "size_bytes": 898
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-crop_conversion\\artifacts\\dynamicworld_8dd0f8686e01479b8fd95b03da397926\\built_support_fraction.tif",
+        "sha256": "442adf9a4c7376663c2475bd8110f756d34251671821a4cf0415f3aa108a4843",
+        "size_bytes": 903
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-crop_conversion\\artifacts\\dynamicworld_8dd0f8686e01479b8fd95b03da397926\\result.json",
+        "sha256": "53715b6cb0ddb87ac60f1f50027a51dff82c7a7cd5f24f13eda8e40690791d12",
+        "size_bytes": 18367
+      }
+    ],
+    "summary": "16 experimental crop-to-built candidate pixels; permanent/legal land use has not been established.",
+    "diagnostics": {
+      "candidate_pixels": 16,
+      "valid_pixels": 224,
+      "invalid_or_insufficient_pixels": 32,
+      "total_pixels": 256,
+      "area_unit": "pixel",
+      "before_observations": 3,
+      "after_observations": 3,
+      "threshold_calibration_verified": false,
+      "permanent_conversion_confirmed": false,
+      "season_matching": "same month/day window boundaries, not a calibrated local crop calendar",
+      "after_last_observation_must_support_built": true,
+      "elapsed_includes_input_hash_and_raster_writes": true,
+      "elapsed_excludes_final_record_write": true
+    },
+    "provenance": {
+      "algorithm": "DynamicWorldTemporalCropToBuiltPolicy",
+      "task_id": "T06",
+      "device": "cpu",
+      "weights": "not applicable; consumes exported Dynamic World V1 probability products",
+      "analysis_manifest": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\analysis_manifest.json",
+      "manifest_sha256": "fa65052d6b8c75eba5b049ecb7701158f30cf6cdba746ea535d14fb497337bdf",
+      "policy_path": "D:\\AIProjects\\Change-Agent\\algorithms\\dynamicworld_transition\\policies\\experimental_v1.json",
+      "policy_sha256": "0c4b3929adcec8f9fddfe308de5751a980d5e5150b8317ddc864fa07f0d730d1",
+      "policy": {
+        "policy_id": "dw_crop_to_built_experimental_v1",
+        "calibration_status": "experimental_unvalidated",
+        "dataset": "GOOGLE/DYNAMICWORLD/V1",
+        "crop_probability_threshold": 0.6,
+        "built_probability_threshold": 0.6,
+        "min_valid_observations": 3,
+        "min_target_observations": 3,
+        "min_target_support_fraction": 0.8,
+        "min_observation_span_days": 60,
+        "min_target_span_days": 60,
+        "max_observation_gap_days": 45,
+        "probability_sum_tolerance": 0.02,
+        "max_pixels": 1048576,
+        "max_observations": 256
+      },
+      "source": {
+        "kind": "synthetic_fixture",
+        "description": "Program-created probability GeoTIFFs, not real Dynamic World products. Covers stable crop-to-built, harvest-like bare soil, transient built, pre-existing built and cloud/insufficient observations. No real-world GT."
+      },
+      "dataset": "GOOGLE/DYNAMICWORLD/V1",
+      "dataset_documentation": "https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_DYNAMICWORLD_V1",
+      "input_band_order": [
+        "water",
+        "trees",
+        "grass",
+        "flooded_vegetation",
+        "crops",
+        "shrub_and_scrub",
+        "built",
+        "bare",
+        "snow_and_ice"
+      ],
+      "before_inputs": [
+        {
+          "id": "synthetic_before_2022-06-01",
+          "date": "2022-06-01",
+          "probabilities": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+          "probability_sha256": "ef3e1a54a1ab5aefc97a3d996d73ac2253df3176211e5b67cfb31965ede27a17",
+          "valid_mask": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_valid.tif",
+          "valid_mask_sha256": "8524f233a9888e173e5062ed0c863d585a3f830daa63e82b48d737dcaa21f473"
+        },
+        {
+          "id": "synthetic_before_2022-07-01",
+          "date": "2022-07-01",
+          "probabilities": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-07-01_probabilities.tif",
+          "probability_sha256": "ef3e1a54a1ab5aefc97a3d996d73ac2253df3176211e5b67cfb31965ede27a17",
+          "valid_mask": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-07-01_valid.tif",
+          "valid_mask_sha256": "8524f233a9888e173e5062ed0c863d585a3f830daa63e82b48d737dcaa21f473"
+        },
+        {
+          "id": "synthetic_before_2022-08-01",
+          "date": "2022-08-01",
+          "probabilities": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-08-01_probabilities.tif",
+          "probability_sha256": "ef3e1a54a1ab5aefc97a3d996d73ac2253df3176211e5b67cfb31965ede27a17",
+          "valid_mask": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-08-01_valid.tif",
+          "valid_mask_sha256": "8524f233a9888e173e5062ed0c863d585a3f830daa63e82b48d737dcaa21f473"
+        }
+      ],
+      "after_inputs": [
+        {
+          "id": "synthetic_after_2023-06-01",
+          "date": "2023-06-01",
+          "probabilities": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\after_2023-06-01_probabilities.tif",
+          "probability_sha256": "3a2d73433cc75dc81402dd10e77f208e7d522eede0d272661d01fc148494650f",
+          "valid_mask": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\after_2023-06-01_valid.tif",
+          "valid_mask_sha256": "a4bf29f0f99677eb86ddaa4aa69979e119867fd913939a61e6828e826ecdb991"
+        },
+        {
+          "id": "synthetic_after_2023-07-01",
+          "date": "2023-07-01",
+          "probabilities": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\after_2023-07-01_probabilities.tif",
+          "probability_sha256": "7ea3853a6321dd9951d382e58aa32c06d92c6759506ea73d29bde51ea1b4fac2",
+          "valid_mask": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\after_2023-07-01_valid.tif",
+          "valid_mask_sha256": "a4bf29f0f99677eb86ddaa4aa69979e119867fd913939a61e6828e826ecdb991"
+        },
+        {
+          "id": "synthetic_after_2023-08-01",
+          "date": "2023-08-01",
+          "probabilities": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\after_2023-08-01_probabilities.tif",
+          "probability_sha256": "7ea3853a6321dd9951d382e58aa32c06d92c6759506ea73d29bde51ea1b4fac2",
+          "valid_mask": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\after_2023-08-01_valid.tif",
+          "valid_mask_sha256": "1c75f1f6bb3e34dabd30daf8eda21b2ce80609042347df3c682c4d7d308133ae"
+        }
+      ],
+      "numpy": "1.26.4",
+      "rasterio": "1.4.4",
+      "grid": {
+        "shape": [
+          16,
+          16
+        ],
+        "crs": "EPSG:32649",
+        "transform": [
+          10.0,
+          0.0,
+          500000.0,
+          0.0,
+          -10.0,
+          3000000.0
+        ],
+        "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t06\\before_2022-06-01_probabilities.tif",
+        "coordinate_system": "projected",
+        "nominal_resolution_m": [
+          10,
+          10
+        ],
+        "alignment_verified": "grid metadata match only; image registration not estimated"
+      }
+    }
+  },
+  {
+    "case": "online_monitor_chain",
+    "tool": "rs_sccd_initialize_monitor",
+    "record": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261201-000618-f5da37ef\\1-online_monitor_chain\\agent_result.json",
+    "arguments": {
+      "analysis_manifest": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t07\\manifest.json",
+      "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261201-000618-f5da37ef\\1-online_monitor_chain\\artifacts"
+    },
+    "artifacts": [
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261201-000618-f5da37ef\\1-online_monitor_chain\\artifacts\\sccd_2a65ed8662a24b70981bca591c2195a9\\monitor_state.json",
+        "sha256": "b068413f634b727ce5f5b84098925faedfc1af4fc34b7092bca6a43a7189989b",
+        "size_bytes": 1766
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261201-000618-f5da37ef\\1-online_monitor_chain\\artifacts\\sccd_2a65ed8662a24b70981bca591c2195a9\\monitor_arrays.npz",
+        "sha256": "153f5c7928d262d5920b5b6f0b3b961905392fe383c716432b80e80e945317ba",
+        "size_bytes": 1909
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261201-000618-f5da37ef\\1-online_monitor_chain\\artifacts\\sccd_2a65ed8662a24b70981bca591c2195a9\\seasonal_states.csv",
+        "sha256": "68d430676f32f98993c7c45b2531119da18d1f4749c0163823b1598ce6f61e1b",
+        "size_bytes": 21024
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261201-000618-f5da37ef\\1-online_monitor_chain\\artifacts\\sccd_2a65ed8662a24b70981bca591c2195a9\\current_model.json",
+        "sha256": "23fd193b960c67b68e2a87259bf2268923a187fee85c7c8b430b92c93ab46615",
+        "size_bytes": 8380
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261201-000618-f5da37ef\\1-online_monitor_chain\\artifacts\\sccd_2a65ed8662a24b70981bca591c2195a9\\result.json",
+        "sha256": "4b71e14e36c8c2f7f1d9485ff9ec41f400b4c7ae79014dfb04b099cf7c83efbd",
+        "size_bytes": 6271
+      }
+    ],
+    "summary": "Official S-CCD processed 361 observations; native mode=1, monitoring_ready=True.",
+    "diagnostics": {
+      "nrt_mode": 1,
+      "nrt_mode_name": "monitor_standard",
+      "model_initialized": true,
+      "monitoring_ready": true,
+      "completed_spectral_breaks": [],
+      "queue_observations": 0,
+      "cause_identified": false,
+      "crop_type_identified": false,
+      "consecutive_anomaly_observations": 0,
+      "native_scaled_change_magnitude": null,
+      "native_scaled_change_angle": null,
+      "operation": "initialize",
+      "new_observations": 361,
+      "new_clear_observations": 166,
+      "last_observation": "2023-12-03",
+      "policy_calibrated": false,
+      "analysis_as_of": "2023-12-03"
+    },
+    "provenance": {
+      "algorithm": "S-CCD",
+      "implementation": "official pyxccd native Windows wheel",
+      "pyxccd_version": "1.1.1",
+      "numpy_version": "2.0.2",
+      "python_executable": "D:\\AIProjects\\Change-Agent\\mcp_services\\sccd_monitor\\.venv\\Scripts\\python.exe",
+      "device": "cpu",
+      "weights": "not applicable",
+      "identity": {
+        "pixel_id": "author-crop-sentinel2-point",
+        "sensor": "Sentinel-2 tutorial CSV",
+        "processing_level": "unverified_author_tutorial_reflectance",
+        "bands": [
+          "blue",
+          "green",
+          "red",
+          "nir",
+          "swir1",
+          "swir2"
+        ],
+        "units": "reflectance_scaled_10000",
+        "spatial_reference": {
+          "type": "unreferenced_point",
+          "source_id": "https://raw.githubusercontent.com/Remote-Sensing-of-Land-Resource-Lab/pyxccd/80881ce265ef4f2cff7c58217223ea6ca2caac04/tutorials/datasets/3_crop_sentinel2.csv"
+        }
+      },
+      "policy": {
+        "profile_id": "sccd-standard6-author-defaults-provisional-v1",
+        "calibrated": false,
+        "minimum_clear_observations": 24,
+        "minimum_history_days": 730,
+        "p_cg": 0.99,
+        "conse": 6,
+        "anomaly_pcg": 0.9,
+        "predictability_pcg": 0.9,
+        "state_intervaldays": 30,
+        "lam": 20
+      },
+      "policy_sha256": "e1ab29ea6a508991d02a1620958e513ae5fcbc1e408fb33d26fcfc2d4f9e1d93",
+      "inputs": {
+        "analysis_manifest": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t07\\manifest.json",
+        "series_path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t07\\initialize_series.npz",
+        "series_sha256": "d9422dc2e39675c9967a4749c135f9b6f9cf0f6b5a62d6bb51ee9eba33673f82",
+        "previous_state": null
+      },
+      "sensor_preparation": {
+        "source_url": "https://raw.githubusercontent.com/Remote-Sensing-of-Land-Resource-Lab/pyxccd/80881ce265ef4f2cff7c58217223ea6ca2caac04/tutorials/datasets/3_crop_sentinel2.csv",
+        "source_commit": "80881ce265ef4f2cff7c58217223ea6ca2caac04",
+        "source_sha256": "cc8b14ff72b7438b60dad27896284c7fa33c2d875b14e33f99ed79d8a0bea276",
+        "source_rows": 502,
+        "prepared_dates": 502,
+        "duplicate_date_rows": 0,
+        "canonical_band_mapping": {
+          "blue": "B2",
+          "green": "B3",
+          "red": "B4",
+          "nir": "B8",
+          "swir1": "B11",
+          "swir2": "B12"
+        },
+        "qa_mapping": "QA60>0 -> cfmask4, QA60=0 ->0; no inferred cloud-shadow mask",
+        "invalid_clear_reflectance_rows_to_fill255": 3,
+        "same_day_preparation": "sort dates; median clear observations on duplicate days; otherwise first available flagged observation",
+        "scope": "real author agricultural point, adapted standard6 profile; no GT and not exact flexible5+EVI tutorial replication"
+      },
+      "elapsed_includes_native_processing_and_artifact_writes": true,
+      "elapsed_excludes_final_record_write": true
+    }
+  },
+  {
+    "case": "online_monitor_chain",
+    "tool": "rs_sccd_update_monitor",
+    "record": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261201-000618-f5da37ef\\1-online_monitor_chain\\agent_result.json",
+    "arguments": {
+      "analysis_manifest": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t07\\update_manifest.json",
+      "state_path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261201-000618-f5da37ef\\1-online_monitor_chain\\artifacts\\sccd_2a65ed8662a24b70981bca591c2195a9\\monitor_state.json",
+      "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261201-000618-f5da37ef\\1-online_monitor_chain\\artifacts"
+    },
+    "artifacts": [
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261201-000618-f5da37ef\\1-online_monitor_chain\\artifacts\\sccd_86686d2ff46846c7af94b31c3a8ea153\\monitor_state.json",
+        "sha256": "41dd2d966c3d694d6c3604227278956c9d7275526911821e7131d61e20d1edae",
+        "size_bytes": 1766
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261201-000618-f5da37ef\\1-online_monitor_chain\\artifacts\\sccd_86686d2ff46846c7af94b31c3a8ea153\\monitor_arrays.npz",
+        "sha256": "8ee3ec49e28d82a7e3bcb9411ed40c70a39dbc90b7d4ab859fc69337857b94ac",
+        "size_bytes": 1901
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261201-000618-f5da37ef\\1-online_monitor_chain\\artifacts\\sccd_86686d2ff46846c7af94b31c3a8ea153\\current_model.json",
+        "sha256": "dc57637440a643bac3d8bcc087f43ced11bcc997ea5286d5e83451d95e588b64",
+        "size_bytes": 8360
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261201-000618-f5da37ef\\1-online_monitor_chain\\artifacts\\sccd_86686d2ff46846c7af94b31c3a8ea153\\result.json",
+        "sha256": "1a6f077dc7dd2f6071ce9d9b5e716970d73f8209c9af528f67f609bea8b0eb0a",
+        "size_bytes": 5556
+      }
+    ],
+    "summary": "Official S-CCD processed 141 observations; native mode=1, monitoring_ready=True.",
+    "diagnostics": {
+      "nrt_mode": 1,
+      "nrt_mode_name": "monitor_standard",
+      "model_initialized": true,
+      "monitoring_ready": true,
+      "completed_spectral_breaks": [],
+      "queue_observations": 0,
+      "cause_identified": false,
+      "crop_type_identified": false,
+      "consecutive_anomaly_observations": 0,
+      "native_scaled_change_magnitude": null,
+      "native_scaled_change_angle": null,
+      "operation": "update",
+      "new_observations": 141,
+      "new_clear_observations": 65,
+      "last_observation": "2025-09-23",
+      "policy_calibrated": false,
+      "analysis_as_of": "2025-09-23"
+    },
+    "provenance": {
+      "algorithm": "S-CCD",
+      "implementation": "official pyxccd native Windows wheel",
+      "pyxccd_version": "1.1.1",
+      "numpy_version": "2.0.2",
+      "python_executable": "D:\\AIProjects\\Change-Agent\\mcp_services\\sccd_monitor\\.venv\\Scripts\\python.exe",
+      "device": "cpu",
+      "weights": "not applicable",
+      "identity": {
+        "pixel_id": "author-crop-sentinel2-point",
+        "sensor": "Sentinel-2 tutorial CSV",
+        "processing_level": "unverified_author_tutorial_reflectance",
+        "bands": [
+          "blue",
+          "green",
+          "red",
+          "nir",
+          "swir1",
+          "swir2"
+        ],
+        "units": "reflectance_scaled_10000",
+        "spatial_reference": {
+          "type": "unreferenced_point",
+          "source_id": "https://raw.githubusercontent.com/Remote-Sensing-of-Land-Resource-Lab/pyxccd/80881ce265ef4f2cff7c58217223ea6ca2caac04/tutorials/datasets/3_crop_sentinel2.csv"
+        }
+      },
+      "policy": {
+        "profile_id": "sccd-standard6-author-defaults-provisional-v1",
+        "calibrated": false,
+        "minimum_clear_observations": 24,
+        "minimum_history_days": 730,
+        "p_cg": 0.99,
+        "conse": 6,
+        "anomaly_pcg": 0.9,
+        "predictability_pcg": 0.9,
+        "state_intervaldays": 30,
+        "lam": 20
+      },
+      "policy_sha256": "e1ab29ea6a508991d02a1620958e513ae5fcbc1e408fb33d26fcfc2d4f9e1d93",
+      "inputs": {
+        "analysis_manifest": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t07\\update_manifest.json",
+        "series_path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t07\\update_series.npz",
+        "series_sha256": "e75f3316ae41b121156c580830686ffb6bd6fca684bccdf02a34348c903f7ea7",
+        "previous_state": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261201-000618-f5da37ef\\1-online_monitor_chain\\artifacts\\sccd_2a65ed8662a24b70981bca591c2195a9\\monitor_state.json"
+      },
+      "sensor_preparation": {
+        "source_url": "https://raw.githubusercontent.com/Remote-Sensing-of-Land-Resource-Lab/pyxccd/80881ce265ef4f2cff7c58217223ea6ca2caac04/tutorials/datasets/3_crop_sentinel2.csv",
+        "source_commit": "80881ce265ef4f2cff7c58217223ea6ca2caac04",
+        "source_sha256": "cc8b14ff72b7438b60dad27896284c7fa33c2d875b14e33f99ed79d8a0bea276",
+        "source_rows": 502,
+        "prepared_dates": 502,
+        "duplicate_date_rows": 0,
+        "canonical_band_mapping": {
+          "blue": "B2",
+          "green": "B3",
+          "red": "B4",
+          "nir": "B8",
+          "swir1": "B11",
+          "swir2": "B12"
+        },
+        "qa_mapping": "QA60>0 -> cfmask4, QA60=0 ->0; no inferred cloud-shadow mask",
+        "invalid_clear_reflectance_rows_to_fill255": 3,
+        "same_day_preparation": "sort dates; median clear observations on duplicate days; otherwise first available flagged observation",
+        "scope": "real author agricultural point, adapted standard6 profile; no GT and not exact flexible5+EVI tutorial replication"
+      },
+      "elapsed_includes_native_processing_and_artifact_writes": true,
+      "elapsed_excludes_final_record_write": true
+    }
+  },
+  {
+    "case": "sar_flood",
+    "tool": "rs_sentinel1_detect_new_flood",
+    "record": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-sar_flood\\agent_result.json",
+    "arguments": {
+      "analysis_manifest": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\analysis_manifest.json",
+      "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-sar_flood\\artifacts"
+    },
+    "artifacts": [
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-sar_flood\\artifacts\\sar_flood_87f42d22135c4a589ab4f779034d5475\\power_ratio_after_before.tif",
+        "sha256": "d30396c04781fff9ce63a47b072be30736dd7c6f1c58f9794e50db3d6b9eec64",
+        "size_bytes": 909
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-sar_flood\\artifacts\\sar_flood_87f42d22135c4a589ab4f779034d5475\\backscatter_change_db.tif",
+        "sha256": "638c831ecfef6cfc1316fe6a31cf3992bae1aaa571a270d786cee548eec3f926",
+        "size_bytes": 899
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-sar_flood\\artifacts\\sar_flood_87f42d22135c4a589ab4f779034d5475\\raw_flood_candidate.tif",
+        "sha256": "930f3f795af67b3ca0854aa444ee9d620cdbc4cbc88dce1de5b0d177a221220c",
+        "size_bytes": 771
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-sar_flood\\artifacts\\sar_flood_87f42d22135c4a589ab4f779034d5475\\new_flood_candidate.tif",
+        "sha256": "7d04e10e2b26a93b0a044f3e3507c9a2854241eeb59ba484b691f3c260073a58",
+        "size_bytes": 751
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-sar_flood\\artifacts\\sar_flood_87f42d22135c4a589ab4f779034d5475\\valid_mask.tif",
+        "sha256": "5436ad061d74d853b9fc06535cf81e45d55181882f2908942d7a4aa5def37020",
+        "size_bytes": 485
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-sar_flood\\artifacts\\sar_flood_87f42d22135c4a589ab4f779034d5475\\result.json",
+        "sha256": "de6f95ada577f4e40cb6d26891bea977f2b97b7040567ebe5b385f5fbd6d452d",
+        "size_bytes": 9935
+      }
+    ],
+    "summary": "150 potential newly inundated open-water pixels after explicit water, terrain and component filters.",
+    "diagnostics": {
+      "raw_candidate_pixels": 321,
+      "excluded_permanent_water_pixels": 64,
+      "excluded_pre_event_water_pixels": 50,
+      "excluded_slope_pixels": 56,
+      "removed_small_component_pixels": 1,
+      "candidate_component_count_before_size_filter": 2,
+      "retained_component_count": 1,
+      "new_flood_candidate_pixels": 150,
+      "valid_pixels": 6375,
+      "area_unit": "pixel",
+      "filters_applied": {
+        "pre_event_water": true,
+        "permanent_water": true,
+        "slope": true,
+        "component_size": true,
+        "smoothing": false,
+        "quality_mask": true
+      },
+      "policy_calibrated_for_operational_use": false
+    },
+    "provenance": {
+      "algorithm": "UN-SPIDER-inspired Sentinel-1 local power-ratio baseline",
+      "task_id": "T08",
+      "device": "cpu",
+      "source": "https://un-spider.org/advisory-support/recommended-practices/recommended-practice-google-earth-engine-flood-mapping/step-by-step",
+      "method": "after_before_linear_power_ratio",
+      "comparison": "ratio < threshold and post-event dB <= water threshold",
+      "db_difference_definition": "10*log10(smoothed_after_power/smoothed_before_power)",
+      "manifest": {
+        "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\analysis_manifest.json",
+        "sha256": "5cb87e59020762ec1cbc8831a1c9003d0009bb43e5855e36e8b56002064626a1"
+      },
+      "policy": {
+        "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\policy.json",
+        "sha256": "692a7c88f880be4e010f0ed00eca3a0cbb48e65a92feb6b25e69a35e43471a2a",
+        "configuration": {
+          "schema_version": "0.1",
+          "profile_id": "t08-synthetic-logic-v1",
+          "calibration_status": "unvalidated_research",
+          "method": "after_before_linear_power_ratio",
+          "ratio_threshold": 0.4,
+          "post_event_water_max_db": -16.0,
+          "max_slope_degrees": 3.0,
+          "smoothing_radius_pixels": 0,
+          "smoothing_min_valid_fraction": 0.8,
+          "min_component_pixels": 4,
+          "connectivity": 8,
+          "max_pre_water_age_days": 365
+        }
+      },
+      "inputs": {
+        "before": {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\before_db.tif",
+          "sha256": "d113d1a86136799f5f6cac1584162b276474053fca7bb8a6f6e33f5822da17a4",
+          "band": 1
+        },
+        "after": {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\after_db.tif",
+          "sha256": "0d5c65c008e98773e9fca9b2ef0372bcec9e2fbb38160f8cf0adee73719a4ee1",
+          "band": 1
+        },
+        "permanent_water": {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\permanent_water.tif",
+          "sha256": "d7e5335de72e9cf23cc657b5b813705dcbaee9e64c21e06a23de259da1f02af4",
+          "band": 1
+        },
+        "pre_event_water": {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\pre_event_water.tif",
+          "sha256": "ab2669d45236bec511743ceca63dcf8768d3f869e47d5aae9ff9ac4c28891c9a",
+          "band": 1
+        },
+        "slope": {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\slope_degrees.tif",
+          "sha256": "06a1cd5f4d6cb6ad9d780a5108f3b992569de73479556db49d33a36639ff3ec2",
+          "band": 1
+        },
+        "valid_mask": {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\valid_mask.tif",
+          "sha256": "1ad11bb20d773eb23c89f017481a6634f72b6e7e02b0b3187f52a7cebd22de96",
+          "band": 1
+        }
+      },
+      "sar_metadata": {
+        "before": {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\before_db.tif",
+          "date": "2020-06-01",
+          "sensor": "Sentinel-1",
+          "source_id": "synthetic-before_db.tif",
+          "instrument_mode": "IW",
+          "polarization": "VH",
+          "orbit_direction": "DESCENDING",
+          "relative_orbit": 35,
+          "units": "sigma0_db",
+          "radiometric_calibrated": true,
+          "terrain_corrected": true
+        },
+        "after": {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t08\\after_db.tif",
+          "date": "2020-06-13",
+          "sensor": "Sentinel-1",
+          "source_id": "synthetic-after_db.tif",
+          "instrument_mode": "IW",
+          "polarization": "VH",
+          "orbit_direction": "DESCENDING",
+          "relative_orbit": 35,
+          "units": "sigma0_db",
+          "radiometric_calibrated": true,
+          "terrain_corrected": true
+        }
+      },
+      "data_kind": "synthetic_fixture",
+      "raw_calibration_performed": false,
+      "resampling_performed": false,
+      "online_data_access": false,
+      "numpy": "1.26.4",
+      "rasterio": "1.4.4"
+    }
+  },
+  {
+    "case": "burn_spectral",
+    "tool": "rs_dnbr_detect_burn_changes",
+    "record": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-burn_spectral\\agent_result.json",
+    "arguments": {
+      "analysis_manifest": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\analysis_manifest.json",
+      "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-burn_spectral\\artifacts"
+    },
+    "artifacts": [
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-burn_spectral\\artifacts\\dnbr_aa30dda4bc074cac87dd39ea867a6339\\nbr_before.tif",
+        "sha256": "552c4a16880485127c9be93c38ef5d48f4bb1451a0588cee83c12633de7332ad",
+        "size_bytes": 996
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-burn_spectral\\artifacts\\dnbr_aa30dda4bc074cac87dd39ea867a6339\\nbr_after.tif",
+        "sha256": "edbd244c7ae45277824c83605e0ae8248a5d5d3dc3b524207c55ae362da77349",
+        "size_bytes": 1007
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-burn_spectral\\artifacts\\dnbr_aa30dda4bc074cac87dd39ea867a6339\\dnbr.tif",
+        "sha256": "5c8cbb7de3b635d91d4d5ab718bb29f1db7e0e9870271e47215c07e01f128c53",
+        "size_bytes": 1002
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-burn_spectral\\artifacts\\dnbr_aa30dda4bc074cac87dd39ea867a6339\\mask_label.tif",
+        "sha256": "1dab27e2feb2a9d74744801659b9353bd4b8d86336b1be9034c1f2ff48dd52ad",
+        "size_bytes": 915
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-burn_spectral\\artifacts\\dnbr_aa30dda4bc074cac87dd39ea867a6339\\valid_mask.tif",
+        "sha256": "9615b347c184a3db06bcaedb9ec27c0e69d3f9346d90c8d4d806e7e42a48401b",
+        "size_bytes": 866
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-burn_spectral\\artifacts\\dnbr_aa30dda4bc074cac87dd39ea867a6339\\result.json",
+        "sha256": "203eaabf0fc61ffba904703bcc5b2619ac7f3de4fa8c8d974142da81dc739fcc",
+        "size_bytes": 7451
+      }
+    ],
+    "summary": "dNBR produced 90 threshold-exceeding candidate pixels from 1494 valid pixels; cause/severity not inferred.",
+    "diagnostics": {
+      "valid_pixels": 1494,
+      "invalid_pixels": 42,
+      "candidate_pixels": 90,
+      "area_unit": "pixel",
+      "dnbr_min": 0.0,
+      "dnbr_max": 1.0000000186264508,
+      "dnbr_mean": 0.06024096497749704,
+      "threshold": 0.2,
+      "threshold_units": "unscaled_dnbr",
+      "calibration_status": "experimental",
+      "quality_masks_supplied": true,
+      "elapsed_excludes_final_record_write": true
+    },
+    "provenance": {
+      "algorithm": "dNBR",
+      "task_id": "T09",
+      "device": "cpu",
+      "weights": "not_applicable",
+      "sensor": "Sentinel-2",
+      "processing_level": "surface_reflectance",
+      "dates": [
+        "2023-06-01",
+        "2023-07-01"
+      ],
+      "formula": "NBR=(NIR-SWIR2)/(NIR+SWIR2); dNBR=NBR_before-NBR_after, unscaled",
+      "policy_path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\policy.json",
+      "policy_sha256": "69128abe2cdb6fe46af8fa4a1d4d4fc241c3540bcd285e3b69cb70c3802d5b7b",
+      "policy_profile": {
+        "profile_id": "dnbr_research_v1",
+        "method": "dnbr_unscaled_before_minus_after",
+        "dnbr_threshold": 0.2,
+        "valid_reflectance_range": [
+          0.0,
+          1.5
+        ],
+        "calibration_status": "experimental",
+        "description": "Research plumbing default, not a calibrated USGS severity class or accepted event threshold. Freeze a separate task policy after development-set evaluation."
+      },
+      "inputs_sha256": {
+        "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\after.tif": "b15f2d52561faeaf5479e28db48c7ba0faf38d1d899aea114fbb334a3d9b6ab9",
+        "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\after_valid.tif": "ada1b5893e52d5a1fd9bfb4baed4e0e45f75c650c10a58867294cb17729232f2",
+        "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\analysis_manifest.json": "90ec216d4a6e053ae996429d72b42325aff6323a425cde9c2ea451887d168b1b",
+        "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\before.tif": "f5a94e661963608a9fb1e34ff89312e3ba0e63de22f77ad79ae3ddce75c2a9d1",
+        "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\before_valid.tif": "0358bf2f5253abc61f40cb61c6a22e42c57c5f5c16bb0f83c5cb9f7b89169b28",
+        "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t09\\policy.json": "69128abe2cdb6fe46af8fa4a1d4d4fc241c3540bcd285e3b69cb70c3802d5b7b"
+      },
+      "input_source": {
+        "kind": "synthetic",
+        "real_event": false,
+        "ground_truth": "constructed spectral changes only",
+        "description": "32x48, 20m projected toy grid; not real Sentinel-2 imagery or fire accuracy"
+      },
+      "sources": [
+        "https://www.usgs.gov/landsat-missions/landsat-normalized-burn-ratio",
+        "https://burnseverity.cr.usgs.gov/ravg/background-products-applications"
+      ]
+    }
+  },
+  {
+    "case": "landslide",
+    "tool": "rs_bbunet_detect_new_landslides",
+    "record": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-landslide\\agent_result.json",
+    "arguments": {
+      "analysis_manifest": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t10\\analysis_manifest.json",
+      "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-landslide\\artifacts"
+    },
+    "artifacts": [
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-landslide\\artifacts\\bbunet_e3ace576cc5046489e9dc9268ce936fa\\landslide_probability.tif",
+        "sha256": "c66f4147512753d002bb316de30385f8a221b3d8b9e7785286c8ee2134b4b4ca",
+        "size_bytes": 229659
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-landslide\\artifacts\\bbunet_e3ace576cc5046489e9dc9268ce936fa\\mask_label.tif",
+        "sha256": "ac9c798353138a34ec0885f1f84bc43716d882980089e8e2848c20b8c698c3cc",
+        "size_bytes": 955
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-landslide\\artifacts\\bbunet_e3ace576cc5046489e9dc9268ce936fa\\valid_mask.tif",
+        "sha256": "a9c011f5d356d6cf6460ea178e213c04c14c7ff9bc0dd10cac5ee95e4d658950",
+        "size_bytes": 740
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-landslide\\artifacts\\bbunet_e3ace576cc5046489e9dc9268ce936fa\\result.json",
+        "sha256": "2c74b3901a18e4753f82cf9d7312f21a0dc86ca1ff2104587bf3b411dafa7ade",
+        "size_bytes": 9868
+      }
+    ],
+    "summary": "1091 provisional new-landslide candidate pixels; independent event accuracy is unvalidated.",
+    "diagnostics": {
+      "candidate_pixels": 1091,
+      "valid_pixels": 65338,
+      "invalid_pixels": 198,
+      "policy": {
+        "profile_id": "bbunet-research-v1",
+        "method": "official_bbunet_sigmoid_threshold",
+        "probability_threshold": 0.5,
+        "calibration_status": "experimental",
+        "description": "Uncalibrated engineering policy for local plumbing checks. No event accuracy or operational threshold claim."
+      },
+      "policy_sha256": "a19d172d7fe2a66a6a2aca2175ff5f95d10cea5132adcffbcb2e4b3925dd1495",
+      "threshold_calibrated": false,
+      "threshold_comparison": "strict_greater_than",
+      "grid_alignment": "metadata match only; no registration estimated",
+      "terrain_model_channels": [
+        "elevation/3000",
+        "slope/90",
+        "(sin(aspect*pi/360)+1)/2",
+        "(cos(aspect*pi/360)+1)/2"
+      ],
+      "aspect_degrees_modulo_360": true,
+      "whole_scene_tiling": false
+    },
+    "provenance": {
+      "algorithm": "BBUnet",
+      "device": "cuda:0",
+      "parameters": 35167128,
+      "checkpoint_path": "D:\\AIProjects\\Change-Agent\\RS-Weight\\bbunet\\bbunet_r18_state_dict.pt",
+      "checkpoint_sha256": "c59a3902b021ba66470fc046868790fa9a377201fa7222767fd5bd65415911a6",
+      "state_dict_strict": true,
+      "random_weight_fallback": false,
+      "upstream": {
+        "repo": "https://github.com/links-ads/igarss-landslide-delineation",
+        "commit": "ce34d3ac02b80d4db7e542203b7e534649a46352",
+        "checkpoint_directory": "https://drive.google.com/drive/folders/1351hEZeY2T67aGhD-ONNyLN8Cq0cAfzX",
+        "file_id": "1VIMgcq_5SyLWjo2jpMElvvWbkY9TbiLq",
+        "original_filename": "bbunet_r18.pt",
+        "original_size_bytes": 140937574,
+        "original_sha256": "a5f2b9ec72d920daf5254d1eddafa8ee3a0bebd0430078cb00b943a73f669152",
+        "download_url": "https://drive.usercontent.google.com/download?id=1VIMgcq_5SyLWjo2jpMElvvWbkY9TbiLq&export=download&confirm=t",
+        "converted_without_tensor_changes": true,
+        "metadata_source": "actual official task checkpoint hparams, not YAML defaults",
+        "checked_at": "2026-11-28"
+      },
+      "model_hparams": {
+        "IMAGE_SIZE": 256,
+        "STRIDE": 128,
+        "PREFETCH": true,
+        "N_POSTPRE_PAIRS": 0.05,
+        "N_POSTPOST_PAIRS": 0.05,
+        "N_PREPRE_PAIRS": 0.05,
+        "REGEN_ARTIF_PAIRS": true,
+        "CLOUD_COVER_TO_MASK": [
+          1,
+          -1,
+          -1,
+          1
+        ],
+        "BANDS": [
+          "B01",
+          "B02",
+          "B03",
+          "B04",
+          "B05",
+          "B06",
+          "B07",
+          "B08",
+          "B8A",
+          "B09",
+          "B11",
+          "B12"
+        ],
+        "MIN_LANDSLIDE_PIXELS": 200,
+        "MAX_CLOUD_COVER": 0.2,
+        "MODEL": "bbunet",
+        "ENCODER": "resnet18",
+        "FUSION_MODULE": "diff_features",
+        "ADD_DEM": null,
+        "PRETRAINED_ENCODER_WEIGHTS": "pretrained_encoders/B13_rn18_moco_0099_ckpt.pth",
+        "THRESHOLD": 0.5,
+        "EPOCHS": 100,
+        "BATCH_SIZE": 64,
+        "TRAIN_ON_SUBSET": true,
+        "LR": 0.001,
+        "WEIGHT_DECAY": 0.0001,
+        "CUSTOM_LR": "{}",
+        "CUSTOM_WEIGHT_DECAY": "{}",
+        "N_CLASSES": 1,
+        "MULTILABEL": false,
+        "EARLY_STOPPING": false,
+        "CHECKPOINT_DIR": "checkpoints",
+        "GPU_ID": 0,
+        "NUM_WORKERS": 4,
+        "VERBOSE": false,
+        "LOSS_WEIGHTS": [
+          1.0
+        ],
+        "CE_LABEL_SMOOTHING": 0.0,
+        "DICE_SMOOTH_FACTOR": 0.0,
+        "FOCAL_ALPHA": null,
+        "FOCAL_GAMMA": 2,
+        "FOCAL_NORMALIZED": false,
+        "FOCAL_TVERSKY_ALPHA": 0.7,
+        "FOCAL_TVERSKY_BETA": 0.3,
+        "FOCAL_TVERSKY_GAMMA": 2,
+        "FOCAL_TVERSKY_SMOOTH_FACTOR": 0.0,
+        "LOVASZ_PER_IMAGE": false,
+        "OPTIMIZER": "adamw",
+        "MOMENTUM": 0.9,
+        "DAMPENING": 0.0,
+        "NESTEROV": false,
+        "AMSGRAD": true,
+        "EPSILON": 1e-08,
+        "BETAS": [
+          0.9,
+          0.999
+        ],
+        "SCHEDULER": "exp",
+        "LR_SCHED_PLATEAU_PATIENCE": 5,
+        "LR_SCHED_PLATEAU_FACTOR": 0.1,
+        "LR_SCHED_PLATEAU_MIN_LR": 1e-07,
+        "LR_SCHED_PLATEAU_THRESHOLD": 0.0001,
+        "LR_SCHED_PLATEAU_THRESHOLD_MODE": "rel",
+        "LR_SCHED_PLATEAU_COOLDOWN": 0,
+        "LR_SCHED_CYCLIC_BASE_LR": 1e-05,
+        "LR_SCHED_CYCLIC_MAX_LR": 0.1,
+        "LR_SCHED_CYCLIC_STEP_SIZE_UP": 2000,
+        "LR_SCHED_CYCLIC_STEP_SIZE_DOWN": null,
+        "LR_SCHED_CYCLIC_MODE": "triangular",
+        "LR_SCHED_CYCLIC_GAMMA": 1.0,
+        "LR_SCHED_CYCLIC_SCALE_FN": "cos",
+        "LR_SCHED_CYCLIC_SCALE_MODE": "cycle",
+        "LR_SCHED_CYCLIC_CYCLE_MOMENTUM": true,
+        "LR_SCHED_CYCLIC_BASE_MOMENTUM": 0.8,
+        "LR_SCHED_CYCLIC_MAX_MOMENTUM": 0.9,
+        "LR_SCHED_EXP_GAMMA": 0.99,
+        "LR_SCHED_EXP_LAST_EPOCH": -1,
+        "LOSS": [
+          "cross_entropy"
+        ],
+        "BCE_POS_WEIGHT": 5,
+        "MODEL_NAME": "bbunet_r18_20898",
+        "YAML": "configs/bbunet.yaml",
+        "CE_CLASS_WEIGHTS": [
+          5.0
+        ]
+      },
+      "source": {
+        "kind": "synthetic",
+        "real_event": false,
+        "ground_truth": null,
+        "description": "Constructed 256x256 10m projected S2-like spectral/terrain arrays. No real Sentinel-2 observation, event labels or landslide accuracy."
+      },
+      "bands": [
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07",
+        "B08",
+        "B8A",
+        "B09",
+        "B11",
+        "B12"
+      ],
+      "spectral_preprocessing": "explicit storage scale/offset to reflectance, then author clip [0,1]",
+      "inputs": [
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t10\\after.tif",
+          "sha256": "d653383e5e3df4a2da981cad5507ccf033dc98581b8369dfa3a486261b05574f"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t10\\after_valid.tif",
+          "sha256": "77bceaafeb0c4bb247d600a4417c39edf35140929d52bf788d6cb59fb3a9998a"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t10\\analysis_manifest.json",
+          "sha256": "ce406888be6637ba77a258572b14e4e304a50e54aa283ba6164eab95448d7a38"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t10\\before.tif",
+          "sha256": "37a69e0aa7d5b05e3391d13c2d6301b979e8f370d3e25d47e05bb2941ca21049"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t10\\before_valid.tif",
+          "sha256": "319a26fd31cb39115d192f192a4f619c75f1ee4ba0605d7dbad64432f5429cfe"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t10\\policy.json",
+          "sha256": "a19d172d7fe2a66a6a2aca2175ff5f95d10cea5132adcffbcb2e4b3925dd1495"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t10\\terrain.tif",
+          "sha256": "c986e6b51ddef96c55260b601cd2ae6da119f340c54993f5809cc5c1922edf38"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t10\\terrain_valid.tif",
+          "sha256": "a1c599bf16114eec100425988bb7eb3052b360cf0dd362fa06a8dde96e9578af"
+        }
+      ]
+    }
+  },
+  {
+    "case": "building_damage",
+    "tool": "rs_changeos_assess_building_damage",
+    "record": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-building_damage\\agent_result.json",
+    "arguments": {
+      "analysis_manifest": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t11\\analysis_manifest.json",
+      "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-building_damage\\artifacts"
+    },
+    "artifacts": [
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-building_damage\\artifacts\\changeos_6ce8d18729a245c69288ce9573e90176\\building_mask.tif",
+        "sha256": "2e44ee75fca49681766b2683b7ee02c8143a21c3af0a429011e813664d322047",
+        "size_bytes": 6285
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-building_damage\\artifacts\\changeos_6ce8d18729a245c69288ce9573e90176\\damage_class.tif",
+        "sha256": "2e44ee75fca49681766b2683b7ee02c8143a21c3af0a429011e813664d322047",
+        "size_bytes": 6285
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-building_damage\\artifacts\\changeos_6ce8d18729a245c69288ce9573e90176\\valid_mask.tif",
+        "sha256": "eebaa2380dfb6647266af863bca1daa10f536dc30a4f745b5a61c89f48cc2557",
+        "size_bytes": 5403
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-building_damage\\artifacts\\changeos_6ce8d18729a245c69288ce9573e90176\\result.json",
+        "sha256": "dfa8e4db31e68f07cc288b3186e5e52d8811d6956585704dde460b861ba1d58d",
+        "size_bytes": 6011
+      }
+    ],
+    "summary": "Building localization and object-voted damage labels saved; 25118 localized building pixels. Scene accuracy unvalidated.",
+    "diagnostics": {
+      "building_pixels": 25118,
+      "damage_pixels": {
+        "no_damage": 25118,
+        "minor_damage": 0,
+        "major_damage": 0,
+        "destroyed": 0
+      },
+      "valid_pixels": 1048448,
+      "invalid_pixels": 128,
+      "policy": {
+        "profile_id": "changeos-r18-author-object-vote-v1",
+        "method": "official_changeos_object_vote",
+        "localization_logit_threshold": 0.0,
+        "damage_class_weights": [
+          8.0,
+          38.0,
+          25.0,
+          11.0
+        ],
+        "connectivity": 8,
+        "calibration_status": "unvalidated_local_scene",
+        "description": "Fixed author postprocessing reproduced locally; no new scene calibration. Invalid pixels are removed before connected-component voting."
+      },
+      "policy_sha256": "bd71573ccbfa5fe44c66a11c64a3c325f15a19ae74b419e20b8d7458903761da",
+      "object_voting": "8-connected author weighted vote; invalid excluded before components",
+      "threshold_calibrated_for_scene": false,
+      "grid_alignment": "metadata only, not an estimated registration"
+    },
+    "provenance": {
+      "algorithm": "ChangeOS-r18",
+      "device": "cuda:0",
+      "parameters": 25247350,
+      "checkpoint_path": "D:\\AIProjects\\Change-Agent\\RS-Weight\\changeos\\changeos_r18.pt",
+      "checkpoint_sha256": "bc7154bc630b18a1995a28a5c4778279cb4e0088195ae403cab6285047a85752",
+      "checkpoint_format": "official_torchscript",
+      "release": "v0.2",
+      "source_commit": "7936b84aceb9c4b89e959690f3da28749b38d10c",
+      "online_download": false,
+      "normalization": "RGB uint8 0..255; subtract [123.675,116.28,103.53] twice, divide [58.395,57.12,57.375] twice",
+      "source": {
+        "kind": "synthetic",
+        "real_event": false,
+        "ground_truth": null,
+        "description": "Constructed RGB blocks and pixel values on an assigned 0.5m projected grid, not real imagery, structures or damage annotations."
+      },
+      "inputs": [
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t11\\after.tif",
+          "sha256": "e96cd80c86fc61d0ec61bc5542660bf9887cc510ea9df256bb41df71bfe773ff"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t11\\after_valid.tif",
+          "sha256": "aacfc24c76a370d57599045cb43b45683696501aedbf5eb65cccc510d1c4c2f5"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t11\\analysis_manifest.json",
+          "sha256": "e15849efe684602b7b9ec722f86e6a8a9b8281bbec47650a4d87429c411eebbf"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t11\\before.tif",
+          "sha256": "10dd436f2db7803643fbfbca912f3c15da41ad787ad4e42da97fb090be556f0e"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t11\\before_valid.tif",
+          "sha256": "c0c7f6b8322cd063c17b4b5c74417d843d544a2f330eef44da3c865116b64f36"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t11\\policy.json",
+          "sha256": "bd71573ccbfa5fe44c66a11c64a3c325f15a19ae74b419e20b8d7458903761da"
+        }
+      ]
+    }
+  },
+  {
+    "case": "sar_general",
+    "tool": "rs_sar_detect_general_changes",
+    "record": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261201-000618-f5da37ef\\1-sar_general\\agent_result.json",
+    "arguments": {
+      "analysis_manifest": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t12\\analysis_manifest.json",
+      "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261201-000618-f5da37ef\\1-sar_general\\artifacts"
+    },
+    "artifacts": [
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261201-000618-f5da37ef\\1-sar_general\\artifacts\\sar_change_53cf2562772e4f54aae14c630150711f\\signed_change_db.tif",
+        "sha256": "1c872a0b1db3fc438b7ace6a86d007f88759b8a96313c4516d12cafb76bc9a78",
+        "size_bytes": 542
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261201-000618-f5da37ef\\1-sar_general\\artifacts\\sar_change_53cf2562772e4f54aae14c630150711f\\change_magnitude_db.tif",
+        "sha256": "01c6261990aa45572fb388fc725946263f33a1cbc2f1f682260addcfe610e1bd",
+        "size_bytes": 542
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261201-000618-f5da37ef\\1-sar_general\\artifacts\\sar_change_53cf2562772e4f54aae14c630150711f\\mask_label.tif",
+        "sha256": "466d57ad71af0961179edfbe976f27e79bb27559e588d47cfabb657c6bc346da",
+        "size_bytes": 444
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261201-000618-f5da37ef\\1-sar_general\\artifacts\\sar_change_53cf2562772e4f54aae14c630150711f\\direction_label.tif",
+        "sha256": "7732f284bf0606c94f5df0bac8c0fb3f7303d1c794c359c45a7b96bbb1207101",
+        "size_bytes": 444
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261201-000618-f5da37ef\\1-sar_general\\artifacts\\sar_change_53cf2562772e4f54aae14c630150711f\\valid_mask.tif",
+        "sha256": "640b7d5d29b460db52c805bd31c2f2f312bc06a319af6ce4a0c1081d12c02a33",
+        "size_bytes": 416
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261201-000618-f5da37ef\\1-sar_general\\artifacts\\sar_change_53cf2562772e4f54aae14c630150711f\\result.json",
+        "sha256": "7000a2daa18818ef6b5e1e0ad8dcc43546e6393e82330bf93329cc6b7e3a4a0c",
+        "size_bytes": 8614
+      }
+    ],
+    "summary": "210 experimental same-modality SAR change candidate pixels; no cause or object class assigned.",
+    "diagnostics": {
+      "candidate_pixels": 210,
+      "increase_pixels": 114,
+      "decrease_pixels": 96,
+      "valid_pixels": 3036,
+      "invalid_pixels": 36,
+      "excluded_nonpositive_power_before_after": [
+        0,
+        0
+      ],
+      "direction": "both",
+      "threshold": {
+        "strategy": "otsu",
+        "raw_otsu_threshold_db": 0.015625,
+        "minimum_change_db": 2.0,
+        "actual_threshold_db": 2.0,
+        "comparison": "strict_greater_than",
+        "degenerate_otsu_fallback_reason": null,
+        "degenerate_otsu_behavior": "use_minimum_change_db",
+        "valid_score_range_db": [
+          0.0,
+          8.0
+        ]
+      },
+      "policy": {
+        "schema_version": "0.1",
+        "profile_id": "sar-change-otsu-floor-research-v1",
+        "method": "prepared_sar_after_minus_before_db",
+        "calibration_status": "experimental",
+        "direction": "both",
+        "threshold_strategy": "otsu",
+        "minimum_change_db": 2.0,
+        "otsu_bins": 256,
+        "otsu_min_valid_pixels": 32,
+        "otsu_min_dynamic_range_db": 0.5,
+        "degenerate_otsu_behavior": "use_minimum_change_db",
+        "description": "Engineering baseline only: scene-adaptive Otsu plus an uncalibrated 2dB minimum floor. Degenerate distributions explicitly use that floor. No semantic/cause or operating-accuracy claim."
+      },
+      "policy_sha256": "4acaccc0d585af3505a17b431c86b3803d69c31508becf62d375b102895ddf41",
+      "scene_accuracy_validated": false,
+      "area_unit": "pixel",
+      "smoothing": "none",
+      "actual_device": "cpu"
+    },
+    "provenance": {
+      "algorithm": "prepared_sar_after_minus_before_db",
+      "source_formula": "https://asfopensarlab.github.io/NISAR_Cookbook/nisar-gcov-sarchangedetectionmethods/",
+      "source_pipeline_equivalence": false,
+      "device": "cpu",
+      "input_metadata_before": {
+        "path": "before.tif",
+        "band": 1,
+        "scale": 1,
+        "offset": 0,
+        "valid_mask": "before_valid.tif",
+        "date": "2023-07-01",
+        "sensor": "Sentinel-1",
+        "polarization": "VV",
+        "frequency_band": "C",
+        "instrument_mode": "IW",
+        "orbit_direction": "ASCENDING",
+        "relative_orbit": 44,
+        "geometry_id": "synthetic-aligned-s1-iw-track44-grid-v1",
+        "calibration": "sigma0",
+        "units": "db",
+        "radiometric_calibrated": true,
+        "terrain_corrected": true,
+        "source_id": "synthetic-before-not-a-real-sar-scene"
+      },
+      "input_metadata_after": {
+        "path": "after.tif",
+        "band": 1,
+        "scale": 1,
+        "offset": 0,
+        "valid_mask": "after_valid.tif",
+        "date": "2023-07-13",
+        "sensor": "Sentinel-1",
+        "polarization": "VV",
+        "frequency_band": "C",
+        "instrument_mode": "IW",
+        "orbit_direction": "ASCENDING",
+        "relative_orbit": 44,
+        "geometry_id": "synthetic-aligned-s1-iw-track44-grid-v1",
+        "calibration": "sigma0",
+        "units": "db",
+        "radiometric_calibrated": true,
+        "terrain_corrected": true,
+        "source_id": "synthetic-after-not-a-real-sar-scene"
+      },
+      "source": {
+        "kind": "synthetic",
+        "real_event": false,
+        "ground_truth": null,
+        "description": "48x64 projected toy SAR dB arrays with known signed differences and quality exclusions. Not real radar observations or semantic event GT."
+      },
+      "inputs": [
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t12\\after.tif",
+          "sha256": "98ce5ccc96d7aae1a09bf04ac2195e9e694c51547df3d92c7bd61503775c214b"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t12\\after_valid.tif",
+          "sha256": "c6a9be28a0055d67c7873907ad5df6c59a383af7fb857f55f4b2c63d66cc5e67"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t12\\analysis_manifest.json",
+          "sha256": "4cee80cf316e7041991a518d66813eba550b7c2f5bf6246100754b3c65ca4537"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t12\\before.tif",
+          "sha256": "f4b50b40f49c643cb4483a899b477436a89e0f5ae15b3fcc6cdcf15f2af4dfd4"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t12\\before_valid.tif",
+          "sha256": "99021610ce244b8dbc4c01d2a42cb5d8a78077dd314ce96e9ebcc101749f9a3d"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t12\\policy.json",
+          "sha256": "4acaccc0d585af3505a17b431c86b3803d69c31508becf62d375b102895ddf41"
+        }
+      ],
+      "formula": "10*log10(after_power/before_power) = after_db-before_db; computed in dB domain after per-input explicit conversion",
+      "weights": "not_applicable"
+    }
+  },
+  {
+    "case": "heterogeneous",
+    "tool": "rs_irg_mcs_detect_heterogeneous_changes",
+    "record": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-heterogeneous\\agent_result.json",
+    "arguments": {
+      "analysis_manifest": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t13\\analysis_manifest.json",
+      "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-heterogeneous\\artifacts"
+    },
+    "artifacts": [
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-heterogeneous\\artifacts\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\mask_label.tif",
+        "sha256": "d2c4eedc7c24e165efaa4cf66cdee3ebf69058af5e2041ea247b5b51091ff173",
+        "size_bytes": 502
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-heterogeneous\\artifacts\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\difference_forward.tif",
+        "sha256": "c9d74ac6b855d638943219e64a7c859b066107248bdd3ebe767ada8f6046b299",
+        "size_bytes": 5068
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-heterogeneous\\artifacts\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\difference_backward.tif",
+        "sha256": "98a8d32df2767d8c1d808a6407a684acd5d8e6f620219ae6e74ae8145b55ee54",
+        "size_bytes": 5086
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-heterogeneous\\artifacts\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\difference_fused.tif",
+        "sha256": "50667496035eb39886ea328b472f0e77bf4b5f6d5d4d12b49eab67812c2831e5",
+        "size_bytes": 5099
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-heterogeneous\\artifacts\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\valid_mask.tif",
+        "sha256": "8c8c8f781d65040b5fd30f384d93d46018e74240923181fe2965e482a8899167",
+        "size_bytes": 450
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-heterogeneous\\artifacts\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\result.json",
+        "sha256": "07ddbcbca2b5e52913315422ae36988fdef15b014955b45ac66aace9b8e3ec43",
+        "size_bytes": 8188
+      }
+    ],
+    "summary": "430 class-agnostic change candidate pixels from official MATLAB IRG-McS; scene accuracy is unvalidated.",
+    "diagnostics": {
+      "candidate_pixels": 430,
+      "valid_pixels": 16384,
+      "invalid_pixels": 0,
+      "policy": {
+        "profile_id": "irg-mcs-synthetic-smoke-v1",
+        "method": "official_irg_mcs_v2",
+        "calibration_status": "experimental",
+        "superpixels": 400,
+        "iterations": 2,
+        "lambda": 0.05,
+        "rng_seed": 71
+      },
+      "policy_sha256": "7918bb53c6c1a9925b99543c862bb3c87337b0e46d71c0cc9488c3b23c4966de",
+      "native": {
+        "matlab_version": "24.1.0.2537033 (R2024a)",
+        "superpixels_actual": 400,
+        "Ns_requested": 400,
+        "iterations": 2,
+        "lambda": 0.05,
+        "graphcut_mex": "D:\\AIProjects\\Change-Agent\\work\\t13-implementation\\GC\\GC\\graphCutMex.mexw64",
+        "Kmin": 2,
+        "Kmax": 20,
+        "elapsed_seconds": 3.6370789,
+        "native_original_functions": 1
+      },
+      "grid_alignment": "metadata match only; no registration estimated",
+      "requires_fully_valid_crop": true
+    },
+    "provenance": {
+      "algorithm": "IRG-McS",
+      "device": "cpu",
+      "native_matlab": true,
+      "python_reimplementation": false,
+      "upstream_commit": "eec2afce73d9da749034354b7522c69c82c0404a",
+      "runtime": {
+        "available": true,
+        "historical_native_verification_for_this_host": true,
+        "matlab_path": "D:\\Program Files\\MATLAB\\R2024a\\bin\\matlab.exe",
+        "graphcut_dir": "D:\\AIProjects\\Change-Agent\\work\\t13-implementation\\GC\\GC",
+        "missing": [],
+        "current_license_checked_by_discovery": false,
+        "license_check_performed_inside_each_inference": true,
+        "last_verification": {
+          "verified_client_date": "2026-11-29",
+          "host": "jetttt",
+          "native_smoke_passed": true,
+          "matlab_path": "D:\\Program Files\\MATLAB\\R2024a\\bin\\matlab.exe",
+          "matlab_version": "24.1.0.2537033 (R2024a)",
+          "graphcut_sha256": "691b1a21cf1ebf5ff9c6175674dc8965d4cfae8ec0a376b95ae24eba22984d01",
+          "toolbox_license_tested": [
+            "MATLAB",
+            "Image Processing",
+            "Statistics and Machine Learning"
+          ],
+          "graphcut_4_node_example": {
+            "cut": 22,
+            "labels": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "passed": true
+          },
+          "native_synthetic": {
+            "candidate_pixels": 430,
+            "superpixels_actual": 400,
+            "elapsed_seconds_including_process_start": 11.094907600010629
+          },
+          "scope": "Historical verification on this host only; each inference rechecks toolbox availability. No real scene accuracy or cross-host license claim."
+        }
+      },
+      "graphcut_sha256": "691b1a21cf1ebf5ff9c6175674dc8965d4cfae8ec0a376b95ae24eba22984d01",
+      "native_log_path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-heterogeneous\\artifacts\\irg_mcs_4866ec860ac3449e9f5e93b1b32942bc\\matlab.log",
+      "source": {
+        "kind": "synthetic",
+        "real_event": false,
+        "ground_truth": null,
+        "description": "128x128 optical-like and positive linear-power SAR-like arrays on an invented 10m projected grid. Only native integration and coordinate checks; perturbation is not a real change label."
+      },
+      "inputs": [
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t13\\after.tif",
+          "sha256": "270d5f9d4a09898b64421ca8710c168f7aeb5770eff076e3704d8dc2f38a28a0"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t13\\after_valid.tif",
+          "sha256": "8c8c8f781d65040b5fd30f384d93d46018e74240923181fe2965e482a8899167"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t13\\analysis_manifest.json",
+          "sha256": "5342ff97eecfa53c4b4075505ae921194e3559d1816ef942998470f80fbc69a3"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t13\\before.tif",
+          "sha256": "df56e3eca812fce961c1f3f63bb569c8c7ce878e38dd3143afa27ebe33b9ed7f"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t13\\before_valid.tif",
+          "sha256": "8c8c8f781d65040b5fd30f384d93d46018e74240923181fe2965e482a8899167"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t13\\policy.json",
+          "sha256": "7918bb53c6c1a9925b99543c862bb3c87337b0e46d71c0cc9488c3b23c4966de"
+        }
+      ]
+    }
+  },
+  {
+    "case": "multispectral_urban",
+    "tool": "rs_fc_siam_diff_detect_urban_changes",
+    "record": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-multispectral_urban\\agent_result.json",
+    "arguments": {
+      "analysis_manifest": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t14\\analysis_manifest.json",
+      "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-multispectral_urban\\artifacts"
+    },
+    "artifacts": [
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-multispectral_urban\\artifacts\\fc_siam_diff_7c0138c2aed54cbf9334d108addef40e\\urban_change_probability.tif",
+        "sha256": "acb931faf69a397a32ccccdff042bf78004ecf4d407caa451e974cf686da089c",
+        "size_bytes": 29300
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-multispectral_urban\\artifacts\\fc_siam_diff_7c0138c2aed54cbf9334d108addef40e\\mask_label.tif",
+        "sha256": "153596012d9988ef1d9a782ae02084e66b01437ea5d6073ccbcb35d7dbca9556",
+        "size_bytes": 471
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-multispectral_urban\\artifacts\\fc_siam_diff_7c0138c2aed54cbf9334d108addef40e\\valid_mask.tif",
+        "sha256": "849d4a63c4968aaee9ff1b0e00c00b667ce7b3c6bc15903c8c87cd8ce12f31bb",
+        "size_bytes": 459
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-multispectral_urban\\artifacts\\fc_siam_diff_7c0138c2aed54cbf9334d108addef40e\\result.json",
+        "sha256": "bb4d20adbea77ceec0c2ca5a04893fd77e545939cc66f5e5fb32cdb09be20dbd",
+        "size_bytes": 8170
+      }
+    ],
+    "summary": "0 provisional urban-change candidate pixels from published 13-band FC-Siam-diff; no fusion or accuracy claim.",
+    "diagnostics": {
+      "candidate_pixels": 0,
+      "valid_pixels": 9178,
+      "invalid_pixels": 38,
+      "normalization": {
+        "before": {
+          "mean": 0.2439543797342161,
+          "std": 0.10479728509123268,
+          "radiometric_valid_pixels": 18426,
+          "radiometric_invalid_pixels": 6,
+          "statistics_scope": "entire supplied date-scene across all 13 channels",
+          "quality_mask_used_for_statistics": false,
+          "missing_data_statistics_adaptation": true
+        },
+        "after": {
+          "mean": 0.24424815726332966,
+          "std": 0.1045109830762324,
+          "radiometric_valid_pixels": 18426,
+          "radiometric_invalid_pixels": 6,
+          "statistics_scope": "entire supplied date-scene across all 13 channels",
+          "quality_mask_used_for_statistics": false,
+          "missing_data_statistics_adaptation": true
+        }
+      },
+      "inference_window": {
+        "row_off": 16,
+        "col_off": 24,
+        "height": 96,
+        "width": 96
+      },
+      "policy": {
+        "profile_id": "fc-siam-diff-oscd13-research-v1",
+        "method": "published_fc_siam_diff_argmax",
+        "calibration_status": "experimental",
+        "description": "Two-class log-softmax argmax for published 13-band OSCD reproduction. No local training, fusion or scene-effectiveness claim."
+      },
+      "policy_sha256": "9e4c0717d232f8d7aa38e9d5974d5820571de5fb41ddae1cc432ae3147d07a66",
+      "label_decision": "argmax over two log-softmax channels; ties class0",
+      "input_coregistration": "grid metadata match only",
+      "fusion_implemented": false,
+      "planned_10_band_configuration_implemented": false
+    },
+    "provenance": {
+      "algorithm": "FC-Siam-diff",
+      "configuration": "published_OSCD_13_band_reproduction",
+      "device": "cuda:0",
+      "checkpoint_path": "D:\\AIProjects\\Change-Agent\\RS-Weight\\fc_siam_diff\\net_final.pth.tar",
+      "checkpoint_sha256": "bae5c55b7c6c9cfd979538dc10930f5cf28d0a8825812d8e398487ab30bde96b",
+      "state_dict_strict": true,
+      "runtime_weights_only": true,
+      "random_weight_fallback": false,
+      "parameters": 1351586,
+      "upstream": {
+        "architecture_repo": "https://github.com/rcdaudt/fully_convolutional_change_detection",
+        "architecture_commit": "4dd83231f25319a7ebb16cbfa9912541ceabac9a",
+        "architecture_file": "siamunet_diff.py",
+        "architecture_sha256": "7fb2db177141865333d931ff24c00c35b9df60481ce2b978d3db674867f01e07",
+        "original_notebook_sha256": "2a7ba518088d15cbe958a8843f4a3455e12769e2b760a4af5d24c2ff3783fc31",
+        "weight_publisher": "smile-research/DeepEnsembles4ChangeDetection",
+        "weight_commit": "c0935a0377ea5ddad5303d65004889989e03646b",
+        "weight_path": "Trained models/FC-Siam-diff/net_final.pth.tar",
+        "weight_url": "https://raw.githubusercontent.com/smile-research/DeepEnsembles4ChangeDetection/c0935a0377ea5ddad5303d65004889989e03646b/Trained%20models/FC-Siam-diff/net_final.pth.tar",
+        "publisher_reported_training": "OSCD, 50 epochs; not trained in this project",
+        "source_notice": "Publisher README refers to the original training notebook. Channel count is verified from the actual state_dict; complete training split and run metadata are not bundled.",
+        "license_notice": "Original architecture has author credit but no standalone license file in repository tree. Weight publisher README declares MIT, no standalone LICENSE found. No broader redistribution rights are inferred.",
+        "checked_client_date": "2026-11-29"
+      },
+      "source": {
+        "kind": "synthetic",
+        "real_scene": false,
+        "ground_truth": null,
+        "description": "Constructed spectral scene contexts and perturbation only; not an OSCD sample or urban-change annotation."
+      },
+      "normalization_context": {
+        "method": "per_date_scalar_scene_zscore",
+        "scene_id": "synthetic-full-context-128x144"
+      },
+      "inputs": [
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t14\\after.tif",
+          "sha256": "658befb6f2eac727716958839d12afe2076fe3d74916ce9e98cf04547051164d"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t14\\after_valid.tif",
+          "sha256": "c09d785b4248e1a1d167fd903bccfdeb4424f60c44d4e9fc36fd907a290577cf"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t14\\analysis_manifest.json",
+          "sha256": "ce611dd65f003c99bbf9c88c676fb7520452866e46d01eecb1b5faa7af02ada0"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t14\\before.tif",
+          "sha256": "abb9386b940166a12102899435cb666e0e388f7f29a692a32d099c82d1df2d89"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t14\\before_valid.tif",
+          "sha256": "c7891179a1f1981b1954ad215a97d75fe0fc4f6d226ece2756577aa65cba4190"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t14\\policy.json",
+          "sha256": "9e4c0717d232f8d7aa38e9d5974d5820571de5fb41ddae1cc432ae3147d07a66"
+        }
+      ]
+    }
+  },
+  {
+    "case": "hyperspectral",
+    "tool": "rs_cva_detect_hyperspectral_changes",
+    "record": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-hyperspectral\\agent_result.json",
+    "arguments": {
+      "analysis_manifest": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t15\\analysis_manifest.json",
+      "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-hyperspectral\\artifacts"
+    },
+    "artifacts": [
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-hyperspectral\\artifacts\\hyperspectral_cva_95d3be3db03244e380e7144dd4ee1abf\\cva_magnitude.tif",
+        "sha256": "7a96417babacacea49199e089359bf9d951a81308676339180462c8b7a001643",
+        "size_bytes": 562
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-hyperspectral\\artifacts\\hyperspectral_cva_95d3be3db03244e380e7144dd4ee1abf\\spectral_difference.tif",
+        "sha256": "000750ff501aa1c6ac05be4582dd28756361b021dbe59c377bac572c19b926d5",
+        "size_bytes": 3727
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-hyperspectral\\artifacts\\hyperspectral_cva_95d3be3db03244e380e7144dd4ee1abf\\mask_label.tif",
+        "sha256": "47ab9953cd79cce8d07dea27ef1e63928ac188e5e89a8e5bff125fc906a05e85",
+        "size_bytes": 444
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-hyperspectral\\artifacts\\hyperspectral_cva_95d3be3db03244e380e7144dd4ee1abf\\valid_mask.tif",
+        "sha256": "dc044df38e87fae2b67716980f4fd24b895319961a5fa9d818eee0f80d7fba41",
+        "size_bytes": 416
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-hyperspectral\\artifacts\\hyperspectral_cva_95d3be3db03244e380e7144dd4ee1abf\\result.json",
+        "sha256": "540965fc3046b995810734bef49f24a2b036f0674b13ca4fa9e4b2044eb6a389",
+        "size_bytes": 7874
+      }
+    ],
+    "summary": "170 unvalidated class-agnostic hyperspectral change candidate pixels.",
+    "diagnostics": {
+      "candidate_pixels": 170,
+      "valid_pixels": 3036,
+      "invalid_pixels": 36,
+      "retained_bands": [
+        {
+          "band_id": "B001",
+          "wavelength_nm": 450,
+          "fwhm_nm": 10
+        },
+        {
+          "band_id": "B002",
+          "wavelength_nm": 460,
+          "fwhm_nm": 10
+        },
+        {
+          "band_id": "B004",
+          "wavelength_nm": 480,
+          "fwhm_nm": 10
+        },
+        {
+          "band_id": "B005",
+          "wavelength_nm": 490,
+          "fwhm_nm": 10
+        },
+        {
+          "band_id": "B006",
+          "wavelength_nm": 500,
+          "fwhm_nm": 10
+        },
+        {
+          "band_id": "B007",
+          "wavelength_nm": 510,
+          "fwhm_nm": 10
+        },
+        {
+          "band_id": "B008",
+          "wavelength_nm": 520,
+          "fwhm_nm": 10
+        },
+        {
+          "band_id": "B009",
+          "wavelength_nm": 530,
+          "fwhm_nm": 10
+        },
+        {
+          "band_id": "B011",
+          "wavelength_nm": 550,
+          "fwhm_nm": 10
+        },
+        {
+          "band_id": "B013",
+          "wavelength_nm": 570,
+          "fwhm_nm": 10
+        },
+        {
+          "band_id": "B014",
+          "wavelength_nm": 580,
+          "fwhm_nm": 10
+        },
+        {
+          "band_id": "B015",
+          "wavelength_nm": 590,
+          "fwhm_nm": 10
+        },
+        {
+          "band_id": "B016",
+          "wavelength_nm": 600,
+          "fwhm_nm": 10
+        }
+      ],
+      "retained_band_count": 13,
+      "excluded_band_ids": [
+        "B003",
+        "B010",
+        "B012"
+      ],
+      "threshold": {
+        "strategy": "otsu",
+        "raw_otsu_threshold": 0.0005633673822709569,
+        "minimum_magnitude": 0.06,
+        "actual_threshold": 0.06,
+        "comparison": "strict_greater_than",
+        "degenerate_fallback_reason": null,
+        "valid_magnitude_range": [
+          0.0,
+          0.28844409972272994
+        ]
+      },
+      "policy": {
+        "schema_version": "0.1",
+        "profile_id": "hyperspectral-cva-l2-research-v1",
+        "method": "hyperspectral_cva_l2_reflectance",
+        "magnitude_unit": "reflectance_l2",
+        "calibration_status": "experimental",
+        "threshold_strategy": "otsu",
+        "minimum_magnitude": 0.06,
+        "otsu_bins": 256,
+        "otsu_min_valid_pixels": 32,
+        "otsu_min_dynamic_range": 0.005,
+        "degenerate_otsu_behavior": "use_minimum_magnitude"
+      },
+      "policy_sha256": "8ad577617749dadacf4c3342c278b424371aa35b82d16f0983ab218b2557d81e",
+      "magnitude_definition": "sqrt(sum((reflectance_after-reflectance_before)^2)) over retained bands",
+      "magnitude_unit": "reflectance_l2",
+      "automatic_coregistration": false,
+      "area_unit": "pixel"
+    },
+    "provenance": {
+      "algorithm": "independent CVA L2 + Otsu/fixed experimental policy",
+      "device": "cpu",
+      "weights": "not_applicable",
+      "reference": "https://github.com/ashnair1/changedet/blob/master/changedet/algos/cva.py",
+      "source": {
+        "kind": "synthetic",
+        "real_scene": false,
+        "ground_truth": null,
+        "description": "48x64,16 constructed spectral bands and known numerical perturbations. Not real HSI observations or semantic change GT."
+      },
+      "normalization": {
+        "method": "physical_reflectance"
+      },
+      "inputs": [
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t15\\after.tif",
+          "sha256": "1794bbfa5324347051e2c87a02b104fa86cdf7fb6531c21d1690470e0a8eb1c6"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t15\\after_valid.tif",
+          "sha256": "18d6597db01adf570f65fba90c669e3989591ba410cafd4e76c8d60b92fbbaec"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t15\\analysis_manifest.json",
+          "sha256": "a5693b52c2616acc19801b3008dfa0a35251b8cd38d5d783d73c24a6256201f2"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t15\\before.tif",
+          "sha256": "484d7b4a18f460fa37af9e98432cdb57f8b2a0ff038923f04e9e39c83f4a46c0"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t15\\before_valid.tif",
+          "sha256": "91054594a672b548853b0cd2baceb0a3b1a7813212770393ed2d411080151018"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t15\\policy.json",
+          "sha256": "8ad577617749dadacf4c3342c278b424371aa35b82d16f0983ab218b2557d81e"
+        }
+      ]
+    }
+  },
+  {
+    "case": "historical_breaks",
+    "tool": "rs_cold_detect_historical_breaks",
+    "record": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-historical_breaks\\agent_result.json",
+    "arguments": {
+      "analysis_manifest": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t16\\analysis_manifest.json",
+      "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-historical_breaks\\artifacts"
+    },
+    "artifacts": [
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-historical_breaks\\artifacts\\cold_52c35bdba88344cc8083a70b653d1f87\\native_segments.npz",
+        "sha256": "11ab2e01f2435c02ce3f08d1353238adf69691fa0e8dc1d3ade8c423b978073a",
+        "size_bytes": 778
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-historical_breaks\\artifacts\\cold_52c35bdba88344cc8083a70b653d1f87\\segments.json",
+        "sha256": "199be22c469b503fbbb7325f66eae01118563a1bdc400f2bbb88a5a9bc9387b4",
+        "size_bytes": 5034
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-historical_breaks\\artifacts\\cold_52c35bdba88344cc8083a70b653d1f87\\trajectory.csv",
+        "sha256": "807c7346756db721e34f3152be98e0d02bce10fa859c18d4103871e2b159073f",
+        "size_bytes": 34300
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-historical_breaks\\artifacts\\cold_52c35bdba88344cc8083a70b653d1f87\\breakpoints.csv",
+        "sha256": "7363078394daf345acc138ab9b33ffe13e625e22e632e52217be9aeb1dff5e0f",
+        "size_bytes": 341
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-historical_breaks\\artifacts\\cold_52c35bdba88344cc8083a70b653d1f87\\result.json",
+        "sha256": "a1db4aa0f21b633da76324d415912709eb4e77a4c0ccbc3655b45680fae31873",
+        "size_bytes": 5778
+      }
+    ],
+    "summary": "Official retrospective COLD fitted 2 segments and 1 confirmed spectral break(s) for one point; causes unconfirmed.",
+    "diagnostics": {
+      "segment_count": 2,
+      "break_count": 1,
+      "confirmed_break_count": 1,
+      "breakpoints": [
+        {
+          "segment_index": 0,
+          "ordinal": 733784,
+          "date": "2010-01-12",
+          "confirmed_by_native_consecutive_rule": true,
+          "native_change_support_percent": 100,
+          "native_support_is_calibrated_probability": false,
+          "magnitude": [
+            319.58203125,
+            265.06353759765625,
+            517.3517456054688,
+            -2181.0185546875,
+            717.9666748046875,
+            913.6712646484375
+          ],
+          "empirical_spectral_rule": {
+            "code": 1,
+            "name": "land_disturbance_empirical_hypothesis",
+            "source": "official pyxccd.utils.getcategory_cold_flex",
+            "is_semantic_ground_truth": false,
+            "independent_validation": false
+          },
+          "cause_identified": false
+        }
+      ],
+      "observations": 480,
+      "usable_clear_or_water_observations": 463,
+      "first_observation": "2000-01-01",
+      "last_observation": "2020-12-25",
+      "as_of": "2020-12-25",
+      "analysis_type": "retrospective",
+      "online_detection_delay_reported": false,
+      "policy": {
+        "profile_id": "cold-flex-six-band-retrospective-research-v1",
+        "calibration_status": "experimental",
+        "minimum_clear_observations": 48,
+        "minimum_history_days": 730,
+        "p_cg": 0.99,
+        "conse": 6,
+        "gap_days": 365.25,
+        "lam": 20,
+        "tmask_b1_index": 2,
+        "tmask_b2_index": 5,
+        "trajectory_interval_days": 30,
+        "empirical_category_threshold": -200
+      },
+      "policy_sha256": "ca332876dc5de4f1f6d31960a21dd9fe63014b8c8ebb311e98cabce0355dfdcb",
+      "calibrated": false
+    },
+    "provenance": {
+      "algorithm": "official pyxccd.cold_detect_flex",
+      "pyxccd_version": "1.1.1",
+      "numpy_version": "2.0.2",
+      "device": "cpu",
+      "identity": {
+        "pixel_id": "synthetic-point-disturbance",
+        "sensor": "constructed optical six-band sequence",
+        "processing_level": "synthetic_scaled_reflectance",
+        "bands": [
+          "blue",
+          "green",
+          "red",
+          "nir",
+          "swir1",
+          "swir2"
+        ],
+        "units": "reflectance_scaled_10000",
+        "spatial_reference": {
+          "type": "unreferenced_point",
+          "source_id": "synthetic-cold-controlled-disturbance"
+        }
+      },
+      "source": {
+        "kind": "synthetic",
+        "real_event": false,
+        "scenario": "disturbance",
+        "description": "Constructed seasonal optical point sequence. Large sustained step(s) check native sensitivity, not real-event precision or calibrated recovery."
+      },
+      "bands": [
+        "blue",
+        "green",
+        "red",
+        "nir",
+        "swir1",
+        "swir2"
+      ],
+      "tmask_indices_one_based": [
+        2,
+        5
+      ],
+      "thermal_band_used": false,
+      "inputs": [
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t16\\analysis_manifest.json",
+          "sha256": "e258cf95dedf58058101cb050e07c1434afad59874e4fce408f097f9c2529324"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t16\\series.npz",
+          "sha256": "712fce9c339d8944ebdfc8bed0c5b9245a1686d9d8b39b58a3236b32d99c6c11"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t16\\policy.json",
+          "sha256": "ca332876dc5de4f1f6d31960a21dd9fe63014b8c8ebb311e98cabce0355dfdcb"
+        }
+      ]
+    }
+  },
+  {
+    "case": "pointcloud_geometry",
+    "tool": "rs_m3c2_detect_geometric_changes",
+    "record": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-pointcloud_geometry\\agent_result.json",
+    "arguments": {
+      "analysis_manifest": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t17\\analysis_manifest.json",
+      "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-pointcloud_geometry\\artifacts"
+    },
+    "artifacts": [
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-pointcloud_geometry\\artifacts\\m3c2_7cf82f556b2243bd95e6f26619214292\\point_changes.csv",
+        "sha256": "2163014c2cecfcacc395845a55674933b87f0c0cfa2503b4bc97aa94fd8aa40d",
+        "size_bytes": 131986
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-pointcloud_geometry\\artifacts\\m3c2_7cf82f556b2243bd95e6f26619214292\\before_M3C2.asc",
+        "sha256": "5ab9212a6b64016ae066893011f379bd60ce307d0b171d3e0daaf01af0462ab3",
+        "size_bytes": 256380
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-pointcloud_geometry\\artifacts\\m3c2_7cf82f556b2243bd95e6f26619214292\\m3c2_parameters.ini",
+        "sha256": "03130c0c48c2b1d1b213d696021f59fea4c50917fc9203bc73d6e0f4d8ed4bb9",
+        "size_bytes": 562
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-pointcloud_geometry\\artifacts\\m3c2_7cf82f556b2243bd95e6f26619214292\\cloudcompare.log",
+        "sha256": "ee42d1ec927a771f175f8d9c92f633399f3da975bdbd2b261e6d3801ab6118c6",
+        "size_bytes": 6401
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-pointcloud_geometry\\artifacts\\m3c2_7cf82f556b2243bd95e6f26619214292\\result.json",
+        "sha256": "2992fca855cc06d7f808a3f094a3a1c988ab02c214a2c7be860c376e73cfd6eb",
+        "size_bytes": 8863
+      }
+    ],
+    "summary": "194 statistically significant geometric-change candidates, 51 points without reliable support; no semantic classes.",
+    "diagnostics": {
+      "reference_points": 1681,
+      "valid_points": 1630,
+      "invalid_points": 51,
+      "significant_points": 194,
+      "stable_points": 1436,
+      "policy": {
+        "profile_id": "m3c2-geometric-research-v1",
+        "method": "native_cloudcompare_m3c2",
+        "calibration_status": "experimental",
+        "normal_mode": "vertical_positive_z",
+        "normal_diameter_m": 1.0,
+        "projection_diameter_m": 0.6,
+        "search_half_length_m": 1.0,
+        "min_points": 5,
+        "max_threads": 2
+      },
+      "policy_sha256": "a3c8e82241250a74f03f70053bef70ed6170dcc3dcc2484544f9bfe8a878686e",
+      "normal_convention": "vertical_positive_z",
+      "positive_distance": "cloud2 minus cloud1 along oriented normal",
+      "registration_error_m": 0.01,
+      "native_coordinate_tolerance_m": 2e-06,
+      "native_origin_shift": [
+        500001.0,
+        4200002.0,
+        100.0
+      ]
+    },
+    "provenance": {
+      "algorithm": "original CloudCompare M3C2",
+      "device": "cpu",
+      "native_runtime": {
+        "available": true,
+        "executable": "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\CloudCompare\\CloudCompare_v2.13.2.preview_bin_x64\\CloudCompare.exe",
+        "m3c2_plugin": "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\CloudCompare\\CloudCompare_v2.13.2.preview_bin_x64\\plugins\\QM3C2_PLUGIN.dll",
+        "historically_verified_binary": true,
+        "requires_native_runtime": true,
+        "native_smoke_passed": true,
+        "verification": {
+          "version": "2.13.2",
+          "source": "https://www.cloudcompare.org/release/CloudCompare_v2.13.2_bin_x64.7z",
+          "official_md5": "55f90e46bd9565907e50b49a2f5f9490",
+          "archive_sha256": "b5c534443eb58a80b54cef23c525d1c92534400e76fe068bb45ad13cb0a1ff29",
+          "executable_relative": "work/t17-implementation/CloudCompare/CloudCompare_v2.13.2.preview_bin_x64/CloudCompare.exe",
+          "executable_sha256": "4695abc490711abd824714157d5258d3c16646ab107a86422bfd6cda17d7caf1",
+          "plugin_relative": "work/t17-implementation/CloudCompare/CloudCompare_v2.13.2.preview_bin_x64/plugins/QM3C2_PLUGIN.dll",
+          "plugin_sha256": "3f8d4b8e1556253471cfd82152a3815a5bb1dc6cba2b013907ff8513a19ce77d",
+          "license": "GPL-2.0-or-later; original archive and bundled licenses retained in local work directory",
+          "system_install": false,
+          "automatic_license_acceptance": false,
+          "verified_client_date": "2026-11-29",
+          "native_smoke_passed": true,
+          "native_command": [
+            "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\CloudCompare\\CloudCompare_v2.13.2.preview_bin_x64\\CloudCompare.exe",
+            "-SILENT",
+            "-C_EXPORT_FMT",
+            "ASC",
+            "-EXT",
+            "asc",
+            "-PREC",
+            "12",
+            "-SEP",
+            "COMMA",
+            "-ADD_HEADER",
+            "-NO_TIMESTAMP",
+            "-AUTO_SAVE",
+            "ON",
+            "-O",
+            "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\bootstrap-e01594bfc6d2453aa3096d081b38baf6\\output\\before.xyz",
+            "-O",
+            "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\bootstrap-e01594bfc6d2453aa3096d081b38baf6\\output\\after.xyz",
+            "-M3C2",
+            "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\bootstrap-e01594bfc6d2453aa3096d081b38baf6\\output\\m3c2_parameters.ini"
+          ],
+          "bootstrap_native_output": "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\bootstrap-e01594bfc6d2453aa3096d081b38baf6\\output\\before_M3C2.asc",
+          "coordinate_tolerance_m": 2e-06,
+          "synthetic": {
+            "reference_points": 1681,
+            "valid_points": 1630,
+            "invalid_points": 51,
+            "significant_points": 194,
+            "positive_distance_median_m": 0.299999982119,
+            "negative_distance_median_m": -0.189532019198
+          },
+          "scope": "Known package plus actual original CLI/M3C2 on constructed surfaces; no real-scene accuracy or semantic/volume claim"
+        }
+      },
+      "command": [
+        "D:\\AIProjects\\Change-Agent\\work\\t17-implementation\\CloudCompare\\CloudCompare_v2.13.2.preview_bin_x64\\CloudCompare.exe",
+        "-SILENT",
+        "-C_EXPORT_FMT",
+        "ASC",
+        "-EXT",
+        "asc",
+        "-PREC",
+        "12",
+        "-SEP",
+        "COMMA",
+        "-ADD_HEADER",
+        "-NO_TIMESTAMP",
+        "-AUTO_SAVE",
+        "ON",
+        "-O",
+        "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-pointcloud_geometry\\artifacts\\m3c2_7cf82f556b2243bd95e6f26619214292\\before.xyz",
+        "-O",
+        "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-pointcloud_geometry\\artifacts\\m3c2_7cf82f556b2243bd95e6f26619214292\\after.xyz",
+        "-M3C2",
+        "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-pointcloud_geometry\\artifacts\\m3c2_7cf82f556b2243bd95e6f26619214292\\m3c2_parameters.ini"
+      ],
+      "source": {
+        "kind": "synthetic",
+        "real_scene": false,
+        "ground_truth": null,
+        "description": "41x41 plane with constructed local up0.3m/down0.2m and missing-after patch; no real structure labels or scene accuracy."
+      },
+      "coordinate_system": {
+        "type": "projected",
+        "id": "EPSG:32650",
+        "unit": "metre",
+        "vertical_reference": "synthetic common datum, not surveyed"
+      },
+      "inputs": [
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t17\\after.csv",
+          "sha256": "1878853bf4c472e5d66848678cd3f0469a6ef487bf64948e753a8c30ca4f068a"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t17\\analysis_manifest.json",
+          "sha256": "5e0c350becfb02c8ccb64c69f7282affd59d10f296f00f5554b71f65f9734ce9"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t17\\before.csv",
+          "sha256": "81a0d9695545819c5b74b1196884e9506ff5990d82a611cec220b99c182a5b50"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t17\\policy.json",
+          "sha256": "a3c8e82241250a74f03f70053bef70ed6170dcc3dcc2484544f9bfe8a878686e"
+        }
+      ]
+    }
+  },
+  {
+    "case": "class_agnostic",
+    "tool": "rs_anychange_detect_candidates",
+    "record": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-class_agnostic\\agent_result.json",
+    "arguments": {
+      "analysis_manifest": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t18\\analysis_manifest.json",
+      "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-class_agnostic\\artifacts"
+    },
+    "artifacts": [
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-class_agnostic\\artifacts\\anychange_13bba9fb639e4d959185aa67c1676ecd\\mask_label.tif",
+        "sha256": "60edd9da8c75137b3d538261fe9d344947a16de5fcadadda90d3851d05927b4b",
+        "size_bytes": 781
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-class_agnostic\\artifacts\\anychange_13bba9fb639e4d959185aa67c1676ecd\\valid_mask.tif",
+        "sha256": "cf1f7ed611e3bfe1d209d842f5c2091be3908eec7bc5cd1cbbbe1421541ee0c5",
+        "size_bytes": 684
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-class_agnostic\\artifacts\\anychange_13bba9fb639e4d959185aa67c1676ecd\\candidate_masks.npz",
+        "sha256": "0291198c5587e9a0804b035e4df07c8da414bcdff078b25cddfe7b0a5e949681",
+        "size_bytes": 595
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-class_agnostic\\artifacts\\anychange_13bba9fb639e4d959185aa67c1676ecd\\candidates.json",
+        "sha256": "13377119a5110fe802c942da2193c4788fa76a7d9c11a4259dc256e4de3ec2ee",
+        "size_bytes": 977
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-class_agnostic\\artifacts\\anychange_13bba9fb639e4d959185aa67c1676ecd\\result.json",
+        "sha256": "faef29145bf7e05cf59f514620714985eadafbaf6d5fb9244cade44b5477fe09",
+        "size_bytes": 6703
+      }
+    ],
+    "summary": "3 class-agnostic candidate masks in automatic mode; no semantic class or correctness-probability claim.",
+    "diagnostics": {
+      "mode": "automatic",
+      "candidate_count": 3,
+      "candidate_pixels": 4221,
+      "valid_pixels": 65536,
+      "invalid_pixels": 0,
+      "point": null,
+      "point_original_coordinates_preserved": true,
+      "matching_score_kind": "negative_cosine_similarity",
+      "calibrated_confidence": false,
+      "policy": {
+        "profile_id": "anychange-v1-vit-b-research-v1",
+        "method": "official_anychange_v1_bitemporal_latent_matching",
+        "calibration_status": "experimental",
+        "points_per_side": 8,
+        "points_per_batch": 8,
+        "pred_iou_thresh": 0.5,
+        "stability_score_thresh": 0.95,
+        "box_nms_thresh": 0.7,
+        "area_thresh": 0.8,
+        "change_confidence_threshold_degrees": 145,
+        "object_similarity_threshold_degrees": 60,
+        "description": "Resource-limited research configuration, not a reproduction of the paper evaluation grid or a calibrated scene policy. Scores are negative cosine similarity, not correctness probability."
+      },
+      "policy_sha256": "6d4af5d8cbab2f2e5a74c26f9cc9d356e666b74922262fb774046bfb1418d818",
+      "internal_sam_encoder_size": [
+        1024,
+        1024
+      ],
+      "original_input_size": [
+        256,
+        256
+      ],
+      "semantic_classification": false
+    },
+    "provenance": {
+      "algorithm": "official AnyChange v1",
+      "model_type": "SAM ViT-B",
+      "device": "cuda:0",
+      "parameters": 93735472,
+      "checkpoint_sha256": "ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912",
+      "checkpoint_path": "D:\\AIProjects\\Change-Agent\\RS-Weight\\anychange\\sam_vit_b_01ec64.pth",
+      "runtime_weights_only": true,
+      "state_dict_strict": true,
+      "random_weight_fallback": false,
+      "upstream_repo": "https://github.com/Z-Zheng/pytorch-change-models",
+      "upstream_commit": "190b07a2eb4c389a5dc3f72802c67f428cdfd6b7",
+      "source_adaptations": [
+        "Lightweight torchange package namespaces bypass unrelated training registries.",
+        "segment_any_change package __init__ exposes only AnyChange, omitting visualization imports.",
+        "Optional explicit device added to both constructors, retaining original default selection and all numerical computations.",
+        "SAM checkpoint loader uses map_location=cpu and weights_only=True; complete state_dict still loaded strictly."
+      ],
+      "fine_tuning_performed": false,
+      "source": {
+        "kind": "synthetic",
+        "real_scene": false,
+        "ground_truth": null,
+        "description": "Constructed color/shape scene with a rectangle perturbation. No real optical observation, object semantic labels or change GT."
+      },
+      "inputs": [
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t18\\after.tif",
+          "sha256": "e0a7fa7c211e5809239f8dcd5e28cff7e981cc8ce98092520465b4ee33f9a7a7"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t18\\after_valid.tif",
+          "sha256": "cf1f7ed611e3bfe1d209d842f5c2091be3908eec7bc5cd1cbbbe1421541ee0c5"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t18\\analysis_manifest.json",
+          "sha256": "5840d1dfe0fddd430a29dbc662297cac684c5da7120b1399f71e06862c1c3076"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t18\\before.tif",
+          "sha256": "a6b1c26330c65913e8d203b97831712332c963d6d22e98f06e68f7976a863af6"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t18\\before_valid.tif",
+          "sha256": "cf1f7ed611e3bfe1d209d842f5c2091be3908eec7bc5cd1cbbbe1421541ee0c5"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t18\\policy.json",
+          "sha256": "6d4af5d8cbab2f2e5a74c26f9cc9d356e666b74922262fb774046bfb1418d818"
+        }
+      ]
+    }
+  },
+  {
+    "case": "point_query",
+    "tool": "rs_anychange_query_point",
+    "record": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-point_query\\agent_result.json",
+    "arguments": {
+      "analysis_manifest": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t18\\point_manifest.json",
+      "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-point_query\\artifacts"
+    },
+    "artifacts": [
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-point_query\\artifacts\\anychange_48534edc7a7242f8ab5d4cad46daf584\\mask_label.tif",
+        "sha256": "31fa789cff5ca58133b6d58b3ad188600779b2309fea5717733a3776e16acdc7",
+        "size_bytes": 696
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-point_query\\artifacts\\anychange_48534edc7a7242f8ab5d4cad46daf584\\valid_mask.tif",
+        "sha256": "cf1f7ed611e3bfe1d209d842f5c2091be3908eec7bc5cd1cbbbe1421541ee0c5",
+        "size_bytes": 684
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-point_query\\artifacts\\anychange_48534edc7a7242f8ab5d4cad46daf584\\candidate_masks.npz",
+        "sha256": "1707cc6130a3411ce35af97189b20a9de5320737234801df0564f60b59682c6c",
+        "size_bytes": 210
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-point_query\\artifacts\\anychange_48534edc7a7242f8ab5d4cad46daf584\\candidates.json",
+        "sha256": "bfc0a21ac730d430d7a81595cf5b911d999448aec5d48246dcfa53d3685eb25f",
+        "size_bytes": 385
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-point_query\\artifacts\\anychange_48534edc7a7242f8ab5d4cad46daf584\\result.json",
+        "sha256": "7ba1622d9ad4019e1088df716d386f6c4acaab922c0c01a19252ca711459b7c8",
+        "size_bytes": 6805
+      }
+    ],
+    "summary": "0 class-agnostic candidate masks in single-point mode; no semantic class or correctness-probability claim.",
+    "diagnostics": {
+      "mode": "single_point",
+      "candidate_count": 0,
+      "candidate_pixels": 0,
+      "valid_pixels": 65536,
+      "invalid_pixels": 0,
+      "point": {
+        "x": 172,
+        "y": 132,
+        "temporal": "after",
+        "coordinate_system": "pixel_xy_zero_based"
+      },
+      "point_original_coordinates_preserved": true,
+      "matching_score_kind": "negative_cosine_similarity",
+      "calibrated_confidence": false,
+      "policy": {
+        "profile_id": "anychange-v1-vit-b-research-v1",
+        "method": "official_anychange_v1_bitemporal_latent_matching",
+        "calibration_status": "experimental",
+        "points_per_side": 8,
+        "points_per_batch": 8,
+        "pred_iou_thresh": 0.5,
+        "stability_score_thresh": 0.95,
+        "box_nms_thresh": 0.7,
+        "area_thresh": 0.8,
+        "change_confidence_threshold_degrees": 145,
+        "object_similarity_threshold_degrees": 60,
+        "description": "Resource-limited research configuration, not a reproduction of the paper evaluation grid or a calibrated scene policy. Scores are negative cosine similarity, not correctness probability."
+      },
+      "policy_sha256": "6d4af5d8cbab2f2e5a74c26f9cc9d356e666b74922262fb774046bfb1418d818",
+      "internal_sam_encoder_size": [
+        1024,
+        1024
+      ],
+      "original_input_size": [
+        256,
+        256
+      ],
+      "semantic_classification": false
+    },
+    "provenance": {
+      "algorithm": "official AnyChange v1",
+      "model_type": "SAM ViT-B",
+      "device": "cuda:0",
+      "parameters": 93735472,
+      "checkpoint_sha256": "ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912",
+      "checkpoint_path": "D:\\AIProjects\\Change-Agent\\RS-Weight\\anychange\\sam_vit_b_01ec64.pth",
+      "runtime_weights_only": true,
+      "state_dict_strict": true,
+      "random_weight_fallback": false,
+      "upstream_repo": "https://github.com/Z-Zheng/pytorch-change-models",
+      "upstream_commit": "190b07a2eb4c389a5dc3f72802c67f428cdfd6b7",
+      "source_adaptations": [
+        "Lightweight torchange package namespaces bypass unrelated training registries.",
+        "segment_any_change package __init__ exposes only AnyChange, omitting visualization imports.",
+        "Optional explicit device added to both constructors, retaining original default selection and all numerical computations.",
+        "SAM checkpoint loader uses map_location=cpu and weights_only=True; complete state_dict still loaded strictly."
+      ],
+      "fine_tuning_performed": false,
+      "source": {
+        "kind": "synthetic",
+        "real_scene": false,
+        "ground_truth": null,
+        "description": "Constructed color/shape scene with a rectangle perturbation. No real optical observation, object semantic labels or change GT."
+      },
+      "inputs": [
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t18\\after.tif",
+          "sha256": "e0a7fa7c211e5809239f8dcd5e28cff7e981cc8ce98092520465b4ee33f9a7a7"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t18\\after_valid.tif",
+          "sha256": "cf1f7ed611e3bfe1d209d842f5c2091be3908eec7bc5cd1cbbbe1421541ee0c5"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t18\\before.tif",
+          "sha256": "a6b1c26330c65913e8d203b97831712332c963d6d22e98f06e68f7976a863af6"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t18\\before_valid.tif",
+          "sha256": "cf1f7ed611e3bfe1d209d842f5c2091be3908eec7bc5cd1cbbbe1421541ee0c5"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t18\\point_manifest.json",
+          "sha256": "04a02137b9030d09bb8aae6b591b0c54e91f165b3dbbc38da70695c11c051e6b"
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t18\\policy.json",
+          "sha256": "6d4af5d8cbab2f2e5a74c26f9cc9d356e666b74922262fb774046bfb1418d818"
+        }
+      ]
+    }
+  }
+]

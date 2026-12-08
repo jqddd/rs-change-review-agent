@@ -1,0 +1,26 @@
+{
+  "LLM_model": "deepseek-flash",
+  "cases": [
+    {
+      "case": "whu",
+      "expected_tool": "rs_tinycd_whu_detect_buildings",
+      "successful_tools": [
+        "rs_tinycd_whu_detect_buildings"
+      ],
+      "passed": true,
+      "record": "D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\live-routing\\whu\\agent_result.json",
+      "scope": "Explicit-domain prompt routing; no autonomous best-model or scene accuracy proof"
+    },
+    {
+      "case": "s2looking",
+      "expected_tool": "rs_changer_s2looking_detect_buildings",
+      "successful_tools": [
+        "rs_changer_s2looking_detect_buildings"
+      ],
+      "passed": true,
+      "record": "D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\live-routing\\s2looking\\agent_result.json",
+      "scope": "Explicit-domain prompt routing; no autonomous best-model or scene accuracy proof"
+    }
+  ],
+  "passed": true
+}

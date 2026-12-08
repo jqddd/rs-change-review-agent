@@ -1,0 +1,312 @@
+[
+  {
+    "tool": "rs_snunet_c16_detect_buildings",
+    "arguments": {
+      "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\c67c56d10a\\artifacts",
+      "image_before": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+      "image_after": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\B.png"
+    },
+    "ok": true,
+    "result": {
+      "schema_version": "0.1",
+      "run_id": "snunet-c16_b235e5db31194bf38bbd8afaa8e40eb9",
+      "summary": "SNUNet-C16: 22375 predicted building_change pixels; not an object count or a quality guarantee.",
+      "artifacts": [
+        {
+          "kind": "mask_label",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\c67c56d10a\\artifacts\\snunet-c16_b235e5db31194bf38bbd8afaa8e40eb9\\mask_label.png",
+          "encoding": "uint8",
+          "labels": {
+            "0": "unchanged_or_other",
+            "1": "building_change"
+          },
+          "shape": [
+            256,
+            256
+          ],
+          "reference": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+          "coordinate_system": "pixel",
+          "origin": "top_left",
+          "x_direction": "right",
+          "y_direction": "down",
+          "valid_region": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "alignment_verified": false,
+          "georeferencing": null
+        },
+        {
+          "kind": "mask_viz",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\c67c56d10a\\artifacts\\snunet-c16_b235e5db31194bf38bbd8afaa8e40eb9\\mask_viz.png",
+          "encoding": "RGB",
+          "foreground_color": "red",
+          "shape": [
+            256,
+            256
+          ],
+          "reference": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+          "coordinate_system": "pixel",
+          "origin": "top_left",
+          "x_direction": "right",
+          "y_direction": "down",
+          "valid_region": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "alignment_verified": false,
+          "georeferencing": null
+        },
+        {
+          "kind": "run_record",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\c67c56d10a\\artifacts\\snunet-c16_b235e5db31194bf38bbd8afaa8e40eb9\\result.json"
+        }
+      ],
+      "diagnostics": {
+        "changed_pixels": 22375,
+        "total_pixels": 65536,
+        "changed_fraction": 0.3414154052734375,
+        "area_unit": "pixel",
+        "model_loaded_this_call": true,
+        "elapsed_includes_first_load_when_needed": true,
+        "elapsed_includes_weight_hash_and_image_writes": true,
+        "elapsed_excludes_final_record_write": true
+      },
+      "warnings": [
+        "Inputs must already share a spatial grid; this tool does not check or correct alignment.",
+        "Binary change does not distinguish construction from demolition; no calibrated confidence or square-metre area is returned."
+      ],
+      "elapsed_seconds": 7.906350300065242,
+      "provenance": {
+        "algorithm": "SNUNet-C16",
+        "task": "building_change",
+        "device": "cuda",
+        "weight_path": "D:\\AIProjects\\Change-Agent\\algorithms\\snunet\\checkpoints\\snunet_levir_c16.pth",
+        "weight_sha256": "314d74b0b16261e6d0917b995673de660c7b13e02e475aeec019dca9e98ef671",
+        "python_executable": "D:\\AIProjects\\Change-Agent\\mcp_services\\tinycd\\.venv\\Scripts\\python.exe",
+        "inputs": {
+          "image_before": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+          "image_after": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\B.png"
+        },
+        "algorithm_details": {
+          "configuration": {
+            "profile": "levir_c16",
+            "trained_on": "LEVIR-CD",
+            "target_object": "building",
+            "base_channel": 16,
+            "weight_file": "snunet_levir_c16.pth",
+            "labels": {
+              "0": "unchanged",
+              "1": "building_change"
+            },
+            "preprocessing": "PIL RGB float32 0..255 CHW, subtract RGB mean then divide std; native 256 tile, no resizing",
+            "mean": [
+              123.675,
+              116.28,
+              103.53
+            ],
+            "std": [
+              58.395,
+              57.12,
+              57.375
+            ],
+            "input_size": [
+              256,
+              256
+            ],
+            "upstream_test_resize": [
+              1024,
+              1024
+            ],
+            "deployment_note": "Native 256 tiles; not the published Open-CD whole-image 1024 test protocol",
+            "decoder": "FCNHead num_convs=0, two-class logits",
+            "source_sha256": "984bfd07e0a30bbea5cd5a2fec918c994208c63b6c69e67a6592e06871811572",
+            "source_revision": "07de9dd7027827cb47bdbe9bcece7ff9b8da73ad"
+          },
+          "upstream_commit": "790a1972b538baaaffd4c3022a4d9afaa3f861e5"
+        }
+      }
+    },
+    "verified_artifacts": [
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\c67c56d10a\\artifacts\\snunet-c16_b235e5db31194bf38bbd8afaa8e40eb9\\mask_label.png",
+        "sha256": "8c2b6d698e4f76ffbd0b0fd5b0fb19a0f6f4b7366b944b1e56fcb1ac08b1a8f9",
+        "size_bytes": 2064
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\c67c56d10a\\artifacts\\snunet-c16_b235e5db31194bf38bbd8afaa8e40eb9\\mask_viz.png",
+        "sha256": "e8bc2e0163ae5fd263ef12679b30a771cbda05c83c76ec2bb1f79748f8f369c3",
+        "size_bytes": 2568
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\c67c56d10a\\artifacts\\snunet-c16_b235e5db31194bf38bbd8afaa8e40eb9\\result.json",
+        "sha256": "ab996e063831077a0eb4a8ab5150476a5f1b3ae7215457f1fbf46d0530d0b382",
+        "size_bytes": 4324
+      }
+    ],
+    "elapsed_seconds": 12.344000000040978
+  },
+  {
+    "tool": "rs_snunet_cdd_detect_changes",
+    "arguments": {
+      "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\c67c56d10a\\artifacts",
+      "image_before": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+      "image_after": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\B.png"
+    },
+    "ok": true,
+    "result": {
+      "schema_version": "0.1",
+      "run_id": "snunet-c32_798470e2fa6941a985900aa238174718",
+      "summary": "SNUNet-C32: 11694 predicted mixed_landcover_change pixels; not an object count or a quality guarantee.",
+      "artifacts": [
+        {
+          "kind": "mask_label",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\c67c56d10a\\artifacts\\snunet-c32_798470e2fa6941a985900aa238174718\\mask_label.png",
+          "encoding": "uint8",
+          "labels": {
+            "0": "unchanged_or_other",
+            "1": "mixed_landcover_change"
+          },
+          "shape": [
+            256,
+            256
+          ],
+          "reference": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+          "coordinate_system": "pixel",
+          "origin": "top_left",
+          "x_direction": "right",
+          "y_direction": "down",
+          "valid_region": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "alignment_verified": false,
+          "georeferencing": null
+        },
+        {
+          "kind": "mask_viz",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\c67c56d10a\\artifacts\\snunet-c32_798470e2fa6941a985900aa238174718\\mask_viz.png",
+          "encoding": "RGB",
+          "foreground_color": [
+            255,
+            255,
+            255
+          ],
+          "shape": [
+            256,
+            256
+          ],
+          "reference": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+          "coordinate_system": "pixel",
+          "origin": "top_left",
+          "x_direction": "right",
+          "y_direction": "down",
+          "valid_region": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "alignment_verified": false,
+          "georeferencing": null
+        },
+        {
+          "kind": "run_record",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\c67c56d10a\\artifacts\\snunet-c32_798470e2fa6941a985900aa238174718\\result.json"
+        }
+      ],
+      "diagnostics": {
+        "changed_pixels": 11694,
+        "total_pixels": 65536,
+        "changed_fraction": 0.178436279296875,
+        "area_unit": "pixel",
+        "model_loaded_this_call": true,
+        "elapsed_includes_first_load_when_needed": true,
+        "elapsed_includes_weight_hash_and_image_writes": true,
+        "elapsed_excludes_final_record_write": true
+      },
+      "warnings": [
+        "Inputs must already share a spatial grid; this tool does not check or correct alignment.",
+        "Binary change does not distinguish construction from demolition; no calibrated confidence or square-metre area is returned."
+      ],
+      "elapsed_seconds": 7.474431300070137,
+      "provenance": {
+        "algorithm": "SNUNet-C32",
+        "task": "mixed_landcover_change",
+        "device": "cuda",
+        "weight_path": "D:\\AIProjects\\Change-Agent\\algorithms\\snunet\\checkpoints\\snunet_cdd.pth",
+        "weight_sha256": "45b0634c0101b5246dd8e5962966d202b6bd449ead7564bf7045bb0ebdfdd920",
+        "python_executable": "D:\\AIProjects\\Change-Agent\\mcp_services\\tinycd\\.venv\\Scripts\\python.exe",
+        "inputs": {
+          "image_before": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+          "image_after": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\B.png"
+        },
+        "algorithm_details": {
+          "configuration": {
+            "profile": "cdd_c32",
+            "trained_on": "CDD",
+            "target_object": "general_change",
+            "base_channel": 32,
+            "weight_file": "snunet_cdd.pth",
+            "labels": {
+              "0": "unchanged",
+              "1": "change"
+            },
+            "preprocessing": "PIL RGB float32 0..255 CHW, no normalization or resizing",
+            "input_size": [
+              256,
+              256
+            ],
+            "deployment_note": "Legacy CDD general change, not a building specialist",
+            "attention_pooling": {
+              "ca": {
+                "avg_pool": "AdaptiveAvgPool2d",
+                "max_pool": "AdaptiveAvgPool2d"
+              },
+              "ca1": {
+                "avg_pool": "AdaptiveAvgPool2d",
+                "max_pool": "AdaptiveAvgPool2d"
+              }
+            }
+          },
+          "upstream_commit": "aed3f1833f3d9d3eccba8c894fd097f358b5329e"
+        }
+      }
+    },
+    "verified_artifacts": [
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\c67c56d10a\\artifacts\\snunet-c32_798470e2fa6941a985900aa238174718\\mask_label.png",
+        "sha256": "d8b2df2abe89319fdfcbb13c57adbc41556beb23ba12807a81f0fee6c2864e55",
+        "size_bytes": 3180
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\c67c56d10a\\artifacts\\snunet-c32_798470e2fa6941a985900aa238174718\\mask_viz.png",
+        "sha256": "f136dab19debdfd5e784def7a43bbdc6abe24a53bf950b72e2c66c77820395d1",
+        "size_bytes": 4092
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\c67c56d10a\\artifacts\\snunet-c32_798470e2fa6941a985900aa238174718\\result.json",
+        "sha256": "6e99008e36b135e1b1bd364566faefe74df045db8cbd42227c787c91219ec0de",
+        "size_bytes": 4123
+      }
+    ],
+    "elapsed_seconds": 11.718999999924563
+  },
+  {
+    "tool": "rs_ddpm_cd_detect_buildings",
+    "arguments": {
+      "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-scene-integration\\c67c56d10a\\artifacts",
+      "image_before": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+      "image_after": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\B.png"
+    },
+    "ok": false,
+    "error": "RuntimeError: Error executing tool rs_ddpm_cd_detect_buildings: DDPM-CD inference failed (ModuleNotFoundError): No module named 'tqdm'",
+    "elapsed_seconds": 10.75
+  }
+]

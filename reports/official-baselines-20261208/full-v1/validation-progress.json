@@ -1,0 +1,594 @@
+{
+  "completed_profiles_passed": true,
+  "default_routing_evidence": {
+    "reference_entries": 4,
+    "sha256": "a8c346a790b0fa53f02c1d32cdacb5b6a8b772f1b0808230ec45f973c1208493",
+    "test_entries": 2
+  },
+  "external_predictions": 896,
+  "levir_source_verification": {
+    "archive_md5": "07d5dd89e46f5c1359e2eca746989ed9",
+    "lossless_windows": 2048,
+    "parents": 128,
+    "raw_label_histogram": {
+      "0": 127380324,
+      "156": 34,
+      "254": 35,
+      "255": 6837335
+    }
+  },
+  "limitations": [
+    "Official test partition may have been used upstream for checkpoint selection.",
+    "WHU is a checked public mirror; exact author split and original graph unavailable.",
+    "DDPM per-pair fixed seed differs from original continuous test RNG progression.",
+    "External crops were previously examined: implementation revalidation, not a fresh blind test.",
+    "Parity checks cover test transforms/output paths and shared original networks, not complete legacy framework recreation."
+  ],
+  "mask_disagreement_pixels": 0,
+  "native_predictions": 10993,
+  "numerical_parity_checks": 56,
+  "passed": false,
+  "pending_profiles": [
+    "ddpm_cd"
+  ],
+  "profiles": {
+    "bit": {
+      "external_predictions": 128,
+      "mask_disagreement_pixels": 0,
+      "native_predictions": 2048,
+      "numerical_parity_checks": 8,
+      "original_metric_function_checks": {
+        "external/s2looking": {
+          "F1_0": 0.992194960609392,
+          "F1_1": 0.0036807545197868148,
+          "acc": 0.9845113754272181,
+          "iou_0": 0.984510932281436,
+          "iou_1": 0.0018437711265407812,
+          "mf1": 0.4979378575645894,
+          "miou": 0.4931773517039884,
+          "precision_0": 0.9845642194232994,
+          "precision_1": 0.34582132552961065,
+          "recall_0": 0.9999450289590546,
+          "recall_1": 0.001850224339697788
+        },
+        "external/valaiscd": {
+          "F1_0": 0.9968497443739298,
+          "F1_1": 0.04364398338524474,
+          "acc": 0.9937202930450157,
+          "iou_0": 0.9937193930995785,
+          "iou_1": 0.02230883444682036,
+          "mf1": 0.5202468638795873,
+          "miou": 0.5080141137731994,
+          "precision_0": 0.9988188746137329,
+          "precision_1": 0.0273032891148803,
+          "recall_0": 0.9948884817159865,
+          "recall_1": 0.10869958400923169
+        },
+        "official_test/levir": {
+          "F1_0": 0.9946250382122124,
+          "F1_1": 0.8994111603760564,
+          "acc": 0.9897954687476149,
+          "iou_0": 0.9893076658836863,
+          "iou_1": 0.8172091486912437,
+          "mf1": 0.9470180992941344,
+          "miou": 0.903258407287465,
+          "precision_0": 0.9943966185783297,
+          "precision_1": 0.9032953688167604,
+          "recall_0": 0.9948536820733461,
+          "recall_1": 0.8955603316204184
+        },
+        "source": {
+          "path": "algorithms\\bit\\misc\\metric_tool.py",
+          "sha256": "399922dc08d16677e8922495bedc021bc233fd91f85e1bb717c4f9a81f280179"
+        }
+      },
+      "resolved_service_weight_paths": [
+        "D:\\AIProjects\\Change-Agent\\algorithms\\bit\\checkpoints\\best_ckpt.pt"
+      ],
+      "rows_sha256": "999cba4b14c1f5e64a5eb5aad751584d9ef0c0795effe0b3da24b1d09010e0ec",
+      "scores": {
+        "external/s2looking": {
+          "f1": 0.003680755781853874,
+          "fn": 64737,
+          "fp": 227,
+          "image_count": 64,
+          "iou": 0.0018437711265441583,
+          "pixel_accuracy": 0.9845113754272461,
+          "precision": 0.345821325648415,
+          "recall": 0.0018502243397011888,
+          "specificity": 0.9999450289590834,
+          "tn": 4129220,
+          "tp": 120
+        },
+        "external/valaiscd": {
+          "f1": 0.04364402164046331,
+          "fn": 4928,
+          "fp": 21411,
+          "image_count": 64,
+          "iou": 0.022308834446919078,
+          "pixel_accuracy": 0.993720293045044,
+          "precision": 0.027303289115028165,
+          "recall": 0.10869958401157533,
+          "specificity": 0.9948884817160148,
+          "tn": 4167364,
+          "tp": 601
+        },
+        "official_test/levir": {
+          "f1": 0.8994112199796109,
+          "fn": 714089,
+          "fp": 655540,
+          "image_count": 2048,
+          "iou": 0.8172091486912567,
+          "pixel_accuracy": 0.9897954687476158,
+          "precision": 0.9032953688167763,
+          "recall": 0.895560331620434,
+          "specificity": 0.994853682073347,
+          "tn": 126724853,
+          "tp": 6123246
+        }
+      },
+      "summary_sha256": "c2716de0b75e00c200fc4f4d472d90370e5bb12395187fd14a19887cb6bdcae0"
+    },
+    "changeformer": {
+      "external_predictions": 128,
+      "mask_disagreement_pixels": 0,
+      "native_predictions": 2048,
+      "numerical_parity_checks": 8,
+      "original_metric_function_checks": {
+        "external/s2looking": {
+          "F1_0": 0.9920834188669955,
+          "F1_1": 0.0,
+          "acc": 0.9842913150787074,
+          "iou_0": 0.9842913150787074,
+          "iou_1": 0.0,
+          "mf1": 0.49604170943349774,
+          "miou": 0.4921456575393537,
+          "precision_0": 0.9845330879880214,
+          "precision_1": 0.0,
+          "recall_0": 0.9997505719288516,
+          "recall_1": 0.0
+        },
+        "external/valaiscd": {
+          "F1_0": 0.9992851415529019,
+          "F1_1": 0.40271261679136133,
+          "acc": 0.9985721111297323,
+          "iou_0": 0.9985714234599702,
+          "iou_1": 0.25212287711912396,
+          "mf1": 0.7009988791721317,
+          "miou": 0.6253471502895471,
+          "precision_0": 0.9991622523811081,
+          "precision_1": 0.44886616272709895,
+          "recall_0": 0.9994081801958522,
+          "recall_1": 0.36516549103933243
+        },
+        "official_test/levir": {
+          "F1_0": 0.9949428226461781,
+          "F1_1": 0.904001388757161,
+          "acc": 0.9903919100761405,
+          "iou_0": 0.9899366560170055,
+          "iou_1": 0.8248199297120222,
+          "mf1": 0.9494721057016695,
+          "miou": 0.9073782928645139,
+          "precision_0": 0.9940019641005303,
+          "precision_1": 0.9205427693443887,
+          "recall_0": 0.9958855834272695,
+          "recall_1": 0.8880440990531975
+        },
+        "source": {
+          "path": "algorithms\\changeformer\\misc\\metric_tool.py",
+          "sha256": "399922dc08d16677e8922495bedc021bc233fd91f85e1bb717c4f9a81f280179"
+        }
+      },
+      "resolved_service_weight_paths": [
+        "D:\\AIProjects\\Change-Agent\\algorithms\\changeformer\\checkpoints\\best_ckpt.pt"
+      ],
+      "rows_sha256": "8b6d2e8e76338f39ed1898051133948c574b3a5475625d48d81399e89d45a6af",
+      "scores": {
+        "external/s2looking": {
+          "f1": 0.0,
+          "fn": 64857,
+          "fp": 1030,
+          "image_count": 64,
+          "iou": 0.0,
+          "pixel_accuracy": 0.9842913150787354,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 0.9997505719288805,
+          "tn": 4128417,
+          "tp": 0
+        },
+        "external/valaiscd": {
+          "f1": 0.4027126757754064,
+          "fn": 3510,
+          "fp": 2479,
+          "image_count": 64,
+          "iou": 0.2521228771228771,
+          "pixel_accuracy": 0.9985721111297607,
+          "precision": 0.4488661627389951,
+          "recall": 0.36516549104720564,
+          "specificity": 0.9994081801958806,
+          "tn": 4186296,
+          "tp": 2019
+        },
+        "official_test/levir": {
+          "f1": 0.9040014483425723,
+          "fn": 765480,
+          "fp": 524096,
+          "image_count": 2048,
+          "iou": 0.8248199297120357,
+          "pixel_accuracy": 0.9903919100761414,
+          "precision": 0.9205427693444054,
+          "recall": 0.888044099053213,
+          "specificity": 0.9958855834272705,
+          "tn": 126856297,
+          "tp": 6071855
+        }
+      },
+      "summary_sha256": "2ca322c82256a01db310147361910e0bb77a8c70ff00bebec28420c284b7a683"
+    },
+    "mci": {
+      "external_predictions": 128,
+      "mask_disagreement_pixels": 0,
+      "native_predictions": 1929,
+      "numerical_parity_checks": 8,
+      "original_metric_function_checks": {
+        "original_miou": 0.8654523275177576,
+        "source": {
+          "path": "Multi_change\\utils_tool\\metrics.py",
+          "sha256": "ba0d3e06b72a5cbb781e8ab560bfc3e7efd94e9b06482aa6c8013253e5f5b2e9"
+        }
+      },
+      "resolved_service_weight_paths": [
+        "D:\\AIProjects\\Change-Agent\\RS-Weight\\mci\\MCI_model.pth"
+      ],
+      "rows_sha256": "92f4eccf8fc809f6907c4a62cbdc9d750b7b4527de30a535b52a5bf5ce21b48b",
+      "scores": {
+        "external/s2looking": {
+          "f1": 0.04753128043755151,
+          "fn": 63271,
+          "fp": 292,
+          "image_count": 64,
+          "iou": 0.02434419561313297,
+          "pixel_accuracy": 0.9848453998565674,
+          "precision": 0.8445154419595314,
+          "recall": 0.024453798356384046,
+          "specificity": 0.9999292883526535,
+          "tn": 4129155,
+          "tp": 1586
+        },
+        "external/valaiscd": {
+          "f1": 0.14464534075104313,
+          "fn": 5009,
+          "fp": 1141,
+          "image_count": 64,
+          "iou": 0.07796101949025487,
+          "pixel_accuracy": 0.9985337257385254,
+          "precision": 0.3130644190246839,
+          "recall": 0.09404955688189547,
+          "specificity": 0.9997276053261395,
+          "tn": 4187634,
+          "tp": 520
+        },
+        "official_test/levir-mci": {
+          "f1": 0.9010983686475946,
+          "fn": 705749,
+          "fp": 625103,
+          "image_count": 1929,
+          "iou": 0.8199991181545735,
+          "pixel_accuracy": 0.9894726853595613,
+          "precision": 0.9065313643260146,
+          "recall": 0.8957301067314493,
+          "specificity": 0.9947755905428564,
+          "tn": 119025358,
+          "tp": 6062734
+        }
+      },
+      "summary_sha256": "48f1f17a5aa7a3dc57bc084c39f9292f23fb3592f355bd3edb3494deaf659552"
+    },
+    "snunet_tile": {
+      "external_predictions": 128,
+      "mask_disagreement_pixels": 0,
+      "native_predictions": 2048,
+      "numerical_parity_checks": 8,
+      "original_metric_function_checks": {},
+      "resolved_service_weight_paths": [
+        "D:\\AIProjects\\Change-Agent\\algorithms\\snunet\\checkpoints\\snunet_levir_c16.pth"
+      ],
+      "rows_sha256": "1c746c4dd36fa56306ec30c000021be7ffb2fcafed76845ed2e83842d3279351",
+      "scores": {
+        "external/s2looking": {
+          "f1": 0.03177516489819329,
+          "fn": 63472,
+          "fp": 20933,
+          "image_count": 64,
+          "iou": 0.016144072735750088,
+          "pixel_accuracy": 0.9798762798309326,
+          "precision": 0.06205753203692087,
+          "recall": 0.021354672587384552,
+          "specificity": 0.9949307982400549,
+          "tn": 4108514,
+          "tp": 1385
+        },
+        "external/valaiscd": {
+          "f1": 0.0,
+          "fn": 5529,
+          "fp": 14738,
+          "image_count": 64,
+          "iou": 0.0,
+          "pixel_accuracy": 0.9951679706573486,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 0.9964815489015285,
+          "tn": 4174037,
+          "tp": 0
+        },
+        "official_test/levir": {
+          "f1": 0.9107768682370386,
+          "fn": 705693,
+          "fp": 495678,
+          "image_count": 2048,
+          "iou": 0.8361710669538401,
+          "pixel_accuracy": 0.991049088537693,
+          "precision": 0.9252076496490549,
+          "recall": 0.8967893370056823,
+          "specificity": 0.9961086768785421,
+          "tn": 126884646,
+          "tp": 6131711
+        }
+      },
+      "summary_sha256": "4b67a624ab38c40d479383aa1f0e44b8779c230e0880614b8341e9d617eb59ba"
+    },
+    "snunet_whole": {
+      "external_predictions": 128,
+      "mask_disagreement_pixels": 0,
+      "native_predictions": 128,
+      "numerical_parity_checks": 8,
+      "original_metric_function_checks": {},
+      "resolved_service_weight_paths": [
+        "D:\\AIProjects\\Change-Agent\\algorithms\\snunet\\checkpoints\\snunet_levir_c16.pth"
+      ],
+      "rows_sha256": "0f8b6d5b0c79a5f12e14c69314e4549ea08a7123c3a64f54ccb2faad366ed6f4",
+      "scores": {
+        "external/s2looking": {
+          "f1": 0.009247302869996251,
+          "fn": 64413,
+          "fp": 30727,
+          "image_count": 64,
+          "iou": 0.004645128891864747,
+          "pixel_accuracy": 0.9773168563842773,
+          "precision": 0.014244008854383882,
+          "recall": 0.006845830056894399,
+          "specificity": 0.9925590520958375,
+          "tn": 4098720,
+          "tp": 444
+        },
+        "external/valaiscd": {
+          "f1": 0.0,
+          "fn": 5529,
+          "fp": 8045,
+          "image_count": 64,
+          "iou": 0.0,
+          "pixel_accuracy": 0.9967637062072754,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 0.9980793907526664,
+          "tn": 4180730,
+          "tp": 0
+        },
+        "official_test/levir": {
+          "f1": 0.9135864977646637,
+          "fn": 700743,
+          "fp": 460155,
+          "image_count": 128,
+          "iou": 0.8409196828692992,
+          "pixel_accuracy": 0.9913506358861923,
+          "precision": 0.9302458943829872,
+          "recall": 0.8975132959819253,
+          "specificity": 0.9963875504037814,
+          "tn": 126920169,
+          "tp": 6136661
+        }
+      },
+      "summary_sha256": "df2d8c0ec114f6c1aa5fa132c832efc1b421fca180658ba92d81670fcb99cc38"
+    },
+    "tinycd": {
+      "external_predictions": 128,
+      "mask_disagreement_pixels": 0,
+      "native_predictions": 2048,
+      "numerical_parity_checks": 8,
+      "original_metric_function_checks": {
+        "external/s2looking": {
+          "F1_0": 0.9919285483129974,
+          "F1_1": 0.017583884959225998,
+          "acc": 0.9839887619018275,
+          "iou_0": 0.9839864673296804,
+          "iou_1": 0.008869932257906086,
+          "mf1": 0.5047562166361117,
+          "miou": 0.49642819979379327,
+          "precision_0": 0.9846673775884676,
+          "precision_1": 0.17166523849743956,
+          "recall_0": 0.9992977267900232,
+          "recall_1": 0.009266540234653089
+        },
+        "external/valaiscd": {
+          "F1_0": 0.9991993906423459,
+          "F1_1": 0.17346305034650966,
+          "acc": 0.9984004497527792,
+          "iou_0": 0.9984001812285104,
+          "iou_1": 0.0949682989327774,
+          "mf1": 0.5863312204944278,
+          "miou": 0.5466842400806439,
+          "precision_0": 0.9988489201081087,
+          "precision_1": 0.27202472950833545,
+          "recall_0": 0.9995502264981722,
+          "recall_1": 0.12732863085274393
+        },
+        "official_test/levir": {
+          "F1_0": 0.9952896378513274,
+          "F1_1": 0.9106568313915939,
+          "acc": 0.9910511896014205,
+          "iou_0": 0.9906235607773646,
+          "iou_1": 0.8359688361150875,
+          "mf1": 0.9529732346214607,
+          "miou": 0.913296198446226,
+          "precision_0": 0.994387883788944,
+          "precision_1": 0.9265959860741738,
+          "recall_0": 0.9961931483232833,
+          "recall_1": 0.8952568840454496
+        },
+        "source": {
+          "path": "algorithms\\tinycd\\metrics\\metric_tool.py",
+          "sha256": "26ad0156dc32448ff6158b0131d6968c05a576d97b94fef1bcd5ee1536790756"
+        }
+      },
+      "resolved_service_weight_paths": [
+        "D:\\AIProjects\\Change-Agent\\RS-Weight\\tinycd\\levir_best.pth"
+      ],
+      "rows_sha256": "b39ce641da50ddf09abceb9c47bd5cd1e65ebe9be26e3aea9822d0c07d9309ca",
+      "scores": {
+        "external/s2looking": {
+          "f1": 0.01758389654466193,
+          "fn": 64256,
+          "fp": 2900,
+          "image_count": 64,
+          "iou": 0.008869932257921691,
+          "pixel_accuracy": 0.9839887619018555,
+          "precision": 0.17166523850328477,
+          "recall": 0.00926654023467012,
+          "specificity": 0.999297726790052,
+          "tn": 4126547,
+          "tp": 601
+        },
+        "external/valaiscd": {
+          "f1": 0.17346310213132932,
+          "fn": 4825,
+          "fp": 1884,
+          "image_count": 64,
+          "iou": 0.0949682989343046,
+          "pixel_accuracy": 0.9984004497528076,
+          "precision": 0.27202472952086554,
+          "recall": 0.12732863085548923,
+          "specificity": 0.9995502264982006,
+          "tn": 4186891,
+          "tp": 704
+        },
+        "official_test/levir": {
+          "f1": 0.9106568909786139,
+          "fn": 716171,
+          "fp": 484918,
+          "image_count": 2048,
+          "iou": 0.8359688361151012,
+          "pixel_accuracy": 0.9910511896014214,
+          "precision": 0.9265959860741906,
+          "recall": 0.8952568840454652,
+          "specificity": 0.9961931483232842,
+          "tn": 126895406,
+          "tp": 6121233
+        }
+      },
+      "summary_sha256": "73050c651cc4532b8373780b0794b0923424b8d2d1e8f9758d16abd79eb8bb01"
+    },
+    "tinycd_whu": {
+      "external_predictions": 128,
+      "mask_disagreement_pixels": 0,
+      "native_predictions": 744,
+      "numerical_parity_checks": 8,
+      "original_metric_function_checks": {
+        "external/s2looking": {
+          "F1_0": 0.9919524343736433,
+          "F1_1": 0.14348830578697655,
+          "acc": 0.9840548038482386,
+          "iou_0": 0.9840334786289124,
+          "iou_1": 0.07728922062320866,
+          "mf1": 0.56772037008031,
+          "miou": 0.5306613496260606,
+          "precision_0": 0.9858278176106455,
+          "precision_1": 0.42355965522074,
+          "recall_0": 0.9981537479473356,
+          "recall_1": 0.0863746395915584
+        },
+        "external/valaiscd": {
+          "F1_0": 0.9988655394232596,
+          "F1_1": 0.10491612056696259,
+          "acc": 0.9977340698241904,
+          "iou_0": 0.9977337688706259,
+          "iou_1": 0.05536229003015608,
+          "mf1": 0.5518908299951111,
+          "miou": 0.526548029450391,
+          "precision_0": 0.9988131427964143,
+          "precision_1": 0.1094517586926611,
+          "recall_0": 0.9989180607695283,
+          "recall_1": 0.10074154458093519
+        },
+        "official_test/whu": {
+          "F1_0": 0.9965873387672998,
+          "F1_1": 0.9174196306551899,
+          "acc": 0.9934456527874009,
+          "iou_0": 0.9931980092286649,
+          "iou_1": 0.8474379979071186,
+          "mf1": 0.9570034847112449,
+          "miou": 0.9203180035678917,
+          "precision_0": 0.9965968910262525,
+          "precision_1": 0.9172082795336681,
+          "recall_0": 0.9965779058984642,
+          "recall_1": 0.9176311984661351
+        },
+        "source": {
+          "path": "algorithms\\tinycd\\metrics\\metric_tool.py",
+          "sha256": "26ad0156dc32448ff6158b0131d6968c05a576d97b94fef1bcd5ee1536790756"
+        }
+      },
+      "resolved_service_weight_paths": [
+        "D:\\AIProjects\\Change-Agent\\RS-Weight\\tinycd_whu\\whu_best.pth"
+      ],
+      "rows_sha256": "ba8e1c6a845081e6d102ea89e1ba11a47c65c8e9f7c00d2d8991a7b7427f5cfe",
+      "scores": {
+        "external/s2looking": {
+          "f1": 0.14348833933122446,
+          "fn": 59255,
+          "fp": 7624,
+          "image_count": 64,
+          "iou": 0.07728922062333578,
+          "pixel_accuracy": 0.9840548038482666,
+          "precision": 0.4235596552245577,
+          "recall": 0.08637463959171716,
+          "specificity": 0.9981537479473643,
+          "tn": 4121823,
+          "tp": 5602
+        },
+        "external/valaiscd": {
+          "f1": 0.10491618007157656,
+          "fn": 4972,
+          "fp": 4532,
+          "image_count": 64,
+          "iou": 0.05536229003081205,
+          "pixel_accuracy": 0.9977340698242188,
+          "precision": 0.109451758695225,
+          "recall": 0.10074154458310726,
+          "specificity": 0.9989180607695567,
+          "tn": 4184243,
+          "tp": 557
+        },
+        "official_test/whu": {
+          "f1": 0.9174196902598842,
+          "fn": 159345,
+          "fp": 160237,
+          "image_count": 744,
+          "iou": 0.8474379979071668,
+          "pixel_accuracy": 0.9934456527874034,
+          "precision": 0.9172082795337246,
+          "recall": 0.9176311984661916,
+          "specificity": 0.9965779058984667,
+          "tn": 46664016,
+          "tp": 1775186
+        }
+      },
+      "summary_sha256": "2d57d3afa4025729ef932b4e9ad358fdd7290b6022eff4273dba0ac207fecc33"
+    }
+  },
+  "regression_tests_passed": 42,
+  "scope": "Recomputed all saved binary-mask pixel scores; source, checkpoint, implementation and original-path numerical parity audited. MCI three-class score is checked against stored per-image confusion matrices, not separately saved semantic masks.",
+  "source_files_verified": 14931,
+  "study_sha256": "79541da65ce320f97fa004ed121245b3a2dc96fd91252a1d16e402a3bc1d75dc",
+  "total_predictions": 11889
+}

@@ -25,6 +25,8 @@ import uuid
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 SERVER_SPECS = {
     "tinycd": {"tool": "rs_tinycd_detect_buildings", "foreground": "building", "size": (256, 256)},
+    "tinycd_whu": {"tool": "rs_tinycd_whu_detect_buildings", "foreground": "building", "size": (256, 256)},
+    "changer_s2looking": {"tool": "rs_changer_s2looking_detect_buildings", "foreground": "building", "size": (1024, 1024), "fixture": "building-domains"},
     "mci_road": {"tool": "rs_mci_detect_roads", "foreground": "road", "size": (256, 256)},
     "changeformer_dsifn": {"tool": "rs_changeformer_detect_mixed_changes", "foreground": "mixed", "size": (256, 256), "fixture": "t03"},
     "mambascd_second": {"tool": "rs_mambascd_detect_semantic_changes", "foreground": "semantic", "size": (512, 512), "fixture": "t04", "semantic": True},
@@ -61,8 +63,13 @@ def validate_tool_listing(tools: list[Any], server: str) -> dict[str, Any]:
     """Check discoverability and the limited inference-only interface."""
     expected = SERVER_SPECS[server]["tool"]
     names = [tool.name for tool in tools]
-    require(names == [expected], f"{server}: expected only {expected}, got {names}")
-    tool = tools[0]
+    additional = {
+        "tinycd": {"rs_tinycd_detect_tiles", "rs_tinycd_measure_flip_stability"},
+        "mci_road": {"rs_mci_describe_changes", "rs_mci_detect_semantic_changes"},
+    }
+    require(set(names) == {expected} | additional.get(server, set()) and len(names) == len(set(names)),
+            f"{server}: unexpected tool catalog {names}")
+    tool = next(item for item in tools if item.name == expected)
     require(bool(tool.description), f"{expected}: missing task description")
     schema = tool.inputSchema
     properties = schema.get("properties", {})
@@ -261,12 +268,14 @@ async def validate_server(server: str, *, uv: str, output_dir: Path,
                     listed = await session.list_tools()
                     report["tool"] = validate_tool_listing(listed.tools, server)
                     resources = await session.list_resources()
-                    require(len(resources.resources) == 1, f'{server}: expected one capability resource')
-                    resource_uri = resources.resources[0].uri
-                    resource_result = await session.read_resource(resource_uri)
-                    profile = json.loads(resource_result.contents[0].text)
-                    require(profile['tool_name'] == tool_name, f'{server}: capability profile tool mismatch')
-                    report['capability_profile'] = profile
+                    profiles = []
+                    for item in resources.resources:
+                        resource_result = await session.read_resource(item.uri)
+                        profile = json.loads(resource_result.contents[0].text)
+                        if profile.get('tool_name') == tool_name:
+                            profiles.append(profile)
+                    require(len(profiles) == 1, f'{server}: expected a capability profile for {tool_name}')
+                    report['capability_profile'] = profiles[0]
                     for case, arguments in invalid_cases:
                         called_at = time.perf_counter()
                         result = await session.call_tool(tool_name, arguments=arguments)

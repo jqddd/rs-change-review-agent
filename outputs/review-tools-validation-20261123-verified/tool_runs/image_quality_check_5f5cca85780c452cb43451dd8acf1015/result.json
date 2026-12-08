@@ -1,0 +1,804 @@
+{
+  "schema_version": "0.1",
+  "run_id": "5f5cca85780c452cb43451dd8acf1015",
+  "summary": "Quality measurements computed; heuristic review status=review; not a blur diagnosis",
+  "artifacts": [
+    {
+      "kind": "measurement_visualization",
+      "path": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-verified\\tool_runs\\image_quality_check_5f5cca85780c452cb43451dd8acf1015\\laplacian_tiles_before.png",
+      "sha256": "b5d195a24d1de3dd3f3939292a7adb9447aa93ec0680b5bf25e998d70f6c2e73",
+      "encoding": "uint8 display of tile log1p(Laplacian variance), shared pair min/max; not a quality/NoData mask",
+      "display_range_log1p": [
+        0.0,
+        0.0
+      ],
+      "bbox_convention": "[x0,y0,x1,y1), exclusive upper bounds",
+      "reference_image": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-verified\\inputs\\constant_A.png",
+      "size": [
+        256,
+        256
+      ],
+      "coordinate_system": "pixel_xy_top_left"
+    },
+    {
+      "kind": "measurement_visualization",
+      "path": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-verified\\tool_runs\\image_quality_check_5f5cca85780c452cb43451dd8acf1015\\laplacian_tiles_after.png",
+      "sha256": "b5d195a24d1de3dd3f3939292a7adb9447aa93ec0680b5bf25e998d70f6c2e73",
+      "encoding": "uint8 display of tile log1p(Laplacian variance), shared pair min/max; not a quality/NoData mask",
+      "display_range_log1p": [
+        0.0,
+        0.0
+      ],
+      "bbox_convention": "[x0,y0,x1,y1), exclusive upper bounds",
+      "reference_image": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-verified\\inputs\\constant_B.png",
+      "size": [
+        256,
+        256
+      ],
+      "coordinate_system": "pixel_xy_top_left"
+    },
+    {
+      "kind": "quality_measurements",
+      "path": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-verified\\tool_runs\\image_quality_check_5f5cca85780c452cb43451dd8acf1015\\quality_metrics.json",
+      "sha256": "1dcc4628b02f833e751e6cd712543501d7dd3f35890dc0e710aeef8dc8e016b8"
+    },
+    {
+      "kind": "tool_record",
+      "path": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-verified\\tool_runs\\image_quality_check_5f5cca85780c452cb43451dd8acf1015\\result.json"
+    }
+  ],
+  "diagnostics": {
+    "assessment": "review",
+    "threshold_profile": "uncalibrated_v1",
+    "heuristic_flags": [
+      "before.low_texture_or_constant",
+      "before.low_laplacian_variance_screening",
+      "before.low_tenengrad_energy_screening",
+      "after.low_texture_or_constant",
+      "after.low_laplacian_variance_screening",
+      "after.low_tenengrad_energy_screening",
+      "pair.insufficient_texture_for_sharpness_interpretation"
+    ],
+    "pair": {
+      "sharpness_comparison": {
+        "laplacian_variance_after_over_before": null,
+        "tenengrad_energy_after_over_before": null,
+        "direction": "unknown",
+        "assessment": "unknown",
+        "heuristic_flags": [
+          "insufficient_texture_for_sharpness_interpretation"
+        ],
+        "interpretation": "Relative gradient measurements are review clues, not a blur diagnosis or quality ranking. Texture, noise, compression, exposure, and scene content can change these values."
+      }
+    },
+    "images": {
+      "before": {
+        "validation": {
+          "valid": true,
+          "format": "PNG",
+          "mode": "RGB",
+          "size": [
+            256,
+            256
+          ],
+          "width": 256,
+          "height": 256,
+          "dtype": "uint8",
+          "observed_value_range": [
+            100,
+            100
+          ],
+          "checks": {
+            "supported_format": true,
+            "rgb_mode": true,
+            "required_size": true,
+            "uint8_dtype": true,
+            "value_range_0_255": true
+          }
+        },
+        "brightness": {
+          "mean": 100.0,
+          "p05": 100.0,
+          "p50": 100.0,
+          "p95": 100.0,
+          "variance": 0.0
+        },
+        "clipping": {
+          "channel_zero_fraction": 0.0,
+          "channel_255_fraction": 0.0,
+          "black_pixel_fraction": 0.0,
+          "white_pixel_fraction": 0.0
+        },
+        "sharpness": {
+          "laplacian_variance": 0.0,
+          "tenengrad_energy": 0.0
+        },
+        "texture_assessment": "unknown",
+        "assessment": "unknown",
+        "heuristic_flags": [
+          "low_texture_or_constant",
+          "low_laplacian_variance_screening",
+          "low_tenengrad_energy_screening"
+        ],
+        "local_review_regions": [
+          {
+            "bbox": [
+              0,
+              0,
+              64,
+              64
+            ],
+            "assessment": "unknown",
+            "heuristic_flags": [
+              "low_texture_or_constant",
+              "low_laplacian_variance_screening",
+              "low_tenengrad_energy_screening"
+            ],
+            "sharpness": {
+              "laplacian_variance": 0.0,
+              "tenengrad_energy": 0.0
+            }
+          },
+          {
+            "bbox": [
+              64,
+              0,
+              128,
+              64
+            ],
+            "assessment": "unknown",
+            "heuristic_flags": [
+              "low_texture_or_constant",
+              "low_laplacian_variance_screening",
+              "low_tenengrad_energy_screening"
+            ],
+            "sharpness": {
+              "laplacian_variance": 0.0,
+              "tenengrad_energy": 0.0
+            }
+          },
+          {
+            "bbox": [
+              128,
+              0,
+              192,
+              64
+            ],
+            "assessment": "unknown",
+            "heuristic_flags": [
+              "low_texture_or_constant",
+              "low_laplacian_variance_screening",
+              "low_tenengrad_energy_screening"
+            ],
+            "sharpness": {
+              "laplacian_variance": 0.0,
+              "tenengrad_energy": 0.0
+            }
+          },
+          {
+            "bbox": [
+              192,
+              0,
+              256,
+              64
+            ],
+            "assessment": "unknown",
+            "heuristic_flags": [
+              "low_texture_or_constant",
+              "low_laplacian_variance_screening",
+              "low_tenengrad_energy_screening"
+            ],
+            "sharpness": {
+              "laplacian_variance": 0.0,
+              "tenengrad_energy": 0.0
+            }
+          },
+          {
+            "bbox": [
+              0,
+              64,
+              64,
+              128
+            ],
+            "assessment": "unknown",
+            "heuristic_flags": [
+              "low_texture_or_constant",
+              "low_laplacian_variance_screening",
+              "low_tenengrad_energy_screening"
+            ],
+            "sharpness": {
+              "laplacian_variance": 0.0,
+              "tenengrad_energy": 0.0
+            }
+          },
+          {
+            "bbox": [
+              64,
+              64,
+              128,
+              128
+            ],
+            "assessment": "unknown",
+            "heuristic_flags": [
+              "low_texture_or_constant",
+              "low_laplacian_variance_screening",
+              "low_tenengrad_energy_screening"
+            ],
+            "sharpness": {
+              "laplacian_variance": 0.0,
+              "tenengrad_energy": 0.0
+            }
+          },
+          {
+            "bbox": [
+              128,
+              64,
+              192,
+              128
+            ],
+            "assessment": "unknown",
+            "heuristic_flags": [
+              "low_texture_or_constant",
+              "low_laplacian_variance_screening",
+              "low_tenengrad_energy_screening"
+            ],
+            "sharpness": {
+              "laplacian_variance": 0.0,
+              "tenengrad_energy": 0.0
+            }
+          },
+          {
+            "bbox": [
+              192,
+              64,
+              256,
+              128
+            ],
+            "assessment": "unknown",
+            "heuristic_flags": [
+              "low_texture_or_constant",
+              "low_laplacian_variance_screening",
+              "low_tenengrad_energy_screening"
+            ],
+            "sharpness": {
+              "laplacian_variance": 0.0,
+              "tenengrad_energy": 0.0
+            }
+          },
+          {
+            "bbox": [
+              0,
+              128,
+              64,
+              192
+            ],
+            "assessment": "unknown",
+            "heuristic_flags": [
+              "low_texture_or_constant",
+              "low_laplacian_variance_screening",
+              "low_tenengrad_energy_screening"
+            ],
+            "sharpness": {
+              "laplacian_variance": 0.0,
+              "tenengrad_energy": 0.0
+            }
+          },
+          {
+            "bbox": [
+              64,
+              128,
+              128,
+              192
+            ],
+            "assessment": "unknown",
+            "heuristic_flags": [
+              "low_texture_or_constant",
+              "low_laplacian_variance_screening",
+              "low_tenengrad_energy_screening"
+            ],
+            "sharpness": {
+              "laplacian_variance": 0.0,
+              "tenengrad_energy": 0.0
+            }
+          },
+          {
+            "bbox": [
+              128,
+              128,
+              192,
+              192
+            ],
+            "assessment": "unknown",
+            "heuristic_flags": [
+              "low_texture_or_constant",
+              "low_laplacian_variance_screening",
+              "low_tenengrad_energy_screening"
+            ],
+            "sharpness": {
+              "laplacian_variance": 0.0,
+              "tenengrad_energy": 0.0
+            }
+          },
+          {
+            "bbox": [
+              192,
+              128,
+              256,
+              192
+            ],
+            "assessment": "unknown",
+            "heuristic_flags": [
+              "low_texture_or_constant",
+              "low_laplacian_variance_screening",
+              "low_tenengrad_energy_screening"
+            ],
+            "sharpness": {
+              "laplacian_variance": 0.0,
+              "tenengrad_energy": 0.0
+            }
+          },
+          {
+            "bbox": [
+              0,
+              192,
+              64,
+              256
+            ],
+            "assessment": "unknown",
+            "heuristic_flags": [
+              "low_texture_or_constant",
+              "low_laplacian_variance_screening",
+              "low_tenengrad_energy_screening"
+            ],
+            "sharpness": {
+              "laplacian_variance": 0.0,
+              "tenengrad_energy": 0.0
+            }
+          },
+          {
+            "bbox": [
+              64,
+              192,
+              128,
+              256
+            ],
+            "assessment": "unknown",
+            "heuristic_flags": [
+              "low_texture_or_constant",
+              "low_laplacian_variance_screening",
+              "low_tenengrad_energy_screening"
+            ],
+            "sharpness": {
+              "laplacian_variance": 0.0,
+              "tenengrad_energy": 0.0
+            }
+          },
+          {
+            "bbox": [
+              128,
+              192,
+              192,
+              256
+            ],
+            "assessment": "unknown",
+            "heuristic_flags": [
+              "low_texture_or_constant",
+              "low_laplacian_variance_screening",
+              "low_tenengrad_energy_screening"
+            ],
+            "sharpness": {
+              "laplacian_variance": 0.0,
+              "tenengrad_energy": 0.0
+            }
+          },
+          {
+            "bbox": [
+              192,
+              192,
+              256,
+              256
+            ],
+            "assessment": "unknown",
+            "heuristic_flags": [
+              "low_texture_or_constant",
+              "low_laplacian_variance_screening",
+              "low_tenengrad_energy_screening"
+            ],
+            "sharpness": {
+              "laplacian_variance": 0.0,
+              "tenengrad_energy": 0.0
+            }
+          }
+        ]
+      },
+      "after": {
+        "validation": {
+          "valid": true,
+          "format": "PNG",
+          "mode": "RGB",
+          "size": [
+            256,
+            256
+          ],
+          "width": 256,
+          "height": 256,
+          "dtype": "uint8",
+          "observed_value_range": [
+            100,
+            100
+          ],
+          "checks": {
+            "supported_format": true,
+            "rgb_mode": true,
+            "required_size": true,
+            "uint8_dtype": true,
+            "value_range_0_255": true
+          }
+        },
+        "brightness": {
+          "mean": 100.0,
+          "p05": 100.0,
+          "p50": 100.0,
+          "p95": 100.0,
+          "variance": 0.0
+        },
+        "clipping": {
+          "channel_zero_fraction": 0.0,
+          "channel_255_fraction": 0.0,
+          "black_pixel_fraction": 0.0,
+          "white_pixel_fraction": 0.0
+        },
+        "sharpness": {
+          "laplacian_variance": 0.0,
+          "tenengrad_energy": 0.0
+        },
+        "texture_assessment": "unknown",
+        "assessment": "unknown",
+        "heuristic_flags": [
+          "low_texture_or_constant",
+          "low_laplacian_variance_screening",
+          "low_tenengrad_energy_screening"
+        ],
+        "local_review_regions": [
+          {
+            "bbox": [
+              0,
+              0,
+              64,
+              64
+            ],
+            "assessment": "unknown",
+            "heuristic_flags": [
+              "low_texture_or_constant",
+              "low_laplacian_variance_screening",
+              "low_tenengrad_energy_screening"
+            ],
+            "sharpness": {
+              "laplacian_variance": 0.0,
+              "tenengrad_energy": 0.0
+            }
+          },
+          {
+            "bbox": [
+              64,
+              0,
+              128,
+              64
+            ],
+            "assessment": "unknown",
+            "heuristic_flags": [
+              "low_texture_or_constant",
+              "low_laplacian_variance_screening",
+              "low_tenengrad_energy_screening"
+            ],
+            "sharpness": {
+              "laplacian_variance": 0.0,
+              "tenengrad_energy": 0.0
+            }
+          },
+          {
+            "bbox": [
+              128,
+              0,
+              192,
+              64
+            ],
+            "assessment": "unknown",
+            "heuristic_flags": [
+              "low_texture_or_constant",
+              "low_laplacian_variance_screening",
+              "low_tenengrad_energy_screening"
+            ],
+            "sharpness": {
+              "laplacian_variance": 0.0,
+              "tenengrad_energy": 0.0
+            }
+          },
+          {
+            "bbox": [
+              192,
+              0,
+              256,
+              64
+            ],
+            "assessment": "unknown",
+            "heuristic_flags": [
+              "low_texture_or_constant",
+              "low_laplacian_variance_screening",
+              "low_tenengrad_energy_screening"
+            ],
+            "sharpness": {
+              "laplacian_variance": 0.0,
+              "tenengrad_energy": 0.0
+            }
+          },
+          {
+            "bbox": [
+              0,
+              64,
+              64,
+              128
+            ],
+            "assessment": "unknown",
+            "heuristic_flags": [
+              "low_texture_or_constant",
+              "low_laplacian_variance_screening",
+              "low_tenengrad_energy_screening"
+            ],
+            "sharpness": {
+              "laplacian_variance": 0.0,
+              "tenengrad_energy": 0.0
+            }
+          },
+          {
+            "bbox": [
+              64,
+              64,
+              128,
+              128
+            ],
+            "assessment": "unknown",
+            "heuristic_flags": [
+              "low_texture_or_constant",
+              "low_laplacian_variance_screening",
+              "low_tenengrad_energy_screening"
+            ],
+            "sharpness": {
+              "laplacian_variance": 0.0,
+              "tenengrad_energy": 0.0
+            }
+          },
+          {
+            "bbox": [
+              128,
+              64,
+              192,
+              128
+            ],
+            "assessment": "unknown",
+            "heuristic_flags": [
+              "low_texture_or_constant",
+              "low_laplacian_variance_screening",
+              "low_tenengrad_energy_screening"
+            ],
+            "sharpness": {
+              "laplacian_variance": 0.0,
+              "tenengrad_energy": 0.0
+            }
+          },
+          {
+            "bbox": [
+              192,
+              64,
+              256,
+              128
+            ],
+            "assessment": "unknown",
+            "heuristic_flags": [
+              "low_texture_or_constant",
+              "low_laplacian_variance_screening",
+              "low_tenengrad_energy_screening"
+            ],
+            "sharpness": {
+              "laplacian_variance": 0.0,
+              "tenengrad_energy": 0.0
+            }
+          },
+          {
+            "bbox": [
+              0,
+              128,
+              64,
+              192
+            ],
+            "assessment": "unknown",
+            "heuristic_flags": [
+              "low_texture_or_constant",
+              "low_laplacian_variance_screening",
+              "low_tenengrad_energy_screening"
+            ],
+            "sharpness": {
+              "laplacian_variance": 0.0,
+              "tenengrad_energy": 0.0
+            }
+          },
+          {
+            "bbox": [
+              64,
+              128,
+              128,
+              192
+            ],
+            "assessment": "unknown",
+            "heuristic_flags": [
+              "low_texture_or_constant",
+              "low_laplacian_variance_screening",
+              "low_tenengrad_energy_screening"
+            ],
+            "sharpness": {
+              "laplacian_variance": 0.0,
+              "tenengrad_energy": 0.0
+            }
+          },
+          {
+            "bbox": [
+              128,
+              128,
+              192,
+              192
+            ],
+            "assessment": "unknown",
+            "heuristic_flags": [
+              "low_texture_or_constant",
+              "low_laplacian_variance_screening",
+              "low_tenengrad_energy_screening"
+            ],
+            "sharpness": {
+              "laplacian_variance": 0.0,
+              "tenengrad_energy": 0.0
+            }
+          },
+          {
+            "bbox": [
+              192,
+              128,
+              256,
+              192
+            ],
+            "assessment": "unknown",
+            "heuristic_flags": [
+              "low_texture_or_constant",
+              "low_laplacian_variance_screening",
+              "low_tenengrad_energy_screening"
+            ],
+            "sharpness": {
+              "laplacian_variance": 0.0,
+              "tenengrad_energy": 0.0
+            }
+          },
+          {
+            "bbox": [
+              0,
+              192,
+              64,
+              256
+            ],
+            "assessment": "unknown",
+            "heuristic_flags": [
+              "low_texture_or_constant",
+              "low_laplacian_variance_screening",
+              "low_tenengrad_energy_screening"
+            ],
+            "sharpness": {
+              "laplacian_variance": 0.0,
+              "tenengrad_energy": 0.0
+            }
+          },
+          {
+            "bbox": [
+              64,
+              192,
+              128,
+              256
+            ],
+            "assessment": "unknown",
+            "heuristic_flags": [
+              "low_texture_or_constant",
+              "low_laplacian_variance_screening",
+              "low_tenengrad_energy_screening"
+            ],
+            "sharpness": {
+              "laplacian_variance": 0.0,
+              "tenengrad_energy": 0.0
+            }
+          },
+          {
+            "bbox": [
+              128,
+              192,
+              192,
+              256
+            ],
+            "assessment": "unknown",
+            "heuristic_flags": [
+              "low_texture_or_constant",
+              "low_laplacian_variance_screening",
+              "low_tenengrad_energy_screening"
+            ],
+            "sharpness": {
+              "laplacian_variance": 0.0,
+              "tenengrad_energy": 0.0
+            }
+          },
+          {
+            "bbox": [
+              192,
+              192,
+              256,
+              256
+            ],
+            "assessment": "unknown",
+            "heuristic_flags": [
+              "low_texture_or_constant",
+              "low_laplacian_variance_screening",
+              "low_tenengrad_energy_screening"
+            ],
+            "sharpness": {
+              "laplacian_variance": 0.0,
+              "tenengrad_energy": 0.0
+            }
+          }
+        ]
+      }
+    }
+  },
+  "warnings": [
+    "Thresholds are uncalibrated screening settings; no confidence or probability is estimated.",
+    "Low gradients can reflect blur or low texture; noise can increase gradient measurements.",
+    "Black and white samples remain valid pixels; NoData is not inferred.",
+    "The pair is not tested for unchanged content or against a change-detection ground truth."
+  ],
+  "elapsed_seconds": 0.05588179999999987,
+  "provenance": {
+    "algorithm": "OpenCV quality statistics",
+    "algorithm_version": "1.0.0",
+    "weights": "not_applicable",
+    "capability": {
+      "output_encoding": "diagnostics_json",
+      "target_object": "image_quality",
+      "trained_on": "not_applicable",
+      "input_size": 256,
+      "method_family": "classical_image_statistics"
+    },
+    "configuration": {
+      "tile_size": 64,
+      "min_variance": 4.0,
+      "min_laplacian_variance": 20.0,
+      "min_tenengrad_energy": 100.0,
+      "min_mean_brightness": 15.0,
+      "max_mean_brightness": 240.0,
+      "max_clipped_fraction": 0.2,
+      "relative_sharpness_ratio": 0.5
+    },
+    "inputs": {
+      "image_before": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-verified\\inputs\\constant_A.png",
+      "image_after": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-verified\\inputs\\constant_B.png"
+    },
+    "input_sha256": {
+      "image_before": "0d9ef73e1133f0ae34d71a2244a1d2c6ede0727abb0221b5d2a01a83bed7c62c",
+      "image_after": "0d9ef73e1133f0ae34d71a2244a1d2c6ede0727abb0221b5d2a01a83bed7c62c"
+    },
+    "source_sha256": {
+      "tools/review_tool_utils.py": "23c539cf917d7356c0b8ad6dfa1d21c1534c2d2a17a0109750c76d54298d0197",
+      "tools/image_quality_tool.py": "143c1cd1e9d3a1c434bb985fe5a198c487f95c25928203af119d47efc9f3face",
+      "algorithms/image_quality/inference.py": "f7260a183aa00325872136f39e8f118363ed4252464082819ef70f2f6984b862"
+    },
+    "runtime": {
+      "numpy": "1.25.2",
+      "opencv": "4.8.0"
+    },
+    "timing_scope": "input hashes+reads+validation+algorithm+artifact writes; excludes final result.json write",
+    "original_inputs_modified": false,
+    "coordinate_system": "raw pixel_xy_top_left; no georeferencing"
+  }
+}

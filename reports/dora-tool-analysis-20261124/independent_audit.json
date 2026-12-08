@@ -1,0 +1,101 @@
+{
+  "status": "PASS",
+  "inspected_date": "2026-11-24",
+  "commit": "0463254facde24302fa4fef360975f6d1f195eee",
+  "catalog_sha256": "00f6f13f5576c79afbc154f0603f7eae9fda5b99591b20445584bc257648fc58",
+  "analysis_context_sha256": "f9cf45ade91e2dfd170c0d0175cf4f698d401d782542393697415b12d26b22bf",
+  "method": "Independent read-only static AST/source audit; no imported or executed DORA source, GPU, models or downloaded datasets. Onlythis auditJSONwaswritten.",
+  "checks": [
+    {
+      "name": "exact_registered_inventory",
+      "status": "PASS",
+      "details": {
+        "unique_mcp_tools": 108,
+        "by_server": {
+          "analysis": 41,
+          "calculate": 15,
+          "model": 2,
+          "perception": 31,
+          "poi": 8,
+          "vis": 11
+        }
+      }
+    },
+    {
+      "name": "catalog_source_anchors_and_text",
+      "status": "PASS",
+      "details": "All108 catalog names match static @mcp.tool registrations, file/function/decorator line links match, source hashes match metadata; required explanations nonempty, noUnicode replacement characters."
+    },
+    {
+      "name": "perception_interfaces_vs_model_configs",
+      "status": "PASS",
+      "details": {
+        "seg_interfaces": 31,
+        "MODEL_ZOO_configs": 13,
+        "model_config_names": [
+          "building_damage",
+          "building_damage_opt_sar",
+          "road_damage",
+          "isaid",
+          "landcover",
+          "water",
+          "aerial",
+          "landslide_ms",
+          "landslide_bitemporal",
+          "building_lowres",
+          "lava",
+          "reconstruction_building",
+          "reservoir"
+        ],
+        "interpretation": "13 checkpoint configurations are not31 independent networks or13 distinct architectures."
+      }
+    },
+    {
+      "name": "damage_vs_change_labels",
+      "status": "PASS",
+      "details": "Read perception.py building_damage:1intact/2partially damaged/3totally destroyed. MCI source has0background/1road change/2building change; catalog/context distinguish them. Airborne filtered outputs are binary255 while classes dictionary retains original source IDs, explicitly noted."
+    },
+    {
+      "name": "raster_difference_and_projection_meaning",
+      "status": "PASS",
+      "details": "ras.diff performsfloat32 A-B after height/width/CRS/transform checks and honors finite/NoData; not semanticchange detection. ras.reproject/resample changeCRS/grid/resolution without image-content registration; mask nearest resampling and meters/unit limitations stated."
+    },
+    {
+      "name": "compose_and_component_count",
+      "status": "PASS",
+      "details": "compose usesarr>0 then ordered class overwrite, lacking explicit all-input grid checks. vec.connected_components countslen(GeoJSON features) or connected nonzero raster; missingpath may return0+note. Catalog preserves these limitations and does not claim real building instance counts."
+    },
+    {
+      "name": "concat_and_window_coordinate_contract",
+      "status": "PASS",
+      "details": "Latestcontext statesras.concat isband stacking, notspatial stitching orROI backfill; recommendation references exclude concat frombackfill. ras.grid_windows x denotesrow/y denotescolumn and differsfrom ourbbox convention; explicit adaptation required."
+    },
+    {
+      "name": "architecture_and_review_scope",
+      "status": "PASS",
+      "details": "LangGraph ReAct orchestrates sixMCPservers; AP usesfullpool, IF canusegold toolsand sequencehint but stillbinds arguments. Goldusesmodel-backed perception, notGTmasks. Context describes DORA asdisaster-responsecomposition, not a verified prediction-qualityclosedloop."
+    },
+    {
+      "name": "current_vs_proposed_project_capabilities",
+      "status": "PASS",
+      "details": "Eachmigration recommendation hascurrent/action/acceptance; unifiedeffectivearea handling, multi-modelcomparison tool, localbackfill, calibratedconfidence andfulladaptivepolicy are explicitlypending. Existing sixmodel evaluation andthreeauxiliarytools are not presentedas automaticall-in-oneclosedloop."
+    },
+    {
+      "name": "taxonomy_attribution",
+      "status": "PASS",
+      "details": "README conceptualcounts31/18/31/15/11/2 aredistinguishedfrom code-servercounts41/15/2/31/8/11 andour ownrole/priorityanalysis; theseare not treatedas identicalclassifications."
+    },
+    {
+      "name": "visualization_and_summary_evidence_limits",
+      "status": "PASS",
+      "details": "Catalogexplains automaticdisplayresizing, mapcoordinateassumptions, targetclassselection, connectedcomponentcountlimits andLLMsummaryfallback/un-calibratedconfidence; noneis promotedto independentdamagegroundtruth."
+    }
+  ],
+  "material_errors_found": [],
+  "limitations": [
+    "All108 registration identities and metadata checked; semantic audit focuses on the requestedkeytools andconclusions, not an independentexecutiontestofall108functions.",
+    "Static source validity does not establish availability ofdata/checkpoints/APIkeys, runtime compatibility, perceptionaccuracy or real-worlddamagereviewperformance.",
+    "Role/priority andmigration recommendations arethe projectanalysis, notan officialDORA taxonomy orconfirmedteacherrequirements.",
+    "HTML/Canvasrenderingandtypecheckingarenotpartofthisaudit; renderagent/roothandlethoseartifacts."
+  ]
+}

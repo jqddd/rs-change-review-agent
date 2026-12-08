@@ -1,0 +1,79 @@
+{
+  "cold": {
+    "f1": 0.56,
+    "fn": 15,
+    "fp": 18,
+    "precision": 0.5384615384615384,
+    "recall": 0.5833333333333334,
+    "tp": 21
+  },
+  "cold_policy": {
+    "calibration_status": "experimental",
+    "conse": 6,
+    "empirical_category_threshold": -200,
+    "gap_days": 365.25,
+    "lam": 20,
+    "minimum_clear_observations": 48,
+    "minimum_history_days": 730,
+    "p_cg": 0.99,
+    "profile_id": "cold-flex-six-band-retrospective-research-v1",
+    "tmask_b1_index": 2,
+    "tmask_b2_index": 5,
+    "trajectory_interval_days": 30
+  },
+  "dataset": "NAFD interpreted Landsat disturbance intervals",
+  "limit": "Reference is interpreted disturbance-year intervals. Track generic confirmed breaks without semantic filtering. S-CCD initializes through 1990 and updates year by year; onset dates do not measure alert latency.",
+  "reference_crc32": "b3305c9c",
+  "sample_count": 123,
+  "sccd": {
+    "f1": 0.6133333333333333,
+    "fn": 13,
+    "fp": 16,
+    "precision": 0.5897435897435898,
+    "recall": 0.6388888888888888,
+    "tp": 23
+  },
+  "sccd_policy": {
+    "anomaly_pcg": 0.9,
+    "calibrated": false,
+    "conse": 6,
+    "lam": 20,
+    "minimum_clear_observations": 24,
+    "minimum_history_days": 730,
+    "p_cg": 0.99,
+    "predictability_pcg": 0.9,
+    "profile_id": "sccd-standard6-author-defaults-provisional-v1",
+    "state_intervaldays": 30
+  },
+  "scope": "Clear QA=0 Landsat observations within scaled reflectance range; six bands and the same scoring years for both methods.",
+  "selection_count": 128,
+  "skipped": [
+    {
+      "reason": "insufficient clear historical data",
+      "site_id": "25036036"
+    },
+    {
+      "reason": "insufficient clear historical data",
+      "site_id": "28028001"
+    },
+    {
+      "reason": "insufficient clear historical data",
+      "site_id": "37030029"
+    },
+    {
+      "reason": "insufficient clear historical data",
+      "site_id": "28027020"
+    },
+    {
+      "reason": "insufficient clear historical data",
+      "site_id": "34034028"
+    }
+  ],
+  "source": "https://github.com/Remote-Sensing-of-Land-Resource-Lab/pyxccd/blob/80881ce265ef4f2cff7c58217223ea6ca2caac04/tutorials/notebooks/10_performance_eval_general_landsat.ipynb",
+  "source_archive_sha256": "3f455fc4a706bca5c912be99a5f462b32426d38c8b14510e46227a8ca0fa0bad",
+  "version": "1.1.1",
+  "year_window": [
+    1991,
+    2012
+  ]
+}

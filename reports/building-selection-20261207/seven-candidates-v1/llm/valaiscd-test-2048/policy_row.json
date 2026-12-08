@@ -1,0 +1,22 @@
+{
+  "study_sha256": "1ac08dc7f999ac4f0026196631d1e1b21e730664cc7575f13fddbe0a03a5ab2b",
+  "row": {
+    "dataset_id": "valaiscd",
+    "id": "test-2048",
+    "strategy": "llm_agent",
+    "selected_tool": null,
+    "accepted": false,
+    "model_calls": 0,
+    "model_seconds": 0,
+    "scheduler_seconds": 1.2609596000111196,
+    "estimated_inference_and_scheduler_seconds": 1.2609596000111196,
+    "reason": "参考成绩中仅 rs_changeformer_levir_detect_buildings（F1=0.6883，0.1178s）与 rs_mci_detect_buildings（F1=0.5774，0.1539s）达到F1≥0.5门槛，但当前可用工具列表缺少用于输入兼容性/前置检查的 rs_select_change_tools 接口，无法确认候选通过输入检查；按规则未通过输入检查不得自动选定主模型，故转人工。未调用预测工具，未生成任何结果文件。"
+  },
+  "metadata": {
+    "sample": "valaiscd-test-2048",
+    "execution_status": "completed",
+    "model_attempts": 0,
+    "accepted": false,
+    "agent_record": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\valaiscd-test-2048\\agent_result.json"
+  }
+}

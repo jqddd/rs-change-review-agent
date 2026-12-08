@@ -1,0 +1,22 @@
+{
+  "study_sha256": "1ac08dc7f999ac4f0026196631d1e1b21e730664cc7575f13fddbe0a03a5ab2b",
+  "row": {
+    "dataset_id": "levir-mci",
+    "id": "test_000693.png",
+    "strategy": "llm_agent",
+    "selected_tool": null,
+    "accepted": false,
+    "model_calls": 2,
+    "model_seconds": 0.194411599994055,
+    "scheduler_seconds": 8.231216599990148,
+    "estimated_inference_and_scheduler_seconds": 8.425628199984203,
+    "reason": "参考F1最高的 rs_snunet_c16_detect_buildings（0.9398，0.105s）通过输入检查并作为主模型实际运行，但 rs_evaluate_result 确认其输出为全背景退化（foreground_pixels=0/65536）；按规则调用唯一备选 rs_tinycd_detect_buildings（参考F1 0.9335，0.089s，精度接近时耗时更低），同样经 rs_evaluate_result 确认为全背景退化。两个候选均无有效变化像素，无法产出可用主结果，转人工复核。保留候选：主 rs_snunet_c16_detect_buildings，备选 rs_tinycd_detect_buildings。限制：本次为已验证预测回放而非实时推理；参考成绩来自开发/复验集，非新的盲测泛化证据；对齐状态未知；像素数不等于栋数，变化不自动等于新增或拆除。产物路径：主掩膜 D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\levir-mci-test_000693.png\\artifacts\\d3a81f5a\\mask_label.png，主评估 D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\levir-mci-test_000693.png\\artifacts\\b1cc52bf\\result.json，备选掩膜 D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\levir-mci-test_000693.png\\artifacts\\9482cd32\\mask_label.png，备选评估 D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\levir-mci-test_000693.png\\artifacts\\35c8dfb9\\result.json。"
+  },
+  "metadata": {
+    "sample": "levir-mci-test_000693.png",
+    "execution_status": "completed",
+    "model_attempts": 2,
+    "accepted": false,
+    "agent_record": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\levir-mci-test_000693.png\\agent_result.json"
+  }
+}

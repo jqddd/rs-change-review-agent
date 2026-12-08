@@ -1,0 +1,72 @@
+{
+  "dataset": "dsifn",
+  "duplicate_image_pairs": 0,
+  "inference_seconds": 29.879461599986826,
+  "input_manifest": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\DSIFN-CD\\annotated-test-all\\manifest.json",
+  "manifest_sha256": "6e0463213412fe602bc6c175ad6e318218c28beb751a7c46ee7290e09614735c",
+  "model": "bifa_sysu",
+  "native_size": 512,
+  "negative_pair_scores": {
+    "f1": null,
+    "fn": 0,
+    "fp": 0,
+    "image_count": 0,
+    "iou": null,
+    "pixel_accuracy": null,
+    "precision": null,
+    "recall": null,
+    "specificity": null,
+    "tn": 0,
+    "tp": 0
+  },
+  "peak_cuda_bytes": 783859712,
+  "positive_pair_scores": {
+    "f1": 0.1861995499178985,
+    "fn": 1825931,
+    "fp": 902877,
+    "image_count": 48,
+    "iou": 0.10265713072762231,
+    "pixel_accuracy": 0.7831338246663412,
+    "precision": 0.2569256067210071,
+    "recall": 0.14600698747959648,
+    "specificity": 0.9135572890706785,
+    "tn": 9541925,
+    "tp": 312179
+  },
+  "positive_pairs": 48,
+  "protocol": "native_nonoverlapping_windows_stitched_before_scoring",
+  "provenance": {
+    "device": "cuda",
+    "load_seconds": 2.466522200003965,
+    "model_input_size": 256,
+    "training_dataset": "SYSU-CD",
+    "weight_path": "D:\\AIProjects\\Change-Agent\\RS-Weight\\bifa\\SYSU.pth",
+    "weight_sha256": "eebc9903582f8b02afe0464a875ae5dcf1c8ae01a1def7696d647d9635e534c9"
+  },
+  "sample_count": 48,
+  "scores": {
+    "f1": 0.1861995499178985,
+    "fn": 1825931,
+    "fp": 902877,
+    "image_count": 48,
+    "iou": 0.10265713072762231,
+    "pixel_accuracy": 0.7831338246663412,
+    "precision": 0.2569256067210071,
+    "recall": 0.14600698747959648,
+    "specificity": 0.9135572890706785,
+    "tn": 9541925,
+    "tp": 312179
+  },
+  "source": {
+    "archive": "test-00000-of-00001.parquet",
+    "archive_sha256": "a6b05b19d9e3a166d8161951c9d43d63e5a3b282c0ad65349916a477b672c31f",
+    "revision": "5778c47e62fe767ad7c8b186871b0773f244bdc5",
+    "split_scope": "published test partition",
+    "url": "https://huggingface.co/datasets/EVER-Z/torchange_dsifn-cd",
+    "verification": "pinned release SHA256"
+  },
+  "source_pairs": 48,
+  "split_limit": "No new train/test overlap audit against the exact checkpoint's training files.",
+  "task": "binary_mixed_changes",
+  "tiles_per_pair": 4
+}

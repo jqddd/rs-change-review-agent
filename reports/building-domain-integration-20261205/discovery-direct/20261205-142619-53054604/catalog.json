@@ -1,0 +1,290 @@
+{
+  "tools": {
+    "rs_tinycd_whu_detect_buildings": {
+      "server": "tinycd_whu",
+      "name": "rs_tinycd_whu_detect_buildings",
+      "description": "Detect binary building changes with the official TinyCD WHU-CD checkpoint (aerial building-change candidate). Distinct from TinyCD LEVIR weights. Requires native aligned RGB PNG/JPEG 256x256; no resizing. Returns 0/1 mask, red preview, pixel statistics and exact weight provenance. No road classes, construction/demolition direction, alignment check, calibrated confidence or guarantee of best domain accuracy.",
+      "input_schema": {
+        "properties": {
+          "image_before": {
+            "description": "Absolute local path of T1, before-change RGB PNG/JPEG, exactly 256x256.",
+            "title": "Image Before",
+            "type": "string"
+          },
+          "image_after": {
+            "description": "Absolute local path of T2, after-change RGB PNG/JPEG, exactly 256x256, aligned with T1.",
+            "title": "Image After",
+            "type": "string"
+          },
+          "output_dir": {
+            "description": "Absolute local output directory; a unique child directory is created, without modifying inputs.",
+            "title": "Output Dir",
+            "type": "string"
+          }
+        },
+        "required": [
+          "image_before",
+          "image_after",
+          "output_dir"
+        ],
+        "title": "detectArguments",
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "default": "0.1",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "artifacts": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Artifacts",
+            "type": "array"
+          },
+          "diagnostics": {
+            "additionalProperties": true,
+            "title": "Diagnostics",
+            "type": "object"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          },
+          "elapsed_seconds": {
+            "title": "Elapsed Seconds",
+            "type": "number"
+          },
+          "provenance": {
+            "additionalProperties": true,
+            "title": "Provenance",
+            "type": "object"
+          }
+        },
+        "required": [
+          "run_id",
+          "summary",
+          "artifacts",
+          "diagnostics",
+          "warnings",
+          "elapsed_seconds",
+          "provenance"
+        ],
+        "title": "InferenceResult",
+        "type": "object"
+      },
+      "capabilities": [
+        {
+          "schema_version": "0.1",
+          "algorithm": "TinyCD_WHU",
+          "tool_name": "rs_tinycd_whu_detect_buildings",
+          "task": "building_change",
+          "input_modality": "RGB optical",
+          "input_formats": [
+            "PNG",
+            "JPEG"
+          ],
+          "input_size": [
+            256,
+            256
+          ],
+          "input_paths": "absolute paths on the MCP server computer",
+          "alignment": "inputs must already be aligned; not checked or corrected here",
+          "automatic_resize": false,
+          "supported_devices": [
+            "cpu",
+            "cuda:0"
+          ],
+          "device_selection": "server environment RS_DEVICE; auto prefers CUDA when available",
+          "training_dataset": "WHU-CD",
+          "output_labels": {
+            "0": "unchanged_or_other",
+            "1": "building_change"
+          },
+          "original_target_class": null,
+          "output_artifacts": [
+            "mask_label",
+            "mask_viz",
+            "run_record"
+          ],
+          "area_unit": "pixel",
+          "reports_construction_or_demolition": false,
+          "reports_calibrated_confidence": false,
+          "training_tool_exposed": false,
+          "model_loading": "lazy, cached within this service process",
+          "integration_validation_scope": "protocol and sample numerical compatibility; not autonomous scheduling or cross-dataset accuracy",
+          "trained_on": "WHU-CD",
+          "target_object": "building",
+          "output_encoding": "binary",
+          "method_family": "cnn",
+          "checkpoint_id": "tinycd-whu-official",
+          "domain_notes": "WHU-CD aerial building-change checkpoint; task/domain candidate, not verified best on arbitrary aerial images",
+          "cross_dataset_accuracy_verified": false,
+          "warnings": [
+            "WHU training does not guarantee generalization; no independent target-domain accuracy validation is claimed."
+          ]
+        }
+      ],
+      "result_contract": "rs_inference"
+    },
+    "rs_changer_s2looking_detect_buildings": {
+      "server": "changer_s2looking",
+      "name": "rs_changer_s2looking_detect_buildings",
+      "description": "Detect binary building changes using ChangerEx-R18 S2Looking task weights, a candidate for side-looking rural optical imagery. Requires native aligned RGB PNG/JPEG exactly 1024x1024, matching the author's whole-image test scale; no resizing. Rejects 256/512 inputs instead of silently enlarging them. Returns 0/1 mask, red preview, pixel statistics and weight provenance. No roads, construction/demolition direction, registration correction or calibrated confidence. Side-looking domain suitability is not independently verified.",
+      "input_schema": {
+        "properties": {
+          "image_before": {
+            "description": "Absolute local path of T1, before-change RGB PNG/JPEG, exactly 1024x1024.",
+            "title": "Image Before",
+            "type": "string"
+          },
+          "image_after": {
+            "description": "Absolute local path of T2, after-change RGB PNG/JPEG, exactly 1024x1024, aligned with T1.",
+            "title": "Image After",
+            "type": "string"
+          },
+          "output_dir": {
+            "description": "Absolute local output directory; a unique child directory is created, without modifying inputs.",
+            "title": "Output Dir",
+            "type": "string"
+          }
+        },
+        "required": [
+          "image_before",
+          "image_after",
+          "output_dir"
+        ],
+        "title": "detectArguments",
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "default": "0.1",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "artifacts": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Artifacts",
+            "type": "array"
+          },
+          "diagnostics": {
+            "additionalProperties": true,
+            "title": "Diagnostics",
+            "type": "object"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          },
+          "elapsed_seconds": {
+            "title": "Elapsed Seconds",
+            "type": "number"
+          },
+          "provenance": {
+            "additionalProperties": true,
+            "title": "Provenance",
+            "type": "object"
+          }
+        },
+        "required": [
+          "run_id",
+          "summary",
+          "artifacts",
+          "diagnostics",
+          "warnings",
+          "elapsed_seconds",
+          "provenance"
+        ],
+        "title": "InferenceResult",
+        "type": "object"
+      },
+      "capabilities": [
+        {
+          "schema_version": "0.1",
+          "algorithm": "Changer_S2Looking",
+          "tool_name": "rs_changer_s2looking_detect_buildings",
+          "task": "building_change",
+          "input_modality": "RGB optical",
+          "input_formats": [
+            "PNG",
+            "JPEG"
+          ],
+          "input_size": [
+            1024,
+            1024
+          ],
+          "input_paths": "absolute paths on the MCP server computer",
+          "alignment": "inputs must already be aligned; not checked or corrected here",
+          "automatic_resize": false,
+          "supported_devices": [
+            "cpu",
+            "cuda:0"
+          ],
+          "device_selection": "server environment RS_DEVICE; auto prefers CUDA when available",
+          "training_dataset": "S2Looking",
+          "output_labels": {
+            "0": "unchanged_or_other",
+            "1": "building_change"
+          },
+          "original_target_class": null,
+          "output_artifacts": [
+            "mask_label",
+            "mask_viz",
+            "run_record"
+          ],
+          "area_unit": "pixel",
+          "reports_construction_or_demolition": false,
+          "reports_calibrated_confidence": false,
+          "training_tool_exposed": false,
+          "model_loading": "lazy, cached within this service process",
+          "integration_validation_scope": "protocol and sample numerical compatibility; not autonomous scheduling or cross-dataset accuracy",
+          "trained_on": "S2Looking",
+          "target_object": "building",
+          "output_encoding": "binary",
+          "method_family": "cnn",
+          "checkpoint_id": "changer-r18-s2looking-official-20220726",
+          "domain_notes": "Side-looking rural building-change task candidate; no claim of best accuracy for arbitrary side-looking images",
+          "test_protocol": "native1024 whole-image; author training crop512; no automatic resizing/TTA",
+          "cross_dataset_accuracy_verified": false,
+          "warnings": [
+            "Inference port; protocol/numerical checks are not S2Looking test accuracy reproduction."
+          ]
+        }
+      ],
+      "result_contract": "rs_inference"
+    }
+  },
+  "discovery_errors": {}
+}

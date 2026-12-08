@@ -1,0 +1,23 @@
+{
+  "study_sha256": "5da5fc7a58ed287d3f7c8768a9fb5836c029628469c00f8026df4db6b05fb713",
+  "row": {
+    "dataset_id": "valaiscd",
+    "id": "sion-771",
+    "strategy": "llm_agent",
+    "selected_tool": null,
+    "accepted": false,
+    "model_calls": 0,
+    "model_seconds": 0,
+    "scheduler_seconds": 1.517213300000094,
+    "estimated_inference_and_scheduler_seconds": 1.517213300000094,
+    "reason": "上游输入检查显示 shared_gate_passed=false 且 known_alignment_failure=true，共同策略要求 shared_gate_passed 为 true 才允许候选推理，因此不满足推理前置条件，转人工复核。另：当前可用工具仅有 rs_evaluate_result 与 rs_compare_predictions，均无法执行建筑变化预测，无法实际获取预测并检查；参考成绩中 rs_changeformer_levir_detect_buildings 的 F1 最高（0.6883，耗时 0.157s），但未通过输入检查，不能选为主模型。"
+  },
+  "metadata": {
+    "sample": "valaiscd-sion-771",
+    "execution_status": "completed",
+    "model_attempts": 0,
+    "accepted": false,
+    "agent_record": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-771\\agent_result.json",
+    "decision_parsing": "strict_json"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "study_sha256": "5da5fc7a58ed287d3f7c8768a9fb5836c029628469c00f8026df4db6b05fb713",
+  "row": {
+    "dataset_id": "valaiscd",
+    "id": "sion-2714",
+    "strategy": "llm_agent",
+    "selected_tool": "rs_changeformer_levir_detect_buildings",
+    "accepted": false,
+    "model_calls": 2,
+    "model_seconds": 0.4223305000000437,
+    "scheduler_seconds": 5.672733499999595,
+    "estimated_inference_and_scheduler_seconds": 6.095063999999638,
+    "reason": "主模型 ChangeFormer（参考F1 0.6883，最高）经 rs_evaluate_result 检查为全背景（前景像素0/65536），已按规则调用唯一备选 MCI（参考F1 0.5774），其输出同样为全背景（changed_pixels=0），两候选均退化，故保留候选并转人工。限制：配准状态 unknown；预测为已验证回放而非实时推理；参考F1来自外部试点参考集，不构成精度保证或生产建议；像素数不等于栋数。主结果：D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-2714\\artifacts\\9756cadc\\mask_label.png；备选结果：D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-2714\\artifacts\\f271bd5f\\mask_label.png；评估记录：D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-2714\\artifacts\\886b2ec3\\result.json"
+  },
+  "metadata": {
+    "sample": "valaiscd-sion-2714",
+    "execution_status": "completed",
+    "model_attempts": 2,
+    "accepted": false,
+    "agent_record": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-2714\\agent_result.json",
+    "decision_parsing": "strict_json"
+  }
+}

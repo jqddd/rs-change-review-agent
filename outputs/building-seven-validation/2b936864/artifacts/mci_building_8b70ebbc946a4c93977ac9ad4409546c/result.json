@@ -1,0 +1,43 @@
+{
+  "schema_version": "0.1",
+  "run_id": "mci_building_8b70ebbc946a4c93977ac9ad4409546c",
+  "summary": "MCI building change mask",
+  "artifacts": [
+    {
+      "kind": "mask_label",
+      "path": "D:\\AIProjects\\Change-Agent\\outputs\\building-seven-validation\\2b936864\\artifacts\\mci_building_8b70ebbc946a4c93977ac9ad4409546c\\mask_label.png",
+      "labels": {
+        "0": "unchanged_or_other",
+        "1": "building_change"
+      }
+    },
+    {
+      "kind": "run_record",
+      "path": "D:\\AIProjects\\Change-Agent\\outputs\\building-seven-validation\\2b936864\\artifacts\\mci_building_8b70ebbc946a4c93977ac9ad4409546c\\result.json"
+    }
+  ],
+  "diagnostics": {
+    "changed_pixels": 0,
+    "total_pixels": 65536,
+    "labels": {
+      "0": "unchanged_or_other",
+      "1": "building_change"
+    }
+  },
+  "warnings": [],
+  "elapsed_seconds": 16.77611240000988,
+  "provenance": {
+    "algorithm": "MCI",
+    "training_dataset": "LEVIR-MCI",
+    "device": "cuda:0",
+    "inputs": {
+      "image_before": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\ValaisCD\\patches\\test\\636-before.png",
+      "image_after": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\ValaisCD\\patches\\test\\636-after.png"
+    },
+    "input_sha256": {
+      "image_before": "605d0ef55f685b080123cf17aac4e218200017f9865bf7757adf1b91a463789c",
+      "image_after": "700dc5e38be79ed3dcf2a94d0d52a042d06b21f5703428270ab6ad78c24c69ff"
+    },
+    "weight_sha256": "34c6926342c40fdd6d50b43d50257cb46cb6b61763448de9ee551828a64b3eb9"
+  }
+}

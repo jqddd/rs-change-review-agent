@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Change-Agent · 测试问答回放</title>
+  <link rel="stylesheet" href="styles.css?v=input-previews-20261201">
+  <script src="data.js?v=input-previews-20261201" defer></script>
+  <script src="app.js?v=input-previews-20261201" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon" aria-hidden="true">C</span><div><strong>Change-Agent</strong><span>遥感变化检测 · 测试问答回放</span></div></div>
+    <div class="header-right"><span class="local-tag">本机记录</span><span id="model"></span></div>
+  </header>
+  <div class="workspace">
+    <aside class="sidebar" aria-label="测试用例">
+      <div class="sidebar-heading"><h1>测试用例</h1><span id="case-count"></span></div>
+      <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="搜索场景、算法或问题" aria-label="搜索测试用例"></label>
+      <label class="sr-only" for="group">能力分组</label><select id="group"><option value="">全部能力模块</option></select>
+      <div class="filter-row" aria-label="测试类型"><button class="filter active" data-filter="all">全部</button><button class="filter" data-filter="execution">工具执行</button><button class="filter" data-filter="refusal">边界拒绝</button></div>
+      <nav id="case-list" aria-label="选择测试用例"></nav>
+      <div class="sidebar-footer">回放真实记录，不会重新运行模型。<br>选择用例查看完整问答与执行证据。</div>
+    </aside>
+    <main id="main">
+      <section class="overview" aria-label="验收概览"><div><span>开发用例</span><strong id="total-cases">—</strong></div><div><span>执行检查通过</span><strong id="passed">—</strong></div><div><span>MCP 服务 / 工具</span><strong id="tool-count">—</strong></div><div><span>已核对产物</span><strong id="artifact-count">—</strong></div></section>
+      <p class="scope-note"><span aria-hidden="true">ⓘ</span> 累计开发验收记录，包含断点复用；通过调用检查不等于真实场景精度通过。多数非 RGB 样例为合成或受控数据。</p>
+      <section class="case-header"><div><p class="eyebrow" id="case-group"></p><h2 id="case-title"></h2><p id="case-meta"></p></div><button id="export" class="outline-button">导出本例问答</button></section>
+      <div class="tabs" role="tablist" aria-label="用例详情"><button role="tab" id="tab-chat" data-tab="chat" aria-selected="true" aria-controls="panel-chat">完整问答</button><button role="tab" id="tab-files" data-tab="files" aria-selected="false" aria-controls="panel-files">输入与结果文件 <span id="file-count"></span></button><button role="tab" id="tab-raw" data-tab="raw" aria-selected="false" aria-controls="panel-raw">原始交互记录</button></div>
+      <section id="panel-chat" role="tabpanel" aria-labelledby="tab-chat">
+        <div class="replay-toolbar"><span id="step-info"></span><div><button id="replay" class="text-button">分步回放</button><button id="next-step" class="outline-button" hidden>下一步</button><button id="show-all" class="text-button" hidden>显示全部</button></div></div>
+        <div id="conversation" class="conversation" aria-live="polite"></div>
+      </section>
+      <section id="panel-files" role="tabpanel" aria-labelledby="tab-files" hidden></section>
+      <section id="panel-raw" role="tabpanel" aria-labelledby="tab-raw" hidden></section>
+      <footer class="case-footer"><span id="record-source"></span><div><button id="previous" class="text-button">上一个用例</button><button id="next-case" class="text-button">下一个用例</button></div></footer>
+    </main>
+  </div>
+  <dialog id="image-dialog"><button id="close-image" aria-label="关闭图片">关闭</button><img id="large-image" alt=""><p id="large-image-caption"></p></dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

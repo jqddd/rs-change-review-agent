@@ -1,0 +1,143 @@
+{
+  "schema_version": "0.1",
+  "run_id": "2014484a44bb4f289ab0b95184c8d92c",
+  "summary": "alignment status=unknown; reason=weak_or_ambiguous_phase_peak",
+  "artifacts": [
+    {
+      "kind": "tool_record",
+      "path": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-cli-smoke\\alignment_check_2014484a44bb4f289ab0b95184c8d92c\\result.json"
+    }
+  ],
+  "diagnostics": {
+    "status": "unknown",
+    "method": "phase",
+    "reason": "weak_or_ambiguous_phase_peak",
+    "diagnostics": {
+      "reference_texture": {
+        "std_0_to_1": 0.17243999242782593,
+        "gradient_rms_0_to_1_per_px": 0.06631433218717575,
+        "periodic_autocorrelation": 0.5873145933112928
+      },
+      "moving_texture": {
+        "std_0_to_1": 0.20590148866176605,
+        "gradient_rms_0_to_1_per_px": 0.06408542394638062,
+        "periodic_autocorrelation": 0.7484757068415658
+      },
+      "phase_shift_reference_to_moving_px": [
+        24.286325199854247,
+        -49.26693080911721
+      ],
+      "phase_response": -0.0006412317743524909
+    },
+    "transform": null,
+    "input_metadata": {
+      "image_before": {
+        "path": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+        "format": "PNG",
+        "mode": "RGB",
+        "shape": [
+          256,
+          256,
+          3
+        ],
+        "dtype": "uint8",
+        "bits_per_channel": 8,
+        "exif_orientation": 1,
+        "exif_transposed": false
+      },
+      "image_after": {
+        "path": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\B.png",
+        "format": "PNG",
+        "mode": "RGB",
+        "shape": [
+          256,
+          256,
+          3
+        ],
+        "dtype": "uint8",
+        "bits_per_channel": 8,
+        "exif_orientation": 1,
+        "exif_transposed": false
+      }
+    },
+    "config": {
+      "method": "phase",
+      "max_displacement_px": 24.0,
+      "min_overlap_fraction": 0.8,
+      "noop_displacement_px": 0.5,
+      "min_texture_std": 0.02,
+      "min_gradient_rms": 0.008,
+      "max_periodic_autocorrelation": 0.95,
+      "min_phase_response": 0.15,
+      "min_correlation": 0.65,
+      "min_correlation_gain": 0.03,
+      "ecc_max_iterations": 200,
+      "ecc_epsilon": 1e-06,
+      "ecc_stability_px": 0.02,
+      "ecc_max_refinement_px": 2.0
+    },
+    "warnings": [
+      "Internal image-similarity checks are not independent accuracy validation, TRE, or calibrated confidence.",
+      "Only global translation is modeled; real temporal changes, rotation, scale and parallax may invalidate the estimate.",
+      "No georeferencing or NoData mask is interpreted. Explicit NoData and transparent inputs are unsupported.",
+      "Raw stored pixels are used; EXIF orientation is recorded but not applied."
+    ],
+    "threshold_profile": "uncalibrated_translation_v1"
+  },
+  "warnings": [
+    "Internal image-similarity checks are not independent accuracy validation, TRE, or calibrated confidence.",
+    "Only global translation is modeled; real temporal changes, rotation, scale and parallax may invalidate the estimate.",
+    "No georeferencing or NoData mask is interpreted. Explicit NoData and transparent inputs are unsupported.",
+    "Raw stored pixels are used; EXIF orientation is recorded but not applied.",
+    "Thresholds are conservative uncalibrated screening gates, not independently validated registration accuracy."
+  ],
+  "elapsed_seconds": 0.020694500000000282,
+  "provenance": {
+    "algorithm": "OpenCV phase translation inspection",
+    "algorithm_version": "0.1.0",
+    "weights": "not_applicable",
+    "capability": {
+      "output_encoding": "diagnostics_json+pixel_transform",
+      "target_object": "global_translation",
+      "trained_on": "not_applicable",
+      "input_size": 256,
+      "method_family": "phase_correlation"
+    },
+    "configuration": {
+      "method": "phase",
+      "max_displacement_px": 24.0,
+      "min_overlap_fraction": 0.8,
+      "noop_displacement_px": 0.5,
+      "min_texture_std": 0.02,
+      "min_gradient_rms": 0.008,
+      "max_periodic_autocorrelation": 0.95,
+      "min_phase_response": 0.15,
+      "min_correlation": 0.65,
+      "min_correlation_gain": 0.03,
+      "ecc_max_iterations": 200,
+      "ecc_epsilon": 1e-06,
+      "ecc_stability_px": 0.02,
+      "ecc_max_refinement_px": 2.0
+    },
+    "inputs": {
+      "image_before": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+      "image_after": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\B.png"
+    },
+    "input_sha256": {
+      "image_before": "8daa481c2b006e5e57cc995c29cf26418e2a731956f834a74604926d617a4890",
+      "image_after": "2c8812020691a0960bac4620fd4051fe1cd96f4172cff07501f533c426a6ca1f"
+    },
+    "source_sha256": {
+      "tools/review_tool_utils.py": "524608ff6fac525f2d7fd6e97b8530f56f4a6b0e807f865de14ff3856aa174d4",
+      "tools/alignment_check_tool.py": "20930d4832ca8e36fcd8f1a86b2fc93db6aef59c4914568cf30c2d56f383295f",
+      "algorithms/registration/inference.py": "abbaf7e3bc83e0c8ace5d0c3cc1ede7715e1f6fbc37b5cf4659b2033dd1efb64"
+    },
+    "runtime": {
+      "numpy": "1.25.2",
+      "opencv": "4.8.0"
+    },
+    "timing_scope": "input hashes+reads+validation+algorithm+artifact writes; excludes final result.json write",
+    "original_inputs_modified": false,
+    "coordinate_system": "raw pixel_xy_top_left; no georeferencing"
+  }
+}

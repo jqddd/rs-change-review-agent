@@ -1,0 +1,70 @@
+{
+  "dataset": "jl1trees",
+  "duplicate_image_pairs": 0,
+  "inference_seconds": 54.06653800001368,
+  "input_manifest": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\JL1-CD-Trees\\annotated-test-all\\manifest.json",
+  "manifest_sha256": "a5296da45a834ba28546617a5e42d6fcd1f28ae02e6c68868b4da459fa1a4207",
+  "model": "forest_chat",
+  "native_size": 512,
+  "negative_pair_scores": {
+    "f1": null,
+    "fn": 0,
+    "fp": 0,
+    "image_count": 0,
+    "iou": null,
+    "pixel_accuracy": null,
+    "precision": null,
+    "recall": null,
+    "specificity": null,
+    "tn": 0,
+    "tp": 0
+  },
+  "peak_cuda_bytes": 688448512,
+  "positive_pair_scores": {
+    "f1": 0.34377255051738387,
+    "fn": 994670,
+    "fp": 558560,
+    "image_count": 83,
+    "iou": 0.20756361128103143,
+    "pixel_accuracy": 0.9286132260977503,
+    "precision": 0.42142057325520327,
+    "recall": 0.29028639844624615,
+    "specificity": 0.9725610215890861,
+    "tn": 19797883,
+    "tp": 406839
+  },
+  "positive_pairs": 83,
+  "protocol": "native_nonoverlapping_windows_stitched_before_scoring",
+  "provenance": {
+    "device": "cuda:0",
+    "load_seconds": 11.13622960000066,
+    "model_input_size": 256,
+    "training_dataset": "Forest-Change",
+    "weight_path": "D:\\AIProjects\\Change-Agent\\RS-Weight\\forest_change\\Forest-Change_model.pth",
+    "weight_sha256": "15e9b59706654d93990479078f5a1f2243617efa8891022643436856814c849c"
+  },
+  "sample_count": 83,
+  "scores": {
+    "f1": 0.34377255051738387,
+    "fn": 994670,
+    "fp": 558560,
+    "image_count": 83,
+    "iou": 0.20756361128103143,
+    "pixel_accuracy": 0.9286132260977503,
+    "precision": 0.42142057325520327,
+    "recall": 0.29028639844624615,
+    "specificity": 0.9725610215890861,
+    "tn": 19797883,
+    "tp": 406839
+  },
+  "source": {
+    "revision": "60a648583f839778ad32a51df232eb62c5b218ef",
+    "split_scope": "tree-selected scenes with published general binary change labels",
+    "url": "https://huggingface.co/datasets/JimmyBrocko/JL1-CD-Trees",
+    "verification": "pinned image and annotation blob digests"
+  },
+  "source_pairs": 83,
+  "split_limit": "No new train/test overlap audit against the exact checkpoint's training files.",
+  "task": "tree_selected_general_change_transfer_diagnostic",
+  "tiles_per_pair": 4
+}

@@ -1,0 +1,23 @@
+{
+  "study_sha256": "5da5fc7a58ed287d3f7c8768a9fb5836c029628469c00f8026df4db6b05fb713",
+  "row": {
+    "dataset_id": "valaiscd",
+    "id": "sion-7614",
+    "strategy": "llm_agent",
+    "selected_tool": "rs_changeformer_levir_detect_buildings",
+    "accepted": false,
+    "model_calls": 2,
+    "model_seconds": 0.40221299999984694,
+    "scheduler_seconds": 6.737909999999829,
+    "estimated_inference_and_scheduler_seconds": 7.140122999999676,
+    "reason": "按参考F1优先（0.6883，最高）选 rs_changeformer_levir_detect_buildings 为主模型，实际推理输出全背景（changed_pixels=0），rs_evaluate_result 确认 state=all_background（前景0/有效65536），属退化结果；按规则仅调用一个备选 rs_mci_detect_buildings（参考F1 0.5774，次高），其输出仅3个变化像素，同样近乎退化，故保留候选并转人工。限制：预测为已验证回放而非实时推理；配准状态 unknown 作为限制保留；参考F1来自同协议参考集，非本场景独立精度证据，不构成生产推荐或精度保证；像素数不等于栋数，变化不自动等于新增或拆除。产物路径：主模型掩膜 D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-7614\\artifacts\\54c4fb73\\mask_label.png，评估记录 D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-7614\\artifacts\\afd13bcf\\result.json，备选掩膜 D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-7614\\artifacts\\dbb2ee94\\mask_label.png。"
+  },
+  "metadata": {
+    "sample": "valaiscd-sion-7614",
+    "execution_status": "completed",
+    "model_attempts": 2,
+    "accepted": false,
+    "agent_record": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-7614\\agent_result.json",
+    "decision_parsing": "strict_json"
+  }
+}

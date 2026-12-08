@@ -1,0 +1,123 @@
+{
+  "schema_version": "0.1",
+  "run_id": "cold_93f980f70cc34125bc3ebe4f1a2130d6",
+  "summary": "Official retrospective COLD fitted 1 segments and 0 confirmed spectral break(s) for one point; causes unconfirmed.",
+  "artifacts": [
+    {
+      "kind": "native_segments",
+      "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t16-native\\cold_93f980f70cc34125bc3ebe4f1a2130d6\\native_segments.npz",
+      "encoding": "safe NPZ structured dtype, allow_pickle=False"
+    },
+    {
+      "kind": "segments",
+      "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t16-native\\cold_93f980f70cc34125bc3ebe4f1a2130d6\\segments.json"
+    },
+    {
+      "kind": "trajectory",
+      "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t16-native\\cold_93f980f70cc34125bc3ebe4f1a2130d6\\trajectory.csv",
+      "coordinate_system": "point time series"
+    },
+    {
+      "kind": "breakpoints",
+      "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t16-native\\cold_93f980f70cc34125bc3ebe4f1a2130d6\\breakpoints.csv"
+    },
+    {
+      "kind": "run_record",
+      "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t16-native\\cold_93f980f70cc34125bc3ebe4f1a2130d6\\result.json"
+    }
+  ],
+  "diagnostics": {
+    "segment_count": 1,
+    "break_count": 0,
+    "confirmed_break_count": 0,
+    "breakpoints": [],
+    "observations": 480,
+    "usable_clear_or_water_observations": 463,
+    "first_observation": "2000-01-01",
+    "last_observation": "2020-12-25",
+    "as_of": "2020-12-25",
+    "analysis_type": "retrospective",
+    "online_detection_delay_reported": false,
+    "policy": {
+      "profile_id": "cold-flex-six-band-retrospective-research-v1",
+      "calibration_status": "experimental",
+      "minimum_clear_observations": 48,
+      "minimum_history_days": 730,
+      "p_cg": 0.99,
+      "conse": 6,
+      "gap_days": 365.25,
+      "lam": 20,
+      "tmask_b1_index": 2,
+      "tmask_b2_index": 5,
+      "trajectory_interval_days": 30,
+      "empirical_category_threshold": -200
+    },
+    "policy_sha256": "ca332876dc5de4f1f6d31960a21dd9fe63014b8c8ebb311e98cabce0355dfdcb",
+    "calibrated": false
+  },
+  "warnings": [
+    "Dense-history single-point retrospective COLD, not whole-raster processing, online S-CCD or annual LandTrendr.",
+    "Native change_prob is algorithm support in 0..100, not an independently calibrated probability.",
+    "Official empirical disturbance/regrowth/afforestation categories are spectral hypotheses using later fitted segments; no forest extent, causal diagnosis or restoration success is established.",
+    "Trajectory only within native fitted segment support; gaps and times outside support remain empty, with no extrapolation.",
+    "No thermal band is fabricated: six optical bands use the official COLD flexible-band API."
+  ],
+  "elapsed_seconds": 0.07654329999058973,
+  "provenance": {
+    "algorithm": "official pyxccd.cold_detect_flex",
+    "pyxccd_version": "1.1.1",
+    "numpy_version": "2.0.2",
+    "device": "cpu",
+    "identity": {
+      "pixel_id": "synthetic-point-stable",
+      "sensor": "constructed optical six-band sequence",
+      "processing_level": "synthetic_scaled_reflectance",
+      "bands": [
+        "blue",
+        "green",
+        "red",
+        "nir",
+        "swir1",
+        "swir2"
+      ],
+      "units": "reflectance_scaled_10000",
+      "spatial_reference": {
+        "type": "unreferenced_point",
+        "source_id": "synthetic-cold-controlled-stable"
+      }
+    },
+    "source": {
+      "kind": "synthetic",
+      "real_event": false,
+      "scenario": "stable",
+      "description": "Constructed seasonal optical point sequence. Large sustained step(s) check native sensitivity, not real-event precision or calibrated recovery."
+    },
+    "bands": [
+      "blue",
+      "green",
+      "red",
+      "nir",
+      "swir1",
+      "swir2"
+    ],
+    "tmask_indices_one_based": [
+      2,
+      5
+    ],
+    "thermal_band_used": false,
+    "inputs": [
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t16\\stable\\analysis_manifest.json",
+        "sha256": "8208cb801eef58701a46d30856222e1590f6e3cff0c5bbd894298be1829aaff7"
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t16\\stable\\series.npz",
+        "sha256": "096558cda0bba9d4f0e56c296b360763eb0ea119acb48a3d4d631f24109b48d1"
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t16\\stable\\policy.json",
+        "sha256": "ca332876dc5de4f1f6d31960a21dd9fe63014b8c8ebb311e98cabce0355dfdcb"
+      }
+    ]
+  }
+}

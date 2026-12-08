@@ -1,0 +1,228 @@
+{
+  "alignment": "unknown",
+  "declared_domain_route": {
+    "candidates": [
+      {
+        "checkpoint_sha256": "743645b87199c96bd0c3271ae5df6f0918b3f1d84618dfb9396843ca08ee4a3e",
+        "evidence": {
+          "checkpoint_sha256": "743645b87199c96bd0c3271ae5df6f0918b3f1d84618dfb9396843ca08ee4a3e",
+          "dataset_id": "levir-mci",
+          "evidence_limit": "local tile subset; geographic and training overlap unverified",
+          "mean_inference_seconds": 0.05222958749800455,
+          "metrics": {
+            "f1": 0.9335125393285885,
+            "fn": 5821,
+            "fp": 5062,
+            "iou": 0.8753150634709683,
+            "pixel_accuracy": 0.9930807749430338,
+            "precision": 0.9378613603721935,
+            "recall": 0.9292038627131425,
+            "specificity": 0.996604147743053,
+            "tn": 1485580,
+            "tp": 76401
+          },
+          "protocol_id": "53fdd2f0f174f38c1a0f58404b4ee9427d41f2e9f71daa0b4df7b41a4287711d",
+          "sample_count": 24,
+          "source": "D:\\AIProjects\\Change-Agent\\reports\\domain-review-20261205\\ee87c46f56\\split.json",
+          "subset_role": "routing_reference",
+          "task": "building_change",
+          "tool": "rs_tinycd_detect_buildings"
+        },
+        "input_size": [
+          256,
+          256
+        ],
+        "reason": "matching_task_dataset_and_checkpoint_with_local_measurement",
+        "status": "measured_candidate",
+        "tool": "rs_tinycd_detect_buildings",
+        "training_dataset_id": "levir"
+      },
+      {
+        "checkpoint_sha256": "13759cd8ccaa1397ad086a848f6d306ccc51df1ae468aecdfc2a7722fc5a8fb4",
+        "evidence": {
+          "checkpoint_sha256": "13759cd8ccaa1397ad086a848f6d306ccc51df1ae468aecdfc2a7722fc5a8fb4",
+          "dataset_id": "levir-mci",
+          "evidence_limit": "local tile subset; geographic and training overlap unverified",
+          "mean_inference_seconds": 0.04021283750383494,
+          "metrics": {
+            "f1": 0.6187562037406114,
+            "fn": 42638,
+            "fp": 6141,
+            "iou": 0.44797030431289114,
+            "pixel_accuracy": 0.9689871470133463,
+            "precision": 0.8656971022416621,
+            "recall": 0.4814283281846708,
+            "specificity": 0.9958802985559242,
+            "tn": 1484501,
+            "tp": 39584
+          },
+          "protocol_id": "53fdd2f0f174f38c1a0f58404b4ee9427d41f2e9f71daa0b4df7b41a4287711d",
+          "sample_count": 24,
+          "source": "D:\\AIProjects\\Change-Agent\\reports\\domain-review-20261205\\ee87c46f56\\split.json",
+          "subset_role": "routing_reference",
+          "task": "building_change",
+          "tool": "rs_tinycd_whu_detect_buildings"
+        },
+        "input_size": [
+          256,
+          256
+        ],
+        "reason": "matching_task_dataset_and_checkpoint_with_local_measurement",
+        "status": "measured_candidate",
+        "tool": "rs_tinycd_whu_detect_buildings",
+        "training_dataset_id": "whu"
+      },
+      {
+        "input_size": [
+          1024,
+          1024
+        ],
+        "reason": "rgb_grid_or_alignment",
+        "status": "input_incompatible",
+        "tool": "rs_changer_s2looking_detect_buildings",
+        "training_dataset_id": "s2looking"
+      }
+    ],
+    "decision": "route_using_local_reference",
+    "declared_dataset_id": "levir-mci",
+    "evidence_comparable": true,
+    "primary": {
+      "checkpoint_sha256": "743645b87199c96bd0c3271ae5df6f0918b3f1d84618dfb9396843ca08ee4a3e",
+      "evidence": {
+        "checkpoint_sha256": "743645b87199c96bd0c3271ae5df6f0918b3f1d84618dfb9396843ca08ee4a3e",
+        "dataset_id": "levir-mci",
+        "evidence_limit": "local tile subset; geographic and training overlap unverified",
+        "mean_inference_seconds": 0.05222958749800455,
+        "metrics": {
+          "f1": 0.9335125393285885,
+          "fn": 5821,
+          "fp": 5062,
+          "iou": 0.8753150634709683,
+          "pixel_accuracy": 0.9930807749430338,
+          "precision": 0.9378613603721935,
+          "recall": 0.9292038627131425,
+          "specificity": 0.996604147743053,
+          "tn": 1485580,
+          "tp": 76401
+        },
+        "protocol_id": "53fdd2f0f174f38c1a0f58404b4ee9427d41f2e9f71daa0b4df7b41a4287711d",
+        "sample_count": 24,
+        "source": "D:\\AIProjects\\Change-Agent\\reports\\domain-review-20261205\\ee87c46f56\\split.json",
+        "subset_role": "routing_reference",
+        "task": "building_change",
+        "tool": "rs_tinycd_detect_buildings"
+      },
+      "input_size": [
+        256,
+        256
+      ],
+      "reason": "matching_task_dataset_and_checkpoint_with_local_measurement",
+      "status": "measured_candidate",
+      "tool": "rs_tinycd_detect_buildings",
+      "training_dataset_id": "levir"
+    },
+    "scope": "building_change; dataset identity supplied by caller, local references have stated limits",
+    "secondary": {
+      "checkpoint_sha256": "13759cd8ccaa1397ad086a848f6d306ccc51df1ae468aecdfc2a7722fc5a8fb4",
+      "evidence": {
+        "checkpoint_sha256": "13759cd8ccaa1397ad086a848f6d306ccc51df1ae468aecdfc2a7722fc5a8fb4",
+        "dataset_id": "levir-mci",
+        "evidence_limit": "local tile subset; geographic and training overlap unverified",
+        "mean_inference_seconds": 0.04021283750383494,
+        "metrics": {
+          "f1": 0.6187562037406114,
+          "fn": 42638,
+          "fp": 6141,
+          "iou": 0.44797030431289114,
+          "pixel_accuracy": 0.9689871470133463,
+          "precision": 0.8656971022416621,
+          "recall": 0.4814283281846708,
+          "specificity": 0.9958802985559242,
+          "tn": 1484501,
+          "tp": 39584
+        },
+        "protocol_id": "53fdd2f0f174f38c1a0f58404b4ee9427d41f2e9f71daa0b4df7b41a4287711d",
+        "sample_count": 24,
+        "source": "D:\\AIProjects\\Change-Agent\\reports\\domain-review-20261205\\ee87c46f56\\split.json",
+        "subset_role": "routing_reference",
+        "task": "building_change",
+        "tool": "rs_tinycd_whu_detect_buildings"
+      },
+      "input_size": [
+        256,
+        256
+      ],
+      "reason": "matching_task_dataset_and_checkpoint_with_local_measurement",
+      "status": "measured_candidate",
+      "tool": "rs_tinycd_whu_detect_buildings",
+      "training_dataset_id": "whu"
+    },
+    "secondary_budget": 1
+  },
+  "matcher": {
+    "candidates": [
+      {
+        "dataset_id": "levir-mci",
+        "distance": 0.8121223570232566,
+        "feature_distances": {
+          "brightness": 0.7954181157079417,
+          "contrast": 1.0339770610470533,
+          "entropy": 0.770567392677901,
+          "texture": 0.6485268586601305
+        },
+        "reference_samples": 24
+      }
+    ],
+    "missing_fields": [
+      "sensor",
+      "time",
+      "pixel_size",
+      "cloud_fraction"
+    ],
+    "score_kind": "descriptive_statistical_distance",
+    "uncertainty": "limited_reference_coverage"
+  },
+  "unidentified_domain_route": {
+    "candidates": [
+      {
+        "checkpoint_sha256": "743645b87199c96bd0c3271ae5df6f0918b3f1d84618dfb9396843ca08ee4a3e",
+        "input_size": [
+          256,
+          256
+        ],
+        "reason": "no_matching_local_accuracy_evidence",
+        "status": "compatible_unverified",
+        "tool": "rs_tinycd_detect_buildings",
+        "training_dataset_id": "levir"
+      },
+      {
+        "checkpoint_sha256": "13759cd8ccaa1397ad086a848f6d306ccc51df1ae468aecdfc2a7722fc5a8fb4",
+        "input_size": [
+          256,
+          256
+        ],
+        "reason": "no_matching_local_accuracy_evidence",
+        "status": "compatible_unverified",
+        "tool": "rs_tinycd_whu_detect_buildings",
+        "training_dataset_id": "whu"
+      },
+      {
+        "input_size": [
+          1024,
+          1024
+        ],
+        "reason": "rgb_grid_or_alignment",
+        "status": "input_incompatible",
+        "tool": "rs_changer_s2looking_detect_buildings",
+        "training_dataset_id": "s2looking"
+      }
+    ],
+    "decision": "manual_review",
+    "declared_dataset_id": null,
+    "evidence_comparable": true,
+    "primary": null,
+    "scope": "building_change; dataset identity supplied by caller, local references have stated limits",
+    "secondary": null,
+    "secondary_budget": 1
+  }
+}

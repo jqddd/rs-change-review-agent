@@ -1,0 +1,104 @@
+{
+  "cases": [
+    {
+      "case": "irmad",
+      "tool": "rs_irmad_detect_spectral_changes",
+      "inference_succeeded": true,
+      "contract_passed": true,
+      "expected_error": null,
+      "scope": "synthetic planted spectral change; numerical/contract check",
+      "record": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\mcp\\irmad\\invocations.json",
+      "diagnostics": {
+        "candidate_pixels": 990,
+        "valid_pixels": 4096,
+        "iterations": 4,
+        "converged": true,
+        "iteration_history": [
+          {
+            "iteration": 1,
+            "correlations": [
+              0.9997407230935218,
+              0.9997334250620045,
+              0.9997197003977427,
+              0.818840540512207
+            ],
+            "maximum_correlation_delta": null,
+            "effective_samples": 4096.0
+          },
+          {
+            "iteration": 2,
+            "correlations": [
+              0.999835807772948,
+              0.9998319605627165,
+              0.9998222795905092,
+              0.9988096746887754
+            ],
+            "maximum_correlation_delta": 0.17996913417656835,
+            "effective_samples": 3168.761110584004
+          },
+          {
+            "iteration": 3,
+            "correlations": [
+              0.9998703343787799,
+              0.9998641413557878,
+              0.9998576278969805,
+              0.9997569539486831
+            ],
+            "maximum_correlation_delta": 0.000947279259907785,
+            "effective_samples": 2589.0821977843875
+          },
+          {
+            "iteration": 4,
+            "correlations": [
+              0.9998905133642979,
+              0.9998821641190305,
+              0.9998773390453012,
+              0.9998424921115387
+            ],
+            "maximum_correlation_delta": 8.5538162855614e-05,
+            "effective_samples": 2036.09378639804
+          }
+        ],
+        "policy": {
+          "calibration_status": "experimental",
+          "change_tail_threshold": 0.01,
+          "max_iterations": 50,
+          "tolerance": 0.0001
+        }
+      }
+    },
+    {
+      "case": "c2c",
+      "tool": "rs_c2c_compare_pointclouds",
+      "inference_succeeded": true,
+      "contract_passed": true,
+      "expected_error": null,
+      "scope": "synthetic analytic point clouds; exact-neighbour check",
+      "record": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\mcp\\c2c\\invocations.json",
+      "diagnostics": {
+        "after_points": 200,
+        "before_points": 200,
+        "candidate_points": 27,
+        "maximum_distance_m": 2.0,
+        "mean_distance_m": 0.1836663162910939,
+        "policy": {
+          "calibration_status": "experimental",
+          "distance_threshold_m": 0.3
+        },
+        "registration_error_m": 0.01
+      }
+    },
+    {
+      "case": "landslide4sense_missing_checkpoint",
+      "tool": "rs_landslide4sense_segment_landslides",
+      "inference_succeeded": false,
+      "contract_passed": true,
+      "expected_error": "checkpoint unavailable locally",
+      "scope": "explicit missing-weight rejection, NOT successful inference",
+      "record": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\mcp\\landslide4sense_missing_checkpoint\\invocations.json",
+      "error": "RuntimeError: Error executing tool rs_landslide4sense_segment_landslides: landslide4sense: ValueError: Official Landslide4Sense checkpoint unavailable locally. The published IARAI Nextcloud link currently fails TLS; supply and audit the official batch3500_F1_7396.pth first. No random-weight prediction is returned."
+    }
+  ],
+  "all_contract_checks_passed": true,
+  "independent_domain_accuracy_validated": false
+}

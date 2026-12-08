@@ -1,0 +1,515 @@
+{
+  "schema_version": "1.0",
+  "models": {
+    "R031": {
+      "tasks": [
+        "T01",
+        "T02"
+      ],
+      "task_tools": {
+        "T02": "rs_mci_detect_roads",
+        "T01": "rs_mci_detect_buildings"
+      }
+    },
+    "R045": {
+      "signature": {
+        "dataset": "GOOGLE/DYNAMICWORLD/V1"
+      },
+      "required": [
+        "observations",
+        "windows.before",
+        "windows.after",
+        "probability_band_order",
+        "policy_path",
+        "policy_sha256"
+      ]
+    },
+    "R048": {
+      "signature": {
+        "identity.units": "reflectance_scaled_10000"
+      },
+      "required": [
+        "identity.bands",
+        "identity.pixel_id",
+        "series_path",
+        "as_of",
+        "policy_path",
+        "policy_sha256"
+      ],
+      "operation_tools": {
+        "detect": "rs_sccd_initialize_monitor",
+        "initialize": "rs_sccd_initialize_monitor",
+        "update": "rs_sccd_update_monitor"
+      }
+    },
+    "R052": {
+      "signature": {
+        "task": "floodvit_sar"
+      },
+      "required": [
+        "aligned",
+        "pre_event_1.path",
+        "pre_event_1.date",
+        "pre_event_2.path",
+        "pre_event_2.date",
+        "post_event.path",
+        "post_event.date"
+      ],
+      "equals": {
+        "aligned": true,
+        "pre_event_1.product": "GRD",
+        "pre_event_2.product": "GRD",
+        "post_event.product": "GRD",
+        "post_event.band_ids": [
+          "VV",
+          "VH"
+        ],
+        "post_event.unit": "sigma0_linear_power"
+      },
+      "observation_paths": [
+        "pre_event_1",
+        "pre_event_2",
+        "post_event"
+      ],
+      "size": [
+        224,
+        224
+      ]
+    },
+    "R056": {
+      "signature": {
+        "task": "worldfloods_water_pair"
+      },
+      "required": [
+        "before.path",
+        "before.date",
+        "after.path",
+        "after.date",
+        "before.valid_mask",
+        "after.valid_mask",
+        "policy"
+      ],
+      "equals": {
+        "aligned": true,
+        "before.processing_level": "L1C",
+        "after.processing_level": "L1C",
+        "before.band_ids": [
+          "B02",
+          "B03",
+          "B04",
+          "B08"
+        ],
+        "after.band_ids": [
+          "B02",
+          "B03",
+          "B04",
+          "B08"
+        ]
+      },
+      "observation_paths": [
+        "before",
+        "after"
+      ],
+      "band_count": 4
+    },
+    "R057": {
+      "signature": {
+        "task_id": "T08"
+      },
+      "required": [
+        "event_date",
+        "before.path",
+        "before.date",
+        "after.path",
+        "after.date",
+        "permanent_water.path",
+        "pre_event_water.path",
+        "slope.path",
+        "valid_mask",
+        "policy_profile"
+      ],
+      "equals": {
+        "before.sensor": "Sentinel-1",
+        "after.sensor": "Sentinel-1",
+        "before.radiometric_calibrated": true,
+        "after.radiometric_calibrated": true,
+        "before.terrain_corrected": true,
+        "after.terrain_corrected": true
+      },
+      "observation_paths": [
+        "before",
+        "after"
+      ]
+    },
+    "R058": {
+      "signature": {
+        "task": "burn_change_dnbr"
+      },
+      "required": [
+        "before.date",
+        "after.date",
+        "before.nir",
+        "before.swir2",
+        "after.nir",
+        "after.swir2",
+        "before.valid_mask",
+        "after.valid_mask",
+        "policy_path"
+      ],
+      "observation_paths": [
+        "before",
+        "after"
+      ]
+    },
+    "R061": {
+      "signature": {
+        "task": "prithvi_burn_scars"
+      },
+      "required": [
+        "observation.path",
+        "observation.date",
+        "observation.valid_mask"
+      ],
+      "equals": {
+        "observation.band_ids": [
+          "BLUE",
+          "GREEN",
+          "RED",
+          "NIR_NARROW",
+          "SWIR_1",
+          "SWIR_2"
+        ],
+        "observation.unit": "surface_reflectance",
+        "observation.processing_profile": "HLS_BurnScars"
+      },
+      "observation_paths": [
+        "observation"
+      ],
+      "band_count": 6,
+      "size": [
+        512,
+        512
+      ]
+    },
+    "R063": {
+      "signature": {
+        "task": "new_landslide_bbunet"
+      },
+      "required": [
+        "event_date",
+        "before.date",
+        "after.date",
+        "before.bands",
+        "after.bands",
+        "before.valid_mask",
+        "after.valid_mask",
+        "terrain.elevation",
+        "terrain.slope",
+        "terrain.aspect",
+        "terrain.valid_mask",
+        "policy_path"
+      ],
+      "equals": {
+        "sensor": "Sentinel-2",
+        "before.processing_level": "L2A",
+        "after.processing_level": "L2A"
+      },
+      "band_names": [
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07",
+        "B08",
+        "B8A",
+        "B09",
+        "B11",
+        "B12"
+      ],
+      "observation_paths": [
+        "before",
+        "after"
+      ],
+      "size": [
+        256,
+        256
+      ]
+    },
+    "R064": {
+      "signature": {
+        "task": "landslide4sense"
+      },
+      "required": [
+        "image_path",
+        "data_profile",
+        "band_ids"
+      ]
+    },
+    "R065": {
+      "signature": {
+        "task": "building_damage_changeos"
+      },
+      "required": [
+        "event_date",
+        "before.path",
+        "before.date",
+        "after.path",
+        "after.date",
+        "before.valid_mask",
+        "after.valid_mask",
+        "policy_path"
+      ],
+      "equals": {
+        "before.band_order": [
+          "R",
+          "G",
+          "B"
+        ],
+        "after.band_order": [
+          "R",
+          "G",
+          "B"
+        ],
+        "before.unit": "digital_number_0_255",
+        "after.unit": "digital_number_0_255"
+      },
+      "observation_paths": [
+        "before",
+        "after"
+      ],
+      "band_count": 3,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "R066": {
+      "signature": {
+        "task": "changemamba_bright"
+      },
+      "required": [
+        "before.path",
+        "after.path",
+        "radiometric_profile"
+      ]
+    },
+    "A_SAR_GENERAL": {
+      "signature": {
+        "task": "sar_general_change"
+      },
+      "required": [
+        "before.path",
+        "before.date",
+        "after.path",
+        "after.date",
+        "before.polarization",
+        "after.polarization",
+        "before.geometry_id",
+        "after.geometry_id",
+        "before.valid_mask",
+        "after.valid_mask",
+        "policy_path"
+      ],
+      "equals": {
+        "before.radiometric_calibrated": true,
+        "after.radiometric_calibrated": true,
+        "before.terrain_corrected": true,
+        "after.terrain_corrected": true
+      },
+      "observation_paths": [
+        "before",
+        "after"
+      ]
+    },
+    "R072": {
+      "signature": {
+        "task": "heterogeneous_irg_mcs"
+      },
+      "required": [
+        "before.date",
+        "after.date",
+        "before.bands",
+        "after.bands",
+        "before.modality",
+        "after.modality",
+        "before.valid_mask",
+        "after.valid_mask",
+        "policy_path"
+      ],
+      "observation_paths": [
+        "before",
+        "after"
+      ]
+    },
+    "R076": {
+      "signature": {
+        "task": "multispectral_urban_change"
+      },
+      "required": [
+        "normalization_context",
+        "window",
+        "before.date",
+        "after.date",
+        "before.bands",
+        "after.bands",
+        "before.valid_mask",
+        "after.valid_mask",
+        "policy_path"
+      ],
+      "equals": {
+        "sensor": "Sentinel-2",
+        "before.processing_level": "L1C",
+        "after.processing_level": "L1C",
+        "window.height": 96,
+        "window.width": 96
+      },
+      "band_count": 13,
+      "observation_paths": [
+        "before",
+        "after"
+      ]
+    },
+    "R078": {
+      "signature": {
+        "task": "hyperspectral_cva"
+      },
+      "required": [
+        "before.date",
+        "after.date",
+        "before.bands",
+        "after.bands",
+        "band_policy",
+        "normalization",
+        "before.valid_mask",
+        "after.valid_mask",
+        "policy_path"
+      ],
+      "equals": {
+        "before.sensor_type": "hyperspectral",
+        "after.sensor_type": "hyperspectral"
+      },
+      "observation_paths": [
+        "before",
+        "after"
+      ]
+    },
+    "R084": {
+      "signature": {
+        "task": "historical_cold"
+      },
+      "required": [
+        "identity",
+        "series_path",
+        "as_of",
+        "policy_path",
+        "policy_sha256"
+      ]
+    },
+    "R087": {
+      "signature": {
+        "task": "pointcloud_m3c2"
+      },
+      "required": [
+        "before.path",
+        "before.date",
+        "after.path",
+        "after.date",
+        "registration.error_m",
+        "policy_path"
+      ],
+      "equals": {
+        "registration.aligned": true,
+        "before.format": "xyz_csv",
+        "after.format": "xyz_csv",
+        "before.coordinate_system.unit": "metre",
+        "after.coordinate_system.unit": "metre"
+      }
+    },
+    "R088": {
+      "signature": {
+        "task": "pointcloud_c2c"
+      },
+      "required": [
+        "before.path",
+        "before.date",
+        "after.path",
+        "after.date",
+        "registration_error_m",
+        "policy"
+      ],
+      "equals": {
+        "aligned": true,
+        "common_coverage_verified": true,
+        "before.format": "xyz_csv",
+        "after.format": "xyz_csv"
+      }
+    },
+    "R090": {
+      "signature": {
+        "task": "anychange_optical"
+      },
+      "required": [
+        "before.path",
+        "before.date",
+        "after.path",
+        "after.date",
+        "before.valid_mask",
+        "after.valid_mask",
+        "policy_path"
+      ],
+      "equals": {
+        "before.band_order": [
+          "R",
+          "G",
+          "B"
+        ],
+        "after.band_order": [
+          "R",
+          "G",
+          "B"
+        ],
+        "before.sensor_type": "optical",
+        "after.sensor_type": "optical"
+      },
+      "observation_paths": [
+        "before",
+        "after"
+      ],
+      "band_count": 3,
+      "size": [
+        256,
+        256
+      ],
+      "operation_tools": {
+        "detect": "rs_anychange_detect_candidates",
+        "automatic": "rs_anychange_detect_candidates",
+        "point": "rs_anychange_query_point"
+      }
+    },
+    "A_IRMAD": {
+      "signature": {
+        "task": "irmad"
+      },
+      "required": [
+        "before.path",
+        "before.date",
+        "after.path",
+        "after.date",
+        "before.bands",
+        "after.bands",
+        "before.valid_mask",
+        "after.valid_mask",
+        "policy"
+      ],
+      "equals": {
+        "aligned": true
+      },
+      "observation_paths": [
+        "before",
+        "after"
+      ]
+    }
+  }
+}

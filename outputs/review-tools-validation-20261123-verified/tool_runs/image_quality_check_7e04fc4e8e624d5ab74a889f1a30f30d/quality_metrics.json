@@ -1,0 +1,1129 @@
+{
+  "algorithm_version": "1.0.0",
+  "config_version": "uncalibrated_v1",
+  "threshold_profile": "uncalibrated_v1",
+  "config": {
+    "tile_size": 64,
+    "min_variance": 4.0,
+    "min_laplacian_variance": 20.0,
+    "min_tenengrad_energy": 100.0,
+    "min_mean_brightness": 15.0,
+    "max_mean_brightness": 240.0,
+    "max_clipped_fraction": 0.2,
+    "relative_sharpness_ratio": 0.5
+  },
+  "assessment": "review",
+  "limits": {
+    "required_formats": [
+      "PNG",
+      "JPEG"
+    ],
+    "required_mode": "RGB",
+    "required_size": [
+      256,
+      256
+    ],
+    "required_dtype": "uint8",
+    "pixel_range": [
+      0,
+      255
+    ],
+    "bbox_convention": "[x0, y0, x1, y1], exclusive upper bounds",
+    "brightness_definition": "BT.601 luma via cv2.COLOR_RGB2GRAY, 0-255 scale",
+    "laplacian_definition": "Variance of CV_64F Laplacian, kernel size 1",
+    "tenengrad_definition": "Mean squared magnitude of CV_64F Sobel, kernel size 3",
+    "gradient_border": "BORDER_REFLECT_101; each tile measured independently",
+    "clipping_definition": "Fractions of encoded RGB channel samples at 0 or 255",
+    "validity_assumption": "All input pixels are valid; no valid mask is supplied or inferred",
+    "configuration": {
+      "tile_size": 64,
+      "min_variance": 4.0,
+      "min_laplacian_variance": 20.0,
+      "min_tenengrad_energy": 100.0,
+      "min_mean_brightness": 15.0,
+      "max_mean_brightness": 240.0,
+      "max_clipped_fraction": 0.2,
+      "relative_sharpness_ratio": 0.5
+    }
+  },
+  "images": {
+    "before": {
+      "brightness": {
+        "mean": 126.619873046875,
+        "p05": 97.0,
+        "p50": 127.0,
+        "p95": 156.0,
+        "variance": 325.39142268896103
+      },
+      "clipping": {
+        "channel_zero_fraction": 0.0,
+        "channel_255_fraction": 0.0,
+        "black_pixel_fraction": 0.0,
+        "white_pixel_fraction": 0.0
+      },
+      "sharpness": {
+        "laplacian_variance": 1464.77332852385,
+        "tenengrad_energy": 12250.975158691406
+      },
+      "texture_assessment": "measurable",
+      "assessment": "metrics_only",
+      "heuristic_flags": [],
+      "validation": {
+        "valid": true,
+        "format": "PNG",
+        "mode": "RGB",
+        "size": [
+          256,
+          256
+        ],
+        "width": 256,
+        "height": 256,
+        "dtype": "uint8",
+        "observed_value_range": [
+          35,
+          216
+        ],
+        "checks": {
+          "supported_format": true,
+          "rgb_mode": true,
+          "required_size": true,
+          "uint8_dtype": true,
+          "value_range_0_255": true
+        }
+      },
+      "tiles": [
+        {
+          "brightness": {
+            "mean": 125.417724609375,
+            "p05": 95.0,
+            "p50": 125.0,
+            "p95": 155.0,
+            "variance": 331.6636409163475
+          },
+          "clipping": {
+            "channel_zero_fraction": 0.0,
+            "channel_255_fraction": 0.0,
+            "black_pixel_fraction": 0.0,
+            "white_pixel_fraction": 0.0
+          },
+          "sharpness": {
+            "laplacian_variance": 1488.041593015194,
+            "tenengrad_energy": 12161.111328125
+          },
+          "texture_assessment": "measurable",
+          "assessment": "metrics_only",
+          "heuristic_flags": [],
+          "tile_index": 0,
+          "bbox": [
+            0,
+            0,
+            64,
+            64
+          ]
+        },
+        {
+          "brightness": {
+            "mean": 126.55908203125,
+            "p05": 97.0,
+            "p50": 127.0,
+            "p95": 156.0,
+            "variance": 331.0834233760834
+          },
+          "clipping": {
+            "channel_zero_fraction": 0.0,
+            "channel_255_fraction": 0.0,
+            "black_pixel_fraction": 0.0,
+            "white_pixel_fraction": 0.0
+          },
+          "sharpness": {
+            "laplacian_variance": 1464.0167040228844,
+            "tenengrad_energy": 12098.2373046875
+          },
+          "texture_assessment": "measurable",
+          "assessment": "metrics_only",
+          "heuristic_flags": [],
+          "tile_index": 1,
+          "bbox": [
+            64,
+            0,
+            128,
+            64
+          ]
+        },
+        {
+          "brightness": {
+            "mean": 127.513671875,
+            "p05": 98.0,
+            "p50": 128.0,
+            "p95": 156.0,
+            "variance": 317.568660736084
+          },
+          "clipping": {
+            "channel_zero_fraction": 0.0,
+            "channel_255_fraction": 0.0,
+            "black_pixel_fraction": 0.0,
+            "white_pixel_fraction": 0.0
+          },
+          "sharpness": {
+            "laplacian_variance": 1473.3382043242455,
+            "tenengrad_energy": 11534.79736328125
+          },
+          "texture_assessment": "measurable",
+          "assessment": "metrics_only",
+          "heuristic_flags": [],
+          "tile_index": 2,
+          "bbox": [
+            128,
+            0,
+            192,
+            64
+          ]
+        },
+        {
+          "brightness": {
+            "mean": 125.96826171875,
+            "p05": 97.0,
+            "p50": 126.0,
+            "p95": 156.0,
+            "variance": 320.4535825252533
+          },
+          "clipping": {
+            "channel_zero_fraction": 0.0,
+            "channel_255_fraction": 0.0,
+            "black_pixel_fraction": 0.0,
+            "white_pixel_fraction": 0.0
+          },
+          "sharpness": {
+            "laplacian_variance": 1470.7006630301476,
+            "tenengrad_energy": 12262.76416015625
+          },
+          "texture_assessment": "measurable",
+          "assessment": "metrics_only",
+          "heuristic_flags": [],
+          "tile_index": 3,
+          "bbox": [
+            192,
+            0,
+            256,
+            64
+          ]
+        },
+        {
+          "brightness": {
+            "mean": 125.546875,
+            "p05": 96.0,
+            "p50": 126.0,
+            "p95": 156.0,
+            "variance": 328.853759765625
+          },
+          "clipping": {
+            "channel_zero_fraction": 0.0,
+            "channel_255_fraction": 0.0,
+            "black_pixel_fraction": 0.0,
+            "white_pixel_fraction": 0.0
+          },
+          "sharpness": {
+            "laplacian_variance": 1419.487148284912,
+            "tenengrad_energy": 12352.17529296875
+          },
+          "texture_assessment": "measurable",
+          "assessment": "metrics_only",
+          "heuristic_flags": [],
+          "tile_index": 4,
+          "bbox": [
+            0,
+            64,
+            64,
+            128
+          ]
+        },
+        {
+          "brightness": {
+            "mean": 126.446533203125,
+            "p05": 97.0,
+            "p50": 126.0,
+            "p95": 157.0,
+            "variance": 324.4204811453819
+          },
+          "clipping": {
+            "channel_zero_fraction": 0.0,
+            "channel_255_fraction": 0.0,
+            "black_pixel_fraction": 0.0,
+            "white_pixel_fraction": 0.0
+          },
+          "sharpness": {
+            "laplacian_variance": 1506.9154095053673,
+            "tenengrad_energy": 11761.31640625
+          },
+          "texture_assessment": "measurable",
+          "assessment": "metrics_only",
+          "heuristic_flags": [],
+          "tile_index": 5,
+          "bbox": [
+            64,
+            64,
+            128,
+            128
+          ]
+        },
+        {
+          "brightness": {
+            "mean": 126.734619140625,
+            "p05": 97.0,
+            "p50": 127.0,
+            "p95": 157.0,
+            "variance": 324.5738601088524
+          },
+          "clipping": {
+            "channel_zero_fraction": 0.0,
+            "channel_255_fraction": 0.0,
+            "black_pixel_fraction": 0.0,
+            "white_pixel_fraction": 0.0
+          },
+          "sharpness": {
+            "laplacian_variance": 1541.1317223906517,
+            "tenengrad_energy": 11929.1513671875
+          },
+          "texture_assessment": "measurable",
+          "assessment": "metrics_only",
+          "heuristic_flags": [],
+          "tile_index": 6,
+          "bbox": [
+            128,
+            64,
+            192,
+            128
+          ]
+        },
+        {
+          "brightness": {
+            "mean": 125.777099609375,
+            "p05": 97.0,
+            "p50": 126.0,
+            "p95": 155.0,
+            "variance": 306.1102275252342
+          },
+          "clipping": {
+            "channel_zero_fraction": 0.0,
+            "channel_255_fraction": 0.0,
+            "black_pixel_fraction": 0.0,
+            "white_pixel_fraction": 0.0
+          },
+          "sharpness": {
+            "laplacian_variance": 1491.485272347927,
+            "tenengrad_energy": 11513.72021484375
+          },
+          "texture_assessment": "measurable",
+          "assessment": "metrics_only",
+          "heuristic_flags": [],
+          "tile_index": 7,
+          "bbox": [
+            192,
+            64,
+            256,
+            128
+          ]
+        },
+        {
+          "brightness": {
+            "mean": 127.1259765625,
+            "p05": 98.0,
+            "p50": 127.0,
+            "p95": 157.0,
+            "variance": 325.4987783432007
+          },
+          "clipping": {
+            "channel_zero_fraction": 0.0,
+            "channel_255_fraction": 0.0,
+            "black_pixel_fraction": 0.0,
+            "white_pixel_fraction": 0.0
+          },
+          "sharpness": {
+            "laplacian_variance": 1484.543270111084,
+            "tenengrad_energy": 12141.83203125
+          },
+          "texture_assessment": "measurable",
+          "assessment": "metrics_only",
+          "heuristic_flags": [],
+          "tile_index": 8,
+          "bbox": [
+            0,
+            128,
+            64,
+            192
+          ]
+        },
+        {
+          "brightness": {
+            "mean": 127.981201171875,
+            "p05": 98.0,
+            "p50": 129.0,
+            "p95": 157.0,
+            "variance": 329.1234259009361
+          },
+          "clipping": {
+            "channel_zero_fraction": 0.0,
+            "channel_255_fraction": 0.0,
+            "black_pixel_fraction": 0.0,
+            "white_pixel_fraction": 0.0
+          },
+          "sharpness": {
+            "laplacian_variance": 1504.7130088806152,
+            "tenengrad_energy": 11744.8447265625
+          },
+          "texture_assessment": "measurable",
+          "assessment": "metrics_only",
+          "heuristic_flags": [],
+          "tile_index": 9,
+          "bbox": [
+            64,
+            128,
+            128,
+            192
+          ]
+        },
+        {
+          "brightness": {
+            "mean": 126.50830078125,
+            "p05": 96.0,
+            "p50": 127.0,
+            "p95": 156.0,
+            "variance": 331.06975531578064
+          },
+          "clipping": {
+            "channel_zero_fraction": 0.0,
+            "channel_255_fraction": 0.0,
+            "black_pixel_fraction": 0.0,
+            "white_pixel_fraction": 0.0
+          },
+          "sharpness": {
+            "laplacian_variance": 1508.1856536865234,
+            "tenengrad_energy": 12141.02197265625
+          },
+          "texture_assessment": "measurable",
+          "assessment": "metrics_only",
+          "heuristic_flags": [],
+          "tile_index": 10,
+          "bbox": [
+            128,
+            128,
+            192,
+            192
+          ]
+        },
+        {
+          "brightness": {
+            "mean": 127.0,
+            "p05": 98.0,
+            "p50": 127.0,
+            "p95": 157.0,
+            "variance": 327.38525390625
+          },
+          "clipping": {
+            "channel_zero_fraction": 0.0,
+            "channel_255_fraction": 0.0,
+            "black_pixel_fraction": 0.0,
+            "white_pixel_fraction": 0.0
+          },
+          "sharpness": {
+            "laplacian_variance": 1473.540472984314,
+            "tenengrad_energy": 12186.607421875
+          },
+          "texture_assessment": "measurable",
+          "assessment": "metrics_only",
+          "heuristic_flags": [],
+          "tile_index": 11,
+          "bbox": [
+            192,
+            128,
+            256,
+            192
+          ]
+        },
+        {
+          "brightness": {
+            "mean": 126.572509765625,
+            "p05": 97.0,
+            "p50": 126.5,
+            "p95": 157.0,
+            "variance": 327.078726708889
+          },
+          "clipping": {
+            "channel_zero_fraction": 0.0,
+            "channel_255_fraction": 0.0,
+            "black_pixel_fraction": 0.0,
+            "white_pixel_fraction": 0.0
+          },
+          "sharpness": {
+            "laplacian_variance": 1507.5856785178185,
+            "tenengrad_energy": 12023.0673828125
+          },
+          "texture_assessment": "measurable",
+          "assessment": "metrics_only",
+          "heuristic_flags": [],
+          "tile_index": 12,
+          "bbox": [
+            0,
+            192,
+            64,
+            256
+          ]
+        },
+        {
+          "brightness": {
+            "mean": 126.54638671875,
+            "p05": 98.0,
+            "p50": 127.0,
+            "p95": 155.0,
+            "variance": 313.5120084285736
+          },
+          "clipping": {
+            "channel_zero_fraction": 0.0,
+            "channel_255_fraction": 0.0,
+            "black_pixel_fraction": 0.0,
+            "white_pixel_fraction": 0.0
+          },
+          "sharpness": {
+            "laplacian_variance": 1472.077701330185,
+            "tenengrad_energy": 11800.61376953125
+          },
+          "texture_assessment": "measurable",
+          "assessment": "metrics_only",
+          "heuristic_flags": [],
+          "tile_index": 13,
+          "bbox": [
+            64,
+            192,
+            128,
+            256
+          ]
+        },
+        {
+          "brightness": {
+            "mean": 127.034912109375,
+            "p05": 97.0,
+            "p50": 127.0,
+            "p95": 157.0,
+            "variance": 332.327638566494
+          },
+          "clipping": {
+            "channel_zero_fraction": 0.0,
+            "channel_255_fraction": 0.0,
+            "black_pixel_fraction": 0.0,
+            "white_pixel_fraction": 0.0
+          },
+          "sharpness": {
+            "laplacian_variance": 1519.9706420898438,
+            "tenengrad_energy": 12240.22705078125
+          },
+          "texture_assessment": "measurable",
+          "assessment": "metrics_only",
+          "heuristic_flags": [],
+          "tile_index": 14,
+          "bbox": [
+            128,
+            192,
+            192,
+            256
+          ]
+        },
+        {
+          "brightness": {
+            "mean": 127.184814453125,
+            "p05": 97.0,
+            "p50": 127.0,
+            "p95": 157.0,
+            "variance": 328.1970447897911
+          },
+          "clipping": {
+            "channel_zero_fraction": 0.0,
+            "channel_255_fraction": 0.0,
+            "black_pixel_fraction": 0.0,
+            "white_pixel_fraction": 0.0
+          },
+          "sharpness": {
+            "laplacian_variance": 1491.1992149353027,
+            "tenengrad_energy": 12199.7265625
+          },
+          "texture_assessment": "measurable",
+          "assessment": "metrics_only",
+          "heuristic_flags": [],
+          "tile_index": 15,
+          "bbox": [
+            192,
+            192,
+            256,
+            256
+          ]
+        }
+      ]
+    },
+    "after": {
+      "brightness": {
+        "mean": 126.619384765625,
+        "p05": 114.0,
+        "p50": 127.0,
+        "p95": 139.0,
+        "variance": 59.537566125392914
+      },
+      "clipping": {
+        "channel_zero_fraction": 0.0,
+        "channel_255_fraction": 0.0,
+        "black_pixel_fraction": 0.0,
+        "white_pixel_fraction": 0.0
+      },
+      "sharpness": {
+        "laplacian_variance": 15.833663901081309,
+        "tenengrad_energy": 1043.9345397949219
+      },
+      "texture_assessment": "measurable",
+      "assessment": "review",
+      "heuristic_flags": [
+        "low_laplacian_variance_screening"
+      ],
+      "validation": {
+        "valid": true,
+        "format": "PNG",
+        "mode": "RGB",
+        "size": [
+          256,
+          256
+        ],
+        "width": 256,
+        "height": 256,
+        "dtype": "uint8",
+        "observed_value_range": [
+          80,
+          178
+        ],
+        "checks": {
+          "supported_format": true,
+          "rgb_mode": true,
+          "required_size": true,
+          "uint8_dtype": true,
+          "value_range_0_255": true
+        }
+      },
+      "tiles": [
+        {
+          "brightness": {
+            "mean": 125.370361328125,
+            "p05": 113.0,
+            "p50": 125.0,
+            "p95": 138.25,
+            "variance": 62.116494596004486
+          },
+          "clipping": {
+            "channel_zero_fraction": 0.0,
+            "channel_255_fraction": 0.0,
+            "black_pixel_fraction": 0.0,
+            "white_pixel_fraction": 0.0
+          },
+          "sharpness": {
+            "laplacian_variance": 16.613257825374603,
+            "tenengrad_energy": 1079.19677734375
+          },
+          "texture_assessment": "measurable",
+          "assessment": "review",
+          "heuristic_flags": [
+            "low_laplacian_variance_screening"
+          ],
+          "tile_index": 0,
+          "bbox": [
+            0,
+            0,
+            64,
+            64
+          ]
+        },
+        {
+          "brightness": {
+            "mean": 126.610595703125,
+            "p05": 113.0,
+            "p50": 127.0,
+            "p95": 139.0,
+            "variance": 61.81540530920029
+          },
+          "clipping": {
+            "channel_zero_fraction": 0.0,
+            "channel_255_fraction": 0.0,
+            "black_pixel_fraction": 0.0,
+            "white_pixel_fraction": 0.0
+          },
+          "sharpness": {
+            "laplacian_variance": 18.36971515417099,
+            "tenengrad_energy": 1097.5576171875
+          },
+          "texture_assessment": "measurable",
+          "assessment": "review",
+          "heuristic_flags": [
+            "low_laplacian_variance_screening"
+          ],
+          "tile_index": 1,
+          "bbox": [
+            64,
+            0,
+            128,
+            64
+          ]
+        },
+        {
+          "brightness": {
+            "mean": 127.479736328125,
+            "p05": 114.0,
+            "p50": 128.0,
+            "p95": 140.0,
+            "variance": 59.14851516485214
+          },
+          "clipping": {
+            "channel_zero_fraction": 0.0,
+            "channel_255_fraction": 0.0,
+            "black_pixel_fraction": 0.0,
+            "white_pixel_fraction": 0.0
+          },
+          "sharpness": {
+            "laplacian_variance": 17.630565106868744,
+            "tenengrad_energy": 982.84716796875
+          },
+          "texture_assessment": "measurable",
+          "assessment": "review",
+          "heuristic_flags": [
+            "low_laplacian_variance_screening"
+          ],
+          "tile_index": 2,
+          "bbox": [
+            128,
+            0,
+            192,
+            64
+          ]
+        },
+        {
+          "brightness": {
+            "mean": 125.96142578125,
+            "p05": 114.0,
+            "p50": 126.0,
+            "p95": 138.0,
+            "variance": 53.06589484214783
+          },
+          "clipping": {
+            "channel_zero_fraction": 0.0,
+            "channel_255_fraction": 0.0,
+            "black_pixel_fraction": 0.0,
+            "white_pixel_fraction": 0.0
+          },
+          "sharpness": {
+            "laplacian_variance": 17.379933297634125,
+            "tenengrad_energy": 984.7666015625
+          },
+          "texture_assessment": "measurable",
+          "assessment": "review",
+          "heuristic_flags": [
+            "low_laplacian_variance_screening"
+          ],
+          "tile_index": 3,
+          "bbox": [
+            192,
+            0,
+            256,
+            64
+          ]
+        },
+        {
+          "brightness": {
+            "mean": 125.568115234375,
+            "p05": 113.0,
+            "p50": 126.0,
+            "p95": 138.0,
+            "variance": 57.24291890859604
+          },
+          "clipping": {
+            "channel_zero_fraction": 0.0,
+            "channel_255_fraction": 0.0,
+            "black_pixel_fraction": 0.0,
+            "white_pixel_fraction": 0.0
+          },
+          "sharpness": {
+            "laplacian_variance": 18.352794408798218,
+            "tenengrad_energy": 1112.4169921875
+          },
+          "texture_assessment": "measurable",
+          "assessment": "review",
+          "heuristic_flags": [
+            "low_laplacian_variance_screening"
+          ],
+          "tile_index": 4,
+          "bbox": [
+            0,
+            64,
+            64,
+            128
+          ]
+        },
+        {
+          "brightness": {
+            "mean": 126.425537109375,
+            "p05": 114.0,
+            "p50": 126.0,
+            "p95": 140.0,
+            "variance": 61.19123262166977
+          },
+          "clipping": {
+            "channel_zero_fraction": 0.0,
+            "channel_255_fraction": 0.0,
+            "black_pixel_fraction": 0.0,
+            "white_pixel_fraction": 0.0
+          },
+          "sharpness": {
+            "laplacian_variance": 17.754354238510132,
+            "tenengrad_energy": 1007.52978515625
+          },
+          "texture_assessment": "measurable",
+          "assessment": "review",
+          "heuristic_flags": [
+            "low_laplacian_variance_screening"
+          ],
+          "tile_index": 5,
+          "bbox": [
+            64,
+            64,
+            128,
+            128
+          ]
+        },
+        {
+          "brightness": {
+            "mean": 126.80810546875,
+            "p05": 114.0,
+            "p50": 127.0,
+            "p95": 139.0,
+            "variance": 58.83085227012634
+          },
+          "clipping": {
+            "channel_zero_fraction": 0.0,
+            "channel_255_fraction": 0.0,
+            "black_pixel_fraction": 0.0,
+            "white_pixel_fraction": 0.0
+          },
+          "sharpness": {
+            "laplacian_variance": 17.062821805477142,
+            "tenengrad_energy": 1008.49951171875
+          },
+          "texture_assessment": "measurable",
+          "assessment": "review",
+          "heuristic_flags": [
+            "low_laplacian_variance_screening"
+          ],
+          "tile_index": 6,
+          "bbox": [
+            128,
+            64,
+            192,
+            128
+          ]
+        },
+        {
+          "brightness": {
+            "mean": 125.749755859375,
+            "p05": 114.0,
+            "p50": 125.0,
+            "p95": 138.0,
+            "variance": 51.930297791957855
+          },
+          "clipping": {
+            "channel_zero_fraction": 0.0,
+            "channel_255_fraction": 0.0,
+            "black_pixel_fraction": 0.0,
+            "white_pixel_fraction": 0.0
+          },
+          "sharpness": {
+            "laplacian_variance": 16.086100041866302,
+            "tenengrad_energy": 924.12255859375
+          },
+          "texture_assessment": "measurable",
+          "assessment": "review",
+          "heuristic_flags": [
+            "low_laplacian_variance_screening"
+          ],
+          "tile_index": 7,
+          "bbox": [
+            192,
+            64,
+            256,
+            128
+          ]
+        },
+        {
+          "brightness": {
+            "mean": 127.23828125,
+            "p05": 114.0,
+            "p50": 127.0,
+            "p95": 140.0,
+            "variance": 57.55894470214844
+          },
+          "clipping": {
+            "channel_zero_fraction": 0.0,
+            "channel_255_fraction": 0.0,
+            "black_pixel_fraction": 0.0,
+            "white_pixel_fraction": 0.0
+          },
+          "sharpness": {
+            "laplacian_variance": 17.79177850484848,
+            "tenengrad_energy": 1016.77294921875
+          },
+          "texture_assessment": "measurable",
+          "assessment": "review",
+          "heuristic_flags": [
+            "low_laplacian_variance_screening"
+          ],
+          "tile_index": 8,
+          "bbox": [
+            0,
+            128,
+            64,
+            192
+          ]
+        },
+        {
+          "brightness": {
+            "mean": 127.906982421875,
+            "p05": 115.0,
+            "p50": 128.0,
+            "p95": 141.0,
+            "variance": 65.20106452703476
+          },
+          "clipping": {
+            "channel_zero_fraction": 0.0,
+            "channel_255_fraction": 0.0,
+            "black_pixel_fraction": 0.0,
+            "white_pixel_fraction": 0.0
+          },
+          "sharpness": {
+            "laplacian_variance": 17.97463172674179,
+            "tenengrad_energy": 1072.279296875
+          },
+          "texture_assessment": "measurable",
+          "assessment": "review",
+          "heuristic_flags": [
+            "low_laplacian_variance_screening"
+          ],
+          "tile_index": 9,
+          "bbox": [
+            64,
+            128,
+            128,
+            192
+          ]
+        },
+        {
+          "brightness": {
+            "mean": 126.506591796875,
+            "p05": 113.0,
+            "p50": 127.0,
+            "p95": 139.0,
+            "variance": 60.44380420446396
+          },
+          "clipping": {
+            "channel_zero_fraction": 0.0,
+            "channel_255_fraction": 0.0,
+            "black_pixel_fraction": 0.0,
+            "white_pixel_fraction": 0.0
+          },
+          "sharpness": {
+            "laplacian_variance": 18.71560573577881,
+            "tenengrad_energy": 1030.01904296875
+          },
+          "texture_assessment": "measurable",
+          "assessment": "review",
+          "heuristic_flags": [
+            "low_laplacian_variance_screening"
+          ],
+          "tile_index": 10,
+          "bbox": [
+            128,
+            128,
+            192,
+            192
+          ]
+        },
+        {
+          "brightness": {
+            "mean": 126.959716796875,
+            "p05": 115.0,
+            "p50": 127.0,
+            "p95": 140.0,
+            "variance": 58.35164874792099
+          },
+          "clipping": {
+            "channel_zero_fraction": 0.0,
+            "channel_255_fraction": 0.0,
+            "black_pixel_fraction": 0.0,
+            "white_pixel_fraction": 0.0
+          },
+          "sharpness": {
+            "laplacian_variance": 18.55468726158142,
+            "tenengrad_energy": 1054.53125
+          },
+          "texture_assessment": "measurable",
+          "assessment": "review",
+          "heuristic_flags": [
+            "low_laplacian_variance_screening"
+          ],
+          "tile_index": 11,
+          "bbox": [
+            192,
+            128,
+            256,
+            192
+          ]
+        },
+        {
+          "brightness": {
+            "mean": 126.577880859375,
+            "p05": 113.0,
+            "p50": 127.0,
+            "p95": 139.0,
+            "variance": 62.03739160299301
+          },
+          "clipping": {
+            "channel_zero_fraction": 0.0,
+            "channel_255_fraction": 0.0,
+            "black_pixel_fraction": 0.0,
+            "white_pixel_fraction": 0.0
+          },
+          "sharpness": {
+            "laplacian_variance": 16.72674936056137,
+            "tenengrad_energy": 1009.8916015625
+          },
+          "texture_assessment": "measurable",
+          "assessment": "review",
+          "heuristic_flags": [
+            "low_laplacian_variance_screening"
+          ],
+          "tile_index": 12,
+          "bbox": [
+            0,
+            192,
+            64,
+            256
+          ]
+        },
+        {
+          "brightness": {
+            "mean": 126.52685546875,
+            "p05": 114.0,
+            "p50": 127.0,
+            "p95": 138.0,
+            "variance": 53.30689597129822
+          },
+          "clipping": {
+            "channel_zero_fraction": 0.0,
+            "channel_255_fraction": 0.0,
+            "black_pixel_fraction": 0.0,
+            "white_pixel_fraction": 0.0
+          },
+          "sharpness": {
+            "laplacian_variance": 17.45876979827881,
+            "tenengrad_energy": 959.76708984375
+          },
+          "texture_assessment": "measurable",
+          "assessment": "review",
+          "heuristic_flags": [
+            "low_laplacian_variance_screening"
+          ],
+          "tile_index": 13,
+          "bbox": [
+            64,
+            192,
+            128,
+            256
+          ]
+        },
+        {
+          "brightness": {
+            "mean": 127.019775390625,
+            "p05": 114.0,
+            "p50": 127.0,
+            "p95": 140.0,
+            "variance": 63.16245073080063
+          },
+          "clipping": {
+            "channel_zero_fraction": 0.0,
+            "channel_255_fraction": 0.0,
+            "black_pixel_fraction": 0.0,
+            "white_pixel_fraction": 0.0
+          },
+          "sharpness": {
+            "laplacian_variance": 16.85739302635193,
+            "tenengrad_energy": 985.39697265625
+          },
+          "texture_assessment": "measurable",
+          "assessment": "review",
+          "heuristic_flags": [
+            "low_laplacian_variance_screening"
+          ],
+          "tile_index": 14,
+          "bbox": [
+            128,
+            192,
+            192,
+            256
+          ]
+        },
+        {
+          "brightness": {
+            "mean": 127.200439453125,
+            "p05": 115.0,
+            "p50": 127.0,
+            "p95": 140.0,
+            "variance": 59.85166972875595
+          },
+          "clipping": {
+            "channel_zero_fraction": 0.0,
+            "channel_255_fraction": 0.0,
+            "black_pixel_fraction": 0.0,
+            "white_pixel_fraction": 0.0
+          },
+          "sharpness": {
+            "laplacian_variance": 16.812862157821655,
+            "tenengrad_energy": 990.5224609375
+          },
+          "texture_assessment": "measurable",
+          "assessment": "review",
+          "heuristic_flags": [
+            "low_laplacian_variance_screening"
+          ],
+          "tile_index": 15,
+          "bbox": [
+            192,
+            192,
+            256,
+            256
+          ]
+        }
+      ]
+    }
+  },
+  "pair": {
+    "sharpness_comparison": {
+      "laplacian_variance_after_over_before": 0.010809634223090305,
+      "tenengrad_energy_after_over_before": 0.08521236279336561,
+      "direction": "after_lower",
+      "assessment": "review",
+      "heuristic_flags": [
+        "after_has_lower_gradient_metrics"
+      ],
+      "interpretation": "Relative gradient measurements are review clues, not a blur diagnosis or quality ranking. Texture, noise, compression, exposure, and scene content can change these values."
+    }
+  },
+  "heuristic_flags": [
+    "after.low_laplacian_variance_screening",
+    "pair.after_has_lower_gradient_metrics"
+  ],
+  "limitations": [
+    "Thresholds are uncalibrated screening settings; no confidence or probability is estimated.",
+    "Low gradients can reflect blur or low texture; noise can increase gradient measurements.",
+    "Black and white samples remain valid pixels; NoData is not inferred.",
+    "The pair is not tested for unchanged content or against a change-detection ground truth."
+  ]
+}

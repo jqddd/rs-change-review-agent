@@ -1,0 +1,112 @@
+{
+  "task_id": "T06",
+  "declared_dataset_id": null,
+  "operation": "detect",
+  "decision": "candidates_available",
+  "compatible_tools": [
+    "rs_dynamicworld_detect_crop_conversions"
+  ],
+  "candidates": [
+    {
+      "model_id": "R024",
+      "checkpoint_id": "R024:33e7ef9b34c1a437b58de2fdce8cf4610cda59fd79c6f8177ec37f452a7b1ae3",
+      "algorithm": "BiFA",
+      "tool": "rs_bifa_clcd_detect_changes",
+      "service": "multidomain",
+      "status": "incompatible",
+      "reasons": [
+        "This tool requires direct RGB image paths"
+      ],
+      "missing_conditions": [],
+      "remaining_checks": [],
+      "input_requirements": "Run official BiFA CLCD weights for cropland_change, native RGB512x512. Binary candidates only; no semantic destination, alignment check, calibrated confidence or accuracy guarantee.",
+      "output_labels": null,
+      "evaluations": [
+        {
+          "evaluation_id": "clcd-bifa_clcd-4a402513:R024:labelled_scene",
+          "dataset_id": "clcd",
+          "evaluation_kind": "labelled_scene",
+          "sample_count": 120,
+          "sample_unit": "image_pairs_or_chips",
+          "metrics": {
+            "f1": 0.7889660892034847,
+            "fn": 597912,
+            "fp": 334424,
+            "image_count": 120,
+            "iou": 0.6514814177949565,
+            "pixel_accuracy": 0.970361836751302,
+            "precision": 0.8390046735360779,
+            "recall": 0.744560211490843,
+            "specificity": 0.9885143040916504,
+            "tn": 28782140,
+            "tp": 1742804
+          },
+          "path": "reports/labelled-task-coverage/clcd-bifa_clcd-4a402513/summary.json",
+          "sha256": "205ba235641810a8603842e47e749d06f9f261464c0700915cf20e6fe597aa8b",
+          "protocol": {
+            "manifest_sha256": "83d2a90768557864971093b37b2ad0a9d96902c5346af0e67d39553217473fd9",
+            "protocol": "whole_image",
+            "split_limit": "Mirror split and JPEG pixel encoding; original CLCD archive identities and exact checkpoint training overlap are not verified."
+          },
+          "weight_binding": "exact_hash",
+          "eligible_for_routing": false,
+          "cost": {
+            "inference_seconds": 67.45762179994199,
+            "peak_cuda_bytes": 2992603136
+          }
+        }
+      ],
+      "reference_evidence": []
+    },
+    {
+      "model_id": "R045",
+      "checkpoint_id": null,
+      "algorithm": "Dynamic World概率合成＋持续转移",
+      "tool": "rs_dynamicworld_detect_crop_conversions",
+      "service": "dynamicworld_transition",
+      "status": "precheck_passed",
+      "reasons": [],
+      "missing_conditions": [],
+      "remaining_checks": [
+        "Complete algorithm-specific validation, radiometry, quality masks and physical alignment"
+      ],
+      "input_requirements": "Find persistent crop-to-built candidates from multi-date Dynamic World exports.\n\n    Inputs are probability products, not RGB images, label-only maps or arbitrary Sentinel screenshots.\n    Retains CRS/grid, valid area, class maps and observation/persistence evidence. The thresholds are\n    explicitly experimental; output does not establish permanent conversion, legal cropland or accuracy.\n    This service neither fetches Earth Engine data nor performs Dynamic World neural inference.\n    ",
+      "output_labels": null,
+      "evaluations": [],
+      "reference_evidence": []
+    },
+    {
+      "model_id": "A_IRMAD",
+      "checkpoint_id": null,
+      "algorithm": "irmad",
+      "tool": "rs_irmad_detect_spectral_changes",
+      "service": "multidomain",
+      "status": "needs_input",
+      "reasons": [],
+      "missing_conditions": [
+        "after.bands",
+        "after.date",
+        "after.path",
+        "after.valid_mask",
+        "aligned",
+        "before.bands",
+        "before.date",
+        "before.path",
+        "before.valid_mask",
+        "policy",
+        "task"
+      ],
+      "remaining_checks": [
+        "Complete algorithm-specific validation, radiometry, quality masks and physical alignment"
+      ],
+      "input_requirements": "Compute IR-MAD iteratively reweighted canonical-variate spectral-change candidates on same-sensor optical reflectance GeoTIFFs with2..32 matched bands. Untrained CPU baseline, not semantic land-cover classes or calibrated confidence.",
+      "output_labels": null,
+      "evaluations": [],
+      "reference_evidence": []
+    }
+  ],
+  "recommended_tool": null,
+  "selection_contract_sha256": "782253c5cde59588544d5f1976dbf16b72dde8eed03c2ec1b264e6830abeec5e",
+  "scope": "Task and input prechecks with local file/header verification. Dataset identity is caller-declared. Candidate order follows registry IDs. Model tools perform complete validation.",
+  "recommendation_requirement": "Exact-domain frozen routing references and a task-specific selection policy"
+}

@@ -147,7 +147,9 @@ class SNUNet:
         if profile == "levir_c16":
             # PIL already supplies RGB: do not perform OpenCV's BGR->RGB again.
             array = (array - np.asarray(settings["mean"], dtype=np.float32)) / np.asarray(settings["std"], dtype=np.float32)
-        return torch.from_numpy(array.transpose(2, 0, 1)).unsqueeze(0)
+        tensor = torch.from_numpy(array.transpose(2, 0, 1)).unsqueeze(0)
+        # Open-CD stacks contiguous CHW inputs in its data preprocessor.
+        return tensor.contiguous() if profile == "levir_c16" else tensor
 
     @torch.inference_mode()
     def detect(self, image_before: str, image_after: str) -> np.ndarray:

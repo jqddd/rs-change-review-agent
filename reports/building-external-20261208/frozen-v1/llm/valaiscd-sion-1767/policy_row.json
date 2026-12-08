@@ -1,0 +1,23 @@
+{
+  "study_sha256": "5da5fc7a58ed287d3f7c8768a9fb5836c029628469c00f8026df4db6b05fb713",
+  "row": {
+    "dataset_id": "valaiscd",
+    "id": "sion-1767",
+    "strategy": "llm_agent",
+    "selected_tool": null,
+    "accepted": false,
+    "model_calls": 2,
+    "model_seconds": 0.3668901000000915,
+    "scheduler_seconds": 6.30153429999973,
+    "estimated_inference_and_scheduler_seconds": 6.668424399999822,
+    "reason": "按参考F1最高（0.6883）选主模型 rs_changeformer_levir_detect_buildings，实际预测经 rs_evaluate_result 确认为全背景（前景像素0/65536）；按规则调用唯一备选 rs_mci_detect_buildings（参考F1 0.5774），同样为全背景退化。两个候选均未产出有效变化，保留候选并转人工复核；配准状态 unknown 作为限制保留，参考成绩仅为同协议参考集测量，不构成精度保证。"
+  },
+  "metadata": {
+    "sample": "valaiscd-sion-1767",
+    "execution_status": "completed",
+    "model_attempts": 2,
+    "accepted": false,
+    "agent_record": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-1767\\agent_result.json",
+    "decision_parsing": "strict_json"
+  }
+}

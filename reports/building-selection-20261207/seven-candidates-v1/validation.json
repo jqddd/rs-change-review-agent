@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "scope": "Integrity, input gate, budget and execution accounting. Does not establish detection accuracy or Agent benefit.",
+  "study_sha256": "1ac08dc7f999ac4f0026196631d1e1b21e730664cc7575f13fddbe0a03a5ab2b",
+  "native_prediction_count": 1568,
+  "policy_rows": 528,
+  "llm_cases": 176,
+  "llm_execution_status": {
+    "completed": 175,
+    "failed": 1
+  },
+  "llm_decision_parsing": {
+    "strict_json": 145,
+    "recovered_fields_from_malformed_explanation": 22,
+    "json_prefix_with_explanation": 8,
+    "invalid": 1
+  },
+  "llm_primary_selection_contract_failures": 2,
+  "successful_replay_tool_calls": 480,
+  "accepted_input_gate_violations": 0,
+  "maximum_model_calls_per_case": 2,
+  "new_experiment_default_routing_eligible": false,
+  "default_reference_entries": 4,
+  "default_test_entries": 2,
+  "fresh_mcp_integration": "outputs/building-seven-validation/cb890c10/summary.json",
+  "registry_check": {
+    "datasets": 52,
+    "models_and_methods": 94,
+    "evaluations": 73,
+    "relationships": 214
+  },
+  "limitations": [
+    "Previously evaluated development data reused; not a blind generalization test.",
+    "One proxy/API failure retained.",
+    "Two final primary-selection contract failures retained.",
+    "LLM tools use verified native prediction replay; fresh MCP integration separately checked."
+  ]
+}

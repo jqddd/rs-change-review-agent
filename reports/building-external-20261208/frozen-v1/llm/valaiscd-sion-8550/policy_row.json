@@ -1,0 +1,23 @@
+{
+  "study_sha256": "5da5fc7a58ed287d3f7c8768a9fb5836c029628469c00f8026df4db6b05fb713",
+  "row": {
+    "dataset_id": "valaiscd",
+    "id": "sion-8550",
+    "strategy": "llm_agent",
+    "selected_tool": null,
+    "accepted": false,
+    "model_calls": 0,
+    "model_seconds": 0,
+    "scheduler_seconds": 1.5667592000004333,
+    "estimated_inference_and_scheduler_seconds": 1.5667592000004333,
+    "reason": "上游输入检查显示 shared_gate_passed 为 false，且 known_alignment_failure 为 true（alignment_status 为 misaligned），不满足本轮共同策略中允许候选推理的前置条件；同时当前可用工具仅有 rs_evaluate_result 与 rs_compare_predictions，没有可执行建筑变化预测的模型工具，无法实际获取预测并检查。按规则转人工复核，未选择主模型。"
+  },
+  "metadata": {
+    "sample": "valaiscd-sion-8550",
+    "execution_status": "completed",
+    "model_attempts": 0,
+    "accepted": false,
+    "agent_record": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-8550\\agent_result.json",
+    "decision_parsing": "strict_json"
+  }
+}

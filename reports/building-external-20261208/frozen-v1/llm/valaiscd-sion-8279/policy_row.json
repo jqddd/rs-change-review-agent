@@ -1,0 +1,27 @@
+{
+  "study_sha256": "5da5fc7a58ed287d3f7c8768a9fb5836c029628469c00f8026df4db6b05fb713",
+  "row": {
+    "dataset_id": "valaiscd",
+    "id": "sion-8279",
+    "strategy": "llm_agent",
+    "selected_tool": "rs_changeformer_levir_detect_buildings",
+    "accepted": true,
+    "model_calls": 1,
+    "model_seconds": 0.19210160000011456,
+    "scheduler_seconds": 5.259367699999984,
+    "estimated_inference_and_scheduler_seconds": 5.451469300000099,
+    "reason": "参考集F1最高（0.6883，其次mci 0.5774），耗时0.157s亦低于mci；上游shared_gate_passed=true、原生256×256 RGB对通过检查，实际预测非退化（前景920/65536像素），rs_evaluate_result判定nondegenerate，故无需备选。限制：配准状态unknown；结果为验证性预测回放而非实时推理；参考成绩来自外部试点/地理留出，不构成生产推荐或精度保证；像素数不等于栋数。",
+    "tp": 0,
+    "fp": 920,
+    "fn": 0,
+    "tn": 64616
+  },
+  "metadata": {
+    "sample": "valaiscd-sion-8279",
+    "execution_status": "completed",
+    "model_attempts": 1,
+    "accepted": true,
+    "agent_record": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-8279\\agent_result.json",
+    "decision_parsing": "strict_json"
+  }
+}

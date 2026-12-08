@@ -1,0 +1,224 @@
+{
+  "schema_version": "0.1",
+  "run_id": "worldfloods_4860cd9fd1b0412381577f53e5d0acfe",
+  "summary": "3752 newly-water candidate pixels between the two dates.",
+  "artifacts": [
+    {
+      "kind": "cloud_probability_before",
+      "path": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\mcp\\worldfloods\\artifacts\\worldfloods_4860cd9fd1b0412381577f53e5d0acfe\\cloud_probability_before.tif",
+      "dtype": "float32",
+      "nodata": -9999.0,
+      "shape": [
+        128,
+        128
+      ],
+      "crs": "EPSG:32650",
+      "transform": [
+        10.0,
+        0.0,
+        500000.0,
+        0.0,
+        -10.0,
+        3500000.0
+      ]
+    },
+    {
+      "kind": "water_probability_before",
+      "path": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\mcp\\worldfloods\\artifacts\\worldfloods_4860cd9fd1b0412381577f53e5d0acfe\\water_probability_before.tif",
+      "dtype": "float32",
+      "nodata": -9999.0,
+      "shape": [
+        128,
+        128
+      ],
+      "crs": "EPSG:32650",
+      "transform": [
+        10.0,
+        0.0,
+        500000.0,
+        0.0,
+        -10.0,
+        3500000.0
+      ]
+    },
+    {
+      "kind": "water_mask_before",
+      "path": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\mcp\\worldfloods\\artifacts\\worldfloods_4860cd9fd1b0412381577f53e5d0acfe\\water_mask_before.tif",
+      "dtype": "uint8",
+      "nodata": 255,
+      "shape": [
+        128,
+        128
+      ],
+      "crs": "EPSG:32650",
+      "transform": [
+        10.0,
+        0.0,
+        500000.0,
+        0.0,
+        -10.0,
+        3500000.0
+      ],
+      "labels": {
+        "0": "land",
+        "1": "water",
+        "255": "cloud_or_invalid"
+      }
+    },
+    {
+      "kind": "cloud_probability_after",
+      "path": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\mcp\\worldfloods\\artifacts\\worldfloods_4860cd9fd1b0412381577f53e5d0acfe\\cloud_probability_after.tif",
+      "dtype": "float32",
+      "nodata": -9999.0,
+      "shape": [
+        128,
+        128
+      ],
+      "crs": "EPSG:32650",
+      "transform": [
+        10.0,
+        0.0,
+        500000.0,
+        0.0,
+        -10.0,
+        3500000.0
+      ]
+    },
+    {
+      "kind": "water_probability_after",
+      "path": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\mcp\\worldfloods\\artifacts\\worldfloods_4860cd9fd1b0412381577f53e5d0acfe\\water_probability_after.tif",
+      "dtype": "float32",
+      "nodata": -9999.0,
+      "shape": [
+        128,
+        128
+      ],
+      "crs": "EPSG:32650",
+      "transform": [
+        10.0,
+        0.0,
+        500000.0,
+        0.0,
+        -10.0,
+        3500000.0
+      ]
+    },
+    {
+      "kind": "water_mask_after",
+      "path": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\mcp\\worldfloods\\artifacts\\worldfloods_4860cd9fd1b0412381577f53e5d0acfe\\water_mask_after.tif",
+      "dtype": "uint8",
+      "nodata": 255,
+      "shape": [
+        128,
+        128
+      ],
+      "crs": "EPSG:32650",
+      "transform": [
+        10.0,
+        0.0,
+        500000.0,
+        0.0,
+        -10.0,
+        3500000.0
+      ],
+      "labels": {
+        "0": "land",
+        "1": "water",
+        "255": "cloud_or_invalid"
+      }
+    },
+    {
+      "kind": "mask_label",
+      "path": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\mcp\\worldfloods\\artifacts\\worldfloods_4860cd9fd1b0412381577f53e5d0acfe\\mask_label.tif",
+      "dtype": "uint8",
+      "nodata": 255,
+      "shape": [
+        128,
+        128
+      ],
+      "crs": "EPSG:32650",
+      "transform": [
+        10.0,
+        0.0,
+        500000.0,
+        0.0,
+        -10.0,
+        3500000.0
+      ],
+      "labels": {
+        "0": "not_new_water",
+        "1": "new_water_candidate",
+        "255": "invalid_or_cloud"
+      }
+    },
+    {
+      "kind": "valid_mask",
+      "path": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\mcp\\worldfloods\\artifacts\\worldfloods_4860cd9fd1b0412381577f53e5d0acfe\\valid_mask.tif",
+      "dtype": "uint8",
+      "nodata": null,
+      "shape": [
+        128,
+        128
+      ],
+      "crs": "EPSG:32650",
+      "transform": [
+        10.0,
+        0.0,
+        500000.0,
+        0.0,
+        -10.0,
+        3500000.0
+      ]
+    },
+    {
+      "kind": "run_record",
+      "path": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\mcp\\worldfloods\\artifacts\\worldfloods_4860cd9fd1b0412381577f53e5d0acfe\\result.json"
+    }
+  ],
+  "diagnostics": {
+    "candidate_pixels": 3752,
+    "jointly_clear_valid_pixels": 16000,
+    "policy": {
+      "calibration_status": "experimental",
+      "water_probability_threshold": 0.5,
+      "cloud_probability_threshold": 0.5
+    },
+    "checkpoint_loaded_tensors": 30
+  },
+  "warnings": [
+    "WorldFloods predicts per-date water and clouds; differencing produces new-water candidates, not verified flood attribution.",
+    "Sigmoid outputs are not calibrated confidence. Shadows, seasonality, reservoirs and domain shift require review.",
+    "S2L1C reflectance and co-registration/QA are caller responsibilities."
+  ],
+  "elapsed_seconds": 1.0079323999816552,
+  "provenance": {
+    "algorithm": "WorldFloodsV2 UNet BGRI",
+    "training_dataset": "WorldFloodsV2",
+    "weight_path": "D:\\AIProjects\\Change-Agent\\RS-Weight\\worldfloods\\model.pt",
+    "weight_sha256": "f2ffb06e3d2ed71501267492e2b253548ddc113e95f40f19367e97734689f5b8",
+    "device": "cuda",
+    "model_source_commit": "192426c7286315b59a2f52c7a9cdebe589242de2",
+    "band_order": [
+      "B02",
+      "B03",
+      "B04",
+      "B08"
+    ],
+    "input_source": {
+      "kind": "synthetic_contract_fixture",
+      "not_accuracy_data": true
+    },
+    "independent_domain_accuracy_validated": false,
+    "license": "Model/data CC-BY-NC-4.0; source LGPL-3.0",
+    "sources": [
+      "https://huggingface.co/isp-uv-es/ml4floods",
+      "https://github.com/spaceml-org/ml4floods"
+    ],
+    "inputs_sha256": {
+      "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\multidomain\\optical_valid.tif": "bb8024c422819063ef8f178345042b913ee8352b3c96818611ac9b8fab98f770",
+      "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\multidomain\\water_after.tif": "c811259ab5089a4c785af15816ea234e39c5dad13700be90b317b9c2609980b2",
+      "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\multidomain\\water_before.tif": "4dea6c66a5a9ed96e9a20cbf156639cfbf698664ea9c5a1c0506eed7bd598848",
+      "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\multidomain\\worldfloods.json": "2323829f314c398cd524dc1c9b6481d7cc2456c10570149f96f71b8bcb69a76b"
+    }
+  }
+}

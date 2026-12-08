@@ -1,0 +1,565 @@
+{
+  "encoder": {
+    "algorithm": "official AnyChange v1",
+    "checkpoint_path": "D:\\AIProjects\\Change-Agent\\RS-Weight\\anychange\\sam_vit_b_01ec64.pth",
+    "checkpoint_sha256": "ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912",
+    "device": "cuda:0",
+    "fine_tuning_performed": false,
+    "model_type": "SAM ViT-B",
+    "parameters": 93735472,
+    "random_weight_fallback": false,
+    "runtime_weights_only": true,
+    "source_adaptations": [
+      "Lightweight torchange package namespaces bypass unrelated training registries.",
+      "segment_any_change package __init__ exposes only AnyChange, omitting visualization imports.",
+      "Optional explicit device added to both constructors, retaining original default selection and all numerical computations.",
+      "SAM checkpoint loader uses map_location=cpu and weights_only=True; complete state_dict still loaded strictly."
+    ],
+    "state_dict_strict": true,
+    "upstream_commit": "190b07a2eb4c389a5dc3f72802c67f428cdfd6b7",
+    "upstream_repo": "https://github.com/Z-Zheng/pytorch-change-models"
+  },
+  "encoder_load_seconds": 2.3054931999649853,
+  "feature_seconds": 41.90831529989373,
+  "study_scope": "RGB256 compatibility metadata; domain ID and location withheld from matcher",
+  "summary": {
+    "metadata_and_embedding": {
+      "correct": 24,
+      "decided": 32,
+      "samples": 32,
+      "top1_accuracy_with_abstentions_as_misses": 0.75
+    },
+    "metadata_and_statistics": {
+      "correct": 15,
+      "decided": 32,
+      "samples": 32,
+      "top1_accuracy_with_abstentions_as_misses": 0.46875
+    },
+    "metadata_only": {
+      "correct": 0,
+      "decided": 0,
+      "samples": 32,
+      "top1_accuracy_with_abstentions_as_misses": 0.0
+    },
+    "metadata_statistics_embedding": {
+      "correct": 14,
+      "decided": 21,
+      "samples": 32,
+      "top1_accuracy_with_abstentions_as_misses": 0.4375
+    }
+  },
+  "trials": [
+    {
+      "dataset_id": "levir-mci",
+      "embedding_distances": {
+        "levir-mci": 0.012285351753234863,
+        "valaiscd": 0.020128250122070312
+      },
+      "id": "test_001318.png",
+      "metadata_and_embedding": "levir-mci",
+      "metadata_and_statistics": "levir-mci",
+      "metadata_only": null,
+      "metadata_statistics_embedding": "levir-mci",
+      "statistical_distances": {
+        "levir-mci": 0.7303048022475467,
+        "valaiscd": 1.5218680424298696
+      }
+    },
+    {
+      "dataset_id": "levir-mci",
+      "embedding_distances": {
+        "levir-mci": 0.02385544776916504,
+        "valaiscd": 0.027817726135253906
+      },
+      "id": "test_000237.png",
+      "metadata_and_embedding": "levir-mci",
+      "metadata_and_statistics": "levir-mci",
+      "metadata_only": null,
+      "metadata_statistics_embedding": "levir-mci",
+      "statistical_distances": {
+        "levir-mci": 1.2273055854196804,
+        "valaiscd": 1.48760886991966
+      }
+    },
+    {
+      "dataset_id": "levir-mci",
+      "embedding_distances": {
+        "levir-mci": 0.021057069301605225,
+        "valaiscd": 0.03167831897735596
+      },
+      "id": "test_000496.png",
+      "metadata_and_embedding": "levir-mci",
+      "metadata_and_statistics": "levir-mci",
+      "metadata_only": null,
+      "metadata_statistics_embedding": "levir-mci",
+      "statistical_distances": {
+        "levir-mci": 1.4673833560932446,
+        "valaiscd": 1.6611056861143227
+      }
+    },
+    {
+      "dataset_id": "levir-mci",
+      "embedding_distances": {
+        "levir-mci": 0.022664785385131836,
+        "valaiscd": 0.036882102489471436
+      },
+      "id": "test_000383.png",
+      "metadata_and_embedding": "levir-mci",
+      "metadata_and_statistics": "valaiscd",
+      "metadata_only": null,
+      "metadata_statistics_embedding": null,
+      "statistical_distances": {
+        "levir-mci": 0.7909319850216268,
+        "valaiscd": 0.4551447250313804
+      }
+    },
+    {
+      "dataset_id": "levir-mci",
+      "embedding_distances": {
+        "levir-mci": 0.011797308921813965,
+        "valaiscd": 0.03191637992858887
+      },
+      "id": "test_001522.png",
+      "metadata_and_embedding": "levir-mci",
+      "metadata_and_statistics": "levir-mci",
+      "metadata_only": null,
+      "metadata_statistics_embedding": "levir-mci",
+      "statistical_distances": {
+        "levir-mci": 0.3040200385592046,
+        "valaiscd": 0.516725552733648
+      }
+    },
+    {
+      "dataset_id": "levir-mci",
+      "embedding_distances": {
+        "levir-mci": 0.01544797420501709,
+        "valaiscd": 0.025568246841430664
+      },
+      "id": "test_001349.png",
+      "metadata_and_embedding": "levir-mci",
+      "metadata_and_statistics": "levir-mci",
+      "metadata_only": null,
+      "metadata_statistics_embedding": "levir-mci",
+      "statistical_distances": {
+        "levir-mci": 0.8483179742440445,
+        "valaiscd": 0.9044376735819742
+      }
+    },
+    {
+      "dataset_id": "levir-mci",
+      "embedding_distances": {
+        "levir-mci": 0.013999402523040771,
+        "valaiscd": 0.018198013305664062
+      },
+      "id": "test_002096.png",
+      "metadata_and_embedding": "levir-mci",
+      "metadata_and_statistics": "valaiscd",
+      "metadata_only": null,
+      "metadata_statistics_embedding": null,
+      "statistical_distances": {
+        "levir-mci": 0.9550464878922617,
+        "valaiscd": 0.60675978029028
+      }
+    },
+    {
+      "dataset_id": "levir-mci",
+      "embedding_distances": {
+        "levir-mci": 0.01280432939529419,
+        "valaiscd": 0.03704333305358887
+      },
+      "id": "test_000693.png",
+      "metadata_and_embedding": "levir-mci",
+      "metadata_and_statistics": "levir-mci",
+      "metadata_only": null,
+      "metadata_statistics_embedding": "levir-mci",
+      "statistical_distances": {
+        "levir-mci": 0.6376814005193655,
+        "valaiscd": 1.2351219797680753
+      }
+    },
+    {
+      "dataset_id": "levir-mci",
+      "embedding_distances": {
+        "levir-mci": 0.016177892684936523,
+        "valaiscd": 0.039682626724243164
+      },
+      "id": "test_001160.png",
+      "metadata_and_embedding": "levir-mci",
+      "metadata_and_statistics": "levir-mci",
+      "metadata_only": null,
+      "metadata_statistics_embedding": "levir-mci",
+      "statistical_distances": {
+        "levir-mci": 0.9892779568720377,
+        "valaiscd": 1.8738316572254212
+      }
+    },
+    {
+      "dataset_id": "levir-mci",
+      "embedding_distances": {
+        "levir-mci": 0.006785154342651367,
+        "valaiscd": 0.018483102321624756
+      },
+      "id": "test_001624.png",
+      "metadata_and_embedding": "levir-mci",
+      "metadata_and_statistics": "levir-mci",
+      "metadata_only": null,
+      "metadata_statistics_embedding": "levir-mci",
+      "statistical_distances": {
+        "levir-mci": 0.30220975891456,
+        "valaiscd": 0.44661564507702656
+      }
+    },
+    {
+      "dataset_id": "levir-mci",
+      "embedding_distances": {
+        "levir-mci": 0.05750495195388794,
+        "valaiscd": 0.062039852142333984
+      },
+      "id": "test_000706.png",
+      "metadata_and_embedding": "levir-mci",
+      "metadata_and_statistics": "valaiscd",
+      "metadata_only": null,
+      "metadata_statistics_embedding": null,
+      "statistical_distances": {
+        "levir-mci": 0.7107454579241965,
+        "valaiscd": 0.6980046911347976
+      }
+    },
+    {
+      "dataset_id": "levir-mci",
+      "embedding_distances": {
+        "levir-mci": 0.015403807163238525,
+        "valaiscd": 0.027594149112701416
+      },
+      "id": "test_000498.png",
+      "metadata_and_embedding": "levir-mci",
+      "metadata_and_statistics": "valaiscd",
+      "metadata_only": null,
+      "metadata_statistics_embedding": null,
+      "statistical_distances": {
+        "levir-mci": 1.5496010924212476,
+        "valaiscd": 1.361557005785746
+      }
+    },
+    {
+      "dataset_id": "levir-mci",
+      "embedding_distances": {
+        "levir-mci": 0.0324895977973938,
+        "valaiscd": 0.05779445171356201
+      },
+      "id": "test_002049.png",
+      "metadata_and_embedding": "levir-mci",
+      "metadata_and_statistics": "valaiscd",
+      "metadata_only": null,
+      "metadata_statistics_embedding": null,
+      "statistical_distances": {
+        "levir-mci": 1.7791815836666167,
+        "valaiscd": 1.747869434090102
+      }
+    },
+    {
+      "dataset_id": "levir-mci",
+      "embedding_distances": {
+        "levir-mci": 0.01288217306137085,
+        "valaiscd": 0.03850442171096802
+      },
+      "id": "test_001929.png",
+      "metadata_and_embedding": "levir-mci",
+      "metadata_and_statistics": "levir-mci",
+      "metadata_only": null,
+      "metadata_statistics_embedding": "levir-mci",
+      "statistical_distances": {
+        "levir-mci": 0.873049371473222,
+        "valaiscd": 1.6729746017373328
+      }
+    },
+    {
+      "dataset_id": "levir-mci",
+      "embedding_distances": {
+        "levir-mci": 0.05347722768783569,
+        "valaiscd": 0.0806504487991333
+      },
+      "id": "test_001657.png",
+      "metadata_and_embedding": "levir-mci",
+      "metadata_and_statistics": "valaiscd",
+      "metadata_only": null,
+      "metadata_statistics_embedding": null,
+      "statistical_distances": {
+        "levir-mci": 0.47624367135126633,
+        "valaiscd": 0.4617753353475913
+      }
+    },
+    {
+      "dataset_id": "levir-mci",
+      "embedding_distances": {
+        "levir-mci": 0.016192197799682617,
+        "valaiscd": 0.04552501440048218
+      },
+      "id": "test_000902.png",
+      "metadata_and_embedding": "levir-mci",
+      "metadata_and_statistics": "levir-mci",
+      "metadata_only": null,
+      "metadata_statistics_embedding": "levir-mci",
+      "statistical_distances": {
+        "levir-mci": 1.0799643072865597,
+        "valaiscd": 1.786085820368965
+      }
+    },
+    {
+      "dataset_id": "valaiscd",
+      "embedding_distances": {
+        "levir-mci": 0.05687069892883301,
+        "valaiscd": 0.027705788612365723
+      },
+      "id": "test-636",
+      "metadata_and_embedding": "valaiscd",
+      "metadata_and_statistics": "valaiscd",
+      "metadata_only": null,
+      "metadata_statistics_embedding": "valaiscd",
+      "statistical_distances": {
+        "levir-mci": 1.298028009434691,
+        "valaiscd": 0.8287134447482627
+      }
+    },
+    {
+      "dataset_id": "valaiscd",
+      "embedding_distances": {
+        "levir-mci": 0.04374033212661743,
+        "valaiscd": 0.01739555597305298
+      },
+      "id": "test-628",
+      "metadata_and_embedding": "valaiscd",
+      "metadata_and_statistics": "valaiscd",
+      "metadata_only": null,
+      "metadata_statistics_embedding": "valaiscd",
+      "statistical_distances": {
+        "levir-mci": 0.7522269328947564,
+        "valaiscd": 0.6248942829296407
+      }
+    },
+    {
+      "dataset_id": "valaiscd",
+      "embedding_distances": {
+        "levir-mci": 0.036008596420288086,
+        "valaiscd": 0.04505813121795654
+      },
+      "id": "test-9",
+      "metadata_and_embedding": "levir-mci",
+      "metadata_and_statistics": "levir-mci",
+      "metadata_only": null,
+      "metadata_statistics_embedding": "levir-mci",
+      "statistical_distances": {
+        "levir-mci": 0.7132825683475801,
+        "valaiscd": 0.7799357879518223
+      }
+    },
+    {
+      "dataset_id": "valaiscd",
+      "embedding_distances": {
+        "levir-mci": 0.07068502902984619,
+        "valaiscd": 0.04609048366546631
+      },
+      "id": "test-2847",
+      "metadata_and_embedding": "valaiscd",
+      "metadata_and_statistics": "valaiscd",
+      "metadata_only": null,
+      "metadata_statistics_embedding": "valaiscd",
+      "statistical_distances": {
+        "levir-mci": 0.8326702113343252,
+        "valaiscd": 0.7359541768633788
+      }
+    },
+    {
+      "dataset_id": "valaiscd",
+      "embedding_distances": {
+        "levir-mci": 0.023705601692199707,
+        "valaiscd": 0.023526787757873535
+      },
+      "id": "test-286",
+      "metadata_and_embedding": "valaiscd",
+      "metadata_and_statistics": "levir-mci",
+      "metadata_only": null,
+      "metadata_statistics_embedding": null,
+      "statistical_distances": {
+        "levir-mci": 0.23614982396799433,
+        "valaiscd": 0.6337026936022507
+      }
+    },
+    {
+      "dataset_id": "valaiscd",
+      "embedding_distances": {
+        "levir-mci": 0.027385950088500977,
+        "valaiscd": 0.02807021141052246
+      },
+      "id": "test-11",
+      "metadata_and_embedding": "levir-mci",
+      "metadata_and_statistics": "valaiscd",
+      "metadata_only": null,
+      "metadata_statistics_embedding": null,
+      "statistical_distances": {
+        "levir-mci": 0.6762836336511786,
+        "valaiscd": 0.6761751738222096
+      }
+    },
+    {
+      "dataset_id": "valaiscd",
+      "embedding_distances": {
+        "levir-mci": 0.0481334924697876,
+        "valaiscd": 0.06494200229644775
+      },
+      "id": "test-1460",
+      "metadata_and_embedding": "levir-mci",
+      "metadata_and_statistics": "levir-mci",
+      "metadata_only": null,
+      "metadata_statistics_embedding": "levir-mci",
+      "statistical_distances": {
+        "levir-mci": 0.654634740024808,
+        "valaiscd": 0.9244475494640096
+      }
+    },
+    {
+      "dataset_id": "valaiscd",
+      "embedding_distances": {
+        "levir-mci": 0.03704100847244263,
+        "valaiscd": 0.04572254419326782
+      },
+      "id": "test-1824",
+      "metadata_and_embedding": "levir-mci",
+      "metadata_and_statistics": "levir-mci",
+      "metadata_only": null,
+      "metadata_statistics_embedding": "levir-mci",
+      "statistical_distances": {
+        "levir-mci": 1.008161016654003,
+        "valaiscd": 1.0347386570473962
+      }
+    },
+    {
+      "dataset_id": "valaiscd",
+      "embedding_distances": {
+        "levir-mci": 0.07774925231933594,
+        "valaiscd": 0.0606808066368103
+      },
+      "id": "test-1919",
+      "metadata_and_embedding": "valaiscd",
+      "metadata_and_statistics": "levir-mci",
+      "metadata_only": null,
+      "metadata_statistics_embedding": null,
+      "statistical_distances": {
+        "levir-mci": 0.4651681987770096,
+        "valaiscd": 0.6319623215660862
+      }
+    },
+    {
+      "dataset_id": "valaiscd",
+      "embedding_distances": {
+        "levir-mci": 0.022743940353393555,
+        "valaiscd": 0.022686362266540527
+      },
+      "id": "test-217",
+      "metadata_and_embedding": "valaiscd",
+      "metadata_and_statistics": "levir-mci",
+      "metadata_only": null,
+      "metadata_statistics_embedding": null,
+      "statistical_distances": {
+        "levir-mci": 0.27548513449709644,
+        "valaiscd": 0.38273307754867825
+      }
+    },
+    {
+      "dataset_id": "valaiscd",
+      "embedding_distances": {
+        "levir-mci": 0.07215380668640137,
+        "valaiscd": 0.04387354850769043
+      },
+      "id": "test-1896",
+      "metadata_and_embedding": "valaiscd",
+      "metadata_and_statistics": "valaiscd",
+      "metadata_only": null,
+      "metadata_statistics_embedding": "valaiscd",
+      "statistical_distances": {
+        "levir-mci": 0.577225206372434,
+        "valaiscd": 0.39215534572835975
+      }
+    },
+    {
+      "dataset_id": "valaiscd",
+      "embedding_distances": {
+        "levir-mci": 0.033445775508880615,
+        "valaiscd": 0.049368441104888916
+      },
+      "id": "test-3105",
+      "metadata_and_embedding": "levir-mci",
+      "metadata_and_statistics": "levir-mci",
+      "metadata_only": null,
+      "metadata_statistics_embedding": "levir-mci",
+      "statistical_distances": {
+        "levir-mci": 1.2177691072271006,
+        "valaiscd": 1.732061240869341
+      }
+    },
+    {
+      "dataset_id": "valaiscd",
+      "embedding_distances": {
+        "levir-mci": 0.03189176321029663,
+        "valaiscd": 0.04801177978515625
+      },
+      "id": "test-1142",
+      "metadata_and_embedding": "levir-mci",
+      "metadata_and_statistics": "levir-mci",
+      "metadata_only": null,
+      "metadata_statistics_embedding": "levir-mci",
+      "statistical_distances": {
+        "levir-mci": 0.6838506028882002,
+        "valaiscd": 1.0919185718300322
+      }
+    },
+    {
+      "dataset_id": "valaiscd",
+      "embedding_distances": {
+        "levir-mci": 0.0441744327545166,
+        "valaiscd": 0.03532230854034424
+      },
+      "id": "test-1582",
+      "metadata_and_embedding": "valaiscd",
+      "metadata_and_statistics": "levir-mci",
+      "metadata_only": null,
+      "metadata_statistics_embedding": null,
+      "statistical_distances": {
+        "levir-mci": 0.4257434494664597,
+        "valaiscd": 0.7624128938540812
+      }
+    },
+    {
+      "dataset_id": "valaiscd",
+      "embedding_distances": {
+        "levir-mci": 0.04244232177734375,
+        "valaiscd": 0.0469631552696228
+      },
+      "id": "test-29",
+      "metadata_and_embedding": "levir-mci",
+      "metadata_and_statistics": "levir-mci",
+      "metadata_only": null,
+      "metadata_statistics_embedding": "levir-mci",
+      "statistical_distances": {
+        "levir-mci": 0.10430779166901566,
+        "valaiscd": 0.4779400526413919
+      }
+    },
+    {
+      "dataset_id": "valaiscd",
+      "embedding_distances": {
+        "levir-mci": 0.028937041759490967,
+        "valaiscd": 0.03587639331817627
+      },
+      "id": "test-2663",
+      "metadata_and_embedding": "levir-mci",
+      "metadata_and_statistics": "levir-mci",
+      "metadata_only": null,
+      "metadata_statistics_embedding": "levir-mci",
+      "statistical_distances": {
+        "levir-mci": 0.7633930929549902,
+        "valaiscd": 0.862040243304945
+      }
+    }
+  ]
+}
