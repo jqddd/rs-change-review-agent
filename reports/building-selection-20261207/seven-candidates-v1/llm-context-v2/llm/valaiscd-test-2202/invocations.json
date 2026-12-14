@@ -1,0 +1,73 @@
+[
+  {
+    "tool": "rs_changeformer_levir_detect_buildings",
+    "arguments": {
+      "image_before": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\ValaisCD\\patches\\test\\2202-before.png",
+      "image_after": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\ValaisCD\\patches\\test\\2202-after.png",
+      "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm-context-v2\\llm\\valaiscd-test-2202\\artifacts"
+    },
+    "execution_mode": "verified_prediction_replay",
+    "ok": true,
+    "result": {
+      "run_id": "bc7e4cfb",
+      "summary": "rs_changeformer_levir_detect_buildings",
+      "artifacts": [
+        {
+          "kind": "mask_label",
+          "path": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm-context-v2\\llm\\valaiscd-test-2202\\artifacts\\bc7e4cfb\\mask_label.png"
+        },
+        {
+          "kind": "run_record",
+          "path": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm-context-v2\\llm\\valaiscd-test-2202\\artifacts\\bc7e4cfb\\result.json"
+        }
+      ],
+      "diagnostics": {
+        "changed_pixels": 210,
+        "total_pixels": 65536
+      },
+      "warnings": [
+        "Verified prediction replay, not fresh live MCP inference"
+      ],
+      "provenance": {
+        "execution_mode": "verified_prediction_replay",
+        "source_prediction": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\predictions\\changeformer\\valaiscd-test-2202.png",
+        "source_prediction_sha256": "c9062b26f34ed0f0d9efddd124e401e5cdf9adc48af5b800fb84a9160a8c0aa4"
+      },
+      "elapsed_seconds": 0.020109500008402392
+    },
+    "elapsed_seconds": 0.026526999994530343
+  },
+  {
+    "tool": "rs_evaluate_result",
+    "arguments": {
+      "prediction_path": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm-context-v2\\llm\\valaiscd-test-2202\\artifacts\\bc7e4cfb\\mask_label.png",
+      "reference_image": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\ValaisCD\\patches\\test\\2202-before.png",
+      "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm-context-v2\\llm\\valaiscd-test-2202\\artifacts"
+    },
+    "execution_mode": "verified_prediction_replay",
+    "ok": true,
+    "result": {
+      "run_id": "999de5f4",
+      "summary": "rs_evaluate_result",
+      "artifacts": [
+        {
+          "kind": "run_record",
+          "path": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm-context-v2\\llm\\valaiscd-test-2202\\artifacts\\999de5f4\\result.json"
+        }
+      ],
+      "diagnostics": {
+        "state": "nondegenerate",
+        "foreground_pixels": 210,
+        "valid_pixels": 65536
+      },
+      "warnings": [
+        "Verified prediction replay, not fresh live MCP inference"
+      ],
+      "provenance": {
+        "execution_mode": "verified_prediction_replay"
+      },
+      "elapsed_seconds": 0.011701600000378676
+    },
+    "elapsed_seconds": 0.016408399998908862
+  }
+]

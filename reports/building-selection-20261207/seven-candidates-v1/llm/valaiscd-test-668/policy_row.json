@@ -1,0 +1,22 @@
+{
+  "study_sha256": "1ac08dc7f999ac4f0026196631d1e1b21e730664cc7575f13fddbe0a03a5ab2b",
+  "row": {
+    "dataset_id": "valaiscd",
+    "id": "test-668",
+    "strategy": "llm_agent",
+    "selected_tool": null,
+    "accepted": false,
+    "model_calls": 2,
+    "model_seconds": 0.4220241000002716,
+    "scheduler_seconds": 6.556771100003971,
+    "estimated_inference_and_scheduler_seconds": 6.978795200004242,
+    "reason": "按参考F1筛选，仅 rs_changeformer_levir_detect_buildings（F1=0.6883）与 rs_mci_detect_buildings（F1=0.5774）达到0.5门槛，主模型取F1更高的 ChangeFormer-LEVIR。实际获取其预测后经 rs_evaluate_result 检查为全背景退化（foreground_pixels=0/65536）；按规则调用唯一备选 MCI，同样为全背景退化（foreground_pixels=0/65536）。两个候选均未产出有效变化掩膜，故不选定主模型并转人工复核。补充限制：本次为已验证的预测回放（verified_prediction_replay），非全新实时推理；参考成绩来自 LEVIR-MCI 与 ValaisCD 的开发/复验划分，非盲测泛化结论；对齐状态为 unknown；像素计数不等于栋数，变化也不等于新增或拆除。相关文件：主模型掩膜 D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\valaiscd-test-668\\artifacts\\d1c7834e\\mask_label.png，备选掩膜 D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\valaiscd-test-668\\artifacts\\00af5076\\mask_label.png，检查记录 D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\valaiscd-test-668\\artifacts\\9c7f3887\\result.json。"
+  },
+  "metadata": {
+    "sample": "valaiscd-test-668",
+    "execution_status": "completed",
+    "model_attempts": 2,
+    "accepted": false,
+    "agent_record": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\valaiscd-test-668\\agent_result.json"
+  }
+}

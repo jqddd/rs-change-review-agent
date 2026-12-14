@@ -1,0 +1,620 @@
+[
+  {
+    "dataset_id": "s2looking",
+    "evaluation": {
+      "f1": 0.003680755781853874,
+      "fn": 64737,
+      "fp": 227,
+      "image_count": 64,
+      "iou": 0.0018437711265441583,
+      "pixel_accuracy": 0.9845113754272461,
+      "precision": 0.345821325648415,
+      "recall": 0.0018502243397011888,
+      "specificity": 0.9999450289590834,
+      "tn": 4129220,
+      "tp": 120
+    },
+    "evaluation_count": 64,
+    "load_seconds": 6.714536899999985,
+    "reference": {
+      "f1": 0.0,
+      "fn": 13687,
+      "fp": 34,
+      "image_count": 32,
+      "iou": 0.0,
+      "pixel_accuracy": 0.9934573173522949,
+      "precision": 0.0,
+      "recall": 0.0,
+      "specificity": 0.9999836810313588,
+      "tn": 2083431,
+      "tp": 0
+    },
+    "reference_count": 32,
+    "tool": "rs_bit_detect_buildings",
+    "weights": [
+      {
+        "checked_date": "2026-12-07",
+        "path": "algorithms/bit/checkpoints/best_ckpt.pt",
+        "reviewer": "Codex local source audit",
+        "sha256": "c159ba76143447f58c9f367ce8126a0014f2e4ba218cdb97cca173952c38cb3b",
+        "size_bytes": 60048699,
+        "verification": "local_file_sha256_verified"
+      }
+    ]
+  },
+  {
+    "dataset_id": "valaiscd",
+    "evaluation": {
+      "f1": 0.04364402164046331,
+      "fn": 4928,
+      "fp": 21411,
+      "image_count": 64,
+      "iou": 0.022308834446919078,
+      "pixel_accuracy": 0.993720293045044,
+      "precision": 0.027303289115028165,
+      "recall": 0.10869958401157533,
+      "specificity": 0.9948884817160148,
+      "tn": 4167364,
+      "tp": 601
+    },
+    "evaluation_count": 64,
+    "load_seconds": 6.714536899999985,
+    "reference": {
+      "f1": 0.2944528058482047,
+      "fn": 9815,
+      "fp": 16437,
+      "image_count": 24,
+      "iou": 0.17264418531358336,
+      "pixel_accuracy": 0.9833094278971354,
+      "precision": 0.24996577686516086,
+      "recall": 0.358203099457268,
+      "specificity": 0.9894470300230295,
+      "tn": 1541134,
+      "tp": 5478
+    },
+    "reference_count": 24,
+    "tool": "rs_bit_detect_buildings",
+    "weights": [
+      {
+        "checked_date": "2026-12-07",
+        "path": "algorithms/bit/checkpoints/best_ckpt.pt",
+        "reviewer": "Codex local source audit",
+        "sha256": "c159ba76143447f58c9f367ce8126a0014f2e4ba218cdb97cca173952c38cb3b",
+        "size_bytes": 60048699,
+        "verification": "local_file_sha256_verified"
+      }
+    ]
+  },
+  {
+    "dataset_id": "s2looking",
+    "evaluation": {
+      "f1": 0.0,
+      "fn": 64857,
+      "fp": 1030,
+      "image_count": 64,
+      "iou": 0.0,
+      "pixel_accuracy": 0.9842913150787354,
+      "precision": 0.0,
+      "recall": 0.0,
+      "specificity": 0.9997505719288805,
+      "tn": 4128417,
+      "tp": 0
+    },
+    "evaluation_count": 64,
+    "load_seconds": 12.967076099999986,
+    "reference": {
+      "f1": 0.0,
+      "fn": 13687,
+      "fp": 2629,
+      "image_count": 32,
+      "iou": 0.0,
+      "pixel_accuracy": 0.9922199249267578,
+      "precision": 0.0,
+      "recall": 0.0,
+      "specificity": 0.9987381597483039,
+      "tn": 2080836,
+      "tp": 0
+    },
+    "reference_count": 32,
+    "tool": "rs_changeformer_levir_detect_buildings",
+    "weights": [
+      {
+        "checked_date": "2026-12-07",
+        "path": "algorithms/changeformer/checkpoints/best_ckpt.pt",
+        "reviewer": "Codex local source audit",
+        "sha256": "db0dd783c3c3f27d02f55f24fa8199d2b2b47c422c7f7bd2e4d96e2fa65d69f2",
+        "size_bytes": 492671152,
+        "verification": "local_file_sha256_verified"
+      }
+    ]
+  },
+  {
+    "dataset_id": "valaiscd",
+    "evaluation": {
+      "f1": 0.4027126757754064,
+      "fn": 3510,
+      "fp": 2479,
+      "image_count": 64,
+      "iou": 0.2521228771228771,
+      "pixel_accuracy": 0.9985721111297607,
+      "precision": 0.4488661627389951,
+      "recall": 0.36516549104720564,
+      "specificity": 0.9994081801958806,
+      "tn": 4186296,
+      "tp": 2019
+    },
+    "evaluation_count": 64,
+    "load_seconds": 12.967076099999986,
+    "reference": {
+      "f1": 0.688255266328356,
+      "fn": 5867,
+      "fp": 2672,
+      "image_count": 24,
+      "iou": 0.5246868911772892,
+      "pixel_accuracy": 0.9945710500081381,
+      "precision": 0.7791370474458588,
+      "recall": 0.6163604263388478,
+      "specificity": 0.9982845083787513,
+      "tn": 1554899,
+      "tp": 9426
+    },
+    "reference_count": 24,
+    "tool": "rs_changeformer_levir_detect_buildings",
+    "weights": [
+      {
+        "checked_date": "2026-12-07",
+        "path": "algorithms/changeformer/checkpoints/best_ckpt.pt",
+        "reviewer": "Codex local source audit",
+        "sha256": "db0dd783c3c3f27d02f55f24fa8199d2b2b47c422c7f7bd2e4d96e2fa65d69f2",
+        "size_bytes": 492671152,
+        "verification": "local_file_sha256_verified"
+      }
+    ]
+  },
+  {
+    "dataset_id": "s2looking",
+    "evaluation": {
+      "f1": 0.0035689562341358356,
+      "fn": 64741,
+      "fp": 32,
+      "image_count": 64,
+      "iou": 0.0017876681718010756,
+      "pixel_accuracy": 0.9845569133758545,
+      "precision": 0.7837837837837838,
+      "recall": 0.0017885501950444824,
+      "specificity": 0.999992250778373,
+      "tn": 4129415,
+      "tp": 116
+    },
+    "evaluation_count": 64,
+    "load_seconds": 8.519620999999916,
+    "reference": {
+      "f1": 0.0,
+      "fn": 13687,
+      "fp": 67,
+      "image_count": 32,
+      "iou": 0.0,
+      "pixel_accuracy": 0.9934415817260742,
+      "precision": 0.0,
+      "recall": 0.0,
+      "specificity": 0.9999678420323835,
+      "tn": 2083398,
+      "tp": 0
+    },
+    "reference_count": 32,
+    "tool": "rs_ddpm_cd_detect_buildings",
+    "weights": [
+      {
+        "checked_date": "2026-12-07",
+        "path": "algorithms/ddpm_cd/checkpoints/diffusion-model-I190000_E97_gen.pth",
+        "reviewer": "Codex local source audit",
+        "sha256": "fbc657dad536ec4ee7a43599d9d6f497d68dda7ebff49fa6d3af66f3432d56df",
+        "size_bytes": 1564451029,
+        "verification": "local_file_sha256_verified"
+      },
+      {
+        "checked_date": "2026-12-07",
+        "path": "algorithms/ddpm_cd/checkpoints/cd-levir-50-100-400-best_cd_model_gen.pth",
+        "reviewer": "Codex local source audit",
+        "sha256": "ed871000590ca88986b33b568705782643f4e972cb3374a28c35cb120e55197c",
+        "size_bytes": 185642343,
+        "verification": "local_file_sha256_verified"
+      }
+    ]
+  },
+  {
+    "dataset_id": "valaiscd",
+    "evaluation": {
+      "f1": 0.06707634621393604,
+      "fn": 5207,
+      "fp": 3750,
+      "image_count": 64,
+      "iou": 0.03470201530337321,
+      "pixel_accuracy": 0.9978644847869873,
+      "precision": 0.07907662082514735,
+      "recall": 0.05823837945378911,
+      "specificity": 0.9991047501954629,
+      "tn": 4185025,
+      "tp": 322
+    },
+    "evaluation_count": 64,
+    "load_seconds": 8.519620999999916,
+    "reference": {
+      "f1": 0.05102484104103314,
+      "fn": 14647,
+      "fp": 9382,
+      "image_count": 24,
+      "iou": 0.026180344478216818,
+      "pixel_accuracy": 0.9847227732340494,
+      "precision": 0.06441962504986039,
+      "recall": 0.04224154842084614,
+      "specificity": 0.9939765185664089,
+      "tn": 1548189,
+      "tp": 646
+    },
+    "reference_count": 24,
+    "tool": "rs_ddpm_cd_detect_buildings",
+    "weights": [
+      {
+        "checked_date": "2026-12-07",
+        "path": "algorithms/ddpm_cd/checkpoints/diffusion-model-I190000_E97_gen.pth",
+        "reviewer": "Codex local source audit",
+        "sha256": "fbc657dad536ec4ee7a43599d9d6f497d68dda7ebff49fa6d3af66f3432d56df",
+        "size_bytes": 1564451029,
+        "verification": "local_file_sha256_verified"
+      },
+      {
+        "checked_date": "2026-12-07",
+        "path": "algorithms/ddpm_cd/checkpoints/cd-levir-50-100-400-best_cd_model_gen.pth",
+        "reviewer": "Codex local source audit",
+        "sha256": "ed871000590ca88986b33b568705782643f4e972cb3374a28c35cb120e55197c",
+        "size_bytes": 185642343,
+        "verification": "local_file_sha256_verified"
+      }
+    ]
+  },
+  {
+    "dataset_id": "s2looking",
+    "evaluation": {
+      "f1": 0.04753128043755151,
+      "fn": 63271,
+      "fp": 292,
+      "image_count": 64,
+      "iou": 0.02434419561313297,
+      "pixel_accuracy": 0.9848453998565674,
+      "precision": 0.8445154419595314,
+      "recall": 0.024453798356384046,
+      "specificity": 0.9999292883526535,
+      "tn": 4129155,
+      "tp": 1586
+    },
+    "evaluation_count": 64,
+    "load_seconds": 15.263925400000062,
+    "reference": {
+      "f1": 0.0,
+      "fn": 13687,
+      "fp": 321,
+      "image_count": 32,
+      "iou": 0.0,
+      "pixel_accuracy": 0.9933204650878906,
+      "precision": 0.0,
+      "recall": 0.0,
+      "specificity": 0.9998459297372406,
+      "tn": 2083144,
+      "tp": 0
+    },
+    "reference_count": 32,
+    "tool": "rs_mci_detect_buildings",
+    "weights": [
+      {
+        "checked_date": "2026-12-07",
+        "path": "Multi_change/models_ckpt/MCI_model.pth",
+        "reviewer": "Codex local source audit",
+        "sha256": "34c6926342c40fdd6d50b43d50257cb46cb6b61763448de9ee551828a64b3eb9",
+        "size_bytes": 913762855,
+        "verification": "local_file_sha256_verified"
+      }
+    ]
+  },
+  {
+    "dataset_id": "valaiscd",
+    "evaluation": {
+      "f1": 0.14464534075104313,
+      "fn": 5009,
+      "fp": 1141,
+      "image_count": 64,
+      "iou": 0.07796101949025487,
+      "pixel_accuracy": 0.9985337257385254,
+      "precision": 0.3130644190246839,
+      "recall": 0.09404955688189547,
+      "specificity": 0.9997276053261395,
+      "tn": 4187634,
+      "tp": 520
+    },
+    "evaluation_count": 64,
+    "load_seconds": 15.263925400000062,
+    "reference": {
+      "f1": 0.577400787640109,
+      "fn": 8622,
+      "fp": 1143,
+      "image_count": 24,
+      "iou": 0.4058773424190801,
+      "pixel_accuracy": 0.9937915802001953,
+      "precision": 0.8537240849756846,
+      "recall": 0.4362126463087687,
+      "specificity": 0.9992661650736949,
+      "tn": 1556428,
+      "tp": 6671
+    },
+    "reference_count": 24,
+    "tool": "rs_mci_detect_buildings",
+    "weights": [
+      {
+        "checked_date": "2026-12-07",
+        "path": "Multi_change/models_ckpt/MCI_model.pth",
+        "reviewer": "Codex local source audit",
+        "sha256": "34c6926342c40fdd6d50b43d50257cb46cb6b61763448de9ee551828a64b3eb9",
+        "size_bytes": 913762855,
+        "verification": "local_file_sha256_verified"
+      }
+    ]
+  },
+  {
+    "dataset_id": "s2looking",
+    "evaluation": {
+      "f1": 0.03177516489819329,
+      "fn": 63472,
+      "fp": 20933,
+      "image_count": 64,
+      "iou": 0.016144072735750088,
+      "pixel_accuracy": 0.9798762798309326,
+      "precision": 0.06205753203692087,
+      "recall": 0.021354672587384552,
+      "specificity": 0.9949307982400549,
+      "tn": 4108514,
+      "tp": 1385
+    },
+    "evaluation_count": 64,
+    "load_seconds": 0.7129567000001771,
+    "reference": {
+      "f1": 0.0,
+      "fn": 13687,
+      "fp": 0,
+      "image_count": 32,
+      "iou": 0.0,
+      "pixel_accuracy": 0.9934735298156738,
+      "precision": null,
+      "recall": 0.0,
+      "specificity": 1.0,
+      "tn": 2083465,
+      "tp": 0
+    },
+    "reference_count": 32,
+    "tool": "rs_snunet_c16_detect_buildings",
+    "weights": [
+      {
+        "checked_date": "2026-12-07",
+        "path": "algorithms/snunet/checkpoints/snunet_levir_c16.pth",
+        "reviewer": "Codex local source audit",
+        "sha256": "314d74b0b16261e6d0917b995673de660c7b13e02e475aeec019dca9e98ef671",
+        "size_bytes": 12143386,
+        "verification": "local_file_sha256_verified"
+      }
+    ]
+  },
+  {
+    "dataset_id": "valaiscd",
+    "evaluation": {
+      "f1": 0.0,
+      "fn": 5529,
+      "fp": 14738,
+      "image_count": 64,
+      "iou": 0.0,
+      "pixel_accuracy": 0.9951679706573486,
+      "precision": 0.0,
+      "recall": 0.0,
+      "specificity": 0.9964815489015285,
+      "tn": 4174037,
+      "tp": 0
+    },
+    "evaluation_count": 64,
+    "load_seconds": 0.7129567000001771,
+    "reference": {
+      "f1": 0.42009647952376067,
+      "fn": 11200,
+      "fp": 100,
+      "image_count": 24,
+      "iou": 0.26590008445397256,
+      "pixel_accuracy": 0.9928156534830729,
+      "precision": 0.9761507274028142,
+      "recall": 0.2676387889884261,
+      "specificity": 0.9999357974692646,
+      "tn": 1557471,
+      "tp": 4093
+    },
+    "reference_count": 24,
+    "tool": "rs_snunet_c16_detect_buildings",
+    "weights": [
+      {
+        "checked_date": "2026-12-07",
+        "path": "algorithms/snunet/checkpoints/snunet_levir_c16.pth",
+        "reviewer": "Codex local source audit",
+        "sha256": "314d74b0b16261e6d0917b995673de660c7b13e02e475aeec019dca9e98ef671",
+        "size_bytes": 12143386,
+        "verification": "local_file_sha256_verified"
+      }
+    ]
+  },
+  {
+    "dataset_id": "s2looking",
+    "evaluation": {
+      "f1": 0.01758389654466193,
+      "fn": 64256,
+      "fp": 2900,
+      "image_count": 64,
+      "iou": 0.008869932257921691,
+      "pixel_accuracy": 0.9839887619018555,
+      "precision": 0.17166523850328477,
+      "recall": 0.00926654023467012,
+      "specificity": 0.999297726790052,
+      "tn": 4126547,
+      "tp": 601
+    },
+    "evaluation_count": 64,
+    "load_seconds": 6.259736099999827,
+    "reference": {
+      "f1": 0.0,
+      "fn": 13687,
+      "fp": 2938,
+      "image_count": 32,
+      "iou": 0.0,
+      "pixel_accuracy": 0.992072582244873,
+      "precision": 0.0,
+      "recall": 0.0,
+      "specificity": 0.9985898491215355,
+      "tn": 2080527,
+      "tp": 0
+    },
+    "reference_count": 32,
+    "tool": "rs_tinycd_detect_buildings",
+    "weights": [
+      {
+        "checked_date": "2026-12-07",
+        "path": "RS-Weight/tinycd/levir_best.pth",
+        "reviewer": "Codex local source audit",
+        "sha256": "743645b87199c96bd0c3271ae5df6f0918b3f1d84618dfb9396843ca08ee4a3e",
+        "size_bytes": 1276499,
+        "verification": "local_file_sha256_verified"
+      }
+    ]
+  },
+  {
+    "dataset_id": "valaiscd",
+    "evaluation": {
+      "f1": 0.17346310213132932,
+      "fn": 4825,
+      "fp": 1884,
+      "image_count": 64,
+      "iou": 0.0949682989343046,
+      "pixel_accuracy": 0.9984004497528076,
+      "precision": 0.27202472952086554,
+      "recall": 0.12732863085548923,
+      "specificity": 0.9995502264982006,
+      "tn": 4186891,
+      "tp": 704
+    },
+    "evaluation_count": 64,
+    "load_seconds": 6.259736099999827,
+    "reference": {
+      "f1": 0.038503634271602166,
+      "fn": 14607,
+      "fp": 19654,
+      "image_count": 24,
+      "iou": 0.019629725012161273,
+      "pixel_accuracy": 0.9782174428304037,
+      "precision": 0.03372664700098328,
+      "recall": 0.044857124174458904,
+      "specificity": 0.987381634609273,
+      "tn": 1537917,
+      "tp": 686
+    },
+    "reference_count": 24,
+    "tool": "rs_tinycd_detect_buildings",
+    "weights": [
+      {
+        "checked_date": "2026-12-07",
+        "path": "RS-Weight/tinycd/levir_best.pth",
+        "reviewer": "Codex local source audit",
+        "sha256": "743645b87199c96bd0c3271ae5df6f0918b3f1d84618dfb9396843ca08ee4a3e",
+        "size_bytes": 1276499,
+        "verification": "local_file_sha256_verified"
+      }
+    ]
+  },
+  {
+    "dataset_id": "s2looking",
+    "evaluation": {
+      "f1": 0.14348833933122446,
+      "fn": 59255,
+      "fp": 7624,
+      "image_count": 64,
+      "iou": 0.07728922062333578,
+      "pixel_accuracy": 0.9840548038482666,
+      "precision": 0.4235596552245577,
+      "recall": 0.08637463959171716,
+      "specificity": 0.9981537479473643,
+      "tn": 4121823,
+      "tp": 5602
+    },
+    "evaluation_count": 64,
+    "load_seconds": 8.183320300000105,
+    "reference": {
+      "f1": 0.0,
+      "fn": 13687,
+      "fp": 133,
+      "image_count": 32,
+      "iou": 0.0,
+      "pixel_accuracy": 0.9934101104736328,
+      "precision": 0.0,
+      "recall": 0.0,
+      "specificity": 0.999936164034433,
+      "tn": 2083332,
+      "tp": 0
+    },
+    "reference_count": 32,
+    "tool": "rs_tinycd_whu_detect_buildings",
+    "weights": [
+      {
+        "checked_date": "2026-12-07",
+        "path": "RS-Weight/tinycd_whu/whu_best.pth",
+        "reviewer": "Codex local source audit",
+        "sha256": "13759cd8ccaa1397ad086a848f6d306ccc51df1ae468aecdfc2a7722fc5a8fb4",
+        "size_bytes": 1276627,
+        "verification": "local_file_sha256_verified"
+      }
+    ]
+  },
+  {
+    "dataset_id": "valaiscd",
+    "evaluation": {
+      "f1": 0.10491618007157656,
+      "fn": 4972,
+      "fp": 4532,
+      "image_count": 64,
+      "iou": 0.05536229003081205,
+      "pixel_accuracy": 0.9977340698242188,
+      "precision": 0.109451758695225,
+      "recall": 0.10074154458310726,
+      "specificity": 0.9989180607695567,
+      "tn": 4184243,
+      "tp": 557
+    },
+    "evaluation_count": 64,
+    "load_seconds": 8.183320300000105,
+    "reference": {
+      "f1": 0.14912542534774043,
+      "fn": 14044,
+      "fp": 209,
+      "image_count": 24,
+      "iou": 0.08057024900012902,
+      "pixel_accuracy": 0.9909381866455078,
+      "precision": 0.8566529492455418,
+      "recall": 0.08167135290655855,
+      "specificity": 0.9998658167107631,
+      "tn": 1557362,
+      "tp": 1249
+    },
+    "reference_count": 24,
+    "tool": "rs_tinycd_whu_detect_buildings",
+    "weights": [
+      {
+        "checked_date": "2026-12-07",
+        "path": "RS-Weight/tinycd_whu/whu_best.pth",
+        "reviewer": "Codex local source audit",
+        "sha256": "13759cd8ccaa1397ad086a848f6d306ccc51df1ae468aecdfc2a7722fc5a8fb4",
+        "size_bytes": 1276627,
+        "verification": "local_file_sha256_verified"
+      }
+    ]
+  }
+]

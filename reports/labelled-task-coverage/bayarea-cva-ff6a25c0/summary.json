@@ -1,0 +1,34 @@
+{
+  "data_sha256": "86e40b02a2e963e69cca4caca5ed17b6a50a7cff1d1ebb87882ae5fbe1097bc5",
+  "dataset": "Bay Area AVIRIS 2013/2015",
+  "ground_truth_rule": "Use the MathWorks example convention groundTruth > 0 for this archive only.",
+  "label_counts": {
+    "0": 234348,
+    "1": 37690,
+    "2": 27962
+  },
+  "limit": "CVA core diagnostic. The example archive does not certify per-date physical reflectance, wavelength/FWHM or geometric metadata for T15 MCP.",
+  "predicted_positives_by_reference_code": {
+    "0": 30535,
+    "1": 28130,
+    "2": 1772
+  },
+  "prediction_sha256": "d5afb76835ab6e48a6eda13050d68910e65e2442708ff669634d17f94dad56d0",
+  "protocol": "Native whole pixel grid. Euclidean difference on raw sample units across all 224 bands. One 256-bin Otsu threshold, no tuning.",
+  "scores": {
+    "f1": 0.47429989927749444,
+    "fn": 35750,
+    "fp": 30535,
+    "iou": 0.3108736107790034,
+    "pixel_accuracy": 0.77905,
+    "precision": 0.4947631417840065,
+    "recall": 0.4554621336745263,
+    "specificity": 0.8697023230409476,
+    "tn": 203813,
+    "tp": 29902
+  },
+  "seconds": 0.4897370000035153,
+  "source_archive": "https://ssd.mathworks.com/supportfiles/image/data/bayArea_dataset.zip",
+  "source_example": "https://www.mathworks.com/help/images/change-detection-in-hyperspectral-images.html",
+  "threshold_raw_sample_units": 25087.63995505706
+}

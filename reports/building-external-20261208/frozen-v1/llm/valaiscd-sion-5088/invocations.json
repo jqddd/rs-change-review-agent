@@ -1,0 +1,144 @@
+[
+  {
+    "tool": "rs_changeformer_levir_detect_buildings",
+    "arguments": {
+      "image_before": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\patches\\sion-5088-before.png",
+      "image_after": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\patches\\sion-5088-after.png",
+      "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-5088\\artifacts"
+    },
+    "execution_mode": "verified_prediction_replay",
+    "ok": true,
+    "result": {
+      "run_id": "9308ca03",
+      "summary": "rs_changeformer_levir_detect_buildings",
+      "artifacts": [
+        {
+          "kind": "mask_label",
+          "path": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-5088\\artifacts\\9308ca03\\mask_label.png"
+        },
+        {
+          "kind": "run_record",
+          "path": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-5088\\artifacts\\9308ca03\\result.json"
+        }
+      ],
+      "diagnostics": {
+        "changed_pixels": 0,
+        "total_pixels": 65536
+      },
+      "warnings": [
+        "Verified prediction replay, not fresh live MCP inference"
+      ],
+      "provenance": {
+        "execution_mode": "verified_prediction_replay",
+        "source_prediction": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\predictions\\changeformer\\valaiscd-sion-5088.png",
+        "source_prediction_sha256": "39962cd5bc9f4f0446341d3e6e0c6c37336ddeb2e026a17a3d06bb6cb3266daf"
+      },
+      "elapsed_seconds": 0.03578960000004372
+    },
+    "elapsed_seconds": 0.050921699999889825
+  },
+  {
+    "tool": "rs_evaluate_result",
+    "arguments": {
+      "prediction_path": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-5088\\artifacts\\9308ca03\\mask_label.png",
+      "reference_image": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\patches\\sion-5088-before.png",
+      "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-5088\\artifacts"
+    },
+    "execution_mode": "verified_prediction_replay",
+    "ok": true,
+    "result": {
+      "run_id": "af1cf140",
+      "summary": "rs_evaluate_result",
+      "artifacts": [
+        {
+          "kind": "run_record",
+          "path": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-5088\\artifacts\\af1cf140\\result.json"
+        }
+      ],
+      "diagnostics": {
+        "state": "all_background",
+        "foreground_pixels": 0,
+        "valid_pixels": 65536
+      },
+      "warnings": [
+        "Verified prediction replay, not fresh live MCP inference"
+      ],
+      "provenance": {
+        "execution_mode": "verified_prediction_replay"
+      },
+      "elapsed_seconds": 0.011030399999981455
+    },
+    "elapsed_seconds": 0.017830900000262773
+  },
+  {
+    "tool": "rs_mci_detect_buildings",
+    "arguments": {
+      "image_before": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\patches\\sion-5088-before.png",
+      "image_after": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\patches\\sion-5088-after.png",
+      "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-5088\\artifacts"
+    },
+    "execution_mode": "verified_prediction_replay",
+    "ok": true,
+    "result": {
+      "run_id": "703ebb15",
+      "summary": "rs_mci_detect_buildings",
+      "artifacts": [
+        {
+          "kind": "mask_label",
+          "path": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-5088\\artifacts\\703ebb15\\mask_label.png"
+        },
+        {
+          "kind": "run_record",
+          "path": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-5088\\artifacts\\703ebb15\\result.json"
+        }
+      ],
+      "diagnostics": {
+        "changed_pixels": 0,
+        "total_pixels": 65536
+      },
+      "warnings": [
+        "Verified prediction replay, not fresh live MCP inference"
+      ],
+      "provenance": {
+        "execution_mode": "verified_prediction_replay",
+        "source_prediction": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\predictions\\mci\\valaiscd-sion-5088.png",
+        "source_prediction_sha256": "39962cd5bc9f4f0446341d3e6e0c6c37336ddeb2e026a17a3d06bb6cb3266daf"
+      },
+      "elapsed_seconds": 0.03793020000011893
+    },
+    "elapsed_seconds": 0.04648110000016459
+  },
+  {
+    "tool": "rs_evaluate_result",
+    "arguments": {
+      "prediction_path": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-5088\\artifacts\\703ebb15\\mask_label.png",
+      "reference_image": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\patches\\sion-5088-before.png",
+      "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-5088\\artifacts"
+    },
+    "execution_mode": "verified_prediction_replay",
+    "ok": true,
+    "result": {
+      "run_id": "d0d99a3c",
+      "summary": "rs_evaluate_result",
+      "artifacts": [
+        {
+          "kind": "run_record",
+          "path": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-5088\\artifacts\\d0d99a3c\\result.json"
+        }
+      ],
+      "diagnostics": {
+        "state": "all_background",
+        "foreground_pixels": 0,
+        "valid_pixels": 65536
+      },
+      "warnings": [
+        "Verified prediction replay, not fresh live MCP inference"
+      ],
+      "provenance": {
+        "execution_mode": "verified_prediction_replay"
+      },
+      "elapsed_seconds": 0.011376199999631353
+    },
+    "elapsed_seconds": 0.017965799999728915
+  }
+]

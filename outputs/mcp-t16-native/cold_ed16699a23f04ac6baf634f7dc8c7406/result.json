@@ -1,0 +1,142 @@
+{
+  "schema_version": "0.1",
+  "run_id": "cold_ed16699a23f04ac6baf634f7dc8c7406",
+  "summary": "Official retrospective COLD fitted 1 segments and 0 confirmed spectral break(s) for one point; causes unconfirmed.",
+  "artifacts": [
+    {
+      "kind": "native_segments",
+      "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t16-native\\cold_ed16699a23f04ac6baf634f7dc8c7406\\native_segments.npz",
+      "encoding": "safe NPZ structured dtype, allow_pickle=False"
+    },
+    {
+      "kind": "segments",
+      "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t16-native\\cold_ed16699a23f04ac6baf634f7dc8c7406\\segments.json"
+    },
+    {
+      "kind": "trajectory",
+      "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t16-native\\cold_ed16699a23f04ac6baf634f7dc8c7406\\trajectory.csv",
+      "coordinate_system": "point time series"
+    },
+    {
+      "kind": "breakpoints",
+      "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t16-native\\cold_ed16699a23f04ac6baf634f7dc8c7406\\breakpoints.csv"
+    },
+    {
+      "kind": "run_record",
+      "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-t16-native\\cold_ed16699a23f04ac6baf634f7dc8c7406\\result.json"
+    }
+  ],
+  "diagnostics": {
+    "segment_count": 1,
+    "break_count": 0,
+    "confirmed_break_count": 0,
+    "breakpoints": [],
+    "observations": 502,
+    "usable_clear_or_water_observations": 231,
+    "first_observation": "2018-02-12",
+    "last_observation": "2025-09-23",
+    "as_of": "2025-09-23",
+    "analysis_type": "retrospective",
+    "online_detection_delay_reported": false,
+    "policy": {
+      "profile_id": "cold-flex-six-band-retrospective-research-v1",
+      "calibration_status": "experimental",
+      "minimum_clear_observations": 48,
+      "minimum_history_days": 730,
+      "p_cg": 0.99,
+      "conse": 6,
+      "gap_days": 365.25,
+      "lam": 20,
+      "tmask_b1_index": 2,
+      "tmask_b2_index": 5,
+      "trajectory_interval_days": 30,
+      "empirical_category_threshold": -200
+    },
+    "policy_sha256": "ca332876dc5de4f1f6d31960a21dd9fe63014b8c8ebb311e98cabce0355dfdcb",
+    "calibrated": false
+  },
+  "warnings": [
+    "Dense-history single-point retrospective COLD, not whole-raster processing, online S-CCD or annual LandTrendr.",
+    "Native change_prob is algorithm support in 0..100, not an independently calibrated probability.",
+    "Official empirical disturbance/regrowth/afforestation categories are spectral hypotheses using later fitted segments; no forest extent, causal diagnosis or restoration success is established.",
+    "Trajectory only within native fitted segment support; gaps and times outside support remain empty, with no extrapolation.",
+    "No thermal band is fabricated: six optical bands use the official COLD flexible-band API."
+  ],
+  "elapsed_seconds": 0.06423439999343827,
+  "provenance": {
+    "algorithm": "official pyxccd.cold_detect_flex",
+    "pyxccd_version": "1.1.1",
+    "numpy_version": "2.0.2",
+    "device": "cpu",
+    "identity": {
+      "pixel_id": "author-crop-sentinel2-point",
+      "sensor": "Sentinel-2 tutorial CSV",
+      "processing_level": "unverified_author_tutorial_reflectance",
+      "bands": [
+        "blue",
+        "green",
+        "red",
+        "nir",
+        "swir1",
+        "swir2"
+      ],
+      "units": "reflectance_scaled_10000",
+      "spatial_reference": {
+        "type": "unreferenced_point",
+        "source_id": "https://raw.githubusercontent.com/Remote-Sensing-of-Land-Resource-Lab/pyxccd/80881ce265ef4f2cff7c58217223ea6ca2caac04/tutorials/datasets/3_crop_sentinel2.csv"
+      }
+    },
+    "source": {
+      "kind": "author_public_real_point",
+      "ground_truth": null,
+      "source_preparation": {
+        "source_url": "https://raw.githubusercontent.com/Remote-Sensing-of-Land-Resource-Lab/pyxccd/80881ce265ef4f2cff7c58217223ea6ca2caac04/tutorials/datasets/3_crop_sentinel2.csv",
+        "source_commit": "80881ce265ef4f2cff7c58217223ea6ca2caac04",
+        "source_sha256": "cc8b14ff72b7438b60dad27896284c7fa33c2d875b14e33f99ed79d8a0bea276",
+        "source_rows": 502,
+        "prepared_dates": 502,
+        "duplicate_date_rows": 0,
+        "canonical_band_mapping": {
+          "blue": "B2",
+          "green": "B3",
+          "red": "B4",
+          "nir": "B8",
+          "swir1": "B11",
+          "swir2": "B12"
+        },
+        "qa_mapping": "QA60>0 -> cfmask4, QA60=0 ->0; no inferred cloud-shadow mask",
+        "invalid_clear_reflectance_rows_to_fill255": 3,
+        "same_day_preparation": "sort dates; median clear observations on duplicate days; otherwise first available flagged observation",
+        "scope": "real author agricultural point, adapted standard6 profile; no GT and not exact flexible5+EVI tutorial replication"
+      },
+      "description": "502 original author agricultural observations adapted to six-band COLD. Processing level unverified; not a forest-event benchmark or exact original tutorial protocol."
+    },
+    "bands": [
+      "blue",
+      "green",
+      "red",
+      "nir",
+      "swir1",
+      "swir2"
+    ],
+    "tmask_indices_one_based": [
+      2,
+      5
+    ],
+    "thermal_band_used": false,
+    "inputs": [
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t16\\author_public\\analysis_manifest.json",
+        "sha256": "1ea95157cd5dd5f5d4ffaf5d96bdf844e494cb5cfab3e1cc077ff97186ff46c0"
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t16\\author_public\\series.npz",
+        "sha256": "3f1ea69786857451c4ac1ab6f85c7622e9dbbc3aa255192f61f371c700916e97"
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t16\\author_public\\policy.json",
+        "sha256": "ca332876dc5de4f1f6d31960a21dd9fe63014b8c8ebb311e98cabce0355dfdcb"
+      }
+    ]
+  }
+}

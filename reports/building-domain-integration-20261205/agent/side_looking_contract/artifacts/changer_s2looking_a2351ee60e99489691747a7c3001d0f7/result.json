@@ -1,0 +1,107 @@
+{
+  "schema_version": "0.1",
+  "run_id": "changer_s2looking_a2351ee60e99489691747a7c3001d0f7",
+  "summary": "Changer_S2Looking: 0 predicted building_change pixels; not an object count or a quality guarantee.",
+  "artifacts": [
+    {
+      "kind": "mask_label",
+      "path": "D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\agent\\side_looking_contract\\artifacts\\changer_s2looking_a2351ee60e99489691747a7c3001d0f7\\mask_label.png",
+      "encoding": "uint8",
+      "labels": {
+        "0": "unchanged_or_other",
+        "1": "building_change"
+      },
+      "shape": [
+        1024,
+        1024
+      ],
+      "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\building-domains\\A.png",
+      "coordinate_system": "pixel",
+      "origin": "top_left",
+      "x_direction": "right",
+      "y_direction": "down",
+      "valid_region": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "alignment_verified": false,
+      "georeferencing": null
+    },
+    {
+      "kind": "mask_viz",
+      "path": "D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\agent\\side_looking_contract\\artifacts\\changer_s2looking_a2351ee60e99489691747a7c3001d0f7\\mask_viz.png",
+      "encoding": "RGB",
+      "foreground_color": "red",
+      "shape": [
+        1024,
+        1024
+      ],
+      "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\building-domains\\A.png",
+      "coordinate_system": "pixel",
+      "origin": "top_left",
+      "x_direction": "right",
+      "y_direction": "down",
+      "valid_region": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "alignment_verified": false,
+      "georeferencing": null
+    },
+    {
+      "kind": "run_record",
+      "path": "D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\agent\\side_looking_contract\\artifacts\\changer_s2looking_a2351ee60e99489691747a7c3001d0f7\\result.json"
+    }
+  ],
+  "diagnostics": {
+    "changed_pixels": 0,
+    "total_pixels": 1048576,
+    "changed_fraction": 0.0,
+    "area_unit": "pixel",
+    "model_loaded_this_call": true,
+    "elapsed_includes_first_load_when_needed": true,
+    "elapsed_includes_weight_hash_and_image_writes": true,
+    "elapsed_excludes_final_record_write": true
+  },
+  "warnings": [
+    "Inputs must already share a spatial grid; this tool does not check or correct alignment.",
+    "Binary change does not distinguish construction from demolition; no calibrated confidence or square-metre area is returned.",
+    "Inference port; protocol/numerical checks are not S2Looking test accuracy reproduction."
+  ],
+  "elapsed_seconds": 15.60450979997404,
+  "provenance": {
+    "algorithm": "Changer_S2Looking",
+    "task": "building_change",
+    "device": "cpu",
+    "weight_path": "D:\\AIProjects\\Change-Agent\\RS-Weight\\changer_s2looking\\changer_r18_s2looking_state_dict.pt",
+    "weight_sha256": "cd61dfdec9c5511bb21de781325ccf2522b26ab5da69f1b72dd17c89e37d8022",
+    "python_executable": "D:\\AIProjects\\Change-Agent\\mcp_services\\changer_s2looking\\.venv\\Scripts\\python.exe",
+    "inputs": {
+      "image_before": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\building-domains\\A.png",
+      "image_after": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\building-domains\\B.png"
+    },
+    "algorithm_details": {
+      "training_dataset": "S2Looking",
+      "checkpoint_id": "changer-r18-s2looking-official-20220726",
+      "architecture": "ChangerEx, IA_ResNetV1c18, exchange stages 1/2/3, FDAF, MixFFN",
+      "upstream_reference_commit": "6c1ee51605311338f860eec7bc8a06b9f4f39abb",
+      "implementation": "algorithms/changer_s2looking/model.py; inference-only port, eval BN for SyncBN",
+      "preprocessing": "PIL RGB; (uint8 - RGB mean) / std; native 1024; no image resize/TTA",
+      "prediction": "whole-image; bilinear resize logits align_corners=False; two-class argmax",
+      "load_report": {
+        "strict": true,
+        "tensor_count": 173,
+        "missing": [],
+        "unexpected": [],
+        "shape_mismatches": []
+      },
+      "pretrained_downloads": false,
+      "paper_metrics_reproduced": false,
+      "torch": "2.1.2+cu121"
+    }
+  }
+}

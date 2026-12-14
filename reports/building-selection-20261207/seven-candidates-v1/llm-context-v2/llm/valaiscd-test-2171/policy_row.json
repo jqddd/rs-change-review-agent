@@ -1,0 +1,23 @@
+{
+  "study_sha256": "1ac08dc7f999ac4f0026196631d1e1b21e730664cc7575f13fddbe0a03a5ab2b",
+  "row": {
+    "dataset_id": "valaiscd",
+    "id": "test-2171",
+    "strategy": "llm_agent",
+    "selected_tool": null,
+    "accepted": false,
+    "model_calls": 2,
+    "model_seconds": 0.2735971999936737,
+    "scheduler_seconds": 7.562392799998634,
+    "estimated_inference_and_scheduler_seconds": 7.835989999992307,
+    "reason": "主模型 rs_changeformer_levir_detect_buildings（参考F1 0.688，耗时0.118s，为通过输入检查且F1≥0.5候选中的最高F1）实际预测为全背景（changed_pixels=0/65536），rs_evaluate_result 判定 state=all_background，属退化结果；按策略调用唯一备选 rs_mci_detect_buildings（参考F1 0.577），同样输出全背景，且其源预测哈希与主模型一致（39962cd5…），说明两者回放的是同一退化掩膜，无法据此确定主模型。候选保留并转人工复核。限制：配准状态 unknown（shared_gate_passed=true 仅表示允许原生RGB256推理，未知配准作为限制保留）；本次为已验证预测回放而非实时推理；参考成绩来自开发/复验范围，非新的盲测泛化结论；像素数不等于栋数，变化不自动等于新增或拆除。产物路径：主模型掩膜 D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm-context-v2\\llm\\valaiscd-test-2171\\artifacts\\763ed73e\\mask_label.png；备选掩膜 D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm-context-v2\\llm\\valaiscd-test-2171\\artifacts\\ef70719e\\mask_label.png；质量检查记录 D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm-context-v2\\llm\\valaiscd-test-2171\\artifacts\\e765c4a4\\result.json"
+  },
+  "metadata": {
+    "sample": "valaiscd-test-2171",
+    "execution_status": "completed",
+    "model_attempts": 2,
+    "accepted": false,
+    "agent_record": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm-context-v2\\llm\\valaiscd-test-2171\\agent_result.json",
+    "decision_parsing": "strict_json"
+  }
+}

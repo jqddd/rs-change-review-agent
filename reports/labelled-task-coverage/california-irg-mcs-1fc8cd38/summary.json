@@ -1,0 +1,64 @@
+{
+  "dataset": "UiT California 2017",
+  "limit": "Publisher reference thresholds another SAR image pair by hand. One flood, prepared array offline scoring; graph split differs from the paper's original protocol.",
+  "policy": {
+    "iterations": 6,
+    "lambda": 0.05,
+    "rng_seed": 42,
+    "superpixels": 2000
+  },
+  "runtime": {
+    "available": true,
+    "current_license_checked_by_discovery": false,
+    "graphcut_dir": "D:\\AIProjects\\Change-Agent\\work\\t13-implementation\\GC\\GC",
+    "historical_native_verification_for_this_host": true,
+    "last_verification": {
+      "graphcut_4_node_example": {
+        "cut": 22,
+        "labels": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "passed": true
+      },
+      "graphcut_sha256": "691b1a21cf1ebf5ff9c6175674dc8965d4cfae8ec0a376b95ae24eba22984d01",
+      "host": "jetttt",
+      "matlab_path": "D:\\Program Files\\MATLAB\\R2024a\\bin\\matlab.exe",
+      "matlab_version": "24.1.0.2537033 (R2024a)",
+      "native_smoke_passed": true,
+      "native_synthetic": {
+        "candidate_pixels": 430,
+        "elapsed_seconds_including_process_start": 11.094907600010629,
+        "superpixels_actual": 400
+      },
+      "scope": "Historical verification on this host only; each inference rechecks toolbox availability. No real scene accuracy or cross-host license claim.",
+      "toolbox_license_tested": [
+        "MATLAB",
+        "Image Processing",
+        "Statistics and Machine Learning"
+      ],
+      "verified_client_date": "2026-11-29"
+    },
+    "license_check_performed_inside_each_inference": true,
+    "matlab_path": "D:\\Program Files\\MATLAB\\R2024a\\bin\\matlab.EXE",
+    "missing": []
+  },
+  "scope": "Landsat 8 and log-transformed Sentinel-1A. Whole 875x500 stride-four grid, two nonoverlapping graph runs.",
+  "scores": {
+    "f1": 0.48274924553437915,
+    "fn": 10257,
+    "fp": 8768,
+    "image_count": 2,
+    "iou": 0.3181736730817475,
+    "pixel_accuracy": 0.9565142857142858,
+    "precision": 0.5031168536778874,
+    "recall": 0.4639665534361118,
+    "specificity": 0.9790422238954023,
+    "tn": 409597,
+    "tp": 8878
+  },
+  "source": "https://sites.google.com/view/luppino/data",
+  "source_sha256": "f7af83b378ebe41aeb9d22b5c32e080416cc5b918bf2c451c74c1b0acc6f0d84"
+}

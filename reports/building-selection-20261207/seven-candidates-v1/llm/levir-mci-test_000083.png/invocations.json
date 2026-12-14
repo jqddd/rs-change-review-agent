@@ -1,0 +1,140 @@
+[
+  {
+    "tool": "rs_snunet_c16_detect_buildings",
+    "arguments": {
+      "image_before": "D:\\AIProjects\\Change-Agent\\work\\cdd-building-eval-20261118\\test\\A\\test_000083.png",
+      "image_after": "D:\\AIProjects\\Change-Agent\\work\\cdd-building-eval-20261118\\test\\B\\test_000083.png",
+      "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\levir-mci-test_000083.png\\artifacts"
+    },
+    "execution_mode": "verified_prediction_replay",
+    "ok": true,
+    "result": {
+      "run_id": "54ea43c3",
+      "summary": "rs_snunet_c16_detect_buildings",
+      "artifacts": [
+        {
+          "kind": "mask_label",
+          "path": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\levir-mci-test_000083.png\\artifacts\\54ea43c3\\mask_label.png"
+        },
+        {
+          "kind": "run_record",
+          "path": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\levir-mci-test_000083.png\\artifacts\\54ea43c3\\result.json"
+        }
+      ],
+      "diagnostics": {
+        "changed_pixels": 0,
+        "total_pixels": 65536
+      },
+      "warnings": [
+        "Verified prediction replay, not fresh live MCP inference"
+      ],
+      "provenance": {
+        "execution_mode": "verified_prediction_replay"
+      },
+      "elapsed_seconds": 0.026366399994003586
+    },
+    "elapsed_seconds": 0.03373039999860339
+  },
+  {
+    "tool": "rs_evaluate_result",
+    "arguments": {
+      "prediction_path": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\levir-mci-test_000083.png\\artifacts\\54ea43c3\\mask_label.png",
+      "reference_image": "D:\\AIProjects\\Change-Agent\\work\\cdd-building-eval-20261118\\test\\A\\test_000083.png",
+      "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\levir-mci-test_000083.png\\artifacts"
+    },
+    "execution_mode": "verified_prediction_replay",
+    "ok": true,
+    "result": {
+      "run_id": "67e2eb09",
+      "summary": "rs_evaluate_result",
+      "artifacts": [
+        {
+          "kind": "run_record",
+          "path": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\levir-mci-test_000083.png\\artifacts\\67e2eb09\\result.json"
+        }
+      ],
+      "diagnostics": {
+        "state": "all_background",
+        "foreground_pixels": 0,
+        "valid_pixels": 65536
+      },
+      "warnings": [
+        "Verified prediction replay, not fresh live MCP inference"
+      ],
+      "provenance": {
+        "execution_mode": "verified_prediction_replay"
+      },
+      "elapsed_seconds": 0.006418699995265342
+    },
+    "elapsed_seconds": 0.011730700003681704
+  },
+  {
+    "tool": "rs_ddpm_cd_detect_buildings",
+    "arguments": {
+      "image_before": "D:\\AIProjects\\Change-Agent\\work\\cdd-building-eval-20261118\\test\\A\\test_000083.png",
+      "image_after": "D:\\AIProjects\\Change-Agent\\work\\cdd-building-eval-20261118\\test\\B\\test_000083.png",
+      "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\levir-mci-test_000083.png\\artifacts"
+    },
+    "execution_mode": "verified_prediction_replay",
+    "ok": true,
+    "result": {
+      "run_id": "b81782a4",
+      "summary": "rs_ddpm_cd_detect_buildings",
+      "artifacts": [
+        {
+          "kind": "mask_label",
+          "path": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\levir-mci-test_000083.png\\artifacts\\b81782a4\\mask_label.png"
+        },
+        {
+          "kind": "run_record",
+          "path": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\levir-mci-test_000083.png\\artifacts\\b81782a4\\result.json"
+        }
+      ],
+      "diagnostics": {
+        "changed_pixels": 0,
+        "total_pixels": 65536
+      },
+      "warnings": [
+        "Verified prediction replay, not fresh live MCP inference"
+      ],
+      "provenance": {
+        "execution_mode": "verified_prediction_replay"
+      },
+      "elapsed_seconds": 0.027012299993657507
+    },
+    "elapsed_seconds": 0.03675919999659527
+  },
+  {
+    "tool": "rs_evaluate_result",
+    "arguments": {
+      "prediction_path": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\levir-mci-test_000083.png\\artifacts\\b81782a4\\mask_label.png",
+      "reference_image": "D:\\AIProjects\\Change-Agent\\work\\cdd-building-eval-20261118\\test\\A\\test_000083.png",
+      "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\levir-mci-test_000083.png\\artifacts"
+    },
+    "execution_mode": "verified_prediction_replay",
+    "ok": true,
+    "result": {
+      "run_id": "e3ca8756",
+      "summary": "rs_evaluate_result",
+      "artifacts": [
+        {
+          "kind": "run_record",
+          "path": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\levir-mci-test_000083.png\\artifacts\\e3ca8756\\result.json"
+        }
+      ],
+      "diagnostics": {
+        "state": "all_background",
+        "foreground_pixels": 0,
+        "valid_pixels": 65536
+      },
+      "warnings": [
+        "Verified prediction replay, not fresh live MCP inference"
+      ],
+      "provenance": {
+        "execution_mode": "verified_prediction_replay"
+      },
+      "elapsed_seconds": 0.0062840000027790666
+    },
+    "elapsed_seconds": 0.010201900004176423
+  }
+]

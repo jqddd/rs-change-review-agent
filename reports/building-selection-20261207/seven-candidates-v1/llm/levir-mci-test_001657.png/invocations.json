@@ -1,0 +1,71 @@
+[
+  {
+    "tool": "rs_snunet_c16_detect_buildings",
+    "arguments": {
+      "image_before": "D:\\AIProjects\\Change-Agent\\work\\cdd-building-eval-20261118\\test\\A\\test_001657.png",
+      "image_after": "D:\\AIProjects\\Change-Agent\\work\\cdd-building-eval-20261118\\test\\B\\test_001657.png",
+      "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\levir-mci-test_001657.png\\artifacts"
+    },
+    "execution_mode": "verified_prediction_replay",
+    "ok": true,
+    "result": {
+      "run_id": "fd545c3f",
+      "summary": "rs_snunet_c16_detect_buildings",
+      "artifacts": [
+        {
+          "kind": "mask_label",
+          "path": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\levir-mci-test_001657.png\\artifacts\\fd545c3f\\mask_label.png"
+        },
+        {
+          "kind": "run_record",
+          "path": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\levir-mci-test_001657.png\\artifacts\\fd545c3f\\result.json"
+        }
+      ],
+      "diagnostics": {
+        "changed_pixels": 19747,
+        "total_pixels": 65536
+      },
+      "warnings": [
+        "Verified prediction replay, not fresh live MCP inference"
+      ],
+      "provenance": {
+        "execution_mode": "verified_prediction_replay"
+      },
+      "elapsed_seconds": 0.020303999990574084
+    },
+    "elapsed_seconds": 0.026272999995853752
+  },
+  {
+    "tool": "rs_evaluate_result",
+    "arguments": {
+      "prediction_path": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\levir-mci-test_001657.png\\artifacts\\fd545c3f\\mask_label.png",
+      "reference_image": "D:\\AIProjects\\Change-Agent\\work\\cdd-building-eval-20261118\\test\\A\\test_001657.png",
+      "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\levir-mci-test_001657.png\\artifacts"
+    },
+    "execution_mode": "verified_prediction_replay",
+    "ok": true,
+    "result": {
+      "run_id": "3b3bdc9b",
+      "summary": "rs_evaluate_result",
+      "artifacts": [
+        {
+          "kind": "run_record",
+          "path": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\levir-mci-test_001657.png\\artifacts\\3b3bdc9b\\result.json"
+        }
+      ],
+      "diagnostics": {
+        "state": "nondegenerate",
+        "foreground_pixels": 19747,
+        "valid_pixels": 65536
+      },
+      "warnings": [
+        "Verified prediction replay, not fresh live MCP inference"
+      ],
+      "provenance": {
+        "execution_mode": "verified_prediction_replay"
+      },
+      "elapsed_seconds": 0.009634400004870258
+    },
+    "elapsed_seconds": 0.01664070000697393
+  }
+]

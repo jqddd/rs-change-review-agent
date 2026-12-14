@@ -1,0 +1,64 @@
+{
+  "dataset": "whu",
+  "input_manifest": "RS-Dataset\\WHU-CD\\annotated-test-744\\manifest.json",
+  "limit": "Automatic class-agnostic proposals scored against connected binary GT regions, not instance masks or point-query evaluation",
+  "manifest_sha256": "c4b9d75ff7ff238646b0c26ccc6fced8f9b5b5b390d1ce7875d40d200658b274",
+  "matched_reference_region_count": 5,
+  "policy": {
+    "area_thresh": 0.8,
+    "box_nms_thresh": 0.7,
+    "calibration_status": "experimental",
+    "change_confidence_threshold_degrees": 145,
+    "description": "Resource-limited research configuration, not a reproduction of the paper evaluation grid or a calibrated scene policy. Scores are negative cosine similarity, not correctness probability.",
+    "method": "official_anychange_v1_bitemporal_latent_matching",
+    "object_similarity_threshold_degrees": 60,
+    "points_per_batch": 8,
+    "points_per_side": 8,
+    "pred_iou_thresh": 0.5,
+    "profile_id": "anychange-v1-vit-b-research-v1",
+    "stability_score_thresh": 0.95
+  },
+  "policy_sha256": "6d4af5d8cbab2f2e5a74c26f9cc9d356e666b74922262fb774046bfb1418d818",
+  "proposal_count": 224,
+  "provenance": {
+    "algorithm": "official AnyChange v1",
+    "checkpoint_path": "D:\\AIProjects\\Change-Agent\\RS-Weight\\anychange\\sam_vit_b_01ec64.pth",
+    "checkpoint_sha256": "ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912",
+    "device": "cuda:0",
+    "fine_tuning_performed": false,
+    "model_type": "SAM ViT-B",
+    "parameters": 93735472,
+    "random_weight_fallback": false,
+    "runtime_weights_only": true,
+    "source_adaptations": [
+      "Lightweight torchange package namespaces bypass unrelated training registries.",
+      "segment_any_change package __init__ exposes only AnyChange, omitting visualization imports.",
+      "Optional explicit device added to both constructors, retaining original default selection and all numerical computations.",
+      "SAM checkpoint loader uses map_location=cpu and weights_only=True; complete state_dict still loaded strictly."
+    ],
+    "state_dict_strict": true,
+    "upstream_commit": "190b07a2eb4c389a5dc3f72802c67f428cdfd6b7",
+    "upstream_repo": "https://github.com/Z-Zheng/pytorch-change-models"
+  },
+  "reference_region_count": 24,
+  "reference_region_protocol": {
+    "connectivity": 8,
+    "min_pixels": 16,
+    "minimum_iou": 0.5
+  },
+  "reference_region_recall": 0.20833333333333334,
+  "scope": "No new train/test overlap audit against the exact checkpoint's training files.",
+  "scores": {
+    "f1": 0.3348144812028261,
+    "fn": 59217,
+    "fp": 106202,
+    "image_count": 24,
+    "iou": 0.20106737503018596,
+    "pixel_accuracy": 0.8948294321695963,
+    "precision": 0.2816083012588529,
+    "recall": 0.41280937648738697,
+    "specificity": 0.9278526863838437,
+    "tn": 1365814,
+    "tp": 41631
+  }
+}

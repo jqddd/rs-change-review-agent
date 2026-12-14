@@ -1,0 +1,244 @@
+{
+  "status": "completed",
+  "response": " 已按 KuroSiwo GRD 三时相 SAR 洪水任务选择并实际调用 FloodViT（rs_floodvit_detect_sar_floods），清单通过工具验证并完成推理。\n\n运行结果（run_id: floodvit_f56ff508baeb46b98c1410dc0ed78f38）：\n- 洪水候选像素 2321，永久水体像素 0，有效像素 50176（224×224，EPSG:32650，10 m 像元）\n- 检查点加载张量 280 个，设备 cuda，耗时约 5.31 秒\n- 输入通道顺序为 post_VV、post_VH、pre1_VV、pre1_VH、pre2_VV、pre2_VH，保留检查点内嵌的功率截断 0.15 与均值/标准差归一化\n\n生成文件（绝对路径）：\n- D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\live-routing\\floodvit\\artifacts\\floodvit_f56ff508baeb46b98c1410dc0ed78f38\\water_classes.tif（0 无水、1 永久水体、2 洪水候选、255 无效）\n- D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\live-routing\\floodvit\\artifacts\\floodvit_f56ff508baeb46b98c1410dc0ed78f38\\mask_label.tif（0 其他、1 洪水候选、255 无效）\n- D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\live-routing\\floodvit\\artifacts\\floodvit_f56ff508baeb46b98c1410dc0ed78f38\\valid_mask.tif\n- D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\live-routing\\floodvit\\artifacts\\floodvit_f56ff508baeb46b98c1410dc0ed78f38\\result.json\n\n关键限制：\n- 本次输入为合成契约数据（input_source.kind = synthetic_contract_fixture，not_accuracy_data = true），仅验证调用链路与输入契约，不构成洪水精度评估，也不代表真实洪水范围。\n- 洪水标签是模型候选，未经实地核验，无校准置信度；工具未做配准、重采样或质量检查。\n- 该检查点要求三景已预处理的 GRD 观测，不接受两景通用影像对，也不接受 SLC 或 dB 输入。\n- 独立域精度未验证，原始论文指标未复现。",
+  "completed": true,
+  "successful_tool_calls": 1,
+  "tool_attempts": 1,
+  "events": [
+    {
+      "tool": "rs_floodvit_detect_sar_floods",
+      "state": "SUCCESS",
+      "arguments": {
+        "analysis_manifest": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\multidomain\\floodvit.json",
+        "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\live-routing\\floodvit\\artifacts"
+      },
+      "error": null
+    }
+  ],
+  "invocations": [
+    {
+      "tool": "rs_floodvit_detect_sar_floods",
+      "arguments": {
+        "analysis_manifest": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\multidomain\\floodvit.json",
+        "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\live-routing\\floodvit\\artifacts"
+      },
+      "ok": true,
+      "result": {
+        "schema_version": "0.1",
+        "run_id": "floodvit_f56ff508baeb46b98c1410dc0ed78f38",
+        "summary": "FloodViT predicted 2321 flood-candidate pixels.",
+        "artifacts": [
+          {
+            "kind": "water_classes",
+            "path": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\live-routing\\floodvit\\artifacts\\floodvit_f56ff508baeb46b98c1410dc0ed78f38\\water_classes.tif",
+            "dtype": "uint8",
+            "nodata": 255,
+            "shape": [
+              224,
+              224
+            ],
+            "crs": "EPSG:32650",
+            "transform": [
+              10.0,
+              0.0,
+              500000.0,
+              0.0,
+              -10.0,
+              3500000.0
+            ],
+            "labels": {
+              "0": "no_water",
+              "1": "permanent_water",
+              "2": "flood_candidate",
+              "255": "invalid"
+            }
+          },
+          {
+            "kind": "mask_label",
+            "path": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\live-routing\\floodvit\\artifacts\\floodvit_f56ff508baeb46b98c1410dc0ed78f38\\mask_label.tif",
+            "dtype": "uint8",
+            "nodata": 255,
+            "shape": [
+              224,
+              224
+            ],
+            "crs": "EPSG:32650",
+            "transform": [
+              10.0,
+              0.0,
+              500000.0,
+              0.0,
+              -10.0,
+              3500000.0
+            ],
+            "labels": {
+              "0": "other",
+              "1": "flood_candidate",
+              "255": "invalid"
+            }
+          },
+          {
+            "kind": "valid_mask",
+            "path": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\live-routing\\floodvit\\artifacts\\floodvit_f56ff508baeb46b98c1410dc0ed78f38\\valid_mask.tif",
+            "dtype": "uint8",
+            "nodata": null,
+            "shape": [
+              224,
+              224
+            ],
+            "crs": "EPSG:32650",
+            "transform": [
+              10.0,
+              0.0,
+              500000.0,
+              0.0,
+              -10.0,
+              3500000.0
+            ]
+          },
+          {
+            "kind": "run_record",
+            "path": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\live-routing\\floodvit\\artifacts\\floodvit_f56ff508baeb46b98c1410dc0ed78f38\\result.json"
+          }
+        ],
+        "diagnostics": {
+          "flood_pixels": 2321,
+          "permanent_water_pixels": 0,
+          "valid_pixels": 50176,
+          "checkpoint_loaded_tensors": 280
+        },
+        "warnings": [
+          "This checkpoint requires three prepared GRD observations, not a generic two-image pair.",
+          "Checkpoint-specific power clamp0.15 and means/std are retained; SLC and other scaling profiles are rejected.",
+          "Flood labels are model candidates, not field-verified extents or calibrated confidence."
+        ],
+        "elapsed_seconds": 5.313766299979761,
+        "provenance": {
+          "algorithm": "FloodViT",
+          "training_dataset": "KuroSiwo RandomEvents",
+          "device": "cuda",
+          "weight_path": "D:\\AIProjects\\Change-Agent\\RS-Weight\\floodvit\\floodvit_state_dict.pt",
+          "checkpoint": {
+            "source_url": "https://www.dropbox.com/scl/fi/srw7u4cw1gtxrf4xzmsh7/floodvit.pt?rlkey=snskpq1qrdav5u2jya8k2bocg&dl=1",
+            "original_checkpoint_sha256": "baab500abd89b7b383a675ae9b6916dcd8589b71f87c6b23444150400e56e74e",
+            "tensor_checkpoint_sha256": "75772dc4d5308c43f8db8f86fb6e80b1032d5444f9933195992a3cc3bedbbf19",
+            "tensor_count": 280,
+            "source_commit": "4347ed173c4e48f5a9d578bb5fe8453706b08e5e",
+            "conversion": "pinned hash, restricted unpickler mapping only official torch/einops/model classes, all state_dict tensors exported",
+            "input_order": [
+              "post_VV",
+              "post_VH",
+              "pre1_VV",
+              "pre1_VH",
+              "pre2_VV",
+              "pre2_VH"
+            ],
+            "normalization_origin": "embedded checkpoint configs, not newer repository GRD/SLC defaults"
+          },
+          "input_channel_order": [
+            "post_VV",
+            "post_VH",
+            "pre1_VV",
+            "pre1_VH",
+            "pre2_VV",
+            "pre2_VH"
+          ],
+          "source_commit": "4347ed173c4e48f5a9d578bb5fe8453706b08e5e",
+          "input_source": {
+            "kind": "synthetic_contract_fixture",
+            "not_accuracy_data": true
+          },
+          "independent_domain_accuracy_validated": false,
+          "sources": [
+            "https://github.com/Orion-AI-Lab/KuroSiwo"
+          ],
+          "inputs_sha256": {
+            "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\multidomain\\floodvit.json": "891891566ffb601ca89273591a55f4571e693ac7629762d7e8b27f57727f1a23",
+            "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\multidomain\\post_event.tif": "4586e050ee3631e61a7c558c4998a6cc1ed947f551c60488c155d126967afd4a",
+            "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\multidomain\\pre_event_1.tif": "babcb40f1161739acba26a97cc038e7b972bf003ac0a77985832f29316219121",
+            "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\multidomain\\pre_event_2.tif": "f2d9b682d711d51ba1683801c8378c0234d4ea21b8be3afd212a52e9e4d642e9",
+            "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\multidomain\\sar_valid.tif": "57a368cfadd67016ed9174f45c336dbbf6aa01d484cc65dc2df5e807ddb46c57"
+          }
+        }
+      },
+      "verified_artifacts": [
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\live-routing\\floodvit\\artifacts\\floodvit_f56ff508baeb46b98c1410dc0ed78f38\\water_classes.tif",
+          "sha256": "7f9a295c7d52cc1207a99afa9f4f5678adaedd122a4c5349fcc76da8e7241787",
+          "size_bytes": 1374
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\live-routing\\floodvit\\artifacts\\floodvit_f56ff508baeb46b98c1410dc0ed78f38\\mask_label.tif",
+          "sha256": "d198bce61474a8cd9e8c5697a5f607db537be995f7cf40726e61649760a2adc8",
+          "size_bytes": 1373
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\live-routing\\floodvit\\artifacts\\floodvit_f56ff508baeb46b98c1410dc0ed78f38\\valid_mask.tif",
+          "sha256": "beb9dc63ceece77f5a2c1f1e6e6573687acbd5058150a7bd88bfe0bbaa4d3884",
+          "size_bytes": 636
+        },
+        {
+          "path": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\live-routing\\floodvit\\artifacts\\floodvit_f56ff508baeb46b98c1410dc0ed78f38\\result.json",
+          "sha256": "a68ea3e6c0a5e9e4f0c35ed49960b9b088e4482ef0d11da8e596be7a6acf5e3a",
+          "size_bytes": 5000
+        }
+      ],
+      "elapsed_seconds": 18.60999999998603
+    }
+  ],
+  "actions": [
+    {
+      "args": {
+        "analysis_manifest": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\multidomain\\floodvit.json",
+        "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\live-routing\\floodvit\\artifacts"
+      },
+      "url": null,
+      "type": "rs_floodvit_detect_sar_floods",
+      "result": [
+        {
+          "type": "text",
+          "content": "{\"schema_version\": \"0.1\", \"run_id\": \"floodvit_f56ff508baeb46b98c1410dc0ed78f38\", \"summary\": \"FloodViT predicted 2321 flood-candidate pixels.\", \"artifacts\": [{\"kind\": \"water_classes\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\multidomain-integration-20261205\\\\live-routing\\\\floodvit\\\\artifacts\\\\floodvit_f56ff508baeb46b98c1410dc0ed78f38\\\\water_classes.tif\", \"dtype\": \"uint8\", \"nodata\": 255, \"shape\": [224, 224], \"crs\": \"EPSG:32650\", \"transform\": [10.0, 0.0, 500000.0, 0.0, -10.0, 3500000.0], \"labels\": {\"0\": \"no_water\", \"1\": \"permanent_water\", \"2\": \"flood_candidate\", \"255\": \"invalid\"}}, {\"kind\": \"mask_label\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\multidomain-integration-20261205\\\\live-routing\\\\floodvit\\\\artifacts\\\\floodvit_f56ff508baeb46b98c1410dc0ed78f38\\\\mask_label.tif\", \"dtype\": \"uint8\", \"nodata\": 255, \"shape\": [224, 224], \"crs\": \"EPSG:32650\", \"transform\": [10.0, 0.0, 500000.0, 0.0, -10.0, 3500000.0], \"labels\": {\"0\": \"other\", \"1\": \"flood_candidate\", \"255\": \"invalid\"}}, {\"kind\": \"valid_mask\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\multidomain-integration-20261205\\\\live-routing\\\\floodvit\\\\artifacts\\\\floodvit_f56ff508baeb46b98c1410dc0ed78f38\\\\valid_mask.tif\", \"dtype\": \"uint8\", \"nodata\": null, \"shape\": [224, 224], \"crs\": \"EPSG:32650\", \"transform\": [10.0, 0.0, 500000.0, 0.0, -10.0, 3500000.0]}, {\"kind\": \"run_record\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\multidomain-integration-20261205\\\\live-routing\\\\floodvit\\\\artifacts\\\\floodvit_f56ff508baeb46b98c1410dc0ed78f38\\\\result.json\"}], \"diagnostics\": {\"flood_pixels\": 2321, \"permanent_water_pixels\": 0, \"valid_pixels\": 50176, \"checkpoint_loaded_tensors\": 280}, \"warnings\": [\"This checkpoint requires three prepared GRD observations, not a generic two-image pair.\", \"Checkpoint-specific power clamp0.15 and means/std are retained; SLC and other scaling profiles are rejected.\", \"Flood labels are model candidates, not field-verified extents or calibrated confidence.\"], \"elapsed_seconds\": 5.313766299979761, \"provenance\": {\"algorithm\": \"FloodViT\", \"training_dataset\": \"KuroSiwo RandomEvents\", \"device\": \"cuda\", \"weight_path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Weight\\\\floodvit\\\\floodvit_state_dict.pt\", \"checkpoint\": {\"source_url\": \"https://www.dropbox.com/scl/fi/srw7u4cw1gtxrf4xzmsh7/floodvit.pt?rlkey=snskpq1qrdav5u2jya8k2bocg&dl=1\", \"original_checkpoint_sha256\": \"baab500abd89b7b383a675ae9b6916dcd8589b71f87c6b23444150400e56e74e\", \"tensor_checkpoint_sha256\": \"75772dc4d5308c43f8db8f86fb6e80b1032d5444f9933195992a3cc3bedbbf19\", \"tensor_count\": 280, \"source_commit\": \"4347ed173c4e48f5a9d578bb5fe8453706b08e5e\", \"conversion\": \"pinned hash, restricted unpickler mapping only official torch/einops/model classes, all state_dict tensors exported\", \"input_order\": [\"post_VV\", \"post_VH\", \"pre1_VV\", \"pre1_VH\", \"pre2_VV\", \"pre2_VH\"], \"normalization_origin\": \"embedded checkpoint configs, not newer repository GRD/SLC defaults\"}, \"input_channel_order\": [\"post_VV\", \"post_VH\", \"pre1_VV\", \"pre1_VH\", \"pre2_VV\", \"pre2_VH\"], \"source_commit\": \"4347ed173c4e48f5a9d578bb5fe8453706b08e5e\", \"input_source\": {\"kind\": \"synthetic_contract_fixture\", \"not_accuracy_data\": true}, \"independent_domain_accuracy_validated\": false, \"sources\": [\"https://github.com/Orion-AI-Lab/KuroSiwo\"], \"inputs_sha256\": {\"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\mcp-smoke\\\\multidomain\\\\floodvit.json\": \"891891566ffb601ca89273591a55f4571e693ac7629762d7e8b27f57727f1a23\", \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\mcp-smoke\\\\multidomain\\\\post_event.tif\": \"4586e050ee3631e61a7c558c4998a6cc1ed947f551c60488c155d126967afd4a\", \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\mcp-smoke\\\\multidomain\\\\pre_event_1.tif\": \"babcb40f1161739acba26a97cc038e7b972bf003ac0a77985832f29316219121\", \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\mcp-smoke\\\\multidomain\\\\pre_event_2.tif\": \"f2d9b682d711d51ba1683801c8378c0234d4ea21b8be3afd212a52e9e4d642e9\", \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\mcp-smoke\\\\multidomain\\\\sar_valid.tif\": \"57a368cfadd67016ed9174f45c336dbbf6aa01d484cc65dc2df5e807ddb46c57\"}}}"
+        }
+      ],
+      "errmsg": null,
+      "state": 0,
+      "thought": " 该任务为KuroSiwo GRD三时相SAR洪水候选，对应工具为FloodViT，清单已提供，直接调用验证。\n",
+      "valid": 0
+    },
+    {
+      "args": {
+        "text": " 已按 KuroSiwo GRD 三时相 SAR 洪水任务选择并实际调用 FloodViT（rs_floodvit_detect_sar_floods），清单通过工具验证并完成推理。\n\n运行结果（run_id: floodvit_f56ff508baeb46b98c1410dc0ed78f38）：\n- 洪水候选像素 2321，永久水体像素 0，有效像素 50176（224×224，EPSG:32650，10 m 像元）\n- 检查点加载张量 280 个，设备 cuda，耗时约 5.31 秒\n- 输入通道顺序为 post_VV、post_VH、pre1_VV、pre1_VH、pre2_VV、pre2_VH，保留检查点内嵌的功率截断 0.15 与均值/标准差归一化\n\n生成文件（绝对路径）：\n- D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\live-routing\\floodvit\\artifacts\\floodvit_f56ff508baeb46b98c1410dc0ed78f38\\water_classes.tif（0 无水、1 永久水体、2 洪水候选、255 无效）\n- D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\live-routing\\floodvit\\artifacts\\floodvit_f56ff508baeb46b98c1410dc0ed78f38\\mask_label.tif（0 其他、1 洪水候选、255 无效）\n- D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\live-routing\\floodvit\\artifacts\\floodvit_f56ff508baeb46b98c1410dc0ed78f38\\valid_mask.tif\n- D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\live-routing\\floodvit\\artifacts\\floodvit_f56ff508baeb46b98c1410dc0ed78f38\\result.json\n\n关键限制：\n- 本次输入为合成契约数据（input_source.kind = synthetic_contract_fixture，not_accuracy_data = true），仅验证调用链路与输入契约，不构成洪水精度评估，也不代表真实洪水范围。\n- 洪水标签是模型候选，未经实地核验，无校准置信度；工具未做配准、重采样或质量检查。\n- 该检查点要求三景已预处理的 GRD 观测，不接受两景通用影像对，也不接受 SLC 或 dB 输入。\n- 独立域精度未验证，原始论文指标未复现。"
+      },
+      "url": null,
+      "type": "FinishAction",
+      "result": [
+        {
+          "type": "text",
+          "content": " 已按 KuroSiwo GRD 三时相 SAR 洪水任务选择并实际调用 FloodViT（rs_floodvit_detect_sar_floods），清单通过工具验证并完成推理。\n\n运行结果（run_id: floodvit_f56ff508baeb46b98c1410dc0ed78f38）：\n- 洪水候选像素 2321，永久水体像素 0，有效像素 50176（224×224，EPSG:32650，10 m 像元）\n- 检查点加载张量 280 个，设备 cuda，耗时约 5.31 秒\n- 输入通道顺序为 post_VV、post_VH、pre1_VV、pre1_VH、pre2_VV、pre2_VH，保留检查点内嵌的功率截断 0.15 与均值/标准差归一化\n\n生成文件（绝对路径）：\n- D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\live-routing\\floodvit\\artifacts\\floodvit_f56ff508baeb46b98c1410dc0ed78f38\\water_classes.tif（0 无水、1 永久水体、2 洪水候选、255 无效）\n- D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\live-routing\\floodvit\\artifacts\\floodvit_f56ff508baeb46b98c1410dc0ed78f38\\mask_label.tif（0 其他、1 洪水候选、255 无效）\n- D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\live-routing\\floodvit\\artifacts\\floodvit_f56ff508baeb46b98c1410dc0ed78f38\\valid_mask.tif\n- D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\live-routing\\floodvit\\artifacts\\floodvit_f56ff508baeb46b98c1410dc0ed78f38\\result.json\n\n关键限制：\n- 本次输入为合成契约数据（input_source.kind = synthetic_contract_fixture，not_accuracy_data = true），仅验证调用链路与输入契约，不构成洪水精度评估，也不代表真实洪水范围。\n- 洪水标签是模型候选，未经实地核验，无校准置信度；工具未做配准、重采样或质量检查。\n- 该检查点要求三景已预处理的 GRD 观测，不接受两景通用影像对，也不接受 SLC 或 dB 输入。\n- 独立域精度未验证，原始论文指标未复现。"
+        }
+      ],
+      "errmsg": null,
+      "state": 0,
+      "thought": "",
+      "valid": 1
+    }
+  ],
+  "history": [
+    {
+      "role": "user",
+      "content": "请按KuroSiwo GRD三时相SAR洪水任务，选择对应的学习模型并实际调用。已提供完整现存的分析清单路径，工具会读取并验证，概览不代表清单缺字段。明确这是合成数据的调用验证，不是洪水精度评估。"
+    },
+    {
+      "role": "assistant",
+      "content": "Thought: 该任务为KuroSiwo GRD三时相SAR洪水候选，对应工具为FloodViT，清单已提供，直接调用验证。\nAction: rs_floodvit_detect_sar_floods\nAction Input: {\"analysis_manifest\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\mcp-smoke\\\\multidomain\\\\floodvit.json\", \"output_dir\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\multidomain-integration-20261205\\\\live-routing\\\\floodvit\\\\artifacts\"}"
+    },
+    {
+      "role": "system",
+      "content": "Response:{\"schema_version\": \"0.1\", \"run_id\": \"floodvit_f56ff508baeb46b98c1410dc0ed78f38\", \"summary\": \"FloodViT predicted 2321 flood-candidate pixels.\", \"artifacts\": [{\"kind\": \"water_classes\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\multidomain-integration-20261205\\\\live-routing\\\\floodvit\\\\artifacts\\\\floodvit_f56ff508baeb46b98c1410dc0ed78f38\\\\water_classes.tif\", \"dtype\": \"uint8\", \"nodata\": 255, \"shape\": [224, 224], \"crs\": \"EPSG:32650\", \"transform\": [10.0, 0.0, 500000.0, 0.0, -10.0, 3500000.0], \"labels\": {\"0\": \"no_water\", \"1\": \"permanent_water\", \"2\": \"flood_candidate\", \"255\": \"invalid\"}}, {\"kind\": \"mask_label\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\multidomain-integration-20261205\\\\live-routing\\\\floodvit\\\\artifacts\\\\floodvit_f56ff508baeb46b98c1410dc0ed78f38\\\\mask_label.tif\", \"dtype\": \"uint8\", \"nodata\": 255, \"shape\": [224, 224], \"crs\": \"EPSG:32650\", \"transform\": [10.0, 0.0, 500000.0, 0.0, -10.0, 3500000.0], \"labels\": {\"0\": \"other\", \"1\": \"flood_candidate\", \"255\": \"invalid\"}}, {\"kind\": \"valid_mask\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\multidomain-integration-20261205\\\\live-routing\\\\floodvit\\\\artifacts\\\\floodvit_f56ff508baeb46b98c1410dc0ed78f38\\\\valid_mask.tif\", \"dtype\": \"uint8\", \"nodata\": null, \"shape\": [224, 224], \"crs\": \"EPSG:32650\", \"transform\": [10.0, 0.0, 500000.0, 0.0, -10.0, 3500000.0]}, {\"kind\": \"run_record\", \"path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\reports\\\\multidomain-integration-20261205\\\\live-routing\\\\floodvit\\\\artifacts\\\\floodvit_f56ff508baeb46b98c1410dc0ed78f38\\\\result.json\"}], \"diagnostics\": {\"flood_pixels\": 2321, \"permanent_water_pixels\": 0, \"valid_pixels\": 50176, \"checkpoint_loaded_tensors\": 280}, \"warnings\": [\"This checkpoint requires three prepared GRD observations, not a generic two-image pair.\", \"Checkpoint-specific power clamp0.15 and means/std are retained; SLC and other scaling profiles are rejected.\", \"Flood labels are model candidates, not field-verified extents or calibrated confidence.\"], \"elapsed_seconds\": 5.313766299979761, \"provenance\": {\"algorithm\": \"FloodViT\", \"training_dataset\": \"KuroSiwo RandomEvents\", \"device\": \"cuda\", \"weight_path\": \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Weight\\\\floodvit\\\\floodvit_state_dict.pt\", \"checkpoint\": {\"source_url\": \"https://www.dropbox.com/scl/fi/srw7u4cw1gtxrf4xzmsh7/floodvit.pt?rlkey=snskpq1qrdav5u2jya8k2bocg&dl=1\", \"original_checkpoint_sha256\": \"baab500abd89b7b383a675ae9b6916dcd8589b71f87c6b23444150400e56e74e\", \"tensor_checkpoint_sha256\": \"75772dc4d5308c43f8db8f86fb6e80b1032d5444f9933195992a3cc3bedbbf19\", \"tensor_count\": 280, \"source_commit\": \"4347ed173c4e48f5a9d578bb5fe8453706b08e5e\", \"conversion\": \"pinned hash, restricted unpickler mapping only official torch/einops/model classes, all state_dict tensors exported\", \"input_order\": [\"post_VV\", \"post_VH\", \"pre1_VV\", \"pre1_VH\", \"pre2_VV\", \"pre2_VH\"], \"normalization_origin\": \"embedded checkpoint configs, not newer repository GRD/SLC defaults\"}, \"input_channel_order\": [\"post_VV\", \"post_VH\", \"pre1_VV\", \"pre1_VH\", \"pre2_VV\", \"pre2_VH\"], \"source_commit\": \"4347ed173c4e48f5a9d578bb5fe8453706b08e5e\", \"input_source\": {\"kind\": \"synthetic_contract_fixture\", \"not_accuracy_data\": true}, \"independent_domain_accuracy_validated\": false, \"sources\": [\"https://github.com/Orion-AI-Lab/KuroSiwo\"], \"inputs_sha256\": {\"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\mcp-smoke\\\\multidomain\\\\floodvit.json\": \"891891566ffb601ca89273591a55f4571e693ac7629762d7e8b27f57727f1a23\", \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\mcp-smoke\\\\multidomain\\\\post_event.tif\": \"4586e050ee3631e61a7c558c4998a6cc1ed947f551c60488c155d126967afd4a\", \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\mcp-smoke\\\\multidomain\\\\pre_event_1.tif\": \"babcb40f1161739acba26a97cc038e7b972bf003ac0a77985832f29316219121\", \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\mcp-smoke\\\\multidomain\\\\pre_event_2.tif\": \"f2d9b682d711d51ba1683801c8378c0234d4ea21b8be3afd212a52e9e4d642e9\", \"D:\\\\AIProjects\\\\Change-Agent\\\\RS-Dataset\\\\mcp-smoke\\\\multidomain\\\\sar_valid.tif\": \"57a368cfadd67016ed9174f45c336dbbf6aa01d484cc65dc2df5e807ddb46c57\"}}}\n"
+    },
+    {
+      "role": "assistant",
+      "content": "Final Answer: 已按 KuroSiwo GRD 三时相 SAR 洪水任务选择并实际调用 FloodViT（rs_floodvit_detect_sar_floods），清单通过工具验证并完成推理。\n\n运行结果（run_id: floodvit_f56ff508baeb46b98c1410dc0ed78f38）：\n- 洪水候选像素 2321，永久水体像素 0，有效像素 50176（224×224，EPSG:32650，10 m 像元）\n- 检查点加载张量 280 个，设备 cuda，耗时约 5.31 秒\n- 输入通道顺序为 post_VV、post_VH、pre1_VV、pre1_VH、pre2_VV、pre2_VH，保留检查点内嵌的功率截断 0.15 与均值/标准差归一化\n\n生成文件（绝对路径）：\n- D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\live-routing\\floodvit\\artifacts\\floodvit_f56ff508baeb46b98c1410dc0ed78f38\\water_classes.tif（0 无水、1 永久水体、2 洪水候选、255 无效）\n- D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\live-routing\\floodvit\\artifacts\\floodvit_f56ff508baeb46b98c1410dc0ed78f38\\mask_label.tif（0 其他、1 洪水候选、255 无效）\n- D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\live-routing\\floodvit\\artifacts\\floodvit_f56ff508baeb46b98c1410dc0ed78f38\\valid_mask.tif\n- D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\live-routing\\floodvit\\artifacts\\floodvit_f56ff508baeb46b98c1410dc0ed78f38\\result.json\n\n关键限制：\n- 本次输入为合成契约数据（input_source.kind = synthetic_contract_fixture，not_accuracy_data = true），仅验证调用链路与输入契约，不构成洪水精度评估，也不代表真实洪水范围。\n- 洪水标签是模型候选，未经实地核验，无校准置信度；工具未做配准、重采样或质量检查。\n- 该检查点要求三景已预处理的 GRD 观测，不接受两景通用影像对，也不接受 SLC 或 dB 输入。\n- 独立域精度未验证，原始论文指标未复现。"
+    }
+  ]
+}

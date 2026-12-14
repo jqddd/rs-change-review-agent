@@ -1,0 +1,111 @@
+[
+  {
+    "tool": "rs_tinycd_detect_buildings",
+    "arguments": {
+      "image_before": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\patches\\scene-3548-cell-2-before.png",
+      "image_after": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\patches\\scene-3548-cell-2-after.png",
+      "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\s2looking-scene-3548-cell-2\\artifacts"
+    },
+    "execution_mode": "verified_prediction_replay",
+    "ok": true,
+    "result": {
+      "run_id": "22923e28",
+      "summary": "rs_tinycd_detect_buildings",
+      "artifacts": [
+        {
+          "kind": "mask_label",
+          "path": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\s2looking-scene-3548-cell-2\\artifacts\\22923e28\\mask_label.png"
+        },
+        {
+          "kind": "run_record",
+          "path": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\s2looking-scene-3548-cell-2\\artifacts\\22923e28\\result.json"
+        }
+      ],
+      "diagnostics": {
+        "changed_pixels": 0,
+        "total_pixels": 65536
+      },
+      "warnings": [
+        "Verified prediction replay, not fresh live MCP inference"
+      ],
+      "provenance": {
+        "execution_mode": "verified_prediction_replay",
+        "source_prediction": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\predictions\\tinycd\\s2looking-scene-3548-cell-2.png",
+        "source_prediction_sha256": "39962cd5bc9f4f0446341d3e6e0c6c37336ddeb2e026a17a3d06bb6cb3266daf"
+      },
+      "elapsed_seconds": 0.026856299999963085
+    },
+    "elapsed_seconds": 0.035243700000137324
+  },
+  {
+    "tool": "rs_evaluate_result",
+    "arguments": {
+      "prediction_path": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\s2looking-scene-3548-cell-2\\artifacts\\22923e28\\mask_label.png",
+      "reference_image": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\patches\\scene-3548-cell-2-before.png",
+      "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\s2looking-scene-3548-cell-2\\artifacts"
+    },
+    "execution_mode": "verified_prediction_replay",
+    "ok": true,
+    "result": {
+      "run_id": "ca00a18a",
+      "summary": "rs_evaluate_result",
+      "artifacts": [
+        {
+          "kind": "run_record",
+          "path": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\s2looking-scene-3548-cell-2\\artifacts\\ca00a18a\\result.json"
+        }
+      ],
+      "diagnostics": {
+        "state": "all_background",
+        "foreground_pixels": 0,
+        "valid_pixels": 65536
+      },
+      "warnings": [
+        "Verified prediction replay, not fresh live MCP inference"
+      ],
+      "provenance": {
+        "execution_mode": "verified_prediction_replay"
+      },
+      "elapsed_seconds": 0.01066430000037144
+    },
+    "elapsed_seconds": 0.016564500000185944
+  },
+  {
+    "tool": "rs_snunet_c16_detect_buildings",
+    "arguments": {
+      "image_before": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\patches\\scene-3548-cell-2-before.png",
+      "image_after": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\patches\\scene-3548-cell-2-after.png",
+      "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\s2looking-scene-3548-cell-2\\artifacts"
+    },
+    "execution_mode": "verified_prediction_replay",
+    "ok": true,
+    "result": {
+      "run_id": "a2c34e9b",
+      "summary": "rs_snunet_c16_detect_buildings",
+      "artifacts": [
+        {
+          "kind": "mask_label",
+          "path": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\s2looking-scene-3548-cell-2\\artifacts\\a2c34e9b\\mask_label.png"
+        },
+        {
+          "kind": "run_record",
+          "path": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\s2looking-scene-3548-cell-2\\artifacts\\a2c34e9b\\result.json"
+        }
+      ],
+      "diagnostics": {
+        "changed_pixels": 0,
+        "total_pixels": 65536
+      },
+      "warnings": [
+        "Verified prediction replay, not fresh live MCP inference"
+      ],
+      "provenance": {
+        "execution_mode": "verified_prediction_replay",
+        "source_prediction": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\predictions\\snunet\\s2looking-scene-3548-cell-2.png",
+        "source_prediction_sha256": "39962cd5bc9f4f0446341d3e6e0c6c37336ddeb2e026a17a3d06bb6cb3266daf"
+      },
+      "elapsed_seconds": 0.03009189999966111
+    },
+    "elapsed_seconds": 0.04052659999979369
+  }
+]

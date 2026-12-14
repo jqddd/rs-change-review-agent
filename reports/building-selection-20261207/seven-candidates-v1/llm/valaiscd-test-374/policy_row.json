@@ -1,0 +1,22 @@
+{
+  "study_sha256": "1ac08dc7f999ac4f0026196631d1e1b21e730664cc7575f13fddbe0a03a5ab2b",
+  "row": {
+    "dataset_id": "valaiscd",
+    "id": "test-374",
+    "strategy": "llm_agent",
+    "selected_tool": "rs_changeformer_levir_detect_buildings",
+    "accepted": false,
+    "model_calls": 2,
+    "model_seconds": 0.47491279999667313,
+    "scheduler_seconds": 4.480007599995588,
+    "estimated_inference_and_scheduler_seconds": 4.954920399992261,
+    "reason": "主模型 rs_changeformer_levir_detect_buildings（参考F1 0.688，耗时0.118s，为达标候选中F1最高者）实际预测经 rs_evaluate_result 检查为全背景（foreground_pixels=0/65536，state=all_background），属退化结果；唯一备选 rs_mci_detect_buildings（参考F1 0.577）同样输出全背景（changed_pixels=0/65536），两候选均退化，故保留候选并转人工。参考成绩来自开发/复验范围（LEVIR-MCI 24/48 与 ValaisCD 地理划分），非新的盲测泛化结论；预测为已验证回放而非实时推理；对齐状态未知；像素计数不等于栋数。"
+  },
+  "metadata": {
+    "sample": "valaiscd-test-374",
+    "execution_status": "completed",
+    "model_attempts": 2,
+    "accepted": false,
+    "agent_record": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\valaiscd-test-374\\agent_result.json"
+  }
+}

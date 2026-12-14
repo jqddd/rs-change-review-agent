@@ -1,0 +1,137 @@
+{
+  "status": "manual_review",
+  "selected_tool": null,
+  "mask": null,
+  "secondary_mask": null,
+  "disagreement": null,
+  "image_profile": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent\\20261205-203953-b6e06c3c\\artifacts\\image_profile_a519d8d06476496ba3bc490442c36857\\result.json",
+  "alignment_status": "unknown",
+  "dataset_matching": {
+    "candidates": [
+      {
+        "dataset_id": "valaiscd",
+        "distance": 0.8287134447482627,
+        "reference_samples": 16,
+        "feature_distances": {
+          "brightness": 1.634040689072261,
+          "contrast": 0.43959039283579265,
+          "entropy": 1.008964521143052,
+          "texture": 0.23225817594194514
+        }
+      },
+      {
+        "dataset_id": "levir-mci",
+        "distance": 1.3466783304031513,
+        "reference_samples": 24,
+        "feature_distances": {
+          "brightness": 3.625733130829878,
+          "contrast": 0.7114916248694909,
+          "entropy": 0.707275685050107,
+          "texture": 0.34221288086312973
+        }
+      }
+    ],
+    "missing_fields": [
+      "sensor",
+      "time",
+      "pixel_size",
+      "cloud_fraction"
+    ],
+    "score_kind": "descriptive_statistical_distance",
+    "uncertainty": "limited_reference_coverage"
+  },
+  "route": {
+    "decision": "manual_review",
+    "declared_dataset_id": "valaiscd",
+    "primary": null,
+    "secondary": null,
+    "candidates": [
+      {
+        "tool": "rs_tinycd_detect_buildings",
+        "training_dataset_id": "levir",
+        "input_size": [
+          256,
+          256
+        ],
+        "checkpoint_sha256": "743645b87199c96bd0c3271ae5df6f0918b3f1d84618dfb9396843ca08ee4a3e",
+        "status": "measured_below_minimum",
+        "evidence": {
+          "checkpoint_sha256": "743645b87199c96bd0c3271ae5df6f0918b3f1d84618dfb9396843ca08ee4a3e",
+          "dataset_id": "valaiscd",
+          "evidence_limit": "publisher raw/unpruned validation and test archives; geographic holdout",
+          "mean_inference_seconds": 0.05203966666886117,
+          "metrics": {
+            "f1": 0.038503634271602166,
+            "fn": 14607,
+            "fp": 19654,
+            "iou": 0.019629725012161273,
+            "pixel_accuracy": 0.9782174428304037,
+            "precision": 0.03372664700098328,
+            "recall": 0.044857124174458904,
+            "specificity": 0.987381634609273,
+            "tn": 1537917,
+            "tp": 686
+          },
+          "protocol_id": "0b9e343d1df3d0aaa48addf99b09d8b51f316aee6f2043152a1992c6a9a1baaf",
+          "sample_count": 24,
+          "source": "D:\\AIProjects\\Change-Agent\\reports\\cross-domain-review\\90edec8187\\study-index.json",
+          "subset_role": "routing_reference",
+          "task": "building_change",
+          "tool": "rs_tinycd_detect_buildings"
+        },
+        "reason": "reference_f1_below_acceptance_floor"
+      },
+      {
+        "tool": "rs_tinycd_whu_detect_buildings",
+        "training_dataset_id": "whu",
+        "input_size": [
+          256,
+          256
+        ],
+        "checkpoint_sha256": "13759cd8ccaa1397ad086a848f6d306ccc51df1ae468aecdfc2a7722fc5a8fb4",
+        "status": "measured_below_minimum",
+        "evidence": {
+          "checkpoint_sha256": "13759cd8ccaa1397ad086a848f6d306ccc51df1ae468aecdfc2a7722fc5a8fb4",
+          "dataset_id": "valaiscd",
+          "evidence_limit": "publisher raw/unpruned validation and test archives; geographic holdout",
+          "mean_inference_seconds": 0.0394331458179901,
+          "metrics": {
+            "f1": 0.14912542534774043,
+            "fn": 14044,
+            "fp": 209,
+            "iou": 0.08057024900012902,
+            "pixel_accuracy": 0.9909381866455078,
+            "precision": 0.8566529492455418,
+            "recall": 0.08167135290655855,
+            "specificity": 0.9998658167107631,
+            "tn": 1557362,
+            "tp": 1249
+          },
+          "protocol_id": "0b9e343d1df3d0aaa48addf99b09d8b51f316aee6f2043152a1992c6a9a1baaf",
+          "sample_count": 24,
+          "source": "D:\\AIProjects\\Change-Agent\\reports\\cross-domain-review\\90edec8187\\study-index.json",
+          "subset_role": "routing_reference",
+          "task": "building_change",
+          "tool": "rs_tinycd_whu_detect_buildings"
+        },
+        "reason": "reference_f1_below_acceptance_floor"
+      },
+      {
+        "tool": "rs_changer_s2looking_detect_buildings",
+        "training_dataset_id": "s2looking",
+        "input_size": [
+          1024,
+          1024
+        ],
+        "status": "input_incompatible",
+        "reason": "rgb_grid_or_alignment"
+      }
+    ],
+    "reason": "reference_f1_below_acceptance_floor",
+    "minimum_reference_f1": 0.5,
+    "evidence_comparable": true,
+    "secondary_budget": 1,
+    "scope": "building_change; dataset identity supplied by caller, local references have stated limits"
+  },
+  "reason": "reference_f1_below_acceptance_floor"
+}

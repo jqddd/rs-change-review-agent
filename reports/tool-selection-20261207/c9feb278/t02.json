@@ -1,0 +1,341 @@
+{
+  "task_id": "T02",
+  "declared_dataset_id": null,
+  "operation": "detect",
+  "decision": "candidates_available",
+  "compatible_tools": [
+    "rs_mci_detect_roads"
+  ],
+  "candidates": [
+    {
+      "model_id": "R031",
+      "checkpoint_id": "R031:34c6926342c40fdd6d50b43d50257cb46cb6b61763448de9ee551828a64b3eb9",
+      "algorithm": "MCI",
+      "tool": "rs_mci_detect_roads",
+      "service": "mci_road",
+      "status": "precheck_passed",
+      "reasons": [],
+      "missing_conditions": [],
+      "remaining_checks": [
+        "Independent alignment evidence"
+      ],
+      "input_requirements": "Return the original MCI three-class mask (0 background, 1 road, 2 building) from aligned RGB256 PNG/JPEG.",
+      "output_labels": null,
+      "evaluations": [
+        {
+          "evaluation_id": "rbscd-mci-9f4d79b1:R031:labelled_scene",
+          "dataset_id": "rbscd",
+          "evaluation_kind": "labelled_scene",
+          "sample_count": 25,
+          "sample_unit": "image_pairs_or_chips",
+          "metrics": {
+            "f1": 0.6480833833616473,
+            "fn": 241886,
+            "fp": 33626,
+            "image_count": 25,
+            "iou": 0.47938118030767135,
+            "pixel_accuracy": 0.8318408203125,
+            "precision": 0.8829646903224684,
+            "recall": 0.5119083892448166,
+            "specificity": 0.9705764224618817,
+            "tn": 1109199,
+            "tp": 253689
+          },
+          "path": "reports/labelled-task-coverage/rbscd-mci-9f4d79b1/summary.json",
+          "sha256": "d4e776e4c357881d620212951ba4bb139fcc911ab0010f1fb6110a3d0f0f8174",
+          "protocol": {
+            "limit": "Preview diagnostic for broader road/bridge transition masks, no official held-out split or separate bridge-only scoring.",
+            "scope": "All exactly matched author preview triplets, native RGB256 TIFF losslessly re-encoded as PNG. Black is background; all nonblack transition colors are positive."
+          },
+          "weight_binding": "exact_hash",
+          "eligible_for_routing": false,
+          "cost": {}
+        },
+        {
+          "evaluation_id": "six-model-suitability-20261123:R031:historical_building_test",
+          "dataset_id": "levir-mci",
+          "evaluation_kind": "historical_building_test",
+          "sample_count": 1929,
+          "sample_unit": "image_pairs_or_chips",
+          "metrics": {
+            "cost_basis": "fresh six-model same-window matched60 serial audit; unfiltered",
+            "cost_load_seconds": 6.4323604,
+            "cost_max_ms": 72.59570000000082,
+            "cost_pairs": 60,
+            "cost_peak_allocated_mib": 689.30859375,
+            "cost_peak_reserved_mib": 790.0,
+            "display_name": "MCI",
+            "f1": 0.9010982673865335,
+            "fn": 705724,
+            "fp": 625135,
+            "full_pass_max_ms": 84.99009999999885,
+            "full_pass_mean_ms": 47.04246205287706,
+            "full_pass_median_ms": 45.888300000001436,
+            "full_pass_p95_ms": 57.447040000002396,
+            "image_count": 1929,
+            "iou": 0.8199989504461821,
+            "mean_ms": 48.52590999999998,
+            "median_ms": 47.48059999999832,
+            "model": "mci",
+            "no_building_any_fp_images": 86,
+            "no_building_fp_pixel_rate": 0.0006074188551825642,
+            "no_building_images": 1051,
+            "p95_ms": 57.61362000000041,
+            "peak_allocated_mib": 689.30859375,
+            "peak_reserved_mib": 790.0,
+            "precision": 0.9065273761815005,
+            "recall": 0.8957338003212832,
+            "tn": 119025326,
+            "tp": 6062759
+          },
+          "path": "reports/six-model-suitability-20261123/results.json",
+          "sha256": "49d5221930ed971ff5e7dbe9785290482eedb4c4b46b87cccc556b3db1a7ad64",
+          "protocol": {
+            "protocol": {
+              "dataset": {
+                "archive": "D:\\AIProjects\\datasets\\LEVIR-MCI-dataset.zip",
+                "archive_bytes": 2771943190,
+                "archive_members_verified": 5787,
+                "archive_sha256": "8f7d52298fa3ca32aec983e84addef80f61ad7d981c0ff97a92c5880c4b83e9d",
+                "data_root": "work/cdd-building-eval-20261118",
+                "groups": {
+                  "building_positive": 878,
+                  "no_annotated_change": 953,
+                  "road_only": 98
+                },
+                "manifest_sha256": "4975fceb5c5c9efbef3cd88a30022deb5e6f8476d194b9d46bc4b19b853dd806",
+                "name": "LEVIR-MCI official test",
+                "pairs": 1929,
+                "test_list": "Multi_change/data/LEVIR_MCI/test.txt",
+                "test_list_sha256": "ddcb0ad75067ce14f67d162ba2631cba98a1ddf38b78b5fb7f27cbb1183e4877"
+              },
+              "inference": {
+                "batch_size": 1,
+                "bit": "RGB [0,1],mean/std=.5; argmax",
+                "changeformer": "RGB [0,1],mean/std=.5; final head argmax",
+                "cudnn_benchmark": false,
+                "ddpm_cd": "official decoder t=50/100/400; independent A/B/t noise; seed0 per detect",
+                "dtype": "float32",
+                "postprocessing": false,
+                "resize": false,
+                "seed": 0,
+                "tf32": false,
+                "threads": 2,
+                "threshold_tuning": false,
+                "time_exchange": false,
+                "tinycd": "RGB [0,1],ImageNet mean/std; sigmoid strictly >0.5",
+                "tta": false,
+                "warmups": 3
+              },
+              "limits": [
+                "Not the published LEVIR-CD evaluation or independent OOD generalization",
+                "LEVIR-CD training / LEVIR-MCI geographic and sample overlap not excluded",
+                "No training, threshold selection, checkpoint/seed selection on these labels",
+                "GT-derived scenarios and post-hoc oracle choices are descriptive, not deployable routing or Agent gains",
+                "Unannotated changes may exist; negative groups mean no annotated building change"
+              ],
+              "schema_version": 1,
+              "suites": {
+                "clean": {
+                  "manifest": "manifest.json",
+                  "manifest_sha256": "4975fceb5c5c9efbef3cd88a30022deb5e6f8476d194b9d46bc4b19b853dd806",
+                  "pairs": 1929
+                },
+                "stress": {
+                  "clean_reference_names": [
+                    "test_000001.png",
+                    "test_000002.png",
+                    "test_000003.png",
+                    "test_000004.png",
+                    "test_000005.png",
+                    "test_000006.png",
+                    "test_000007.png",
+                    "test_000008.png",
+                    "test_000009.png",
+                    "test_000010.png",
+                    "test_000011.png",
+                    "test_000012.png",
+                    "test_000013.png",
+                    "test_000014.png",
+                    "test_000015.png",
+                    "test_000016.png",
+                    "test_000017.png",
+                    "test_000018.png",
+                    "test_000019.png",
+                    "test_000020.png",
+                    "test_000021.png",
+                    "test_000022.png",
+                    "test_000023.png",
+                    "test_000024.png",
+                    "test_000025.png",
+                    "test_000032.png",
+                    "test_000044.png",
+                    "test_000045.png",
+                    "test_000046.png",
+                    "test_000047.png",
+                    "test_000048.png",
+                    "test_000049.png",
+                    "test_000050.png",
+                    "test_000051.png",
+                    "test_000062.png",
+                    "test_000063.png",
+                    "test_000064.png",
+                    "test_000068.png",
+                    "test_000076.png",
+                    "test_000079.png",
+                    "test_000080.png",
+                    "test_000247.png",
+                    "test_000248.png",
+                    "test_000262.png",
+                    "test_000316.png",
+                    "test_000320.png",
+                    "test_000564.png",
+                    "test_000613.png",
+                    "test_000614.png",
+                    "test_000617.png",
+                    "test_000629.png",
+                    "test_000645.png",
+                    "test_000646.png",
+                    "test_000740.png",
+                    "test_000749.png",
+                    "test_000789.png",
+                    "test_000808.png",
+                    "test_000810.png",
+                    "test_000811.png",
+                    "test_000812.png"
+                  ],
+                  "generator_versions": {
+                    "Pillow": "10.0.1",
+                    "numpy": "1.25.2"
+                  },
+                  "gt_policy": "A and GT unchanged; original A coordinates/original scene semantics",
+                  "interpretation": "controlled observation-quality pressure test, not real registration or routing gains",
+                  "manifest": "stress_manifest.json",
+                  "manifest_sha256": "07240c119be0095a1f279e07b760dc8a2b3fc9b2b57bf70eaf341527cc6d893e",
+                  "noise_seed": "PCG64(int.from_bytes(SHA256('0:'+original_filename)[:8],'little'))",
+                  "pairs": 180,
+                  "selection": "first20 in official test order from each of three GT groups; selected60 sorted by test order",
+                  "transforms": {
+                    "blur_1_5": "B only: PIL GaussianBlur(radius=1.5)",
+                    "noise_10": "B only: iid RGB Gaussian sigma10 intensity units; rint/clip[0,255]",
+                    "shift_4_4": "B only: right4/down4 pixels, edge replication"
+                  }
+                }
+              },
+              "task": {
+                "aggregation": "global pixel TP/FP/FN/TN; foreground IoU/F1, precision/recall",
+                "building_area_bins": "small:0<area<=1%;medium:1%<area<=5%;large:area>5%",
+                "color": "RGB",
+                "empty_gt_and_prediction_iou": null,
+                "negative": "128=road;0=background",
+                "ordering": "A before, B after",
+                "positive": "RGB label first channel 255=building",
+                "shape": [
+                  256,
+                  256
+                ]
+              },
+              "timing": {
+                "excluded": "loading, hashing, labels, metrics, warmups, result writes, LLM",
+                "memory": "peak torch allocated/reserved including resident model, after warmups; not nvidia-smi or concurrent residency",
+                "scope": "existing detect: image reads/validation/preprocessing, GPU inference, CPU mask",
+                "statistics": "mean,median,p95; batch1; serialized independent model processes",
+                "synchronization": "CUDA before and after each timed detect"
+              }
+            }
+          },
+          "weight_binding": "exact_hash",
+          "eligible_for_routing": false,
+          "cost": {}
+        },
+        {
+          "evaluation_id": "95ae9a3897:R031:labelled_semantic_scene",
+          "dataset_id": "levir-mci",
+          "evaluation_kind": "labelled_semantic_scene",
+          "sample_count": 1929,
+          "sample_unit": "image_pairs_or_chips",
+          "metrics": {
+            "class_ids": [
+              0,
+              1,
+              2
+            ],
+            "confusion_gt_rows": [
+              [
+                114464209,
+                344559,
+                617219
+              ],
+              [
+                568290,
+                3648301,
+                7883
+              ],
+              [
+                687837,
+                17912,
+                6062734
+              ]
+            ],
+            "macro_f1": 0.9258414424153232,
+            "metrics_per_class": {
+              "0": {
+                "f1": 0.9904047575959061,
+                "fn": 961778,
+                "fp": 1256127,
+                "iou": 0.9809919024950131,
+                "pixel_accuracy": 0.9824559126201845,
+                "precision": 0.989145149042775,
+                "recall": 0.9916675782898006,
+                "specificity": 0.8857334746237978,
+                "tn": 9736830,
+                "tp": 114464209
+              },
+              "1": {
+                "f1": 0.8860211340377688,
+                "fn": 576173,
+                "fp": 362471,
+                "iou": 0.795366196891395,
+                "pixel_accuracy": 0.9925751317777184,
+                "precision": 0.9096256281833024,
+                "recall": 0.8636107122448854,
+                "specificity": 0.9970336546326524,
+                "tn": 121831999,
+                "tp": 3648301
+              },
+              "2": {
+                "f1": 0.9010984356122949,
+                "fn": 705749,
+                "fp": 625102,
+                "iou": 0.8199992290614093,
+                "pixel_accuracy": 0.9894726932697682,
+                "precision": 0.906531499875296,
+                "recall": 0.8957301067314493,
+                "specificity": 0.9947755989005341,
+                "tn": 119025359,
+                "tp": 6062734
+              }
+            },
+            "miou": 0.8654524428159392,
+            "valid_pixels": 126418944
+          },
+          "path": "reports/cross-domain-review/mci-semantic/95ae9a3897/summary.json",
+          "sha256": "51d635a581357b5860051749c4156e99ec117b69823e870e9c088e5ec852b465",
+          "protocol": {},
+          "weight_binding": "exact_hash",
+          "eligible_for_routing": false,
+          "cost": {
+            "device": "cuda:0",
+            "load_seconds": 7.168971400009468,
+            "total_inference_seconds": 212.83052859874442
+          }
+        }
+      ],
+      "reference_evidence": []
+    }
+  ],
+  "recommended_tool": null,
+  "selection_contract_sha256": "782253c5cde59588544d5f1976dbf16b72dde8eed03c2ec1b264e6830abeec5e",
+  "scope": "Task and input prechecks with local file/header verification. Dataset identity is caller-declared. Candidate order follows registry IDs. Model tools perform complete validation.",
+  "recommendation_requirement": "Exact-domain frozen routing references and a task-specific selection policy"
+}

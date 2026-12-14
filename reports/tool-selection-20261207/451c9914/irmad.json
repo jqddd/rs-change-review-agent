@@ -1,0 +1,79 @@
+{
+  "task_id": "T15",
+  "declared_dataset_id": null,
+  "operation": "detect",
+  "decision": "candidates_available",
+  "compatible_tools": [
+    "rs_irmad_detect_spectral_changes"
+  ],
+  "candidates": [
+    {
+      "model_id": "R078",
+      "checkpoint_id": null,
+      "algorithm": "CVA / IR-MAD经典基线",
+      "tool": "rs_cva_detect_hyperspectral_changes",
+      "service": "hyperspectral_cva",
+      "status": "incompatible",
+      "reasons": [
+        "task requires 'hyperspectral_cva', found 'irmad'"
+      ],
+      "missing_conditions": [],
+      "remaining_checks": [],
+      "input_requirements": "Compute retained-band Euclidean spectral-change magnitude, signed band differences, Otsu-or-fixed candidate Mask and validity, preserving GeoTIFF coordinates/NoData. No learned weights, automatic spectral resampling or semantics.",
+      "output_labels": null,
+      "evaluations": [
+        {
+          "evaluation_id": "bayarea-cva-ff6a25c0:R078:core_diagnostic",
+          "dataset_id": "bay",
+          "evaluation_kind": "core_diagnostic",
+          "sample_count": null,
+          "sample_unit": "image_pairs_or_chips",
+          "metrics": {
+            "f1": 0.47429989927749444,
+            "fn": 35750,
+            "fp": 30535,
+            "iou": 0.3108736107790034,
+            "pixel_accuracy": 0.77905,
+            "precision": 0.4947631417840065,
+            "recall": 0.4554621336745263,
+            "specificity": 0.8697023230409476,
+            "tn": 203813,
+            "tp": 29902
+          },
+          "path": "reports/labelled-task-coverage/bayarea-cva-ff6a25c0/summary.json",
+          "sha256": "8e2cb4840e3478c1dbe755f296bc4b5f8eae66e4b283f5b9de45c7da076646ca",
+          "protocol": {
+            "ground_truth_rule": "Use the MathWorks example convention groundTruth > 0 for this archive only.",
+            "limit": "CVA core diagnostic. The example archive does not certify per-date physical reflectance, wavelength/FWHM or geometric metadata for T15 MCP.",
+            "protocol": "Native whole pixel grid. Euclidean difference on raw sample units across all 224 bands. One 256-bin Otsu threshold, no tuning."
+          },
+          "weight_binding": "not_applicable",
+          "eligible_for_routing": false,
+          "cost": {}
+        }
+      ],
+      "reference_evidence": []
+    },
+    {
+      "model_id": "A_IRMAD",
+      "checkpoint_id": null,
+      "algorithm": "irmad",
+      "tool": "rs_irmad_detect_spectral_changes",
+      "service": "multidomain",
+      "status": "precheck_passed",
+      "reasons": [],
+      "missing_conditions": [],
+      "remaining_checks": [
+        "Complete algorithm-specific validation, radiometry, quality masks and physical alignment"
+      ],
+      "input_requirements": "Compute IR-MAD iteratively reweighted canonical-variate spectral-change candidates on same-sensor optical reflectance GeoTIFFs with2..32 matched bands. Untrained CPU baseline, not semantic land-cover classes or calibrated confidence.",
+      "output_labels": null,
+      "evaluations": [],
+      "reference_evidence": []
+    }
+  ],
+  "recommended_tool": null,
+  "selection_contract_sha256": "782253c5cde59588544d5f1976dbf16b72dde8eed03c2ec1b264e6830abeec5e",
+  "scope": "Task and input prechecks with local file/header verification. Dataset identity is caller-declared. Candidate order follows registry IDs. Model tools perform complete validation.",
+  "recommendation_requirement": "Exact-domain frozen routing references and a task-specific selection policy"
+}

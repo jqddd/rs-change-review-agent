@@ -1,0 +1,23 @@
+{
+  "study_sha256": "5da5fc7a58ed287d3f7c8768a9fb5836c029628469c00f8026df4db6b05fb713",
+  "row": {
+    "dataset_id": "s2looking",
+    "id": "scene-3724-cell-1",
+    "strategy": "llm_agent",
+    "selected_tool": "rs_tinycd_detect_buildings",
+    "accepted": false,
+    "model_calls": 2,
+    "model_seconds": 0.18181409999942844,
+    "scheduler_seconds": 5.481370500000139,
+    "estimated_inference_and_scheduler_seconds": 5.663184599999568,
+    "reason": "参考集F1全部为0.0，按同分取最低耗时选定主模型rs_tinycd_detect_buildings（0.117s）；其预测经rs_evaluate_result确认为全背景（前景像素0/65536），退化。按策略调用唯一备选rs_snunet_c16_detect_buildings，结果同样全背景（changed_pixels=0，且与主模型源预测SHA256相同），无可用变化证据，转人工复核。限制：配准状态unknown；参考F1为0.0仅为临时研究性推断，不构成生产建议或精度保证；预测为已验证回放而非实时推理；像素计数不等于栋数。"
+  },
+  "metadata": {
+    "sample": "s2looking-scene-3724-cell-1",
+    "execution_status": "completed",
+    "model_attempts": 2,
+    "accepted": false,
+    "agent_record": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\s2looking-scene-3724-cell-1\\agent_result.json",
+    "decision_parsing": "strict_json"
+  }
+}

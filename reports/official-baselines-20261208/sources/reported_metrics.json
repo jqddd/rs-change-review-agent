@@ -1,0 +1,43 @@
+{
+  "image_sha256": "f7e8eef57aae66e71c9ae6b926c95294e200cafdcc9b65660b651f0e59512fc3",
+  "image_url": "https://user-images.githubusercontent.com/54067932/200080301-e627093c-3161-41bd-af41-db95fa5d283e.png",
+  "local_image": "algorithms/tinycd/images/results.png",
+  "metrics": [
+    {
+      "dataset": "levir",
+      "model": "tinycd",
+      "reported_f1": 0.9105
+    },
+    {
+      "dataset": "whu",
+      "model": "tinycd_whu",
+      "reported_f1": 0.9174
+    },
+    {
+      "dataset": "levir",
+      "model": "snunet_whole",
+      "reported_f1": 0.9135,
+      "reported_iou": 0.8408,
+      "source": "https://github.com/likyoo/open-cd/blob/790a1972b538baaaffd4c3022a4d9afaa3f861e5/configs/snunet/README.md",
+      "scope": "Author Open-CD C16 model-zoo result. Training crop size 256; embedded checkpoint test pipeline evaluates whole 1024. Shared official test/validation selection caveat remains."
+    },
+    {
+      "dataset": "levir-mci",
+      "model": "mci",
+      "reported_miou": 0.8643,
+      "source": "https://arxiv.org/html/2403.19646v3#S5.T2",
+      "scope": "Paper Table II multi-task MCINet result, not building-class F1. A downloaded single checkpoint need not equal the aggregate publication score. README recommends five runs for an average; no five-run training reproduction was performed."
+    },
+    {
+      "dataset": "levir",
+      "model": "ddpm_cd",
+      "reported_f1": 0.9091,
+      "reported_iou": 0.8335,
+      "source": "https://arxiv.org/html/2206.11892v3#S5.T1",
+      "scope": "Paper Table I test result for default timesteps 50/100/400. Table II 91.26% is validation, not the test target. Current per-pair seed zero differs from an unspecified continuous test RNG stream; not an exact single-checkpoint numerical target."
+    }
+  ],
+  "checked_date": "2026-12-08",
+  "scope": "Author-published results, with per-record source overrides. Not a universal acceptance threshold or proof of exact released-checkpoint identity; original publication software, selection history and data preparation differences must be retained.",
+  "source": "https://github.com/AndreaCodegoni/Tiny_model_4_CD#results"
+}

@@ -1,0 +1,18 @@
+{
+  "algorithm": "TinyCD",
+  "checkpoint_id": "tinycd-whu-official",
+  "trained_on": "WHU-CD",
+  "implementation": "algorithms/tinycd/inference.py",
+  "input_size": [256, 256],
+  "preprocessing": "RGB uint8 / 255; ImageNet mean/std; native grid only",
+  "output": "sigmoid > 0.5, binary building change; no direction",
+  "url": "https://raw.githubusercontent.com/AndreaCodegoni/Tiny_model_4_CD/main/pretrained_models/whu_best.pth",
+  "git_blob_sha": "e43fb11672e5d258cf80295fa780cd98b717562b",
+  "sha256": "13759cd8ccaa1397ad086a848f6d306ccc51df1ae468aecdfc2a7722fc5a8fb4",
+  "size_bytes": 1276627,
+  "local_path": "RS-Weight/tinycd_whu/whu_best.pth",
+  "compatibility_adaptation": "Exactly three _mixing_mask.2._mixing._convmix keys are renamed to _mixing_mask.2._convmix in the current official TinyCD graph; bijective, all279 tensors retained and loaded strictly; original training graph provenance not independently recovered",
+  "license_note": "TinyCD README limits code to non-commercial and research purposes. Dataset and checkpoint terms require separate review before redistribution.",
+  "evaluated_on_this_integration": [],
+  "independent_accuracy_verified": false
+}

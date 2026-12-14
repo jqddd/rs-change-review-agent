@@ -1,0 +1,101 @@
+{
+  "task_id": "T05",
+  "declared_dataset_id": null,
+  "operation": "detect",
+  "decision": "candidates_available",
+  "compatible_tools": [
+    "rs_forestchat_detect_forest_changes"
+  ],
+  "candidates": [
+    {
+      "model_id": "R040",
+      "checkpoint_id": "R040:15e9b59706654d93990479078f5a1f2243617efa8891022643436856814c849c",
+      "algorithm": "Forest-Chat监督MCI变体",
+      "tool": "rs_forestchat_detect_forest_changes",
+      "service": "forest_change",
+      "status": "precheck_passed",
+      "reasons": [],
+      "missing_conditions": [],
+      "remaining_checks": [
+        "Independent alignment evidence"
+      ],
+      "input_requirements": "Detect binary forest-cover changes using Forest-Chat FC-Supervised Forest-Change weights. Requires aligned native RGB 256x256 PNG/JPEG files; no automatic resizing. Returns a 0/1 label mask, separate preview, pixel statistics and provenance. Source data primarily covers tropical/subtropical forest loss at medium resolution. Does not infer single-tree counts, causes, species, recovery or arbitrary land-cover transitions; no square-metre area without georeferencing.",
+      "output_labels": {
+        "0": "unchanged_or_other",
+        "1": "forest_change"
+      },
+      "evaluations": [
+        {
+          "evaluation_id": "jl1trees-forest_chat-e89ccc34:R040:labelled_scene",
+          "dataset_id": "forest-jl1",
+          "evaluation_kind": "labelled_scene",
+          "sample_count": 83,
+          "sample_unit": "image_pairs_or_chips",
+          "metrics": {
+            "f1": 0.34377255051738387,
+            "fn": 994670,
+            "fp": 558560,
+            "image_count": 83,
+            "iou": 0.20756361128103143,
+            "pixel_accuracy": 0.9286132260977503,
+            "precision": 0.42142057325520327,
+            "recall": 0.29028639844624615,
+            "specificity": 0.9725610215890861,
+            "tn": 19797883,
+            "tp": 406839
+          },
+          "path": "reports/labelled-task-coverage/jl1trees-forest_chat-e89ccc34/summary.json",
+          "sha256": "4f6bddeb9880181ca39055fc3edc9bb978a191e8ab3c4c5ac084c3be710b859e",
+          "protocol": {
+            "manifest_sha256": "a5296da45a834ba28546617a5e42d6fcd1f28ae02e6c68868b4da459fa1a4207",
+            "protocol": "native_nonoverlapping_windows_stitched_before_scoring",
+            "split_limit": "No new train/test overlap audit against the exact checkpoint's training files."
+          },
+          "weight_binding": "exact_hash",
+          "eligible_for_routing": false,
+          "cost": {
+            "inference_seconds": 54.06653800001368,
+            "peak_cuda_bytes": 688448512
+          }
+        },
+        {
+          "evaluation_id": "df01bafc9d:R040:labelled_scene",
+          "dataset_id": "forest",
+          "evaluation_kind": "labelled_scene",
+          "sample_count": 33,
+          "sample_unit": "image_pairs_or_chips",
+          "metrics": {
+            "f1": 0.5388077994428969,
+            "fn": 52072,
+            "fp": 30712,
+            "image_count": 33,
+            "iou": 0.36874532949017097,
+            "pixel_accuracy": 0.961721709280303,
+            "precision": 0.6115846718097888,
+            "recall": 0.48150950911082346,
+            "specificity": 0.9851075859567523,
+            "tn": 2031546,
+            "tp": 48358
+          },
+          "path": "reports/cross-domain-review/forest/df01bafc9d/summary.json",
+          "sha256": "d8074fbe73e807e30f87f258f9f28c860742ea62d2ce049e88111edc807f8a7e",
+          "protocol": {
+            "scope": "Published 33 test pairs with verified 256 RGB8 offline preparation; geographic independence from training remains unverified",
+            "source_manifest_sha256": "7fca69fa71d72e9e17ac8c017a56115d4152969828a1f8e88e02267b639629e0"
+          },
+          "weight_binding": "exact_hash",
+          "eligible_for_routing": false,
+          "cost": {
+            "device": "cuda:0",
+            "load_seconds": 14.72805289993994
+          }
+        }
+      ],
+      "reference_evidence": []
+    }
+  ],
+  "recommended_tool": null,
+  "selection_contract_sha256": "782253c5cde59588544d5f1976dbf16b72dde8eed03c2ec1b264e6830abeec5e",
+  "scope": "Task and input prechecks with local file/header verification. Dataset identity is caller-declared. Candidate order follows registry IDs. Model tools perform complete validation.",
+  "recommendation_requirement": "Exact-domain frozen routing references and a task-specific selection policy"
+}

@@ -1,0 +1,302 @@
+{
+  "date": "2026-11-25",
+  "context": {
+    "title": "不同场景是否需要不同变化检测模型",
+    "date": "2026-11-25",
+    "scope": "只核对论文、官方代码和公开模型文件/下载说明；未下载新权重、未运行或接入新模型。当前项目已有六模型结果仅作为既有部署背景，不与其他论文的跨数据集分数排名。",
+    "answer": "有场景适配差异，但不一定意味着每个场景都要新架构。算法库应记录并选择明确的模型配置：网络结构、训练检查点、预处理、输入条件、输出语义、已验证的数据域和计算成本。",
+    "distinctions": [
+      {
+        "name": "场景背景与检测对象要分开",
+        "text": "森林背景中的建筑变化，仍是建筑任务；森林损失/恢复是植被任务。城市/森林标签不能代替目标类别，不能因为画面里树多就自动调用森林变化模型。"
+      },
+      {
+        "name": "同架构可以有不同的训练权重",
+        "text": "同一网络分别在建筑或混合地物数据上训练，会形成不同部署配置。换权重时也必须核对类别、归一化、尺寸和架构版本。"
+      },
+      {
+        "name": "任务或模态改变可能需要换任务头或方法",
+        "text": "普通二值变化、语义地类转换、建筑损毁分级的输出不同；光学-RGB、多光谱、SAR与光学-SAR也不是可任意互换的输入。"
+      },
+      {
+        "name": "时间序列与双时相不是同一种输入",
+        "text": "只给T1/T2不能直接调用依赖多年Landsat序列的扰动算法；给多年观测也不必压缩成任意两张RGB图。"
+      },
+      {
+        "name": "论文适用场景不等于我们已验证最好",
+        "text": "官方在相关数据上训练/评估可证明它是候选，不能据此宣布它在当前城市、森林、模糊或错位子集上优于现有模型。"
+      }
+    ],
+    "routing": [
+      {
+        "step": "先匹配硬条件",
+        "details": "目标类别/变化定义、传感器与波段、时间步数、参考网格和输出类别必须相容；不相容时不能只靠换工具名称继续。"
+      },
+      {
+        "step": "再筛适用数据域",
+        "details": "核对地表类型、GSD/尺度、拍摄视角、季节与质量条件，以及候选实际训练和验证的数据；混合区域可能需要按目标区域处理。"
+      },
+      {
+        "step": "在相容候选内选成本与证据",
+        "details": "用独立开发数据检验各候选的有效范围、失败情况、延迟和显存，形成能力画像；这些证据才是调度规则的依据。"
+      },
+      {
+        "step": "允许不匹配或证据不足",
+        "details": "没有支持当前任务的配置，或修复后仍不具备可用输入时，返回不确定/需补数据，而不是强制选择名称看起来相近的模型。"
+      }
+    ],
+    "current_library": "当前已评估的DDPM-CD、ChangeFormer、BIT、TinyCD、SNUNet C16主要采用LEVIR-CD建筑检查点；MCI采用LEVIR-MCI权重并在评估时投影为建筑变化。它们不能自动代表已经覆盖森林变化、SAR、语义转换和长期扰动。",
+    "next_steps": [
+      "先明确第一版是否始终检测建筑。若是，应优先验证现有建筑模型在城市/乡村/林区背景及分辨率、质量等子集上的表现，不因背景变化马上引入目标不同的模型。",
+      "若老师要求跨目标或跨模态，再优先补真正缺失的能力，例如森林变化、语义地类转换或光学-SAR配置；每项保留明确的权重和输入输出定义。",
+      "不要按论文在不同数据集的最高分选择路由。用共同目标下可比较的独立数据建立固定流程/规则/Agent对照；标签定义不同的任务分开评估。",
+      "MCP接口应发布具体部署能力或受约束的配置枚举，并返回训练来源、类别、输入条件与版本；不向LLM开放任意权重路径或把架构名当适用性证明。"
+    ]
+  },
+  "models": [
+    {
+      "id": "changeformer_domain_checkpoints",
+      "name": "ChangeFormerV6：LEVIR-CD / DSIFN-CD 配置",
+      "scenario": "高分辨率双时相 RGB 变化检测；LEVIR-CD 配置面向建筑变化，DSIFN-CD 配置对应中国多个城市的另一类影像与变化标注分布。两套配置说明同一架构可以针对不同数据域训练，不能据此称其分别为城市和森林专用模型。",
+      "task": "双时相二值变化检测；检测目标取决于对应训练集的标注定义。",
+      "input": "已配准的前后两幅 RGB 光学图像；需匹配 checkpoint 的归一化、尺寸与切片流程。",
+      "output": "像素级变化/未变化掩膜；现成二值权重不直接输出森林损失类别或各类土地覆盖转移。",
+      "architecture_or_algorithm": "同为 ChangeFormerV6，双时相层次 Transformer 编码与 MLP 变化解码；差异包括训练数据与训练设置。",
+      "training_or_validation": "官方论文和 README 在 LEVIR-CD 与 DSIFN-CD 上分别训练、验证；DSIFN 原始数据仓库说明其影像来自北京、成都、深圳、重庆、武汉、西安。两个域上的官方数字不是同一组权重对不同场景的直接比较。",
+      "weights_status": "已通过官方 GitHub release v0.1.0 的资产列表核实 LEVIR 与 DSIFN 两个独立 checkpoint 压缩包存在：https://github.com/wgcban/ChangeFormer/releases/tag/v0.1.0 。本次没有下载 DSIFN 权重，没有校验其二进制内容或在本机推理。",
+      "code_status": "官方仓库包含 LEVIR-CD、DSIFN-CD 的训练与测试设置；当前项目已接入的是 LEVIR 预训练配置。",
+      "official_repo": "https://github.com/wgcban/ChangeFormer",
+      "paper_or_docs": "https://arxiv.org/abs/2201.01293",
+      "evidence_notes": "官方 README 分别给出 LEVIR、DSIFN 的训练/测试与预训练模型；release API 列出两份 ChangeFormerV6 权重。DSIFN 数据域来源见 https://github.com/GeoZcx/A-deeply-supervised-image-fusion-network-for-change-detection-in-remote-sensing-images/blob/master/dataset/README.md 。论文输入为配准的 H×W×3 图像对，仓库说明二值变化检测；不能从 DSIFN 名称推导其具有森林专门能力。",
+      "compatibility_with_current": "当前 ChangeFormer 工具可作为架构复用基础，但应把 DSIFN 权重注册成独立能力配置，记录训练域、标注语义、预处理与适用输入，再做严格加载和目标场景评估；本调研未修改适配器。",
+      "limitations": "尚未证明 DSIFN 权重在当前建筑数据或森林数据上优于 LEVIR 权重。缺少目标域验证时，Agent 不能仅凭场景名字自动判定该权重更可靠。新增权重也不等于新增了语义类别输出。",
+      "group": "domain",
+      "group_label": "建筑与数据域配置"
+    },
+    {
+      "id": "tinycd_building_domains",
+      "name": "TinyCD：LEVIR-CD / WHU-CD 配置",
+      "scenario": "不同来源的高分辨率 RGB 建筑变化场景；两个域都属于建筑变化，不是已经核实的城市与森林两种任务。",
+      "task": "建筑变化二值分割，适用于资源受限条件下的候选检测器比较；是否更快更准应由本项目测量。",
+      "input": "双时相 RGB 图像对；按官方推理尺寸、归一化与数据读取流程适配。",
+      "output": "像素级二值变化掩膜，不包含每类自然地物变化的语义标签。",
+      "architecture_or_algorithm": "同一 TinyCD 轻量级变化检测架构，提供不同训练数据对应的权重。",
+      "training_or_validation": "官方论文与仓库使用 LEVIR-CD 和 WHU-CD；两个数据集的地理来源、影像与建筑分布不同，但都围绕建筑变化。",
+      "weights_status": "已通过官方仓库 pretrained_models 目录核实 levir_best.pth 与 whu_best.pth 两个文件存在：https://github.com/AndreaCodegoni/Tiny_model_4_CD/tree/main/pretrained_models 。本次未下载或运行 WHU 权重；当前项目原接入的是 levir_best.pth。",
+      "code_status": "官方仓库公开 TinyCD 实现、训练与推理代码；当前项目已有 LEVIR 配置适配器，不表示所有官方数据域配置已在本机验证。",
+      "official_repo": "https://github.com/AndreaCodegoni/Tiny_model_4_CD",
+      "paper_or_docs": "https://arxiv.org/abs/2207.13159",
+      "evidence_notes": "官方 README 的数据集与预训练模型为 LEVIR-CD、WHU-CD，不能把它写成官方提供 CDD 权重。README 还列出矿区多通道和烧毁区应用的外部仓库；这些是外部改造或应用，不能当成当前原版 TinyCD 已具备相同输入与能力的证据。",
+      "compatibility_with_current": "可以复用当前 TinyCD 适配代码，新增 WHU 独立配置前需核验网络版本、权重键、预处理与二值标签；之后才可比较不同建筑域上的表现。当前 LEVIR 基准结论不能外推为 WHU 或森林场景结果。",
+      "limitations": "尚未发现本次核查范围内的官方 CDD 或森林专用 TinyCD 权重。WHU 权重存在不等于能直接适配森林变化，也不证明其在当前图像域优于 LEVIR 权重。",
+      "group": "domain",
+      "group_label": "建筑与数据域配置"
+    },
+    {
+      "id": "snunet_profile_domains",
+      "name": "SNUNet：Open-CD LEVIR-C16 / 原仓库 CDD-C32 配置",
+      "scenario": "现有 Open-CD LEVIR-C16 对应建筑变化；原仓库 CDD-C32 对应季节变化背景下的二值变化任务。CDD 的季节变化背景不等于森林变化专用标注。",
+      "task": "双时相二值变化检测；两套配置的目标、架构宽度和预处理应分别登记。",
+      "input": "前后两幅 RGB 图像；Open-CD 配置采用其指定 mean/std、C16 backbone 和分类头，原仓库 CDD 配置不能直接沿用这些设置。",
+      "output": "像素级变化掩膜；目标语义来自各自训练标注。",
+      "architecture_or_algorithm": "同属 SNUNet_ECAM 家族，但原仓库模型代码 n1=32，当前 Open-CD 配置 base_channel=16，并带有对应 FCN 分类头和独立预处理；这不是只替换同一网络的 checkpoint。",
+      "training_or_validation": "原作者仓库公开 CDD 训练数据和 CDD 预训练模型链接。Open-CD 的 SNUNet 配置与结果表公开 LEVIR-CD C16 配置。CDD 数据论文强调真实季节变化遥感图像及合成变化样本。",
+      "weights_status": "当前项目已有来源记录与 SHA256 的 Open-CD LEVIR-C16 转换权重。原仓库 README 的 CDD Google Drive、百度网盘下载链接已核实在页面中存在，本次未下载或验证网盘中的二进制。LEVIR-C16 来源见 https://huggingface.co/likyoo/Open-CD_Model_Zoo/tree/07de9dd7027827cb47bdbe9bcece7ff9b8da73ad/LEVIR-CD 。",
+      "code_status": "原作者源码位于 Siam-NestedUNet；Open-CD 提供独立实现和配置。本项目当前使用 algorithms/snunet/opencd_source.json 记录的 C16 适配，不再把旧 CDD C32 配置视为相同网络。",
+      "official_repo": "https://github.com/likyoo/Siam-NestedUNet",
+      "paper_or_docs": "https://github.com/likyoo/open-cd/blob/main/configs/snunet/README.md",
+      "evidence_notes": "原仓库 models/Models.py 的 SNUNet_ECAM 设置 n1=32；Open-CD configs/_base_/models/snunet_c16.py 设置 base_channel=16 并定义归一化与分割头。CDD 的原始数据论文 https://isprs-archives.copernicus.org/articles/XLII-2/565/2018/ 说明季节变化背景；SNUNet 论文 DOI 为 10.1109/LGRS.2021.3056416。",
+      "compatibility_with_current": "当前 LEVIR-C16 已有适配和来源记录；旧 CDD-C32 若重新启用应保留单独网络、预处理和能力画像，不能把其权重装入 C16。当前 C16 原生 256 切片推理属于部署适配，未复现上游 whole-image 1024 测试协议。",
+      "limitations": "两个配置的结果同时受训练域、网络宽度、头部与预处理影响，不能据此把性能差异只归因于数据集，也不能直接判定 CDD 适合森林或优于建筑域权重。",
+      "group": "domain",
+      "group_label": "建筑与数据域配置"
+    },
+    {
+      "id": "forestchat_fc_supervised",
+      "name": "Forest-Chat 的 FC-Supervised（森林域适配 MCI）",
+      "scenario": "中等空间分辨率来源的光学双时相森林覆盖变化，尤其新增林损/毁林斑块；不是亚米级单木变化模型。",
+      "task": "联合像素级森林变化检测与变化描述；Agent 系统还在感知结果上增加计数、毁林比例等分析。",
+      "input": "同一地区两期RGB光学影像。论文v2§3.2.1说明源数据约30m/pixel、480×480裁片，§3.2.2再调整为256×256；使用对应词表、归一化、数据配置和权重。缩放后的256输入不等于亚米影像。",
+      "output": "Forest-Change 配置输出变化/未变化二值 Mask 和森林变化描述；不是建筑毁损等级、树种分类或长期生态健康参数。",
+      "architecture_or_algorithm": "复用 Change-Agent 的多层次变化解释 MCI 视觉语言骨干，针对森林域数据训练/适配。它证明适用性可以通过同类架构的不同训练数据与权重形成，不一定必须换一个完全不同的网络名称。",
+      "training_or_validation": "作者在 Forest-Change 上训练和评估，同时用 LEVIR-MCI-Trees 作比较，并研究向 JL1-CD-Trees 的少样本域适配。Forest-Change 场景数量与标注多样性有限；论文描述裁剪和时序转双时相产生的样本几何较相似，不能据此声称覆盖所有森林。",
+      "weights_status": "已从作者链接的 Hugging Face 文件列表核实 JimmyBrocko/Forest-Change 中存在 Forest-Change_model.pth（页面显示约1.07GB）；JimmyBrocko/LEVIR-MCI-Trees 中存在 LEVIR-MCI-Trees_model.pth（约1.36GB）。仅确认文件可见，未下载、校验hash、检查checkpoint结构或运行。两份权重对应不同数据与标签口径。",
+      "code_status": "作者官方仓库公开训练、测试、预测及少样本微调入口；README 当前环境示例为 Python3.11，不能直接视为与现有 Python3.9 环境兼容。",
+      "official_repo": "https://github.com/JamesBrockUoB/ForestChat",
+      "paper_or_docs": "https://arxiv.org/abs/2601.14637",
+      "evidence_notes": "以论文v2为准：§4将适配的MCI称为FC-Supervised；§3.2.1给出源约30m/pixel，§3.2.2说明480×480来源裁片被调整为256×256并构建森林变化二值任务。非常重要：§3.1明确LEVIR-MCI-Trees的分割Mask仍只有道路和建筑变化标注；该数据集是按包含树木变化的caption筛选出的城市影像子集，不能因名字含Trees便把它的分割权重当作森林变化专用权重。",
+      "compatibility_with_current": "与当前 MCI 的双时相RGB和Mask+Caption接口思路接近，是可以进一步研究的森林域后端候选；但需逐一适配num_classes、词表、预处理、权重字典和模型结构。当前六模型建筑评估结果不能作为它的森林效果或8GB显卡可用性证据。",
+      "limitations": "论文实验针对特定数据和分割语义，源约30m/pixel且有裁剪/重采样，不能当作亚米单木、林区建筑或任意森林分辨率的直接替代。它不证明普遍优于城市模型。1.07GB文件大小不等于运行显存。需在独立森林数据上检查漏检、小片森林损失、季节/大气伪变化及成本。",
+      "sources": [
+        "https://github.com/JamesBrockUoB/ForestChat/blob/main/README.md",
+        "https://arxiv.org/html/2601.14637v2",
+        "https://huggingface.co/JimmyBrocko/Forest-Change/tree/main",
+        "https://huggingface.co/JimmyBrocko/LEVIR-MCI-Trees/tree/main"
+      ],
+      "group": "forest",
+      "group_label": "森林与时间序列"
+    },
+    {
+      "id": "landtrendr",
+      "name": "LandTrendr / LT-GEE（森林扰动与恢复时间序列算法）",
+      "scenario": "区域尺度、多年森林扰动、采伐、火灾影响和恢复趋势监测。",
+      "task": "从年度光谱轨迹检测变化断点与持续趋势，进而提取扰动时间、幅度、持续期或恢复特征。",
+      "input": "经适当预处理的多年 Landsat 等年度遥感时间序列及相应光谱波段/指数；Google Earth Engine API 使用按年组织的 ImageCollection。不是仅两张RGB256图片。",
+      "output": "每像素分段轨迹、原始/拟合值与断点顶点标记；业务变化地图由轨迹参数和后处理规则进一步生成。不是直接等价于双时相二值变化Mask或Caption。",
+      "architecture_or_algorithm": "光谱—时间轨迹分段的统计变化算法，不是深度学习分割网络。先在首波段找断点，再用这些断点拟合其余波段；需要按指数意义设置扰动方向与参数。",
+      "training_or_validation": "US Forest Service 明确用于森林火灾、虫害、采伐与再生等扰动/恢复监测；Google Earth Engine 官方 API 给出年度时序输入、断点矩阵输出与参数。eMapR/LT-GEE 是 LandTrendr 的官方研究团队 GEE 实现及指南。",
+      "weights_status": "不需要神经网络训练权重。仍需要实际时间序列、云/阴影等预处理和任务参数；Earth Engine 服务访问与数据处理流程需另外配置。",
+      "code_status": "eMapR/LT-GEE 公开代码与指南，Google Earth Engine 提供 TemporalSegmentation.LandTrendr API。仅阅读文档，未配置或调用Earth Engine。",
+      "official_repo": "https://github.com/eMapR/LT-GEE",
+      "paper_or_docs": "https://developers.google.com/earth-engine/apidocs/ee-algorithms-temporalsegmentation-landtrendr",
+      "evidence_notes": "官方API说明输入是年度时间序列，输出包含4行的断点矩阵与拟合值；US Forest Service 文档说明森林扰动与恢复是其核心应用。该候选说明相同广义‘变化检测’在多期/长期监测场景可能需要不同算法体系，而非只替换一个双时相网络。",
+      "compatibility_with_current": "不能直接放进当前仅接收T1/T2 RGB256路径的检测接口。若未来扩展到长期植被监测，应使用独立的时间序列输入契约和输出语义，再作为另一类MCP工具。",
+      "limitations": "年度、区域尺度的轨迹变化不等于高分辨率逐栋或逐小片变化；结果依赖观测质量、光谱指数、序列长度和参数。不能直接与当前LEVIR-MCI双时相建筑IoU排序。",
+      "sources": [
+        "https://github.com/eMapR/LT-GEE/blob/master/README.md",
+        "https://emapr.github.io/LT-GEE/",
+        "https://developers.google.com/earth-engine/apidocs/ee-algorithms-temporalsegmentation-landtrendr",
+        "https://research.fs.usda.gov/pnw/products/dataandtools/landtrendr-and-timesync"
+      ],
+      "group": "forest",
+      "group_label": "森林与时间序列"
+    },
+    {
+      "id": "mambascd-second",
+      "name": "MambaSCD（SECOND 语义变化配置）",
+      "scenario": "需要同时回答哪里变了、地物类别由什么变成什么，例如城市土地利用或地表覆盖转化。",
+      "task": "双时相语义变化检测（SCD），不能直接等同普通建筑二分类变化检测。",
+      "input": "同一区域的双时相光学遥感图像；SECOND 为 512×512 航空影像对。当前官方 SCD 配置围绕 SECOND 数据和类别定义。",
+      "output": "源码 forward 返回 output_bcd、output_T1、output_T2，即二值变化预测与两个时相的地物语义预测。SECOND 包括非植被地面、树木、低矮植被、水体、建筑、操场六类。",
+      "architecture_or_algorithm": "ChangeMamba 家族的语义变化分支：Visual Mamba 编码器提取双时相特征，变化解码器建模时空交互，另设语义解码器预测各时相类别。",
+      "training_or_validation": "官方代码提供 SECOND 训练和推理流程；SECOND 官方说明含 4662 对来自杭州、成都、上海的影像。这里仅核实论文、代码和公开文件清单，没有运行权重，也没有在本项目数据上验证。",
+      "weights_status": "公开入口已核实：https://zenodo.org/records/15479555 。文件清单可见 MambaSCD_Tiny_SECOND_SeK_0.2208.pth（148.8 MB）和 MambaSCD_Base_SECOND_SeK_0.2292.pth（388.6 MB）。README 中 Small 的任务权重为 --。文件名中的分数仅是原文件名，不用于跨模型排名。未下载，未检查 checkpoint 与现行代码兼容性。",
+      "code_status": "官方公开训练、推理和模型代码；README 说明在 Linux 测试，并要求 VMamba/selective_scan 相关编译依赖，其他系统未测试。",
+      "official_repo": "https://github.com/ChenHongruixuan/ChangeMamba",
+      "paper_or_docs": "https://arxiv.org/abs/2404.03425",
+      "evidence_notes": "任务划分及模型结构以 ChangeMamba 原论文为依据；输出以 https://github.com/ChenHongruixuan/ChangeMamba/blob/master/changedetection/models/ChangeMambaSCD.py 为依据；数据类别和规模以 SECOND 官方页面 https://captain-whu.github.io/SCD/ 为依据。任务权重与 ImageNet 编码器预训练权重是不同文件。",
+      "compatibility_with_current": "当前建筑变化 MCP/工具接口若只接受一张二值 mask，需要为 SCD 新增两个语义结果和变化类型字段，并明确类别映射；不能把树木类或土地覆盖类别直接映射成 MCI 的道路/建筑变化类别。Windows Python3.9、PyTorch2.1.2+cu121、8GB 显存环境尚未验证，应先独立环境验证。",
+      "limitations": "这是任务专用配置的例子，公开 SECOND 权重不能证明其适用于任意城市、森林或任意分辨率。若目标仍只统计新增/拆除建筑，它会增加语义输出与部署复杂度。现行 README 说明代码曾重构，公开旧权重指标不保证与现行代码复现结果一致。",
+      "group": "modality",
+      "group_label": "语义与跨模态任务"
+    },
+    {
+      "id": "changemamba-bright-mmbda",
+      "name": "ChangeMamba 的 BRIGHT 多模态损毁评估配置（ChangeMambaMMBDA）",
+      "scenario": "灾后光学影像受云、光照或获取时效限制，需要利用灾前光学与灾后 SAR 进行建筑损毁评估。",
+      "task": "跨模态建筑损毁评估（BDA），输出建筑定位和损毁等级；损毁等级不等于普通建筑新增/消失。",
+      "input": "BRIGHT 的已组织、对齐的灾前光学影像与灾后 SAR。官方数据读取器读取前三通道光学图像，将单通道 SAR 复制成三通道并使用其规定的归一化；这与专门训练的多模态模型共同构成配置。",
+      "output": "ChangeMambaMMBDA.forward 返回 output_building 和 output_damage；BRIGHT 区分完好、受损、毁坏建筑并含背景，具体类别 ID 应按对应数据和检查点配置解释。",
+      "architecture_or_algorithm": "ChangeMamba 多模态配置采用两个编码器分别处理灾前、灾后数据，建筑语义解码器输出定位，多模态时空变化解码器输出损毁预测。官方训练脚本 model_type 为 ChangeMamba-MMBDA，Tiny 配置使用 vssm_tiny_224_0229flex.yaml。",
+      "training_or_validation": "BRIGHT 是专用于灾前光学与灾后 SAR 的甚高分辨率建筑损毁数据集；论文/官方仓库提供监督、跨事件迁移等实验设置。这里只核实数据用途和公开代码，没有实际训练、推理或验证本项目数据。",
+      "weights_status": "ChangeMamba README 的 BRIGHT 项提供公开权重入口；https://zenodo.org/records/15479555 可见 ckpt_ChangeMamba_bright_standard_ML_split.pth（240.4 MB）。已确认公开文件清单，未下载，未验证该 checkpoint 与现行 MMBDA 重构代码和配置的加载兼容性。README 中 xBD 的 MambaBDA 任务权重仍为 --，不能把 BRIGHT 权重写成 xBD 权重。",
+      "code_status": "官方 ChangeMamba 仓库含多模态模型、BRIGHT 数据读取器和训练脚本；官方 BRIGHT 项目也提供数据与基准。官方 Linux 环境与 VMamba 编译依赖需要独立核实，未在当前 Windows 环境运行。",
+      "official_repo": "https://github.com/ChenHongruixuan/ChangeMamba",
+      "paper_or_docs": "https://essd.copernicus.org/articles/17/6217/2025/",
+      "evidence_notes": "BRIGHT 主论文与官方仓库 https://github.com/ChenHongruixuan/BRIGHT 支持输入模态、数据目标和任务设置；模型结构见 https://github.com/ChenHongruixuan/ChangeMamba/blob/master/changedetection/models/ChangeMambaMMBDA.py ；读取方式见 https://github.com/ChenHongruixuan/ChangeMamba/blob/master/changedetection/datasets/multimodal_damage_assessment.py ；任务脚本见 https://github.com/ChenHongruixuan/ChangeMamba/blob/master/changedetection/sh_file/train_MMBDA_BRIGHT.sh 。ChangeMamba 架构论文：https://arxiv.org/abs/2404.03425 。",
+      "compatibility_with_current": "可作为未来算法库的跨传感器/灾害专用分支参考，应在能力画像中声明 optical+SAR 输入、灾害损毁任务、标签集合和配准要求。不能直接将 SAR 图像喂给现有仅用 RGB 建筑变化数据训练的 TinyCD、BIT 等模型，也不能仅靠复制三通道宣称获得跨模态能力。",
+      "limitations": "用户当前 LEVIR-MCI 建筑变化场景并不天然需要此分支；应仅在确有光学-SAR 和灾害需求时纳入候选。BRIGHT 的分辨率范围、灾害类型和训练分布限制其适用范围；未验证跨城市、跨传感器泛化。",
+      "group": "modality",
+      "group_label": "语义与跨模态任务"
+    },
+    {
+      "id": "irg-mcs-bright-umcd",
+      "name": "IRG-McS（BRIGHT 无监督异构变化检测适配）",
+      "scenario": "光学与 SAR 等异构影像对，需要不用神经网络任务训练权重的异构变化分析或对照基线。",
+      "task": "原方法为无监督异构遥感变化检测；BRIGHT 适配将毁坏建筑视为正类，不能将该基准协议解释成检测所有建筑变化或所有损毁等级。",
+      "input": "同一区域两个时相的异构影像。BRIGHT 适配为灾前光学、灾后 SAR，并遵循该基准预处理和划分。",
+      "output": "变化差异图/二值变化结果；在 BRIGHT 评估中，仅 Destroyed 为正类，intact、damaged 和 background 都作为负类。",
+      "architecture_or_algorithm": "迭代稳健自适应 KNN 图选择超像素的不变近邻，构造正反向差异图；利用基于超像素的 MRF 共分割得到变化图。属于图模型/特征变换类算法，不是深度学习检测网络。",
+      "training_or_validation": "BRIGHT UMCD 基准明确分开调参集 train_umcd.txt 与最终评估集 evaluation_umcd.txt。无监督指不以逐像素标签训练检测网络，不代表可以用测试集反复调参。本次未运行或实测效果、耗时。",
+      "weights_status": "不需要预训练神经网络 checkpoint；需要代码、相应参数以及 Graph Cut 相关依赖。官方 BRIGHT README 指向 IRG-McS_BRIGHT.zip 适配代码，未解压或执行。",
+      "code_status": "原作者公开 MATLAB 实现，原 README 说明在 MATLAB 2016a 测试；BRIGHT 适配说明在 Windows MATLAB 2024b 测试，提供批处理脚本。此处没有宣称 Python 原生可用或零依赖。",
+      "official_repo": "https://github.com/yulisun/IRG-McS",
+      "paper_or_docs": "https://doi.org/10.1109/TIP.2021.3093766",
+      "evidence_notes": "算法原理与原环境依据原作者仓库及 IEEE TIP 论文 Iterative Robust Graph for Unsupervised Change Detection of Heterogeneous Remote Sensing Images；BRIGHT 输入、正负类协议、Windows MATLAB 2024b 与数据划分依据 https://github.com/ChenHongruixuan/BRIGHT/blob/master/umcd_benchmark/README.md 及 BRIGHT 主论文 https://essd.copernicus.org/articles/17/6217/2025/ 。",
+      "compatibility_with_current": "若确有异构变化任务，可用独立 MATLAB 进程或服务封装统一接口，MCP 服务负责文件、参数和结果交互；不应塞入当前 PyTorch 环境并假设立即可运行。还需核实 MATLAB/GraphCut 依赖及调用许可条件。",
+      "limitations": "BRIGHT 适配只针对毁坏类的变化评价，其 IoU/F1 不能直接与 LEVIR-MCI 建筑新增/消失指标比较。没有训练权重不等于无需参数选择，也不等于跨数据/跨场景泛化已获证明。",
+      "group": "modality",
+      "group_label": "语义与跨模态任务"
+    },
+    {
+      "id": "anychange_sam",
+      "name": "AnyChange（SAM基础模型＋双时相匹配）",
+      "scenario": "新变化类型、标注有限或需要点提示的对象变化候选",
+      "task": "零样本双时相变化分割；可通过点提示限定关注对象",
+      "input": "两张可比较的光学图像；对象模式额外提供点坐标和所属时相",
+      "output": "变化区域/掩膜候选；并非默认输出建筑或森林的固定语义类别",
+      "architecture_or_algorithm": "基于SAM的training-free bitemporal latent matching；不用额外训练变化检测网络，但仍依赖已预训练的SAM",
+      "training_or_validation": "论文在SECOND等设置研究未见变化类型/数据分布的零样本变化检测；不等于已证明在本项目所有城市与森林数据上最佳",
+      "weights_status": "官方用法依赖SAM基础权重（示例sam_vit_h_4b8939.pth）；SAM官方仓库提供基础权重链接。不需要额外训练AnyChange任务权重。未下载或在本机验证。",
+      "code_status": "官方仓库提供自动模式和单点查询示例。README Git blob SHA为6141a3773494e6c1468eba710c66f66ef59a2a9f。",
+      "official_repo": "https://github.com/Z-Zheng/pytorch-change-models/tree/main/torchange/models/segment_any_change",
+      "paper_or_docs": "https://arxiv.org/abs/2402.01188",
+      "evidence_notes": "已核对官方README：AnyChange('vit_h',sam_checkpoint=...)、forward(img1,img2)、single_point_match(...,temporal=...)。SAM官方README提供ViT-H/L/B权重；这是基础模型权重，不是本项目建筑专用检查点。",
+      "compatibility_with_current": "属于可补充证据/新域研究候选，尚未接入。掩膜合并、对象语义、点坐标和本项目统一结果格式需要适配，8GB显存及整体耗时待测。",
+      "limitations": "零样本不表示无需基础权重、无需输入校验或任意模态可用；自动模式可能检测多类变化，不能把其输出直接当建筑变化或以模型间一致作为正确性证明。",
+      "group": "foundation",
+      "group_label": "基础模型与零样本"
+    }
+  ],
+  "findings": {
+    "domain": [
+      "算法库应登记具体的“任务目标＋网络版本＋训练权重＋预处理＋输入模态与分辨率”配置；只记录模型名不足以支持可靠调度。同一架构可以在不同数据域训练，同一数据集也可以训练不同架构。",
+      "适用场景首先由要检测的变化语义决定，其次才是地理区域、分辨率、季节、视角和资源预算；不能因为画面里有森林，就把通用二值变化检测或建筑权重认定为森林专用模型。",
+      "本次核查纠正一个容易混淆的例子：TinyCD 官方现有预训练文件是 LEVIR-CD 与 WHU-CD，而不是 CDD。其 README 所列矿区、烧毁区工程是外部扩展，需要分别核验和适配。",
+      "即使同为建筑变化，数据域也会显著不同。S2Looking 官方论文与数据集面向全球乡村、侧视/离轴卫星图像，与常见近垂直视角 LEVIR 域不同，可作为视角、背景与空间分辨率差异的验证集参考。它是数据集，不是新增检测模型；本次未核实可直接调度的 S2Looking 专用权重。来源：https://arxiv.org/abs/2107.09244 ；https://github.com/S2Looking/Dataset 。",
+      "训练数据域适配只是候选选择依据，不能替代验证。公开源码、公开数据、页面列有 checkpoint 链接、本机能加载、当前场景效果有效是不同证据层次；本次调研没有执行新模型、下载新权重或进行分域性能测量。",
+      "可先沿用当前建筑变化工具，冻结配置，在独立的建筑域或受控视角/季节条件上比较精度、误检漏检、耗时和失效区域，再把经验证的适用范围和拒绝条件写入能力画像；不要将同一测试集用于反复挑选权重后再当作最终泛化证明。"
+    ],
+    "forest": [
+      {
+        "title": "城市与森林差异可以体现在训练域和权重，而非只体现在网络名字",
+        "detail": "Forest-Chat 将 MCI 适配到 Forest-Change。对算法能力画像，应绑定模型结构、权重、训练/验证数据、输出语义与预处理，不能只登记一个名称后宣称适合所有场景。",
+        "sources": [
+          "https://github.com/JamesBrockUoB/ForestChat",
+          "https://arxiv.org/abs/2601.14637"
+        ]
+      },
+      {
+        "title": "LEVIR-MCI-Trees 名称是最容易误判的例子",
+        "detail": "论文v2§3.1说明按树木变化caption筛选LEVIR-MCI，但其分割标注仍只包含道路和建筑变化，其他真实变化不能由这套Mask标注衡量。不能把其权重/成绩说成森林损失分割的直接证据。真正Forest-Change采用森林变化二值Mask，标签语义不同。",
+        "sources": [
+          "https://arxiv.org/html/2601.14637v2"
+        ]
+      },
+      {
+        "title": "AnyChange 是森林场景可研究的通用候选，不是已经证明的森林专用最优模型",
+        "detail": "Forest-Chat 将 AnyChange 作为 FC-Zero-shot，用双时相SAM特征匹配产生类无关变化Mask，支持点查询。原始AnyChange官方仓库提供代码并使用SAM权重，不依赖目标变化数据的监督训练。Forest-Chat实验同时报告对大气伪影和季节变化敏感、容易误报，提示阈值与场景验证依然必要。AnyChange条目由主报告的foundation分组统一整理，此处避免重复计数。",
+        "sources": [
+          "https://github.com/Z-Zheng/pytorch-change-models/blob/main/torchange/models/segment_any_change/README.md",
+          "https://arxiv.org/html/2601.14637v2"
+        ]
+      },
+      {
+        "title": "长期森林监测还存在CCDC等独立方法体系",
+        "detail": "GERSL/CCDC官方实现使用所有可用Landsat观测做连续变化检测与土地覆盖分类，README也说明分类部分需要训练数据。它和LandTrendr一样需要时间序列契约，不能当作现有两张RGB影像检测模型的即插即用后端。这里只作为补充来源，未运行或评估。",
+        "sources": [
+          "https://github.com/GERSL/CCDC",
+          "https://gee-ccdc-tools.readthedocs.io/en/stable/index.html"
+        ]
+      }
+    ],
+    "modality": [
+      "确实存在按任务和输入模态专门设计或训练的变化模型：ChangeMamba 同一家族分 BCD、SCD、BDA；BRIGHT 再提供光学-SAR 多模态损毁配置。不能仅根据网络名字或论文标题判断适用场景。",
+      "算法库应至少区分目标任务（二值变化/语义变化/建筑损毁）、输入模态（光学-光学/光学-SAR 等）、训练权重及数据域、输出类别、预处理与运行依赖。Agent 应先过滤不兼容的候选，再根据验证证据和成本选择。",
+      "语义类别里含树木不代表该权重已验证森林变化；支持建筑损毁不代表支持常规城市新增拆除；SAR 复制成三通道只解决张量通道数，不会赋予原 RGB 模型跨模态识别能力。",
+      "当前三个代表项说明了模型库可按场景扩充的方向，不建议一次全部接入。用户现有建筑变化任务应先用同一任务、同一标签和同一测试协议验证现有模型；若后续扩到土地覆盖转化、灾害或异构数据，再增加相应专用分支。",
+      "公开仓库、公开权重、已成功加载、已在本项目场景验证是四个不同完成状态。本文件仅完成官方资料及公开文件清单核实，没有下载权重、安装依赖、运行代码或给出未经验证的性能/速度排序。"
+    ],
+    "foundation": [
+      "同一场景也可以有监督专用检查点和基础模型零样本候选；用途和输出语义不同，不能仅比较架构名称或论文在不同数据集的分数。"
+    ]
+  },
+  "model_profile_count": 9,
+  "by_group": {
+    "建筑与数据域配置": 3,
+    "森林与时间序列": 2,
+    "语义与跨模态任务": 3,
+    "基础模型与零样本": 1
+  },
+  "source_note": "Primary papers, official repositories and official documentation only. Link/file-list existence is not a local run or accuracy validation."
+}

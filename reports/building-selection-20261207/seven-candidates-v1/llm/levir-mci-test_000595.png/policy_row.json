@@ -1,0 +1,26 @@
+{
+  "study_sha256": "1ac08dc7f999ac4f0026196631d1e1b21e730664cc7575f13fddbe0a03a5ab2b",
+  "row": {
+    "dataset_id": "levir-mci",
+    "id": "test_000595.png",
+    "strategy": "llm_agent",
+    "selected_tool": "rs_snunet_c16_detect_buildings",
+    "accepted": true,
+    "model_calls": 1,
+    "model_seconds": 0.08585079999465961,
+    "scheduler_seconds": 4.20217409999168,
+    "estimated_inference_and_scheduler_seconds": 4.28802489998634,
+    "reason": "参考F1最高（0.9398，≥0.5）且耗时最低（约0.105s），实际预测成功并通过rs_evaluate_result检查为非退化（前景9561/65536像素）；掩膜路径 D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\levir-mci-test_000595.png\\artifacts\\40844991\\mask_label.png。限制：为已验证预测回放而非新推理，参考成绩来自开发/复验范围，非盲测泛化证据；对齐状态未知，未做配准或后处理；像素数不等于栋数。",
+    "tp": 8953,
+    "fp": 608,
+    "fn": 672,
+    "tn": 55303
+  },
+  "metadata": {
+    "sample": "levir-mci-test_000595.png",
+    "execution_status": "completed",
+    "model_attempts": 1,
+    "accepted": true,
+    "agent_record": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\levir-mci-test_000595.png\\agent_result.json"
+  }
+}

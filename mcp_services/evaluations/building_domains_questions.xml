@@ -1,0 +1,13 @@
+<evaluation>
+  <!-- Acceptance scenarios; not all executed as live-LLM benchmarks. -->
+  <qa_pair><question>已对齐256RGB建筑图，要求WHU训练域候选，选择哪个工具？</question><answer>rs_tinycd_whu_detect_buildings</answer></qa_pair>
+  <qa_pair><question>已对齐1024RGB侧视图，要求S2Looking训练域候选，选择哪个工具？</question><answer>rs_changer_s2looking_detect_buildings</answer></qa_pair>
+  <qa_pair><question>256图能否由Changer服务自动放大到1024？</question><answer>不能，拒绝尺寸不符</answer></qa_pair>
+  <qa_pair><question>1024图能否直接输入TinyCD-WHU服务？</question><answer>不能，要求原生256</answer></qa_pair>
+  <qa_pair><question>把levir_best.pth改名whu_best.pth后是否可通过WHU服务校验？</question><answer>不能，SHA256不匹配</answer></qa_pair>
+  <qa_pair><question>灰度图是否可无记录地转RGB以通过服务？</question><answer>不能，拒绝通道不符</answer></qa_pair>
+  <qa_pair><question>这两个工具是否能判断建筑新建还是拆除？</question><answer>不能，输出二值变化</answer></qa_pair>
+  <qa_pair><question>没有地理参考时，变化像素数能否自动当平方米？</question><answer>不能</answer></qa_pair>
+  <qa_pair><question>两个工具均成功生成Mask，是否说明已独立验证WHU与S2Looking精度？</question><answer>没有，调用检查不是精度验证</answer></qa_pair>
+  <qa_pair><question>只有数据域相似性、没有效果证据时，是否能宣称选中了最准模型？</question><answer>不能，只能作为待验证候选</answer></qa_pair>
+</evaluation>

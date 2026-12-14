@@ -1,0 +1,26 @@
+{
+  "study_sha256": "1ac08dc7f999ac4f0026196631d1e1b21e730664cc7575f13fddbe0a03a5ab2b",
+  "row": {
+    "dataset_id": "valaiscd",
+    "id": "test-1525",
+    "strategy": "llm_agent",
+    "selected_tool": "rs_changeformer_levir_detect_buildings",
+    "accepted": true,
+    "model_calls": 1,
+    "model_seconds": 0.08902089999173768,
+    "scheduler_seconds": 4.630220500010182,
+    "estimated_inference_and_scheduler_seconds": 4.71924140000192,
+    "reason": "参考集F1=0.6883，为唯一超过0.5门槛且F1最高者（次优rs_mci_detect_buildings为0.5774，耗时也更长）；实际预测已产出并通过rs_evaluate_result检查为非退化（前景10325/65536像素）。注意：该成绩为开发/复验性质的重放证据，非新的盲测泛化结论；像素数不等于栋数，变化不自动等于新增或拆除；alignment_status为unknown，未做配准或精度验证。",
+    "tp": 3024,
+    "fp": 7301,
+    "fn": 202,
+    "tn": 55009
+  },
+  "metadata": {
+    "sample": "valaiscd-test-1525",
+    "execution_status": "completed",
+    "model_attempts": 1,
+    "accepted": true,
+    "agent_record": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\valaiscd-test-1525\\agent_result.json"
+  }
+}

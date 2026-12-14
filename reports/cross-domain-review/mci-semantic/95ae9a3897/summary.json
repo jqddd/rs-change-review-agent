@@ -1,0 +1,178 @@
+{
+  "checkpoint_sha256": "34c6926342c40fdd6d50b43d50257cb46cb6b61763448de9ee551828a64b3eb9",
+  "classes": {
+    "0": "background",
+    "1": "road",
+    "2": "building"
+  },
+  "dataset": "levir-mci",
+  "device": "cuda:0",
+  "label_conversion": {
+    "0": 0,
+    "128": 1,
+    "255": 2
+  },
+  "load_seconds": 7.168971400009468,
+  "peak_cuda_allocated_bytes": 689233920,
+  "provenance": {
+    "caption_inference": false,
+    "checkpoint_loading": {
+      "decoder": {
+        "current_tensor_count": 52,
+        "ignored_checkpoint_key_roots": {},
+        "ignored_checkpoint_tensor_count": 0,
+        "loaded_tensor_count": 52,
+        "missing_keys": []
+      },
+      "encoder": {
+        "current_tensor_count": 176,
+        "ignored_checkpoint_key_roots": {},
+        "ignored_checkpoint_tensor_count": 0,
+        "loaded_tensor_count": 176,
+        "missing_keys": []
+      },
+      "encoder_trans": {
+        "current_tensor_count": 966,
+        "ignored_checkpoint_key_roots": {
+          "BI_fus_cap": 12,
+          "Dynamic_DIF_aware_TR": 90,
+          "Q_transformer_CC": 188,
+          "Q_transformer_CD": 188,
+          "Transformer_aug_CC": 12,
+          "Transformer_aug_CD": 84,
+          "Transformer_aug_CD2": 24,
+          "Transformer_fused": 340,
+          "linear_fus": 4
+        },
+        "ignored_checkpoint_tensor_count": 942,
+        "loaded_tensor_count": 966,
+        "missing_keys": []
+      }
+    },
+    "compatibility_adaptations": [
+      "Instance-only positional index placement uses input device, preserving original embedding arithmetic",
+      "Skipped redundant ImageNet initialization; every current encoder tensor strictly loaded from MCI weight",
+      "Exactly two unused OpenMMLab initialization imports removed from loaded AST; unavailable helper names raise if called; network code unchanged"
+    ],
+    "cuda_runtime": "12.1",
+    "implementation": "original MCI networks with inference-only construction adapter",
+    "num_threads": 4,
+    "original_classes": {
+      "0": "background",
+      "1": "road",
+      "2": "building"
+    },
+    "prediction": "numpy argmax over all three original logits, then class==1",
+    "preprocessing": {
+      "mean": [
+        99.63615,
+        98.48865,
+        84.12195
+      ],
+      "method": "imageio RGB -> float32 CHW -> in-place channel subtract/divide; no resize",
+      "std": [
+        39.088950000000004,
+        37.3014,
+        34.8024
+      ]
+    },
+    "resident_modules": [
+      "encoder",
+      "encoder_trans",
+      "caption_decoder"
+    ],
+    "source_sha256": {
+      "Multi_change/data/LEVIR_MCI/vocab.json": "c9323565663797aac437e1ad4cd5f0f0a7da8b08d8d438bcfa70708ddcca8fc5",
+      "Multi_change/model/model_decoder.py": "b9a23acd40ddbbcda39ccdaf5d97277a2369f46951c0452fc85da87cf9d3d4f7",
+      "Multi_change/model/model_encoder_att.py": "a93c1d2d4516a565684cf8a9711f98a6860b55ba58a5b4c67462b66286a5dc10",
+      "Multi_change/model/segformer.py": "661dad3a812d3a69aee25ef38877c0d5fd63a9982dd78c0bbbcbe59ac11a2d27"
+    },
+    "target_class": 1,
+    "torch": "2.1.2+cu121",
+    "training_dataset": "LEVIR-MCI"
+  },
+  "samples": 1929,
+  "scores": {
+    "class_ids": [
+      0,
+      1,
+      2
+    ],
+    "confusion_gt_rows": [
+      [
+        114464209,
+        344559,
+        617219
+      ],
+      [
+        568290,
+        3648301,
+        7883
+      ],
+      [
+        687837,
+        17912,
+        6062734
+      ]
+    ],
+    "macro_f1": 0.9258414424153232,
+    "metrics_per_class": {
+      "0": {
+        "f1": 0.9904047575959061,
+        "fn": 961778,
+        "fp": 1256127,
+        "iou": 0.9809919024950131,
+        "pixel_accuracy": 0.9824559126201845,
+        "precision": 0.989145149042775,
+        "recall": 0.9916675782898006,
+        "specificity": 0.8857334746237978,
+        "tn": 9736830,
+        "tp": 114464209
+      },
+      "1": {
+        "f1": 0.8860211340377688,
+        "fn": 576173,
+        "fp": 362471,
+        "iou": 0.795366196891395,
+        "pixel_accuracy": 0.9925751317777184,
+        "precision": 0.9096256281833024,
+        "recall": 0.8636107122448854,
+        "specificity": 0.9970336546326524,
+        "tn": 121831999,
+        "tp": 3648301
+      },
+      "2": {
+        "f1": 0.9010984356122949,
+        "fn": 705749,
+        "fp": 625102,
+        "iou": 0.8199992290614093,
+        "pixel_accuracy": 0.9894726932697682,
+        "precision": 0.906531499875296,
+        "recall": 0.8957301067314493,
+        "specificity": 0.9947755989005341,
+        "tn": 119025359,
+        "tp": 6062734
+      }
+    },
+    "miou": 0.8654524428159392,
+    "valid_pixels": 126418944
+  },
+  "source_protocol": {
+    "archive": "D:\\AIProjects\\datasets\\LEVIR-MCI-dataset.zip",
+    "archive_bytes": 2771943190,
+    "archive_members_verified": 5787,
+    "archive_sha256": "8f7d52298fa3ca32aec983e84addef80f61ad7d981c0ff97a92c5880c4b83e9d",
+    "data_root": "D:\\AIProjects\\Change-Agent\\work\\cdd-building-eval-20261118",
+    "groups": {
+      "building_positive": 878,
+      "no_annotated_change": 953,
+      "road_only": 98
+    },
+    "manifest_sha256": "4975fceb5c5c9efbef3cd88a30022deb5e6f8476d194b9d46bc4b19b853dd806",
+    "name": "LEVIR-MCI official test",
+    "pairs": 1929,
+    "test_list": "D:\\AIProjects\\Change-Agent\\Multi_change\\data\\LEVIR_MCI\\test.txt",
+    "test_list_sha256": "ddcb0ad75067ce14f67d162ba2631cba98a1ddf38b78b5fb7f27cbb1183e4877"
+  },
+  "total_inference_seconds": 212.83052859874442
+}

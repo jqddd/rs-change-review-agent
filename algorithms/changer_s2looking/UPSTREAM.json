@@ -1,0 +1,30 @@
+{
+  "repository": "https://github.com/likyoo/open-cd",
+  "reference_commit": "6c1ee51605311338f860eec7bc8a06b9f4f39abb",
+  "current_config_commit": "790a1972b538baaaffd4c3022a4d9afaa3f861e5",
+  "license": "Apache-2.0",
+  "adaptations": [
+    "Pinned R18 inference-only port in model.py; torchvision BasicBlock and torch BatchNorm2d substitute equivalent eval operations",
+    "Every source state tensor required; no ignored or missing weights",
+    "Legacy meta config treated as text and never executed",
+    "No training, automatic image resize, or TTA exposed"
+  ],
+  "source_blobs": {
+    "old-backbone": {
+      "sha": "ea338e98f827302f327f9bba85e2ae1331f73ecf",
+      "url": "https://github.com/likyoo/open-cd/blob/6c1ee51605311338f860eec7bc8a06b9f4f39abb/opencd/models/backbones/interaction_resnet.py"
+    },
+    "old-head": {
+      "sha": "3be1d6c86057831ea9400e6e83583825920fec6b",
+      "url": "https://github.com/likyoo/open-cd/blob/6c1ee51605311338f860eec7bc8a06b9f4f39abb/opencd/models/decode_heads/changer.py"
+    },
+    "old-config": {
+      "sha": "79b29506e90ffb16d812ff37f006f6c58b5fb757",
+      "url": "https://github.com/likyoo/open-cd/blob/6c1ee51605311338f860eec7bc8a06b9f4f39abb/configs/changer/changer_r18_512x512_80k_s2looking.py"
+    },
+    "old-neck": {
+      "sha": "58301275a023c0b9d49a8d78fda8d09155a090b9",
+      "url": "https://github.com/likyoo/open-cd/blob/6c1ee51605311338f860eec7bc8a06b9f4f39abb/opencd/models/necks/feature_fusion.py"
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "external_domains": [
+    "s2looking",
+    "valaiscd",
+    "whu"
+  ],
+  "external_macro_f1": 0.3018105400526265,
+  "external_worst_f1": 0.04753128043755151,
+  "identity": {
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "implementation_files": {
+      "Multi_change\\data\\LEVIR_MCI.py": "e800dba4c4879f009e61daa82c9e76247623bd752c198e21ce59b52f0bb710a6",
+      "Multi_change\\model\\model_decoder.py": "b9a23acd40ddbbcda39ccdaf5d97277a2369f46951c0452fc85da87cf9d3d4f7",
+      "Multi_change\\model\\model_encoder_att.py": "a93c1d2d4516a565684cf8a9711f98a6860b55ba58a5b4c67462b66286a5dc10",
+      "Multi_change\\model\\segformer.py": "661dad3a812d3a69aee25ef38877c0d5fd63a9982dd78c0bbbcbe59ac11a2d27",
+      "mcp_services\\common.py": "6b5b9b6b593e29fa0a44b88a8f4871371ea7e178a785d78cccdf7c7545f40abe",
+      "mcp_services\\legacy_backend.py": "0da7450176a98bdbb601eef462ecc19f53f5f9c63dec7ebce184986c5f261f98",
+      "mcp_services\\mci_road\\backend.py": "dd7d1b33887b7cce986464a00dbf7574831f2dca4df41ba44e2e838970944ea5",
+      "mcp_services\\mci_road\\server.py": "35588d7be2e4216fba07c0088ea9b1977fffa92eee5fe29bab0c7ee5e3fda463",
+      "scripts\\evaluate_building_generalization.py": "b450fc3037558f91e545012d8ce30faf1f5f7d99dbd9c4ce2d375c73fff85f02",
+      "scripts\\evaluate_official_building_baselines.py": "a7da2e36bfca90ac79077e415a3ccdc4553d6e3292b792571aac2f4587c895cd"
+    },
+    "study_sha256": "ecbb3baad8f6768422510361e34fa4a2af643b3febaf9a3bd44b0941a7a2df27",
+    "torch": "2.1.2+cu121",
+    "weights": [
+      {
+        "checked_date": "2026-12-07",
+        "path": "Multi_change/models_ckpt/MCI_model.pth",
+        "reviewer": "Codex local source audit",
+        "sha256": "34c6926342c40fdd6d50b43d50257cb46cb6b61763448de9ee551828a64b3eb9",
+        "size_bytes": 913762855,
+        "verification": "local_file_sha256_verified"
+      }
+    ]
+  },
+  "load_seconds_this_process": 6.628875000002154,
+  "note": "All measured domains retained; external means declared task-training dataset differs, not audited absence from all pretraining. Changer parent time is shared, not additive per crop.",
+  "sample_count": 256,
+  "scores": {
+    "levir": {
+      "f1": 0.9124752069817139,
+      "fn": 20341,
+      "fp": 13858,
+      "image_count": 64,
+      "iou": 0.8390385330427784,
+      "pixel_accuracy": 0.9918463230133057,
+      "precision": 0.9278702518139138,
+      "recall": 0.8975826875922038,
+      "specificity": 0.9965317673145723,
+      "tn": 3981837,
+      "tp": 178268
+    },
+    "s2looking": {
+      "f1": 0.04753128043755151,
+      "fn": 63271,
+      "fp": 292,
+      "image_count": 64,
+      "iou": 0.02434419561313297,
+      "pixel_accuracy": 0.9848453998565674,
+      "precision": 0.8445154419595314,
+      "recall": 0.024453798356384046,
+      "specificity": 0.9999292883526535,
+      "tn": 4129155,
+      "tp": 1586
+    },
+    "valaiscd": {
+      "f1": 0.14464534075104313,
+      "fn": 5009,
+      "fp": 1141,
+      "image_count": 64,
+      "iou": 0.07796101949025487,
+      "pixel_accuracy": 0.9985337257385254,
+      "precision": 0.3130644190246839,
+      "recall": 0.09404955688189547,
+      "specificity": 0.9997276053261395,
+      "tn": 4187634,
+      "tp": 520
+    },
+    "whu": {
+      "f1": 0.7132549989692847,
+      "fn": 68214,
+      "fp": 36111,
+      "image_count": 64,
+      "iou": 0.5543095161807113,
+      "pixel_accuracy": 0.9751269817352295,
+      "precision": 0.7822815490079043,
+      "recall": 0.6554221979753895,
+      "specificity": 0.9909639820435698,
+      "tn": 3960229,
+      "tp": 129750
+    }
+  },
+  "task_scope": "specialized building binary prediction",
+  "unsupported_domains": []
+}

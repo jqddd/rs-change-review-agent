@@ -1,0 +1,26 @@
+{
+  "study_sha256": "1ac08dc7f999ac4f0026196631d1e1b21e730664cc7575f13fddbe0a03a5ab2b",
+  "row": {
+    "dataset_id": "valaiscd",
+    "id": "test-1556",
+    "strategy": "llm_agent",
+    "selected_tool": "rs_changeformer_levir_detect_buildings",
+    "accepted": true,
+    "model_calls": 1,
+    "model_seconds": 0.10509899999306072,
+    "scheduler_seconds": 4.410749000002397,
+    "estimated_inference_and_scheduler_seconds": 4.515847999995458,
+    "reason": "参考F1=0.6883为达标候选中最高（≥0.5），且高于rs_mci_detect_buildings的0.5774；实际预测经rs_evaluate_result检查为非退化（前景6/65536像素），故保留为主候选。注意：该成绩来自开发/复验协议（LEVIR-MCI与ValaisCD划分），非全新盲测泛化证据；预测为已验证回放而非实时推理；变化像素不等于建筑栋数，变化不自动等于新增或拆除；对齐状态未知。主结果掩膜：D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\valaiscd-test-1556\\artifacts\\781898ae\\mask_label.png；评估记录：D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\valaiscd-test-1556\\artifacts\\defca732\\result.json",
+    "tp": 0,
+    "fp": 6,
+    "fn": 0,
+    "tn": 65530
+  },
+  "metadata": {
+    "sample": "valaiscd-test-1556",
+    "execution_status": "completed",
+    "model_attempts": 1,
+    "accepted": true,
+    "agent_record": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\valaiscd-test-1556\\agent_result.json"
+  }
+}

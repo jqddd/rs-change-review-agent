@@ -1,0 +1,82 @@
+{
+  "dataset": "IRG-McS Italy",
+  "input_sha256": {
+    "Italy_1.bmp": "841d846e7f36c25057318c140bfd8f3fe259b21f7c3b36e15639f22c53114010",
+    "Italy_2.bmp": "c536326508a4d75dd7fd9d9ead338221eb5e0d8c6e2bd95d9744235ae09d2859",
+    "Italy_gt.bmp": "4728de92b344dfc330dbe2b0f4b533e41cee5e8c755a46377567771032bd2d51"
+  },
+  "limit": "Native algorithm benchmark without geospatial metadata; 2000 superpixels use the project's maximum, not the author's 5000 demo setting or a multi-scene optical-SAR comparison",
+  "log": "D:\\AIProjects\\Change-Agent\\reports\\labelled-task-coverage\\italy-irg-mcs-4fa17148\\matlab.log",
+  "native_metadata": {
+    "Kmax": 44,
+    "Kmin": 4,
+    "Ns_requested": 2000,
+    "elapsed_seconds": 4.6893934,
+    "graphcut_mex": "D:\\AIProjects\\Change-Agent\\work\\t13-implementation\\GC\\GC\\graphCutMex.mexw64",
+    "iterations": 6,
+    "lambda": 0.05,
+    "matlab_version": "24.1.0.2537033 (R2024a)",
+    "native_original_functions": 1,
+    "superpixels_actual": 1976
+  },
+  "policy": {
+    "iterations": 6,
+    "lambda": 0.05,
+    "rng_seed": 42,
+    "superpixels": 2000
+  },
+  "prediction": "D:\\AIProjects\\Change-Agent\\reports\\labelled-task-coverage\\italy-irg-mcs-4fa17148\\mask_label.png",
+  "prediction_sha256": "e64c922bd4653705ab6e2e05f8b5f63be8920be3433a51b8c66d396987a20256",
+  "runtime": {
+    "available": true,
+    "current_license_checked_by_discovery": false,
+    "graphcut_dir": "D:\\AIProjects\\Change-Agent\\work\\t13-implementation\\GC\\GC",
+    "historical_native_verification_for_this_host": true,
+    "last_verification": {
+      "graphcut_4_node_example": {
+        "cut": 22,
+        "labels": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "passed": true
+      },
+      "graphcut_sha256": "691b1a21cf1ebf5ff9c6175674dc8965d4cfae8ec0a376b95ae24eba22984d01",
+      "host": "jetttt",
+      "matlab_path": "D:\\Program Files\\MATLAB\\R2024a\\bin\\matlab.exe",
+      "matlab_version": "24.1.0.2537033 (R2024a)",
+      "native_smoke_passed": true,
+      "native_synthetic": {
+        "candidate_pixels": 430,
+        "elapsed_seconds_including_process_start": 11.094907600010629,
+        "superpixels_actual": 400
+      },
+      "scope": "Historical verification on this host only; each inference rechecks toolbox availability. No real scene accuracy or cross-host license claim.",
+      "toolbox_license_tested": [
+        "MATLAB",
+        "Image Processing",
+        "Statistics and Machine Learning"
+      ],
+      "verified_client_date": "2026-11-29"
+    },
+    "license_check_performed_inside_each_inference": true,
+    "matlab_path": "D:\\Program Files\\MATLAB\\R2024a\\bin\\matlab.EXE",
+    "missing": []
+  },
+  "scope": "single optical-optical author pair, native BMP grid",
+  "scores": {
+    "f1": 0.7905267456104532,
+    "fn": 1818,
+    "fp": 1260,
+    "iou": 0.6536124240378123,
+    "pixel_accuracy": 0.9750970873786408,
+    "precision": 0.8217317487266553,
+    "recall": 0.7616050354051928,
+    "specificity": 0.9891354958870091,
+    "tn": 114714,
+    "tp": 5808
+  },
+  "source": "https://github.com/yulisun/IRG-McS/tree/eec2afce73d9da749034354b7522c69c82c0404a/datasets"
+}

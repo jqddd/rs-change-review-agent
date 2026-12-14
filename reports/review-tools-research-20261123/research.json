@@ -1,0 +1,515 @@
+{
+  "as_of": "2026-11-23",
+  "scope": "遥感双时相RGB256建筑变化自适应复核工具调研",
+  "environment": {
+    "python": "3.9",
+    "torch": "2.1.2+cu121",
+    "torchvision": "0.16.2+cu121",
+    "numpy": "1.25.2",
+    "opencv_python": "4.8.0.74",
+    "scikit_image": "0.22.0",
+    "scipy": "1.13.1",
+    "pillow": "10.0.1",
+    "einops": "0.7.0",
+    "pywavelets_installed": false,
+    "cv2_quality_present": false,
+    "api_presence_verified": [
+      "phaseCorrelate",
+      "findTransformECC",
+      "SIFT_create",
+      "ORB_create",
+      "estimateAffinePartial2D",
+      "fastNlMeansDenoisingColored",
+      "phase_cross_correlation",
+      "estimate_sigma",
+      "wiener",
+      "richardson_lucy"
+    ],
+    "status": "仅导入、API存在性及源码依赖检查；未执行算法精度、时延或GPU验证。estimate_sigma需未安装的PyWavelets。"
+  },
+  "tools": [
+    {
+      "id": "quality_basic",
+      "category": "质量诊断",
+      "name": "OpenCV/NumPy 基础质量检查",
+      "priority": "第一批",
+      "role": "检查输入、模糊线索、曝光及局部可疑区域",
+      "kind": "统计与图像处理，无权重",
+      "environment": "本机OpenCV4.8.0、NumPy1.25.2已安装；相关API存在；业务质量阈值未验证",
+      "input": "保留原dtype/通道的A、B及显式有效区域；分别计算，不自动把16位或灰度输入转成RGB掩盖问题",
+      "output": "格式/范围/有效面积，Laplacian方差、Tenengrad梯度能量，亮度分位数、数值端点占比；分块位置与指标",
+      "facts": "Laplacian和Sobel提供梯度算子；将其组成质量工具是本项目的设计建议。PNG像素自身不能证明GSD或地理覆盖一致。",
+      "limits": "低纹理也会低分，噪声/锐化可能抬高梯度；黑白区域不自动等于NoData；质量指标不是变化检测置信度，也不是云影分割。",
+      "recommendation": "先封装可解释的诊断量，保存全图与局部分块；在独立开发集校准触发条件，允许unknown，避免单阈值全场景判断。",
+      "validation": "按纹理/建筑密度分层验证退化响应、误触发率和漏报；用真实低纹理、屋顶、树影等反例检查。",
+      "license": "OpenCV4.8主体Apache-2.0；NumPy及第三方声明分别保留。",
+      "sources": [
+        {
+          "title": "OpenCV4.8 图像读取",
+          "url": "https://docs.opencv.org/4.8.0/d4/da8/group__imgcodecs.html"
+        },
+        {
+          "title": "OpenCV4.8 梯度",
+          "url": "https://docs.opencv.org/4.8.0/d5/d0f/tutorial_py_gradients.html"
+        },
+        {
+          "title": "直方图和掩膜",
+          "url": "https://docs.opencv.org/4.8.0/d1/db7/tutorial_py_histogram_begins.html"
+        }
+      ]
+    },
+    {
+      "id": "sigma",
+      "category": "质量诊断",
+      "name": "estimate_sigma 高斯噪声估计",
+      "priority": "补充候选",
+      "role": "提供噪声强度线索",
+      "kind": "小波统计，无模型权重",
+      "environment": "skimage0.22.0已有API；本机未安装PyWavelets，源码确认运行时需要pywt；尚未实际运行",
+      "input": "单幅RGB float[0,1]、channel_axis=-1；明确数值单位，优先有效局部块",
+      "output": "逐通道高斯噪声标准差估计，非通用SNR或质量真值",
+      "facts": "官方定义基于小波细节的高斯噪声标准差估计；该功能依赖PyWavelets。",
+      "limits": "遥感纹理、JPEG伪影、条带和相关噪声可能偏离假设；掩膜填零边界会干扰估计。",
+      "recommendation": "在需要噪声诊断时补齐并冻结PyWavelets依赖后验收，保留逐通道结果及单位。",
+      "validation": "已知噪声强度梯度与不同纹理条件下的偏差；再测真实噪声和对下游路由的误触发。",
+      "license": "scikit-image BSD类许可，PyWavelets单独保留许可。",
+      "sources": [
+        {
+          "title": "skimage0.22 estimate_sigma",
+          "url": "https://scikit-image.org/docs/0.22.x/api/skimage.restoration.html#skimage.restoration.estimate_sigma"
+        },
+        {
+          "title": "0.22依赖",
+          "url": "https://github.com/scikit-image/scikit-image/blob/v0.22.0/pyproject.toml"
+        }
+      ]
+    },
+    {
+      "id": "brisque",
+      "category": "质量诊断",
+      "name": "BRISQUE（优先考察PIQ 0.8）",
+      "priority": "补充候选",
+      "role": "无参考自然图像质量评分",
+      "kind": "统计特征＋预训练SVM",
+      "environment": "本机cv2.quality不存在；PIQ未安装、权重未下载；不可将opencv-contrib与现有opencv-python叠装",
+      "input": "PIQ为RGB NCHW张量且显式data_range；OpenCV实现为BGR/灰度，不能混用通道约定",
+      "output": "BRISQUE质量分数；通常较低较好，需目标域校准",
+      "facts": "PIQ v0.8.0官方实现公开BRISQUE接口和SVM下载地址；OpenCV contrib也有模型和range文件。",
+      "limits": "自然照片统计不能直接代表遥感建筑可检测性；常量图、局部异常与域偏移需检查，不能作为云影掩膜。",
+      "recommendation": "基础质量指标不足时再进行离线比较；优先隔离验证较轻的PIQ路线，限制依赖解析避免升级torch栈。",
+      "validation": "与人工质量标签及检测退化相关性比较；验证是否比基础指标提高异常识别而不过度误报。",
+      "license": "PIQ 0.8代码Apache-2.0；checkpoint授权及组件说明应按固定发布版本另核。",
+      "sources": [
+        {
+          "title": "PIQ0.8 BRISQUE及权重入口",
+          "url": "https://raw.githubusercontent.com/photosynthesis-team/piq/v0.8.0/piq/brisque.py"
+        },
+        {
+          "title": "PIQ依赖",
+          "url": "https://raw.githubusercontent.com/photosynthesis-team/piq/v0.8.0/requirements.txt"
+        },
+        {
+          "title": "OpenCV包互斥说明",
+          "url": "https://github.com/opencv/opencv-python#installation-and-usage"
+        },
+        {
+          "title": "PIQ许可证",
+          "url": "https://github.com/photosynthesis-team/piq/blob/v0.8.0/LICENSE"
+        }
+      ]
+    },
+    {
+      "id": "pyiqa",
+      "category": "质量诊断",
+      "name": "PyIQA / NIQE",
+      "priority": "暂缓",
+      "role": "扩展IQA实验框架与自然图统计对照",
+      "kind": "框架及多种统计/学习指标",
+      "environment": "调研时main要求Python>=3.10；当前3.9不能直接使用；旧版也需要单独审查依赖",
+      "input": "按具体指标选择范围、通道及模型；NIQE默认96像素块不适合任意改块后仍当原校准",
+      "output": "质量评分集合；不提供可信的遥感变化概率",
+      "facts": "当前main的pyproject要求Python>=3.10并声明PolyForm Noncommercial；NIQE标准实现采用96像素不重叠块。",
+      "limits": "256图在默认NIQE块策略下裁到192，仅4块估计统计；自然图域偏移及小样本协方差不宜当主门禁。旧版setup许可classifier与实际LICENSE曾不一致。",
+      "recommendation": "不作为第一批公共环境依赖；将来确有比较需求时独立环境、固定版本及具体指标。",
+      "validation": "先验证遥感域质量排序、输入边界和局部异常能力，再讨论路由用途。",
+      "license": "main：PolyForm Noncommercial 1.0.0及组件声明；v0.1.13实际LICENSE为CC BY-NC-SA4.0，不能照抄classifier。",
+      "sources": [
+        {
+          "title": "PyIQA当前Python/许可元数据",
+          "url": "https://raw.githubusercontent.com/chaofengc/IQA-PyTorch/main/pyproject.toml"
+        },
+        {
+          "title": "当前LICENSE",
+          "url": "https://raw.githubusercontent.com/chaofengc/IQA-PyTorch/main/LICENSE"
+        },
+        {
+          "title": "v0.1.13实际LICENSE",
+          "url": "https://raw.githubusercontent.com/chaofengc/IQA-PyTorch/v0.1.13/LICENSE"
+        },
+        {
+          "title": "v0.1.13 setup及classifier",
+          "url": "https://raw.githubusercontent.com/chaofengc/IQA-PyTorch/v0.1.13/setup.py"
+        },
+        {
+          "title": "NIQE标准实现",
+          "url": "https://github.com/XPixelGroup/BasicSR/blob/master/basicsr/metrics/niqe.py"
+        }
+      ]
+    },
+    {
+      "id": "phase",
+      "category": "配准与检查",
+      "name": "phaseCorrelate / phase_cross_correlation",
+      "priority": "第一批",
+      "role": "估计整体平移，形成错位线索和粗对齐初值",
+      "kind": "频域统计，无权重",
+      "environment": "本机cv2.phaseCorrelate和skimage0.22 phase_cross_correlation均已存在；未做场景精度/成本验收",
+      "input": "同尺寸灰度float图；明确参考A、待移动B及有效区域",
+      "output": "平移估计和内部诊断；有效掩膜由工具适配层另外产生",
+      "facts": "OpenCV输出(dx,dy),response；skimage输出施加到moving上的轴顺序shift(dy,dx)，两者方向/顺序约定不同。",
+      "limits": "仅处理平移；重复纹理、大范围真实变化、低纹理、周期歧义可能导致估计错误。response不是成功概率；skimage使用mask时有精度参数/诊断返回限制。",
+      "recommendation": "作为第一批粗检查；用已知正负平移样例核验符号，不直接把估计值当已验收校正。",
+      "validation": "已知位移恢复误差、独立稳定检查点误差、无错位时误纠正率、有效覆盖及下游IoU变化。",
+      "license": "OpenCV Apache-2.0；scikit-image BSD类。",
+      "sources": [
+        {
+          "title": "OpenCV4.8相位相关",
+          "url": "https://docs.opencv.org/4.8.0/d7/df3/group__imgproc__motion.html"
+        },
+        {
+          "title": "OpenCV4.8实现与位移约定",
+          "url": "https://github.com/opencv/opencv/blob/4.8.0/modules/imgproc/src/phasecorr.cpp"
+        },
+        {
+          "title": "skimage0.22配准API",
+          "url": "https://scikit-image.org/docs/0.22.x/api/skimage.registration.html"
+        }
+      ]
+    },
+    {
+      "id": "ecc",
+      "category": "配准与检查",
+      "name": "OpenCV ECC",
+      "priority": "第一批",
+      "role": "整体几何对齐精修",
+      "kind": "优化算法，无权重",
+      "environment": "本机cv2.findTransformECC存在；场景收敛和质量验收未完成",
+      "input": "A为template，B为moving；单通道8U/32F；配置明确指定translation或euclidean",
+      "output": "warp矩阵、ECC内部相关系数；派生对齐图和有效掩膜",
+      "facts": "支持平移/欧氏/仿射/单应；默认affine。返回的是参考坐标到moving采样坐标的映射，对moving warp时需WARP_INVERSE_MAP。",
+      "limits": "大位移需初值，不收敛会抛异常；全图强度目标可能受真实变化、云影等干扰，ECC提高不等于独立配准验收通过。",
+      "recommendation": "先限制低自由度和合理变换范围，粗平移后精修；允许无需校正、无法判定及拒绝校正。",
+      "validation": "独立检查点TRE及空间覆盖、无错位误纠正、真实变化保留、有效区域和完整检测指标；不能只报ECC提升。",
+      "license": "OpenCV4.8主体Apache-2.0。",
+      "sources": [
+        {
+          "title": "OpenCV4.8 ECC说明/方向/异常",
+          "url": "https://docs.opencv.org/4.8.0/dc/d6b/group__video__track.html"
+        },
+        {
+          "title": "OpenCV warp约定",
+          "url": "https://docs.opencv.org/4.8.0/da/d54/group__imgproc__transform.html"
+        }
+      ]
+    },
+    {
+      "id": "sift_orb",
+      "category": "配准与检查",
+      "name": "SIFT/ORB＋RANSAC",
+      "priority": "第一批",
+      "role": "特征几何对齐候选与交叉诊断",
+      "kind": "关键点匹配＋稳健估计，无权重",
+      "environment": "本机SIFT_create、ORB_create、estimateAffinePartial2D均存在；尚未验收遥感256片效果",
+      "input": "灰度特征、匹配点；优先moving_points→reference_points估计受限仿射",
+      "output": "匹配点、内点mask、空间覆盖、2×3变换；派生图/有效区另记录",
+      "facts": "SIFT一般用L2匹配，ORB用Hamming。Partial2D为平移/旋转/统一尺度；普通前向warp约定与ECC的逆采样约定不同。",
+      "limits": "重复屋顶和纹理稀疏会产生错误或聚集匹配；内点率和拟合残差不能替代未参与拟合的检查点。",
+      "recommendation": "作为低成本备用方法或交叉证据，保留匹配空间分布和失败原因，不默认使用任意单应变换。",
+      "validation": "匹配分布、独立稳定地物误差、失败/误纠正率、重采样边缘及小建筑真实变化保留。",
+      "license": "OpenCV4.8主体Apache-2.0。",
+      "sources": [
+        {
+          "title": "OpenCV特征匹配教程",
+          "url": "https://docs.opencv.org/4.8.0/dc/dc3/tutorial_py_matcher.html"
+        },
+        {
+          "title": "RANSAC/Partial2D API",
+          "url": "https://docs.opencv.org/4.8.0/d9/d0c/group__calib3d.html"
+        }
+      ]
+    },
+    {
+      "id": "lightglue",
+      "category": "配准与检查",
+      "name": "SIFT＋LightGlue（LoFTR备选）",
+      "priority": "补充候选",
+      "role": "传统匹配不足时的学习式对应点",
+      "kind": "匹配模型＋权重；仍需几何估计",
+      "environment": "LightGlue声明torch>=1.9.1等；当前Torch满足声明下限，Windows精确组合和8GB成本未验证",
+      "input": "LightGlue接收关键点/描述符；建议先研究OpenCV SIFT特征方案；LoFTR接收灰度图",
+      "output": "对应点/索引与匹配分数；不是直接配准图或变化Mask",
+      "facts": "作者公开matcher权重；LightGlue可用CPU/GPU。LoFTR提供indoor/outdoor DS/OT，outdoor来自MegaDepth。",
+      "limits": "通用/自然场景训练域不等于遥感。原LoFTR完整旧依赖不应直接覆盖公共环境；需要固定实现版本并检验依赖。",
+      "recommendation": "仅当传统方法覆盖不足时增加一个学习匹配候选，初期不启用compile/另编flash-attn。",
+      "validation": "对应点和独立TRE改善是否抵偿额外耗时/显存；下游变化保留检查与其他配准方法相同。",
+      "license": "LightGlue自身代码和权重Apache2；默认SuperPoint有不同许可，不能整链统称Apache。LoFTR OT附加SuperGlue许可需另核。",
+      "sources": [
+        {
+          "title": "LightGlue作者仓库/许可/权重",
+          "url": "https://github.com/cvg/LightGlue"
+        },
+        {
+          "title": "LightGlue SIFT适配",
+          "url": "https://github.com/cvg/LightGlue/blob/main/lightglue/sift.py"
+        },
+        {
+          "title": "LoFTR作者仓库",
+          "url": "https://github.com/zju3dv/LoFTR"
+        }
+      ]
+    },
+    {
+      "id": "arosics",
+      "category": "配准与检查",
+      "name": "AROSICS",
+      "priority": "暂缓",
+      "role": "带地理信息大图的遥感全局/局部配准",
+      "kind": "遥感几何工具，无训练权重",
+      "environment": "调研时main要求Python>=3.11，GDAL/GeoArray等依赖较重；官方列win-64但不适合直接放入当前3.9环境",
+      "input": "GDAL地理栅格、地理变换、NoData及有效覆盖；不是直接等价替换普通RGB PNG流程",
+      "output": "全局位移或格网tie points、校正栅格及诊断",
+      "facts": "COREG全局X/Y，COREG_LOCAL局部格网；全局默认配置可能仅更新地理编码，需明确是否真正重采样到参考像素网格。",
+      "limits": "当前PNG数组检测链只修改地理元数据不会改变像素对齐；局部几何自由度也需防止吞掉真变化。",
+      "recommendation": "将来处理GeoTIFF、大场景及多传感器再建独立环境评估。RIFT作者MATLAB简化实现可列多模态参考，当前不优先Python移植。",
+      "validation": "独立地面检查点、统一参考网格和有效区、局部几何合理性及真实变化保留。",
+      "license": "AROSICS Apache-2.0；RIFT作者仓库为BSD型文本，MATLAB/工具箱另需环境。",
+      "sources": [
+        {
+          "title": "AROSICS作者仓库",
+          "url": "https://github.com/GFZ/arosics"
+        },
+        {
+          "title": "当前Python/依赖/平台",
+          "url": "https://github.com/GFZ/arosics/blob/main/pyproject.toml"
+        },
+        {
+          "title": "AROSICS全局用法",
+          "url": "https://danschef.git-pages.gfz-potsdam.de/arosics/doc/usage/global_coreg.html"
+        },
+        {
+          "title": "RIFT作者简化实现",
+          "url": "https://github.com/LJY-RS/RIFT-multimodal-image-matching"
+        }
+      ]
+    },
+    {
+      "id": "nlm",
+      "category": "去噪",
+      "name": "OpenCV 单图 NLM",
+      "priority": "基线候选",
+      "role": "轻量传统去噪对照",
+      "kind": "传统图像处理，无权重",
+      "environment": "本机fastNlMeansDenoisingColored API存在；尚未做遥感效果或时延测试",
+      "input": "单幅8-bit三通道BGR；明确RGB/BGR转换，强度参数固定于配置",
+      "output": "同尺寸派生去噪图；保留原图和处理记录",
+      "facts": "OpenCV提供fast NLM；增加滤波强度会损失细节。应使用单图版本，双时相不能作为同一静态场景做跨时相均值去噪。",
+      "limits": "去噪不会撤销卷积模糊；可能抹掉小建筑边缘。本项目σ10压力下现有检测器退化很小，当前尚无强证据需要默认去噪。",
+      "recommendation": "保留作低依赖对照；有噪声问题及验证收益后再条件启用。",
+      "validation": "固定检测器比较原图、受噪、去噪、干净图误用去噪四组，检查小变化漏检、误报及总成本。",
+      "license": "OpenCV4.8主体Apache-2.0。",
+      "sources": [
+        {
+          "title": "OpenCV4.8去噪API",
+          "url": "https://docs.opencv.org/4.8.0/d1/d79/group__photo__denoise.html"
+        }
+      ]
+    },
+    {
+      "id": "restormer",
+      "category": "去噪",
+      "name": "Restormer RGB盲高斯去噪",
+      "priority": "补充候选",
+      "role": "明确噪声问题时的深度去噪候选",
+      "kind": "Transformer＋任务专用checkpoint",
+      "environment": "官方测试为Ubuntu16.04/Py3.7/Torch1.8.1/CUDA10.2；本机Windows2.1.2未验证，8GB峰值/时延未测",
+      "input": "RGB float[0,1]，官方demo pad至8倍数后裁回；不能选灰度模型",
+      "output": "同尺寸派生去噪图",
+      "facts": "Gaussian_Color_Denoising使用gaussian_color_denoising_blind.pth；官方配置sigma0–50。real_denoising.pth为SIDD相机噪声权重，DND用于测试，二者任务不同。",
+      "limits": "高斯去噪与高斯模糊去除不同；相机/自然图噪声不等于遥感噪声。完整训练栈基于BasicSR，官方demo可直接加载Torch+einops架构但仍有其他依赖。",
+      "recommendation": "噪声工具确有价值后再隔离验证RGB盲去噪分支；不升级现有torch/torchvision来迁就旧训练环境。",
+      "validation": "按噪声类型分组，在保留集测下游IoU、误报/漏报、干净图损害和完整调用成本。",
+      "license": "代码MIT；未核实独立checkpoint授权声明。",
+      "sources": [
+        {
+          "title": "官方v1.0权重发布",
+          "url": "https://github.com/swz30/Restormer/releases/tag/v1.0"
+        },
+        {
+          "title": "官方噪声任务说明",
+          "url": "https://github.com/swz30/Restormer/blob/main/Denoising/README.md"
+        },
+        {
+          "title": "RGB盲高斯配置",
+          "url": "https://github.com/swz30/Restormer/blob/main/Denoising/Options/GaussianColorDenoising_Restormer.yml"
+        },
+        {
+          "title": "官方环境",
+          "url": "https://github.com/swz30/Restormer/blob/main/INSTALL.md"
+        },
+        {
+          "title": "MIT代码许可",
+          "url": "https://github.com/swz30/Restormer/blob/main/LICENSE.md"
+        }
+      ]
+    },
+    {
+      "id": "wiener_rl",
+      "category": "去模糊",
+      "name": "Wiener / Richardson–Lucy",
+      "priority": "控制实验",
+      "role": "已知模糊核下的传统反卷积对照",
+      "kind": "反卷积，无权重",
+      "environment": "本机skimage0.22.0已有wiener和richardson_lucy；函数存在不等于遥感恢复有效",
+      "input": "单图与PSF模糊核；固定数值范围、边界、正则/迭代配置，RGB逐通道策略须声明",
+      "output": "派生反卷积图，记录PSF与参数来源",
+      "facts": "两种方法需要PSF；RL迭代次数起正则化作用。即使有unsupervised_wiener，也仍需提供PSF，不等于自动知道模糊核。",
+      "limits": "可能振铃和放大噪声；PIL GaussianBlur radius1.5不等于已完整知道离散核与边界，必须核对实际退化过程。真实部署通常没有已知PSF。",
+      "recommendation": "先用于可明确构造退化的离线控制实验；已知人工核不能泄漏给Agent后再声称真实自适应能力。",
+      "validation": "同源清晰B可用于PSNR/SSIM诊断，但主要验收是下游检测是否恢复、是否制造伪边缘或误报。",
+      "license": "scikit-image BSD类许可。",
+      "sources": [
+        {
+          "title": "skimage0.22反卷积API及PSF要求",
+          "url": "https://scikit-image.org/docs/0.22.x/api/skimage.restoration.html#skimage.restoration.wiener"
+        },
+        {
+          "title": "RL迭代与PSF",
+          "url": "https://scikit-image.org/docs/0.22.x/api/skimage.restoration.html#skimage.restoration.richardson_lucy"
+        }
+      ]
+    },
+    {
+      "id": "nafnet",
+      "category": "去模糊",
+      "name": "NAFNet-GoPro-width32",
+      "priority": "补充候选",
+      "role": "深度单图去模糊实验候选",
+      "kind": "图像复原网络＋GoPro任务权重",
+      "environment": "官方列Py3.9.5/Torch1.11/CUDA11.3，支持不编译CUDA扩展；Windows/Torch2.1.2未验收，8GB性能未测",
+      "input": "单幅RGB图，按官方NAFNetLocal width32配置和范围处理；必要padding/crop须保持网格",
+      "output": "同尺寸派生复原图和输入/输出追溯",
+      "facts": "官方发布NAFNet-GoPro-width32.pth下载入口；width32/64和SIDD去噪权重不能混用。GoPro针对动态场景运动模糊，清晰帧累积构造模糊。",
+      "limits": "GoPro运动模糊不等于本次GaussianBlur或遥感成像退化；BasicSR/local_arch依赖仍需审计。官方Drive入口可查，但本轮未下载/校验/加载。",
+      "recommendation": "若决定做深度去模糊，先验收一个width32配置；选择它是工程优先级判断，不是已证明能救回DDPM或保证显存。",
+      "validation": "与不处理、切换较稳检测器及传统反卷积比较，重点看真实小建筑变化保留、假细节和无变化区误报。",
+      "license": "自身代码MIT，LICENSE含BasicSR Apache2声明；checkpoint独立许可未核实。",
+      "sources": [
+        {
+          "title": "NAFNet作者仓库及环境/权重",
+          "url": "https://github.com/megvii-research/NAFNet"
+        },
+        {
+          "title": "GoPro width32测试配置",
+          "url": "https://github.com/megvii-research/NAFNet/blob/main/options/test/GoPro/NAFNet-width32.yml"
+        },
+        {
+          "title": "GoPro数据定义",
+          "url": "https://seungjunnah.github.io/Datasets/gopro.html"
+        },
+        {
+          "title": "代码许可",
+          "url": "https://github.com/megvii-research/NAFNet/blob/main/LICENSE"
+        }
+      ]
+    },
+    {
+      "id": "mprnet",
+      "category": "去模糊",
+      "name": "MPRNet",
+      "priority": "暂缓",
+      "role": "已有公开权重的多阶段复原备选",
+      "kind": "多阶段深度模型＋任务checkpoint",
+      "environment": "官方栈更老：Ubuntu16.04/Py3.7/Torch1.1/CUDA9；Windows2.1.2未验证",
+      "input": "按去模糊或去噪任务分别配置单幅RGB输入",
+      "output": "派生复原图",
+      "facts": "官方提供GoPro去模糊和SIDD去噪任务及模型入口；当前根LICENSE为ACADEMIC PUBLIC LICENSE。",
+      "limits": "旧依赖与迁移工作量；不能把第三方列表中的MIT标签代替作者许可文件，checkpoint授权需另核。",
+      "recommendation": "首轮已有NAFNet/Restormer候选，暂不扩充同类模型数量；确有对比需求再评估。",
+      "validation": "与其他复原候选使用相同四组对照和下游检测验收。",
+      "license": "ACADEMIC PUBLIC LICENSE，作者明确列非商业用途；checkpoint另核。",
+      "sources": [
+        {
+          "title": "作者仓库/模型/环境",
+          "url": "https://github.com/swz30/MPRNet"
+        },
+        {
+          "title": "作者许可原文",
+          "url": "https://github.com/swz30/MPRNet/blob/main/LICENSE.md"
+        }
+      ]
+    }
+  ],
+  "recommendations": [
+    "第一批先研究三个功能：图像质量检查、配准质量检查、受限几何校正。phase/ECC/特征RANSAC是候选实现，工具不必与每个底层API一一对应。",
+    "将NLM保留为去噪基线，Wiener/RL保留为已知PSF控制实验；两者均不默认运行。深度复原优先只验证NAFNet-GoPro32和匹配噪声类型的Restormer。",
+    "本地已有模型的固定σ10噪声压力退化很小；错位和DDPM单侧模糊问题更突出，因此接入顺序是本次工程判断，不能仅凭接口容易就认定工具有价值。",
+    "NAFNet/Restormer自然图像权重在遥感上的收益、Windows加载情况、显存和时延都未验证；本次调研未安装新包、下载权重、接入工具或运行算法精度实验。"
+  ],
+  "validation": [
+    {
+      "title": "质量诊断",
+      "text": "在独立开发集校准阈值，分层覆盖纹理、建筑密度、季节和真实变化。报告异常检出、误触发和人工复核工作量；不能把Laplacian/BRISQUE直接称为检测置信度。SSIM仅比较同源图与其受控退化，真实A/B低SSIM混合真变化与成像差异。"
+    },
+    {
+      "title": "配准与真变化保护",
+      "text": "固定A参考、B待校正，验证变换方向和正负位移。使用未参与拟合/调参的稳定地物检查点，报告TRE中位/P95等像素误差与空间覆盖。内点率、拟合残差、ECC提高仅是内部诊断。保留真变化，首期限制全局低自由度，避免每建筑形变把真实新增/拆除吸收掉。"
+    },
+    {
+      "title": "共同网格与有效区域",
+      "text": "只重采样派生B，保存变换矩阵、参考网格、有效掩膜和覆盖比例。图像插值与mask最近邻分别声明；NoData/黑边不当作拆除。预先规定统一评测区域并单列额外丢失面积，不能通过裁掉困难区域抬高IoU。PNG只报告像素误差/面积；GeoTIFF保留CRS/GSD/NoData。"
+    },
+    {
+      "title": "复原工具",
+      "text": "固定同一检测器，用同一批图比较：清晰原图、仅B退化、仅B恢复、干净图误用恢复。PSNR/SSIM作同源诊断，主要指标为变化IoU/F1、无变化区误报、小建筑漏检、真实变化保留及总计算成本。不要将A或变化GT用于重绘B。"
+    },
+    {
+      "title": "验证Agent价值",
+      "text": "先验收工具，再用开发集冻结可观测触发规则和预算，比较检测器单用、固定预处理流程、在线规则、Agent；使用相同工具与预算，在独立保留集执行。统计额外调用和失败恢复成本。既有已分析test只作诊断记录，不能调参后再称盲测。"
+    }
+  ],
+  "evidence_levels": [
+    "官方文档/源码/发布入口已查阅",
+    "本机依赖与API存在性已核实",
+    "Windows兼容性、权重加载、场景精度和资源成本尚未验收"
+  ],
+  "supplementary": [
+    {
+      "name": "云影与遥感专用输入",
+      "text": "普通RGB亮暗块只能是可疑云影线索。s2cloudless官方输入需指定Sentinel-2波段及反射率，不能把RGB256直接当等价输入。",
+      "sources": [
+        {
+          "title": "s2cloudless官方输入规范",
+          "url": "https://github.com/sentinel-hub/sentinel2-cloud-detector"
+        }
+      ]
+    },
+    {
+      "name": "依赖策略",
+      "text": "保留已验证torch2.1.2/torchvision0.16.2。旧BasicSR functional_tensor在0.16.2仍存在，不能断言当前环境必报此错；风险需要按具体仓库和版本审计。OpenCV wheel四种变体共享cv2，只选一种。",
+      "sources": [
+        {
+          "title": "PyTorch2.1.2配套版本",
+          "url": "https://pytorch.org/get-started/previous-versions/#v212"
+        },
+        {
+          "title": "torchvision0.16.2原文件",
+          "url": "https://github.com/pytorch/vision/blob/v0.16.2/torchvision/transforms/functional_tensor.py"
+        },
+        {
+          "title": "OpenCV包说明",
+          "url": "https://github.com/opencv/opencv-python#installation-and-usage"
+        }
+      ]
+    }
+  ]
+}

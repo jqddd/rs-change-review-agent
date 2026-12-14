@@ -1,0 +1,92 @@
+{
+  "schema_version": "0.1",
+  "run_id": "changeformer-levir_058d9266c25d41efb8e0f510919f6b68",
+  "summary": "ChangeFormer-LEVIR: 0 predicted building_change pixels; not an object count or a quality guarantee.",
+  "artifacts": [
+    {
+      "kind": "mask_label",
+      "path": "D:\\AIProjects\\Change-Agent\\outputs\\building-seven-validation\\2b936864\\artifacts\\changeformer-levir_058d9266c25d41efb8e0f510919f6b68\\mask_label.png",
+      "encoding": "uint8",
+      "labels": {
+        "0": "unchanged_or_other",
+        "1": "building_change"
+      },
+      "shape": [
+        256,
+        256
+      ],
+      "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\ValaisCD\\patches\\test\\636-before.png",
+      "coordinate_system": "pixel",
+      "origin": "top_left",
+      "x_direction": "right",
+      "y_direction": "down",
+      "valid_region": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "alignment_verified": false,
+      "georeferencing": null
+    },
+    {
+      "kind": "mask_viz",
+      "path": "D:\\AIProjects\\Change-Agent\\outputs\\building-seven-validation\\2b936864\\artifacts\\changeformer-levir_058d9266c25d41efb8e0f510919f6b68\\mask_viz.png",
+      "encoding": "RGB",
+      "foreground_color": "red",
+      "shape": [
+        256,
+        256
+      ],
+      "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\ValaisCD\\patches\\test\\636-before.png",
+      "coordinate_system": "pixel",
+      "origin": "top_left",
+      "x_direction": "right",
+      "y_direction": "down",
+      "valid_region": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "alignment_verified": false,
+      "georeferencing": null
+    },
+    {
+      "kind": "run_record",
+      "path": "D:\\AIProjects\\Change-Agent\\outputs\\building-seven-validation\\2b936864\\artifacts\\changeformer-levir_058d9266c25d41efb8e0f510919f6b68\\result.json"
+    }
+  ],
+  "diagnostics": {
+    "changed_pixels": 0,
+    "total_pixels": 65536,
+    "changed_fraction": 0.0,
+    "area_unit": "pixel",
+    "model_loaded_this_call": true,
+    "elapsed_includes_first_load_when_needed": true,
+    "elapsed_includes_weight_hash_and_image_writes": true,
+    "elapsed_excludes_final_record_write": true
+  },
+  "warnings": [
+    "Inputs must already share a spatial grid; this tool does not check or correct alignment.",
+    "Binary change does not distinguish construction from demolition; no calibrated confidence or square-metre area is returned."
+  ],
+  "elapsed_seconds": 15.63181920000352,
+  "provenance": {
+    "algorithm": "ChangeFormer-LEVIR",
+    "task": "building_change",
+    "device": "cuda",
+    "weight_path": "D:\\AIProjects\\Change-Agent\\algorithms\\changeformer\\checkpoints\\best_ckpt.pt",
+    "weight_sha256": "db0dd783c3c3f27d02f55f24fa8199d2b2b47c422c7f7bd2e4d96e2fa65d69f2",
+    "python_executable": "D:\\AIProjects\\Change-Agent\\mcp_services\\changeformer_dsifn\\.venv\\Scripts\\python.exe",
+    "inputs": {
+      "image_before": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\ValaisCD\\patches\\test\\636-before.png",
+      "image_after": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\ValaisCD\\patches\\test\\636-after.png"
+    },
+    "algorithm_details": {
+      "upstream": "wgcban/ChangeFormer",
+      "architecture": "ChangeFormerV6, embed_dim=256",
+      "preprocessing": "native RGB256; ToTensor and normalize to [-1,1]"
+    }
+  }
+}

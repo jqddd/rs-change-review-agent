@@ -1,0 +1,244 @@
+{
+  "schema_version": "0.1",
+  "run_id": "ad56e5523a0f495ca95090b775e34990",
+  "summary": "registration status=noop; reason=within_noop_tolerance",
+  "artifacts": [
+    {
+      "kind": "pixel_transform",
+      "path": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-final\\tool_runs\\registration_correct_ad56e5523a0f495ca95090b775e34990\\transform.json",
+      "sha256": "ab13c55cfba6b7e562c56bbfcade448a1e7907fec9980e0db67af80b90130817",
+      "reference_image": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-final\\inputs\\identity_A.png",
+      "size": [
+        256,
+        256
+      ],
+      "coordinate_system": "pixel_xy_top_left"
+    },
+    {
+      "kind": "registered_image",
+      "path": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-final\\tool_runs\\registration_correct_ad56e5523a0f495ca95090b775e34990\\image_after_aligned.png",
+      "sha256": "338fd3a522c5b74934d9dad68804183ca28dc6358095ee210a23cc7774d353d1",
+      "moving_image": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-final\\inputs\\identity_B.png",
+      "encoding": "RGB uint8",
+      "reference_image": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-final\\inputs\\identity_A.png",
+      "size": [
+        256,
+        256
+      ],
+      "coordinate_system": "pixel_xy_top_left"
+    },
+    {
+      "kind": "valid_mask",
+      "path": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-final\\tool_runs\\registration_correct_ad56e5523a0f495ca95090b775e34990\\valid_mask.png",
+      "sha256": "f210d2456b62eb7a291d5f29ff20f83ce278a1548e31ba2971f6d0c8febefa75",
+      "labels": {
+        "0": "invalid",
+        "1": "valid"
+      },
+      "reference_image": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-final\\inputs\\identity_A.png",
+      "size": [
+        256,
+        256
+      ],
+      "coordinate_system": "pixel_xy_top_left"
+    },
+    {
+      "kind": "registered_pair",
+      "path": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-final\\tool_runs\\registration_correct_ad56e5523a0f495ca95090b775e34990\\pair.json",
+      "sha256": "3fbbf16d1eadd3aeb392a0d6ff4abe5fcb7ed7f3542119e647481ecd917bef28"
+    },
+    {
+      "kind": "tool_record",
+      "path": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-final\\tool_runs\\registration_correct_ad56e5523a0f495ca95090b775e34990\\result.json"
+    }
+  ],
+  "diagnostics": {
+    "status": "noop",
+    "method": "ecc",
+    "reason": "within_noop_tolerance",
+    "diagnostics": {
+      "reference_texture": {
+        "std_0_to_1": 0.04644271731376648,
+        "gradient_rms_0_to_1_per_px": 0.03536807373166084,
+        "periodic_autocorrelation": 0.04345344750348889
+      },
+      "moving_texture": {
+        "std_0_to_1": 0.04644271731376648,
+        "gradient_rms_0_to_1_per_px": 0.03536807373166084,
+        "periodic_autocorrelation": 0.04345344750348889
+      },
+      "phase_shift_reference_to_moving_px": [
+        5.603524755315448e-09,
+        -1.3074895832687616e-08
+      ],
+      "phase_response": 0.9972179355099797,
+      "ecc_skipped_reason": "phase_estimate_within_noop_tolerance_and_internal_similarity_sufficient",
+      "ecc_converged": null,
+      "estimated_shift_reference_to_moving_px": [
+        5.603524755315448e-09,
+        -1.3074895832687616e-08
+      ],
+      "estimated_displacement_px": 1.4225062063803625e-08,
+      "candidate_valid_overlap_fraction": 0.9922027587890625,
+      "correlation_before_same_candidate_support": 1.0,
+      "correlation_after_candidate": 1.0,
+      "correlation_gain": 0.0,
+      "output_valid_overlap_fraction": 1.0
+    },
+    "transform": {
+      "model": "translation",
+      "units": "pixels",
+      "reference": "image_before",
+      "moving": "image_after",
+      "output_grid": "image_before",
+      "output_shape": [
+        256,
+        256,
+        3
+      ],
+      "coordinate_system": "raw pixel centers; origin top-left; x right; y down; no georeferencing",
+      "sampling_matrix_reference_to_moving": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ]
+      ],
+      "forward_matrix_moving_to_reference": [
+        [
+          1.0,
+          0.0,
+          -0.0
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0
+        ]
+      ],
+      "sampling_equation": "output_B_on_A[y,x] = B[y+dy,x+dx]",
+      "opencv_flags": "INTER_LINEAR | WARP_INVERSE_MAP",
+      "valid_mask_definition": "1 iff 0 <= x+dx <= 255 and 0 <= y+dy <= 255; 0 otherwise"
+    },
+    "input_metadata": {
+      "image_before": {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-final\\inputs\\identity_A.png",
+        "format": "PNG",
+        "mode": "RGB",
+        "shape": [
+          256,
+          256,
+          3
+        ],
+        "dtype": "uint8",
+        "bits_per_channel": 8,
+        "exif_orientation": 1,
+        "exif_transposed": false
+      },
+      "image_after": {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-final\\inputs\\identity_B.png",
+        "format": "PNG",
+        "mode": "RGB",
+        "shape": [
+          256,
+          256,
+          3
+        ],
+        "dtype": "uint8",
+        "bits_per_channel": 8,
+        "exif_orientation": 1,
+        "exif_transposed": false
+      }
+    },
+    "config": {
+      "method": "ecc",
+      "max_displacement_px": 24.0,
+      "min_overlap_fraction": 0.8,
+      "noop_displacement_px": 0.5,
+      "min_texture_std": 0.02,
+      "min_gradient_rms": 0.008,
+      "max_periodic_autocorrelation": 0.95,
+      "min_phase_response": 0.15,
+      "min_correlation": 0.65,
+      "min_correlation_gain": 0.03,
+      "ecc_max_iterations": 200,
+      "ecc_epsilon": 1e-06,
+      "ecc_stability_px": 0.02,
+      "ecc_max_refinement_px": 2.0
+    },
+    "warnings": [
+      "Internal image-similarity checks are not independent accuracy validation, TRE, or calibrated confidence.",
+      "Only global translation is modeled; real temporal changes, rotation, scale and parallax may invalidate the estimate.",
+      "No georeferencing or NoData mask is interpreted. Explicit NoData and transparent inputs are unsupported.",
+      "Raw stored pixels are used; EXIF orientation is recorded but not applied."
+    ],
+    "threshold_profile": "uncalibrated_translation_v1",
+    "downstream": {
+      "fully_valid_rgb256": true,
+      "compatible_with_existing_full_valid_256_detectors": true,
+      "requires_mask_aware_processing": false,
+      "explanation": "Existing detector contracts require fully valid RGB256. Invalid borders require an explicit mask/grid handling strategy before detection; do not treat fill as change."
+    }
+  },
+  "warnings": [
+    "Internal image-similarity checks are not independent accuracy validation, TRE, or calibrated confidence.",
+    "Only global translation is modeled; real temporal changes, rotation, scale and parallax may invalidate the estimate.",
+    "No georeferencing or NoData mask is interpreted. Explicit NoData and transparent inputs are unsupported.",
+    "Raw stored pixels are used; EXIF orientation is recorded but not applied.",
+    "Thresholds are conservative uncalibrated screening gates, not independently validated registration accuracy."
+  ],
+  "elapsed_seconds": 0.07672800000000013,
+  "provenance": {
+    "algorithm": "OpenCV phase-initialized translation ECC",
+    "algorithm_version": "0.1.0",
+    "weights": "not_applicable",
+    "capability": {
+      "output_encoding": "rgb_uint8+valid_mask_01+pixel_transform",
+      "target_object": "global_translation",
+      "trained_on": "not_applicable",
+      "input_size": 256,
+      "method_family": "phase_initialized_translation_ecc"
+    },
+    "configuration": {
+      "method": "ecc",
+      "max_displacement_px": 24.0,
+      "min_overlap_fraction": 0.8,
+      "noop_displacement_px": 0.5,
+      "min_texture_std": 0.02,
+      "min_gradient_rms": 0.008,
+      "max_periodic_autocorrelation": 0.95,
+      "min_phase_response": 0.15,
+      "min_correlation": 0.65,
+      "min_correlation_gain": 0.03,
+      "ecc_max_iterations": 200,
+      "ecc_epsilon": 1e-06,
+      "ecc_stability_px": 0.02,
+      "ecc_max_refinement_px": 2.0
+    },
+    "inputs": {
+      "image_before": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-final\\inputs\\identity_A.png",
+      "image_after": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-final\\inputs\\identity_B.png"
+    },
+    "input_sha256": {
+      "image_before": "338fd3a522c5b74934d9dad68804183ca28dc6358095ee210a23cc7774d353d1",
+      "image_after": "338fd3a522c5b74934d9dad68804183ca28dc6358095ee210a23cc7774d353d1"
+    },
+    "source_sha256": {
+      "tools/review_tool_utils.py": "a27d00bf6d3b574d975be7fcee948cccc89d67f6ac65ec4431be2d0b6aaacd9a",
+      "tools/registration_tool.py": "e662ed53973669fc85faf667109ab4c8d3ed9c1e9812319c8a1369998615f99c",
+      "algorithms/registration/inference.py": "804141293c367357f1ffaeff97958525ca253a88fa69d3ce2282d5b91f6caa03"
+    },
+    "runtime": {
+      "numpy": "1.25.2",
+      "opencv": "4.8.0"
+    },
+    "timing_scope": "input hashes+reads+validation+algorithm+artifact writes; excludes final result.json write",
+    "original_inputs_modified": false,
+    "coordinate_system": "raw pixel_xy_top_left; no georeferencing"
+  }
+}

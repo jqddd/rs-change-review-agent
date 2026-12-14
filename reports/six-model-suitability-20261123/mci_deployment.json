@@ -1,0 +1,42 @@
+{
+  "checkpoint_bytes": 913762855,
+  "checkpoint_compatibility": "CPU audit: encoder176 keys and decoder52 keys match strictly. Current encoder_trans uses966 keys, all present; checkpoint has1908 keys, leaving942 checkpoint-only keys ignored by original predict.py. Exact ignored names/count/elements and strict load reports are in adapter configuration and sessions. This is the current repository deployment, not proof of complete paper architecture reproduction.",
+  "checkpoint_path": "D:\\AIProjects\\Change-Agent\\Multi_change\\models_ckpt\\MCI_model.pth",
+  "checkpoint_sha256": "34c6926342c40fdd6d50b43d50257cb46cb6b61763448de9ee551828a64b3eb9",
+  "classes": {
+    "0": "background",
+    "1": "road_change",
+    "2": "building_change"
+  },
+  "comparison_scope": "Building detection on current task, not full three-class MIoU, caption quality or original paper table reproduction.",
+  "inference": "torch.inference_mode(); detection IO/validation/preprocessing/model forward/CPU argmax/binary extraction included; no caption generation, output PNG writes, logging, GT or metrics inside timer",
+  "input": "RGB native256x256, batch1 FP32, no resizing or TTA",
+  "normalization": {
+    "arithmetic": "Original float32 CHW arrays, sequential per-channel subtract/divide using Python scalar mean/std",
+    "mean": [
+      99.63615,
+      98.48865,
+      84.12195
+    ],
+    "range_before": [
+      0,
+      255
+    ],
+    "std": [
+      39.088950000000004,
+      37.3014,
+      34.8024
+    ]
+  },
+  "note": "Append-only MCI supplement; generic data/scoring/stress/runtime settings remain frozen.",
+  "output": "Original three-class logits -> NumPy argmax(axis=1) -> class2 equals building1; classes0/1 equal binary0; no threshold or postprocessing",
+  "profile": "mci_original_full_resident",
+  "protocol_sha256": "daf1b124777a53c577f79d8c64466784d8782ca808a5600957d2326abd6f179f",
+  "residency": "Original complete encoder + encoder_trans + caption decoder all resident in eval FP32 on GPU. Caption decoder is not sampled in the detection timing; its weights count in memory. Encoder_trans.forward includes original caption-neck operations without pruning.",
+  "source": {
+    "checkpoint_origin": "Existing local official MCI_model.pth used in reproduced demo; pinned by exact SHA256. Training source revision not established.",
+    "deployment": "Current repository architecture and weights actually used by original Change_Perception; qualified local imports; complete coverage of all current state tensors with shape checks. Checkpoint-only encoder_trans keys ignored by original strict=False are explicitly recorded and excluded, then remaining state loads strictly. Redundant backbone initialization bypassed before complete encoder weights load.",
+    "implementation": "Multi_change/model",
+    "repository": "https://github.com/Chen-Yang-Liu/Change-Agent"
+  }
+}

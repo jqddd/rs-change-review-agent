@@ -1,0 +1,27 @@
+{
+  "study_sha256": "5da5fc7a58ed287d3f7c8768a9fb5836c029628469c00f8026df4db6b05fb713",
+  "row": {
+    "dataset_id": "valaiscd",
+    "id": "sion-6283",
+    "strategy": "llm_agent",
+    "selected_tool": "rs_changeformer_levir_detect_buildings",
+    "accepted": true,
+    "model_calls": 1,
+    "model_seconds": 0.11654780000003484,
+    "scheduler_seconds": 4.134414699999979,
+    "estimated_inference_and_scheduler_seconds": 4.250962500000014,
+    "reason": "参考集F1最高（0.6883，高于次优rs_mci_detect_buildings的0.5774），通过输入检查且shared_gate_passed=true；实际推理产出非退化掩膜（前景42/65536像素），rs_evaluate_result判定nondegenerate，故无需备选。限制：结果为已验证预测回放而非实时推理；配准状态unknown，作为限制保留；参考成绩来自外部试点参考集，不构成生产推荐或精度保证；像素数不等于栋数，变化不自动等于新增或拆除。掩膜：D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-6283\\artifacts\\6fb78ebb\\mask_label.png；运行记录：D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-6283\\artifacts\\6fb78ebb\\result.json；质检记录：D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-6283\\artifacts\\830085c9\\result.json",
+    "tp": 38,
+    "fp": 4,
+    "fn": 1766,
+    "tn": 63728
+  },
+  "metadata": {
+    "sample": "valaiscd-sion-6283",
+    "execution_status": "completed",
+    "model_attempts": 1,
+    "accepted": true,
+    "agent_record": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\valaiscd-sion-6283\\agent_result.json",
+    "decision_parsing": "strict_json"
+  }
+}

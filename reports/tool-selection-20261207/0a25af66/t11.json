@@ -1,0 +1,87 @@
+{
+  "task_id": "T11",
+  "declared_dataset_id": null,
+  "operation": "detect",
+  "decision": "candidates_available",
+  "compatible_tools": [
+    "rs_changeos_assess_building_damage"
+  ],
+  "candidates": [
+    {
+      "model_id": "R065",
+      "checkpoint_id": "R065:bc7154bc630b18a1995a28a5c4778279cb4e0088195ae403cab6285047a85752",
+      "algorithm": "ChangeOS-r18",
+      "tool": "rs_changeos_assess_building_damage",
+      "service": "changeos",
+      "status": "precheck_passed",
+      "reasons": [],
+      "missing_conditions": [],
+      "remaining_checks": [
+        "Complete algorithm-specific validation, radiometry, quality masks and physical alignment"
+      ],
+      "input_requirements": "Run pinned official ChangeOS-r18 TorchScript, apply author object voting, and save georeferenced building/damage/valid Masks. Damage classes1..4;255invalid. No inference accuracy guarantee or automatic resampling.",
+      "output_labels": null,
+      "evaluations": [
+        {
+          "evaluation_id": "xview2-changeos-b137731e:R065:labelled_damage_scene",
+          "dataset_id": "xbd",
+          "evaluation_kind": "labelled_damage_scene",
+          "sample_count": 48,
+          "sample_unit": "image_pairs_or_chips",
+          "metrics": {
+            "damage": {
+              "macro_f1": 0.6848651016456953,
+              "miou": 0.5536038866095614,
+              "valid_pixels": 50331648
+            },
+            "localization": {
+              "f1": 0.8529669479315506,
+              "fn": 122002,
+              "fp": 667674,
+              "image_count": 48,
+              "iou": 0.7436289184460655,
+              "pixel_accuracy": 0.9843105475107828,
+              "precision": 0.7742975892475336,
+              "recall": 0.9494299145338115,
+              "specificity": 0.9860666458468609,
+              "tn": 47251441,
+              "tp": 2290531
+            }
+          },
+          "path": "reports/labelled-task-coverage/xview2-changeos-b137731e/summary.json",
+          "sha256": "c21edfc82fcc3c41b4c825fe6d45b7952c6ae17f7a23d384cc60cc79fb90bc91",
+          "protocol": {
+            "limit": "Pixel-level sample diagnostic, separate from official challenge score and exact training-overlap audit",
+            "manifest_sha256": "07ff22241583f380c379b4f3dab78ce0445d1f4695bc5c44b35568e3bd81121c",
+            "scope": "first published test shard, sampled by fixed ID hash"
+          },
+          "weight_binding": "exact_hash",
+          "eligible_for_routing": false,
+          "cost": {}
+        }
+      ],
+      "reference_evidence": []
+    },
+    {
+      "model_id": "R066",
+      "checkpoint_id": "R066:83fe78691f3ef5b1eea5c774a3663f5f3d64069a06161bc569b31310a5c067b2",
+      "algorithm": "ChangeMamba / MambaBDA-Tiny（BRIGHT标准划分）",
+      "tool": "rs_changemamba_bright_assess_damage",
+      "service": "multidomain",
+      "status": "blocked",
+      "reasons": [
+        "blocked_checkpoint_graph_mismatch"
+      ],
+      "missing_conditions": [],
+      "remaining_checks": [],
+      "input_requirements": "Currently unavailable: official BRIGHT checkpoint and published building-decoder stage1 are structurally incompatible; strict loading refuses inference. Reserved contract for paired optical RGB BEFORE and grayscale SAR AFTER in published BRIGHT uint8 radiometry, native1024x1024. Do not select as an operational detector.",
+      "output_labels": null,
+      "evaluations": [],
+      "reference_evidence": []
+    }
+  ],
+  "recommended_tool": null,
+  "selection_contract_sha256": "782253c5cde59588544d5f1976dbf16b72dde8eed03c2ec1b264e6830abeec5e",
+  "scope": "Task and input prechecks with local file/header verification. Dataset identity is caller-declared. Candidate order follows registry IDs. Model tools perform complete validation.",
+  "recommendation_requirement": "Exact-domain frozen routing references and a task-specific selection policy"
+}

@@ -1,0 +1,741 @@
+{
+  "barbara": {
+    "checked_date": "2026-12-05",
+    "id": "barbara",
+    "input_contract": "按具体数据版本确认删噪后波段、波长/FWHM和辐射单位；不要把同名SAR Farmland混入",
+    "labels": "变化/未变化与忽略编码需逐MAT核查",
+    "modality": "双时相高光谱立方体",
+    "name": "Santa Barbara",
+    "source_ids": [
+      "hyper"
+    ],
+    "tasks": [
+      "T15"
+    ]
+  },
+  "bay": {
+    "checked_date": "2026-12-05",
+    "id": "bay",
+    "input_contract": "按具体数据版本确认删噪后波段、波长/FWHM和辐射单位；不要把同名SAR Farmland混入",
+    "labels": "变化/未变化与忽略编码需逐MAT核查",
+    "modality": "双时相高光谱立方体",
+    "name": "Bay Area",
+    "source_ids": [
+      "hyper"
+    ],
+    "tasks": [
+      "T15"
+    ]
+  },
+  "bb-invent": {
+    "checked_date": "2026-12-05",
+    "id": "bb-invent",
+    "input_contract": "必须按checkpoint hparams的波段/地形4通道编码；非RGB可替代",
+    "labels": "新增滑坡候选，按事件清单",
+    "modality": "双时相S2 L2A12波段＋地形",
+    "name": "BBUnet作者滑坡事件清单",
+    "source_ids": [
+      "bbunet"
+    ],
+    "tasks": [
+      "T10"
+    ]
+  },
+  "bright": {
+    "checked_date": "2026-12-05",
+    "id": "bright",
+    "input_contract": "standard ML与cross-event、zero/one-shot各有含义；不能混用实例扩展和旧栅格权重",
+    "labels": "建筑定位及毁损等级；2026实例扩展另版",
+    "modality": "灾前光学＋灾后SAR",
+    "name": "BRIGHT",
+    "size_note": "v2025约4200对；14事件/23区域；0.3–1m（按发布页）",
+    "source_ids": [
+      "bright",
+      "bright-files"
+    ],
+    "tasks": [
+      "T11",
+      "T13"
+    ]
+  },
+  "burn2scar": {
+    "checked_date": "2026-12-05",
+    "id": "burn2scar",
+    "input_contract": "现卡v5.0；旧清单可能不同版本；非HLS、非直接dNBR对；需事件日期及新旧烧痕映射",
+    "labels": "EFFIS新/旧火烧、云/云影/水等标签",
+    "license": "发布卡CC BY4.0；原始ESA/EFFIS通知须保留",
+    "modality": "S2 L1C多光谱",
+    "name": "Burn2Scar v5.0",
+    "quality_note": "小火遗漏和参考边界覆盖偏差；不能全背景视为可靠无火",
+    "source_ids": [
+      "burn2scar"
+    ],
+    "tasks": [
+      "T09"
+    ]
+  },
+  "california": {
+    "checked_date": "2026-12-05",
+    "id": "california",
+    "input_contract": "已clip/log/-1..1归一化，不是当前IRG适配器要求的原始reflectance/positive power",
+    "labels": "洪水变化ROI，SAR比值人工阈值来源",
+    "modality": "Landsat8光学/热红外＋S1VV/VH/比值",
+    "name": "California 2017异构洪水",
+    "source_ids": [
+      "california",
+      "irg"
+    ],
+    "tasks": [
+      "T13"
+    ]
+  },
+  "cdd": {
+    "checked_date": "2026-12-05",
+    "dataset_paper": "https://www.int-arch-photogramm-remote-sens-spatial-inf-sci.net/XLII-2/565/2018/isprs-archives-XLII-2-565-2018.pdf",
+    "id": "cdd",
+    "input_contract": "CDD同名资源须绑定Lebedev2018来源；不能等同建筑专用GT",
+    "labels": "标注变化与季节外观差异共存；精确定义按原标注核对",
+    "modality": "双期RGB光学",
+    "name": "CDD/SVCD（季节变化基准）",
+    "source_ids": [
+      "snunet",
+      "ddpm"
+    ],
+    "tasks": [
+      "T03"
+    ]
+  },
+  "clcd": {
+    "checked_date": "2026-12-05",
+    "id": "clcd",
+    "input_contract": "不直接表示耕地→建成区；标签缺少去向时不能评估非法占地结论",
+    "labels": "耕地变化二值",
+    "modality": "双期高分辨率GF-2光学",
+    "name": "CLCD（CropLand-CD）",
+    "size_note": "600对512图像；360/120/120；广东2017/2019；0.5–2m",
+    "source_ids": [
+      "crop",
+      "bifa"
+    ],
+    "tasks": [
+      "T06"
+    ]
+  },
+  "dsifn": {
+    "checked_date": "2026-12-05",
+    "id": "dsifn",
+    "input_contract": "原始场景与裁片划分/尺寸版本需冻结；图像差异不都属建筑",
+    "labels": "混合地物变化二值",
+    "modality": "双期RGB高分辨率光学",
+    "name": "DSIFN-CD",
+    "source_ids": [
+      "cf",
+      "ddpm",
+      "bifa"
+    ],
+    "tasks": [
+      "T03"
+    ]
+  },
+  "dw": {
+    "checked_date": "2026-12-05",
+    "id": "dw",
+    "input_contract": "10m、逐观测概率；按日期/云/有效区合成持续转移；产品不当独立GT",
+    "labels": "水/树/草/淹水植被/作物/灌丛/建成区/裸地/雪冰",
+    "modality": "S2派生9类概率/标签产品",
+    "name": "Dynamic World V1",
+    "source_ids": [
+      "dw",
+      "dw-code"
+    ],
+    "tasks": [
+      "T06"
+    ]
+  },
+  "farmland-hsi": {
+    "checked_date": "2026-12-05",
+    "id": "farmland-hsi",
+    "input_contract": "按具体数据版本确认删噪后波段、波长/FWHM和辐射单位；不要把同名SAR Farmland混入",
+    "labels": "变化/未变化与忽略编码需逐MAT核查",
+    "modality": "双时相高光谱立方体",
+    "name": "Farmland（高光谱）",
+    "source_ids": [
+      "hyper"
+    ],
+    "tasks": [
+      "T15"
+    ]
+  },
+  "firecci": {
+    "checked_date": "2026-12-05",
+    "id": "firecci",
+    "input_contract": "必须指定产品版本、时间步长与分辨率；不能统一当10m火烧Mask",
+    "labels": "火烧日期/范围/质量等，取决产品",
+    "modality": "全球/区域火烧遥感产品",
+    "name": "FireCCI产品系列",
+    "source_ids": [
+      "firecci"
+    ],
+    "tasks": [
+      "T09"
+    ]
+  },
+  "forest": {
+    "checked_date": "2026-12-05",
+    "id": "forest",
+    "input_contract": "当前服务256；原样本/缩放与标签需记录；不自动判定采伐或火因",
+    "labels": "森林覆盖变化Mask与描述；具体方向按数据字典",
+    "modality": "双期RGB光学",
+    "name": "Forest-Change",
+    "source_ids": [
+      "forest"
+    ],
+    "tasks": [
+      "T05",
+      "T18"
+    ]
+  },
+  "forest-jl1": {
+    "checked_date": "2026-12-05",
+    "id": "forest-jl1",
+    "input_contract": "有代码/数据说明，不等于已经提供该目标域全监督任务权重",
+    "labels": "作者树相关检测子集，不提供Caption",
+    "modality": "双期RGB光学",
+    "name": "JL1-CD-Trees",
+    "source_ids": [
+      "forest"
+    ],
+    "tasks": [
+      "T05"
+    ]
+  },
+  "forest-levir": {
+    "checked_date": "2026-12-05",
+    "id": "forest-levir",
+    "independence": "与LEVIR-MCI来源关联，不独立域外",
+    "input_contract": "必须检查发布包Mask含义与二值转换；不能将树Caption当森林像素标签",
+    "labels": "树相关Caption筛选子集，作者仍说明3类IoU；不是自动新增森林GT",
+    "modality": "双期RGB光学",
+    "name": "LEVIR-MCI-Trees",
+    "source_ids": [
+      "forest"
+    ],
+    "tasks": [
+      "T05"
+    ]
+  },
+  "gfc": {
+    "checked_date": "2026-12-05",
+    "id": "gfc",
+    "input_contract": "产品不是任意两张RGB的人工GT；gain没有逐年更新；林损不自动等于毁林原因",
+    "labels": "林损年份、2000树冠覆盖、2000–2012增益",
+    "modality": "Landsat派生森林年度产品",
+    "name": "Hansen Global Forest Change v1.13",
+    "source_ids": [
+      "gfc"
+    ],
+    "tasks": [
+      "T05",
+      "T16"
+    ]
+  },
+  "gloucester": {
+    "checked_date": "2026-12-05",
+    "id": "gloucester",
+    "input_contract": "当前检查的IRG README/demo未直接列该名；不能与Img7/17/5自行建立等同关系",
+    "labels": "洪水变化常用基准，实际GT来源待绑定",
+    "modality": "光学-SAR异构场景候选，版本待绑定",
+    "name": "Gloucester I / II",
+    "resource_status": "明确资源缺口；后续需原论文/作者原始包核实",
+    "source_ids": [
+      "irg",
+      "california"
+    ],
+    "tasks": [
+      "T13"
+    ]
+  },
+  "hermiston": {
+    "checked_date": "2026-12-05",
+    "id": "hermiston",
+    "input_contract": "按具体数据版本确认删噪后波段、波长/FWHM和辐射单位；不要把同名SAR Farmland混入",
+    "labels": "变化/未变化与忽略编码需逐MAT核查",
+    "modality": "双时相高光谱立方体",
+    "name": "Hermiston",
+    "source_ids": [
+      "hyper"
+    ],
+    "tasks": [
+      "T15"
+    ]
+  },
+  "hiucd": {
+    "checked_date": "2026-12-05",
+    "id": "hiucd",
+    "input_contract": "不同规模与版本不能混用；2025-11-01有训练图像补丁；全量测试走平台",
+    "labels": "9地类及语义变化；完整类表单独保留",
+    "license": "Estonian Land Board开放许可（按作者链接）",
+    "modality": "超高分辨率航空RGB",
+    "name": "Hi-UCD / Hi-UCD mini",
+    "size_note": "全量40,800对、0.1m；mini另版",
+    "source_ids": [
+      "hi"
+    ],
+    "tasks": [
+      "T04"
+    ]
+  },
+  "hls-burn": {
+    "checked_date": "2026-12-05",
+    "id": "hls-burn",
+    "input_contract": "512芯片；新非重叠train/val/test；测试火烧IoU与mIoU不能混写",
+    "labels": "火烧二值及无效",
+    "modality": "HLS六波段30m单时相",
+    "name": "HLS Burn Scars（Prithvi划分）",
+    "source_ids": [
+      "prithvi-burn"
+    ],
+    "tasks": [
+      "T09"
+    ]
+  },
+  "hrscd": {
+    "checked_date": "2026-12-05",
+    "id": "hrscd",
+    "input_contract": "UrbanAtlas栅格化粗语义；人工地表不能细拆建筑/道路",
+    "labels": "变化二值；地类0无信息/1人工地表/2农业/3森林/4湿地/5水",
+    "license": "CC BY-NC-SA；影像与制图源许可另保留",
+    "modality": "双期RGB航空",
+    "name": "HRSCD",
+    "size_note": "291对；2006/2012",
+    "source_ids": [
+      "hrscd"
+    ],
+    "tasks": [
+      "T04",
+      "T05",
+      "T06"
+    ]
+  },
+  "italy": {
+    "checked_date": "2026-12-05",
+    "id": "italy",
+    "input_contract": "内置示例可做原算法复现；BMP不能证明满足当前严格地理/辐射输入契约",
+    "labels": "内置Italy_gt.bmp二值参考图",
+    "modality": "作者提供双期BMP；完整传感器元信息待核实",
+    "name": "Italy（IRG内置版）",
+    "source_ids": [
+      "irg",
+      "irgdemo"
+    ],
+    "tasks": [
+      "T13"
+    ]
+  },
+  "kuro": {
+    "checked_date": "2026-12-05",
+    "id": "kuro",
+    "input_contract": "GRD与SLC不可互换；检查DEM/slope、极化、归一化和日期槽；v1/v2切分冻结",
+    "labels": "洪水/水域任务，精确类编码和时间槽需按配置",
+    "modality": "多时相SAR GRD或SLC产品",
+    "name": "Kuro Siwo v2",
+    "source_ids": [
+      "kuro"
+    ],
+    "tasks": [
+      "T08"
+    ]
+  },
+  "l4s": {
+    "checked_date": "2026-12-05",
+    "id": "l4s",
+    "input_contract": "128×128；3799/245/800；公开训练标签，验证/测试发布状态另核；不是双时相新增滑坡",
+    "labels": "单时相滑坡分割",
+    "modality": "单时相S2＋坡度/DEM共14通道",
+    "name": "Landslide4Sense",
+    "source_ids": [
+      "l4s"
+    ],
+    "tasks": [
+      "T10"
+    ]
+  },
+  "landsat-scd": {
+    "checked_date": "2026-12-05",
+    "id": "landsat-scd",
+    "input_contract": "Open-CD给出下载入口；不能从名字断定原始波段数或复用13波段权重",
+    "labels": "语义地类/转换；非OSCD同字典",
+    "modality": "Landsat语义变化影像；发布包通道本轮未核实",
+    "name": "Landsat-SCD",
+    "resource_status": "发布页读取失败；暂不认定输入适配或任务权重可用",
+    "source_ids": [
+      "land-scd",
+      "opencd"
+    ],
+    "tasks": [
+      "T14",
+      "T04"
+    ]
+  },
+  "landsat-ts": {
+    "checked_date": "2026-12-05",
+    "id": "landsat-ts",
+    "input_contract": "COLD/S-CCD需密集观测；LandTrendr需年度合成；不能以两张图替代",
+    "labels": "需另配扰动日期/原因真值",
+    "modality": "密集多波段SR＋QA＋观测日期",
+    "name": "Landsat/HLS密集时序",
+    "source_ids": [
+      "cold",
+      "lt",
+      "ccdc"
+    ],
+    "tasks": [
+      "T07",
+      "T16"
+    ]
+  },
+  "levir": {
+    "checked_date": "2026-12-05",
+    "domain": "美国建筑，近天底视角",
+    "id": "levir",
+    "input_contract": "原图/裁片划分必须冻结；不能和LEVIR-CD+或LEVIR-MCI当成同一个独立测试域",
+    "labels": "建筑变化二值",
+    "license": "数据许可待单独核对",
+    "modality": "双期RGB高分辨率光学",
+    "name": "LEVIR-CD",
+    "size_note": "637对1024×1024原图（常用256裁片协议须另记）",
+    "source_ids": [
+      "tiny",
+      "bit",
+      "cf"
+    ],
+    "tasks": [
+      "T01",
+      "T18"
+    ]
+  },
+  "levir-mci": {
+    "checked_date": "2026-12-05",
+    "id": "levir-mci",
+    "independence": "既有建筑评估已反复查看；与LEVIR系列地理/训练重叠须审计，不能当全新域外证据",
+    "input_contract": "当前服务256RGB；建筑/道路投影分开计分；不是全地类from-to",
+    "labels": "0背景/未变化、1道路变化、2建筑变化；另有Caption",
+    "modality": "双期RGB光学",
+    "name": "LEVIR-MCI",
+    "source_ids": [
+      "mci"
+    ],
+    "tasks": [
+      "T01",
+      "T02"
+    ]
+  },
+  "levirplus": {
+    "checked_date": "2026-12-05",
+    "id": "levirplus",
+    "input_contract": "不是LEVIR-CD的别名；冻结数据版本/分区，审计相互重叠",
+    "labels": "建筑变化二值",
+    "modality": "双期RGB光学",
+    "name": "LEVIR-CD+",
+    "source_ids": [
+      "s2",
+      "mamba",
+      "bifa"
+    ],
+    "tasks": [
+      "T01"
+    ]
+  },
+  "mtbs": {
+    "checked_date": "2026-12-05",
+    "id": "mtbs",
+    "input_contract": "美国大火门槛造成覆盖偏差；GT部分基于光谱指数，不是完全独立实测真值",
+    "labels": "火烧边界、连续指数、烈度等级",
+    "modality": "Landsat等多时相及事件产品",
+    "name": "MTBS",
+    "source_ids": [
+      "mtbs"
+    ],
+    "tasks": [
+      "T09"
+    ]
+  },
+  "multi3d": {
+    "checked_date": "2026-12-05",
+    "id": "multi3d",
+    "input_contract": "同坐标系/单位/密度、遮挡共同有效域；城市摄影测量含模拟变化；不能当纯真实遥感测试",
+    "labels": "几何变化GT；Vineyard条目明确无变化GT",
+    "license": "CC BY-NC-SA4.0（作者说明）",
+    "modality": "多传感器/多场景配准点云",
+    "name": "MultiChange3D",
+    "source_ids": [
+      "3d",
+      "m3c2"
+    ],
+    "tasks": [
+      "T17"
+    ]
+  },
+  "oscd": {
+    "checked_date": "2026-12-05",
+    "id": "oscd",
+    "input_contract": "24对、14训练10测试；10/20/60m混合波段；按训练协议重采样归一化",
+    "labels": "城市人工变化，如建筑/道路；非全类变化",
+    "modality": "双时相S2 L1C 13波段",
+    "name": "OSCD",
+    "source_ids": [
+      "oscd",
+      "fcs"
+    ],
+    "tasks": [
+      "T14"
+    ]
+  },
+  "ottawa": {
+    "checked_date": "2026-12-05",
+    "id": "ottawa",
+    "input_contract": "已处理图像的单位、定标和极化不能靠PNG外观推断；当前严格工具不能直接代替sigma0数据",
+    "labels": "二值变化",
+    "modality": "双时相SAR基准裁片",
+    "name": "Ottawa SAR（Gao发布版）",
+    "source_ids": [
+      "sar-data",
+      "safnet"
+    ],
+    "tasks": [
+      "T12"
+    ]
+  },
+  "qfabric": {
+    "access": "原项目页读取失败；当前发布卡人工审批；原作者关联和影像授权待复核",
+    "checked_date": "2026-12-05",
+    "id": "qfabric",
+    "input_contract": "可栅格化多边形，但需日期绑定/对象ID/类别映射；非现成MCI道路GT",
+    "labels": "变化多边形、工程/道路等变化类型、施工状态与上下文",
+    "modality": "五日期WorldView影像序列",
+    "name": "QFabric",
+    "size_note": "论文：504地点、100城市、约45万多边形",
+    "source_ids": [
+      "qfabric",
+      "qfabric-card"
+    ],
+    "tasks": [
+      "T02",
+      "T04"
+    ]
+  },
+  "river": {
+    "checked_date": "2026-12-05",
+    "id": "river",
+    "input_contract": "不能从论文198通道说明猜波长或FWHM；当前HyperSIGMA已查列表未含River",
+    "labels": "二值变化；原始标签/发布版本待核",
+    "modality": "双时相高光谱",
+    "name": "River（高光谱）",
+    "resource_status": "本轮未确认作者数据包或可直接推理的完整任务权重",
+    "source_ids": [
+      "hyper"
+    ],
+    "tasks": [
+      "T15"
+    ]
+  },
+  "s2crop": {
+    "checked_date": "2026-12-05",
+    "id": "s2crop",
+    "input_contract": "日期排序、QA、波段顺序及增量状态绑定；历史和后续观测不重叠",
+    "labels": "教程样例时序，不是带完整作物真值的分类基准",
+    "modality": "多日期六波段缩放反射率＋QA",
+    "name": "pyxccd作者S2农业点历史",
+    "source_ids": [
+      "cold"
+    ],
+    "tasks": [
+      "T07"
+    ]
+  },
+  "s2looking": {
+    "checked_date": "2026-12-05",
+    "domain": "农村/侧视建筑",
+    "id": "s2looking",
+    "input_contract": "侧视、遮挡与视差；切块不能当作几何校正",
+    "labels": "建筑新增/拆除标注；二值投影需说明",
+    "modality": "双期RGB侧视卫星",
+    "name": "S2Looking",
+    "source_ids": [
+      "s2",
+      "changer",
+      "ban"
+    ],
+    "tasks": [
+      "T01",
+      "T18"
+    ]
+  },
+  "second": {
+    "checked_date": "2026-12-05",
+    "id": "second",
+    "input_contract": "512×512；变化区前后类别与全覆盖地类图不同",
+    "labels": "未变化编码＋六地类：非植被地表、树、低植被、水、建筑、运动场",
+    "modality": "双期RGB航空",
+    "name": "SECOND",
+    "size_note": "4662对；杭州/成都/上海等",
+    "source_ids": [
+      "second",
+      "mamba"
+    ],
+    "tasks": [
+      "T04"
+    ]
+  },
+  "sen1": {
+    "access": "官方GCS含checkpoints与splits；README某处桶名拼写不同，以实际目录为准",
+    "checked_date": "2026-12-05",
+    "id": "sen1",
+    "input_contract": "区分手标/弱标与事件划分；SAR和光学模型读取的是不同模态",
+    "labels": "水/非水/-1无效；不是均有前后新增淹水GT",
+    "modality": "S1 VV/VH dB＋S2 L1C多波段",
+    "name": "Sen1Floods11",
+    "size_note": "512×512；S1 2波段，S2 13波段；10m",
+    "source_ids": [
+      "sen1",
+      "prithvi-flood"
+    ],
+    "tasks": [
+      "T08"
+    ]
+  },
+  "shuguang": {
+    "checked_date": "2026-12-05",
+    "id": "shuguang",
+    "input_contract": "IRG demo有命名分支，但README未提供直接包；不能仅靠地名自动适配",
+    "labels": "二值变化，标签依据待核实",
+    "modality": "异构基准（具体传感器/单位本轮未核实）",
+    "name": "Shuguang",
+    "source_ids": [
+      "irgdemo"
+    ],
+    "tasks": [
+      "T13"
+    ]
+  },
+  "sysu": {
+    "checked_date": "2026-12-05",
+    "id": "sysu",
+    "input_contract": "256×256；不能只按建筑标签打分",
+    "labels": "建筑、施工、植被、道路、海上施工等混合变化",
+    "modality": "双期RGB航空",
+    "name": "SYSU-CD",
+    "size_note": "20,000对；0.5m；香港2007–2014",
+    "source_ids": [
+      "sysu",
+      "dsam"
+    ],
+    "tasks": [
+      "T03"
+    ]
+  },
+  "urbanflood": {
+    "checked_date": "2026-12-05",
+    "checkpoint_note": "作者说明仅发布数据，基线使用标准SMP，未附训练脚本",
+    "id": "urbanflood",
+    "input_contract": "SAR幅度比值不能代替相干性通道；事件独立拆分；测试裁片256与原场景分开",
+    "labels": "城市/开阔区洪水",
+    "modality": "S1强度＋干涉相干性",
+    "name": "UrbanSARFloods",
+    "size_note": "README：8879个512芯片、18事件",
+    "source_ids": [
+      "urbanflood"
+    ],
+    "tasks": [
+      "T08"
+    ]
+  },
+  "valaiscd": {
+    "checked_date": "2026-12-05",
+    "dates": [
+      2017,
+      2023
+    ],
+    "gsd_m": 0.5,
+    "id": "valaiscd",
+    "input_size": [
+      256,
+      256
+    ],
+    "label_method": "SwissTLM3D vector footprints; date mismatch may affect supervision",
+    "labels": "binary building-footprint change",
+    "license": "MIT on publisher dataset card",
+    "modality": "registered aerial RGB image pairs",
+    "name": "ValaisCD",
+    "source_url": "https://huggingface.co/datasets/EPFL-ECEO/ValaisCD/tree/dbf58176968d17c964cfda960a314b243f73ca8b",
+    "split": {
+      "test": "Martigny",
+      "training": "Sion",
+      "validation": "Sierre"
+    },
+    "tasks": [
+      "T01"
+    ]
+  },
+  "whu": {
+    "checked_date": "2026-12-05",
+    "domain": "航空城市建筑，影像域不同于LEVIR",
+    "id": "whu",
+    "input_contract": "原始大幅图/常见256裁片版本、空间划分不能混用",
+    "labels": "建筑变化二值",
+    "modality": "双期RGB航空",
+    "name": "WHU-CD",
+    "source_ids": [
+      "tiny",
+      "mamba"
+    ],
+    "tasks": [
+      "T01"
+    ]
+  },
+  "worldflood": {
+    "checked_date": "2026-12-05",
+    "id": "worldflood",
+    "input_contract": "单时相水域→新增淹水需前期水体或永久水体证据；各通道配置不同",
+    "labels": "水/陆地/云等多输出分割",
+    "license": "模型/数据CC BY-NC 4.0；软件LGPL3",
+    "modality": "单时相S2/Landsat多光谱",
+    "name": "WorldFloodsV2",
+    "source_ids": [
+      "worldflood",
+      "worldflood-weights"
+    ],
+    "tasks": [
+      "T08"
+    ]
+  },
+  "xbd": {
+    "checked_date": "2026-12-05",
+    "id": "xbd",
+    "input_contract": "通常1024图像；灾种/事件分组；毁损等级不等于二值建筑变化",
+    "labels": "建筑实例/定位＋四级毁损",
+    "modality": "灾前灾后高分辨率RGB",
+    "name": "xBD / xView2",
+    "source_ids": [
+      "changeos",
+      "mamba"
+    ],
+    "tasks": [
+      "T11"
+    ]
+  },
+  "yellow": {
+    "checked_date": "2026-12-05",
+    "id": "yellow",
+    "input_contract": "2008/2009、single/four look斑点不同；Yellow River同名数据须绑下载版本",
+    "labels": "二值变化",
+    "modality": "RADARSAT-2双时相SAR",
+    "name": "Yellow River SAR（Gao发布版）",
+    "source_ids": [
+      "sar-data"
+    ],
+    "tasks": [
+      "T12"
+    ]
+  }
+}

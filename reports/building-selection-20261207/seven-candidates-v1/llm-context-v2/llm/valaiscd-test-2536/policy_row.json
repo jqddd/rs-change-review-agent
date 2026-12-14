@@ -1,0 +1,23 @@
+{
+  "study_sha256": "1ac08dc7f999ac4f0026196631d1e1b21e730664cc7575f13fddbe0a03a5ab2b",
+  "row": {
+    "dataset_id": "valaiscd",
+    "id": "test-2536",
+    "strategy": "llm_agent",
+    "selected_tool": null,
+    "accepted": false,
+    "model_calls": 2,
+    "model_seconds": 0.251279500007513,
+    "scheduler_seconds": 6.346492999990005,
+    "estimated_inference_and_scheduler_seconds": 6.597772499997518,
+    "reason": "主模型 rs_changeformer_levir_detect_buildings（参考F1=0.688，最高）实际预测为全背景（changed_pixels=0/65536），rs_evaluate_result 判定 state=all_background，属退化结果；唯一合规备选 rs_mci_detect_buildings（参考F1=0.577）同样输出全背景，且两者源预测 SHA256 完全一致（39962cd5…6daf），说明为同一退化预测，无有效变化证据。两候选均已保留，按策略转人工复核。限制：配准状态 unknown；结果为已验证预测回放而非实时推理；参考F1来自开发/复验协议，非盲测泛化精度；像素数不等于栋数。产物路径：主 D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm-context-v2\\llm\\valaiscd-test-2536\\artifacts\\4c239b48\\mask_label.png；备选 D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm-context-v2\\llm\\valaiscd-test-2536\\artifacts\\cde550b3\\mask_label.png；质量检查 D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm-context-v2\\llm\\valaiscd-test-2536\\artifacts\\41d4d366\\result.json"
+  },
+  "metadata": {
+    "sample": "valaiscd-test-2536",
+    "execution_status": "completed",
+    "model_attempts": 2,
+    "accepted": false,
+    "agent_record": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm-context-v2\\llm\\valaiscd-test-2536\\agent_result.json",
+    "decision_parsing": "strict_json"
+  }
+}

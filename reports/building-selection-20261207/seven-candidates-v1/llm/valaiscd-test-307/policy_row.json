@@ -1,0 +1,22 @@
+{
+  "study_sha256": "1ac08dc7f999ac4f0026196631d1e1b21e730664cc7575f13fddbe0a03a5ab2b",
+  "row": {
+    "dataset_id": "valaiscd",
+    "id": "test-307",
+    "strategy": "llm_agent",
+    "selected_tool": null,
+    "accepted": false,
+    "model_calls": 2,
+    "model_seconds": 0.30492209999647457,
+    "scheduler_seconds": 5.600563100000727,
+    "estimated_inference_and_scheduler_seconds": 5.905485199997202,
+    "reason": "参考F1≥0.5的候选为 rs_changeformer_levir_detect_buildings（0.6883）与 rs_mci_detect_buildings（0.5774），按F1选前者为主模型；实际预测经 rs_evaluate_result 检查为全背景（前景像素0/65536）退化，唯一合规备选 rs_mci_detect_buildings 亦为全背景（changed_pixels=0），两候选均退化，故保留候选并转人工。主模型掩膜：D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\valaiscd-test-307\\artifacts\\8a91ceda\\mask_label.png；备选掩膜：D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\valaiscd-test-307\\artifacts\\369e83e8\\mask_label.png；评估记录：D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\valaiscd-test-307\\artifacts\\4f97f593\\result.json。限制：均为已验证预测回放而非新推理；参考成绩来自开发/复验划分，非盲测泛化结论；对齐状态未知；像素数不等于栋数。"
+  },
+  "metadata": {
+    "sample": "valaiscd-test-307",
+    "execution_status": "completed",
+    "model_attempts": 2,
+    "accepted": false,
+    "agent_record": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\valaiscd-test-307\\agent_result.json"
+  }
+}

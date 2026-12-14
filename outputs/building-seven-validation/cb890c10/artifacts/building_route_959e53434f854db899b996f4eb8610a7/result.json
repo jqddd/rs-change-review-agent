@@ -1,0 +1,393 @@
+{
+  "schema_version": "0.1",
+  "run_id": "building_route_959e53434f854db899b996f4eb8610a7",
+  "summary": "building_route",
+  "artifacts": [
+    {
+      "kind": "run_record",
+      "path": "D:\\AIProjects\\Change-Agent\\outputs\\building-seven-validation\\cb890c10\\artifacts\\building_route_959e53434f854db899b996f4eb8610a7\\result.json"
+    }
+  ],
+  "diagnostics": {
+    "decision": "route_using_local_reference",
+    "declared_dataset_id": "levir-mci",
+    "primary": {
+      "tool": "rs_snunet_c16_detect_buildings",
+      "training_dataset_id": "levir",
+      "input_size": [
+        256,
+        256
+      ],
+      "checkpoint_sha256": "314d74b0b16261e6d0917b995673de660c7b13e02e475aeec019dca9e98ef671",
+      "status": "measured_candidate",
+      "evidence": {
+        "checkpoint_components": [
+          "314d74b0b16261e6d0917b995673de660c7b13e02e475aeec019dca9e98ef671"
+        ],
+        "checkpoint_sha256": "314d74b0b16261e6d0917b995673de660c7b13e02e475aeec019dca9e98ef671",
+        "dataset_id": "levir-mci",
+        "evidence_limit": "Reused LEVIR-MCI 24/48 tile split and ValaisCD Sierre24/Martigny128 geographic split. All samples had previous evaluations. Development/revalidation, not a new blind generalization claim. No threshold search.",
+        "mean_inference_seconds": 0.10516317500029497,
+        "metrics": {
+          "f1": 0.9397549166264707,
+          "fn": 5265,
+          "fp": 4602,
+          "image_count": 24,
+          "iou": 0.8863563070118862,
+          "pixel_accuracy": 0.9937267303466797,
+          "precision": 0.9435745901739845,
+          "recall": 0.935966043151468,
+          "specificity": 0.996912739611523,
+          "tn": 1486040,
+          "tp": 76957
+        },
+        "protocol_id": "f573f02ec3a6b261e66d68dfbbc995d28c172d2c3bc1aa648e0bcbbfeac990cf",
+        "sample_count": 24,
+        "source": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\study.json",
+        "subset_role": "routing_reference",
+        "task": "building_change",
+        "tool": "rs_snunet_c16_detect_buildings"
+      },
+      "reason": "matching_task_dataset_and_checkpoint_with_local_measurement"
+    },
+    "secondary": {
+      "tool": "rs_ddpm_cd_detect_buildings",
+      "training_dataset_id": "levir",
+      "input_size": [
+        256,
+        256
+      ],
+      "checkpoint_sha256": "ed871000590ca88986b33b568705782643f4e972cb3374a28c35cb120e55197c",
+      "status": "measured_candidate",
+      "evidence": {
+        "checkpoint_components": [
+          "fbc657dad536ec4ee7a43599d9d6f497d68dda7ebff49fa6d3af66f3432d56df",
+          "ed871000590ca88986b33b568705782643f4e972cb3374a28c35cb120e55197c"
+        ],
+        "checkpoint_sha256": "ed871000590ca88986b33b568705782643f4e972cb3374a28c35cb120e55197c",
+        "dataset_id": "levir-mci",
+        "evidence_limit": "Reused LEVIR-MCI 24/48 tile split and ValaisCD Sierre24/Martigny128 geographic split. All samples had previous evaluations. Development/revalidation, not a new blind generalization claim. No threshold search.",
+        "mean_inference_seconds": 1.4326104833313973,
+        "metrics": {
+          "f1": 0.9373086552976339,
+          "fn": 4917,
+          "fp": 5424,
+          "image_count": 24,
+          "iou": 0.8820140109075143,
+          "pixel_accuracy": 0.9934253692626953,
+          "precision": 0.9344365337427021,
+          "recall": 0.9401984870229378,
+          "specificity": 0.9963612993596048,
+          "tn": 1485218,
+          "tp": 77305
+        },
+        "protocol_id": "f573f02ec3a6b261e66d68dfbbc995d28c172d2c3bc1aa648e0bcbbfeac990cf",
+        "sample_count": 24,
+        "source": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\study.json",
+        "subset_role": "routing_reference",
+        "task": "building_change",
+        "tool": "rs_ddpm_cd_detect_buildings"
+      },
+      "reason": "matching_task_dataset_and_checkpoint_with_local_measurement"
+    },
+    "candidates": [
+      {
+        "tool": "rs_tinycd_detect_buildings",
+        "training_dataset_id": "levir",
+        "input_size": [
+          256,
+          256
+        ],
+        "checkpoint_sha256": "743645b87199c96bd0c3271ae5df6f0918b3f1d84618dfb9396843ca08ee4a3e",
+        "status": "measured_candidate",
+        "evidence": {
+          "checkpoint_components": [
+            "743645b87199c96bd0c3271ae5df6f0918b3f1d84618dfb9396843ca08ee4a3e"
+          ],
+          "checkpoint_sha256": "743645b87199c96bd0c3271ae5df6f0918b3f1d84618dfb9396843ca08ee4a3e",
+          "dataset_id": "levir-mci",
+          "evidence_limit": "Reused LEVIR-MCI 24/48 tile split and ValaisCD Sierre24/Martigny128 geographic split. All samples had previous evaluations. Development/revalidation, not a new blind generalization claim. No threshold search.",
+          "mean_inference_seconds": 0.08949568749812897,
+          "metrics": {
+            "f1": 0.9335125393285885,
+            "fn": 5821,
+            "fp": 5062,
+            "image_count": 24,
+            "iou": 0.8753150634709683,
+            "pixel_accuracy": 0.9930807749430338,
+            "precision": 0.9378613603721935,
+            "recall": 0.9292038627131425,
+            "specificity": 0.996604147743053,
+            "tn": 1485580,
+            "tp": 76401
+          },
+          "protocol_id": "f573f02ec3a6b261e66d68dfbbc995d28c172d2c3bc1aa648e0bcbbfeac990cf",
+          "sample_count": 24,
+          "source": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\study.json",
+          "subset_role": "routing_reference",
+          "task": "building_change",
+          "tool": "rs_tinycd_detect_buildings"
+        },
+        "reason": "matching_task_dataset_and_checkpoint_with_local_measurement"
+      },
+      {
+        "tool": "rs_tinycd_whu_detect_buildings",
+        "training_dataset_id": "whu",
+        "input_size": [
+          256,
+          256
+        ],
+        "checkpoint_sha256": "13759cd8ccaa1397ad086a848f6d306ccc51df1ae468aecdfc2a7722fc5a8fb4",
+        "status": "measured_candidate",
+        "evidence": {
+          "checkpoint_components": [
+            "13759cd8ccaa1397ad086a848f6d306ccc51df1ae468aecdfc2a7722fc5a8fb4"
+          ],
+          "checkpoint_sha256": "13759cd8ccaa1397ad086a848f6d306ccc51df1ae468aecdfc2a7722fc5a8fb4",
+          "dataset_id": "levir-mci",
+          "evidence_limit": "Reused LEVIR-MCI 24/48 tile split and ValaisCD Sierre24/Martigny128 geographic split. All samples had previous evaluations. Development/revalidation, not a new blind generalization claim. No threshold search.",
+          "mean_inference_seconds": 0.1687362291656124,
+          "metrics": {
+            "f1": 0.6187562037406114,
+            "fn": 42638,
+            "fp": 6141,
+            "image_count": 24,
+            "iou": 0.44797030431289114,
+            "pixel_accuracy": 0.9689871470133463,
+            "precision": 0.8656971022416621,
+            "recall": 0.4814283281846708,
+            "specificity": 0.9958802985559242,
+            "tn": 1484501,
+            "tp": 39584
+          },
+          "protocol_id": "f573f02ec3a6b261e66d68dfbbc995d28c172d2c3bc1aa648e0bcbbfeac990cf",
+          "sample_count": 24,
+          "source": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\study.json",
+          "subset_role": "routing_reference",
+          "task": "building_change",
+          "tool": "rs_tinycd_whu_detect_buildings"
+        },
+        "reason": "matching_task_dataset_and_checkpoint_with_local_measurement"
+      },
+      {
+        "tool": "rs_changer_s2looking_detect_buildings",
+        "training_dataset_id": "s2looking",
+        "input_size": [
+          1024,
+          1024
+        ],
+        "status": "input_incompatible",
+        "reason": "rgb_grid_or_alignment"
+      },
+      {
+        "tool": "rs_bit_detect_buildings",
+        "training_dataset_id": "levir",
+        "input_size": [
+          256,
+          256
+        ],
+        "checkpoint_sha256": "c159ba76143447f58c9f367ce8126a0014f2e4ba218cdb97cca173952c38cb3b",
+        "status": "measured_candidate",
+        "evidence": {
+          "checkpoint_components": [
+            "c159ba76143447f58c9f367ce8126a0014f2e4ba218cdb97cca173952c38cb3b"
+          ],
+          "checkpoint_sha256": "c159ba76143447f58c9f367ce8126a0014f2e4ba218cdb97cca173952c38cb3b",
+          "dataset_id": "levir-mci",
+          "evidence_limit": "Reused LEVIR-MCI 24/48 tile split and ValaisCD Sierre24/Martigny128 geographic split. All samples had previous evaluations. Development/revalidation, not a new blind generalization claim. No threshold search.",
+          "mean_inference_seconds": 0.11317523749918716,
+          "metrics": {
+            "f1": 0.9279408327289945,
+            "fn": 4809,
+            "fp": 7214,
+            "image_count": 24,
+            "iou": 0.8655686748065656,
+            "pixel_accuracy": 0.9923559824625651,
+            "precision": 0.9147553381308566,
+            "recall": 0.9415120040864975,
+            "specificity": 0.9951604744801233,
+            "tn": 1483428,
+            "tp": 77413
+          },
+          "protocol_id": "f573f02ec3a6b261e66d68dfbbc995d28c172d2c3bc1aa648e0bcbbfeac990cf",
+          "sample_count": 24,
+          "source": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\study.json",
+          "subset_role": "routing_reference",
+          "task": "building_change",
+          "tool": "rs_bit_detect_buildings"
+        },
+        "reason": "matching_task_dataset_and_checkpoint_with_local_measurement"
+      },
+      {
+        "tool": "rs_changeformer_levir_detect_buildings",
+        "training_dataset_id": "levir",
+        "input_size": [
+          256,
+          256
+        ],
+        "checkpoint_sha256": "db0dd783c3c3f27d02f55f24fa8199d2b2b47c422c7f7bd2e4d96e2fa65d69f2",
+        "status": "measured_candidate",
+        "evidence": {
+          "checkpoint_components": [
+            "db0dd783c3c3f27d02f55f24fa8199d2b2b47c422c7f7bd2e4d96e2fa65d69f2"
+          ],
+          "checkpoint_sha256": "db0dd783c3c3f27d02f55f24fa8199d2b2b47c422c7f7bd2e4d96e2fa65d69f2",
+          "dataset_id": "levir-mci",
+          "evidence_limit": "Reused LEVIR-MCI 24/48 tile split and ValaisCD Sierre24/Martigny128 geographic split. All samples had previous evaluations. Development/revalidation, not a new blind generalization claim. No threshold search.",
+          "mean_inference_seconds": 0.15084672916782438,
+          "metrics": {
+            "f1": 0.9334675474973478,
+            "fn": 4789,
+            "fp": 6249,
+            "image_count": 24,
+            "iou": 0.8752359530241548,
+            "pixel_accuracy": 0.9929822285970052,
+            "precision": 0.9253244425324443,
+            "recall": 0.9417552479871567,
+            "specificity": 0.9958078465520226,
+            "tn": 1484393,
+            "tp": 77433
+          },
+          "protocol_id": "f573f02ec3a6b261e66d68dfbbc995d28c172d2c3bc1aa648e0bcbbfeac990cf",
+          "sample_count": 24,
+          "source": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\study.json",
+          "subset_role": "routing_reference",
+          "task": "building_change",
+          "tool": "rs_changeformer_levir_detect_buildings"
+        },
+        "reason": "matching_task_dataset_and_checkpoint_with_local_measurement"
+      },
+      {
+        "tool": "rs_snunet_c16_detect_buildings",
+        "training_dataset_id": "levir",
+        "input_size": [
+          256,
+          256
+        ],
+        "checkpoint_sha256": "314d74b0b16261e6d0917b995673de660c7b13e02e475aeec019dca9e98ef671",
+        "status": "measured_candidate",
+        "evidence": {
+          "checkpoint_components": [
+            "314d74b0b16261e6d0917b995673de660c7b13e02e475aeec019dca9e98ef671"
+          ],
+          "checkpoint_sha256": "314d74b0b16261e6d0917b995673de660c7b13e02e475aeec019dca9e98ef671",
+          "dataset_id": "levir-mci",
+          "evidence_limit": "Reused LEVIR-MCI 24/48 tile split and ValaisCD Sierre24/Martigny128 geographic split. All samples had previous evaluations. Development/revalidation, not a new blind generalization claim. No threshold search.",
+          "mean_inference_seconds": 0.10516317500029497,
+          "metrics": {
+            "f1": 0.9397549166264707,
+            "fn": 5265,
+            "fp": 4602,
+            "image_count": 24,
+            "iou": 0.8863563070118862,
+            "pixel_accuracy": 0.9937267303466797,
+            "precision": 0.9435745901739845,
+            "recall": 0.935966043151468,
+            "specificity": 0.996912739611523,
+            "tn": 1486040,
+            "tp": 76957
+          },
+          "protocol_id": "f573f02ec3a6b261e66d68dfbbc995d28c172d2c3bc1aa648e0bcbbfeac990cf",
+          "sample_count": 24,
+          "source": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\study.json",
+          "subset_role": "routing_reference",
+          "task": "building_change",
+          "tool": "rs_snunet_c16_detect_buildings"
+        },
+        "reason": "matching_task_dataset_and_checkpoint_with_local_measurement"
+      },
+      {
+        "tool": "rs_ddpm_cd_detect_buildings",
+        "training_dataset_id": "levir",
+        "input_size": [
+          256,
+          256
+        ],
+        "checkpoint_sha256": "ed871000590ca88986b33b568705782643f4e972cb3374a28c35cb120e55197c",
+        "status": "measured_candidate",
+        "evidence": {
+          "checkpoint_components": [
+            "fbc657dad536ec4ee7a43599d9d6f497d68dda7ebff49fa6d3af66f3432d56df",
+            "ed871000590ca88986b33b568705782643f4e972cb3374a28c35cb120e55197c"
+          ],
+          "checkpoint_sha256": "ed871000590ca88986b33b568705782643f4e972cb3374a28c35cb120e55197c",
+          "dataset_id": "levir-mci",
+          "evidence_limit": "Reused LEVIR-MCI 24/48 tile split and ValaisCD Sierre24/Martigny128 geographic split. All samples had previous evaluations. Development/revalidation, not a new blind generalization claim. No threshold search.",
+          "mean_inference_seconds": 1.4326104833313973,
+          "metrics": {
+            "f1": 0.9373086552976339,
+            "fn": 4917,
+            "fp": 5424,
+            "image_count": 24,
+            "iou": 0.8820140109075143,
+            "pixel_accuracy": 0.9934253692626953,
+            "precision": 0.9344365337427021,
+            "recall": 0.9401984870229378,
+            "specificity": 0.9963612993596048,
+            "tn": 1485218,
+            "tp": 77305
+          },
+          "protocol_id": "f573f02ec3a6b261e66d68dfbbc995d28c172d2c3bc1aa648e0bcbbfeac990cf",
+          "sample_count": 24,
+          "source": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\study.json",
+          "subset_role": "routing_reference",
+          "task": "building_change",
+          "tool": "rs_ddpm_cd_detect_buildings"
+        },
+        "reason": "matching_task_dataset_and_checkpoint_with_local_measurement"
+      },
+      {
+        "tool": "rs_mci_detect_buildings",
+        "training_dataset_id": "levir-mci",
+        "input_size": [
+          256,
+          256
+        ],
+        "checkpoint_sha256": "34c6926342c40fdd6d50b43d50257cb46cb6b61763448de9ee551828a64b3eb9",
+        "status": "measured_candidate",
+        "evidence": {
+          "checkpoint_components": [
+            "34c6926342c40fdd6d50b43d50257cb46cb6b61763448de9ee551828a64b3eb9"
+          ],
+          "checkpoint_sha256": "34c6926342c40fdd6d50b43d50257cb46cb6b61763448de9ee551828a64b3eb9",
+          "dataset_id": "levir-mci",
+          "evidence_limit": "Reused LEVIR-MCI 24/48 tile split and ValaisCD Sierre24/Martigny128 geographic split. All samples had previous evaluations. Development/revalidation, not a new blind generalization claim. No threshold search.",
+          "mean_inference_seconds": 0.27704928750123753,
+          "metrics": {
+            "f1": 0.9310197008941778,
+            "fn": 5121,
+            "fp": 6304,
+            "image_count": 24,
+            "iou": 0.8709418701850303,
+            "pixel_accuracy": 0.9927361806233724,
+            "precision": 0.9244170013788142,
+            "recall": 0.9377173992362141,
+            "specificity": 0.9957709496981837,
+            "tn": 1484338,
+            "tp": 77101
+          },
+          "protocol_id": "f573f02ec3a6b261e66d68dfbbc995d28c172d2c3bc1aa648e0bcbbfeac990cf",
+          "sample_count": 24,
+          "source": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\study.json",
+          "subset_role": "routing_reference",
+          "task": "building_change",
+          "tool": "rs_mci_detect_buildings"
+        },
+        "reason": "matching_task_dataset_and_checkpoint_with_local_measurement"
+      }
+    ],
+    "reason": "reference_evidence_passed",
+    "minimum_reference_f1": 0.5,
+    "evidence_comparable": true,
+    "secondary_budget": 1,
+    "scope": "building_change; dataset identity supplied by caller, local references have stated limits",
+    "reference_evidence_path": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\reference_evidence.json",
+    "deployment_scope": "Caller-selected experimental references"
+  },
+  "warnings": [],
+  "elapsed_seconds": 0.0,
+  "provenance": {
+    "algorithm": "building_route",
+    "scope": "domain review"
+  }
+}

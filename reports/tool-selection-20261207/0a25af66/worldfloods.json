@@ -1,0 +1,113 @@
+{
+  "task_id": "T08",
+  "declared_dataset_id": null,
+  "operation": "detect",
+  "decision": "candidates_available",
+  "compatible_tools": [
+    "rs_worldfloods_compare_optical_water"
+  ],
+  "candidates": [
+    {
+      "model_id": "R052",
+      "checkpoint_id": "R052:75772dc4d5308c43f8db8f86fb6e80b1032d5444f9933195992a3cc3bedbbf19",
+      "algorithm": "FloodViT",
+      "tool": "rs_floodvit_detect_sar_floods",
+      "service": "multidomain",
+      "status": "incompatible",
+      "reasons": [
+        "task requires 'floodvit_sar', found 'worldfloods_water_pair'"
+      ],
+      "missing_conditions": [],
+      "remaining_checks": [],
+      "input_requirements": "Run official FloodViT KuroSiwo GRD weights on three dated native224x224 Sentinel-1 VV/VH sigma0 linear-power patches. Return no-water/permanent-water/flood candidates. Requires TWO pre-event images and one post-event image, not a two-date RGB pair.",
+      "output_labels": null,
+      "evaluations": [
+        {
+          "evaluation_id": "kuro-siwo-grd-fc20072a:R052:labelled_flood_scene",
+          "dataset_id": "kuro",
+          "evaluation_kind": "labelled_flood_scene",
+          "sample_count": 69,
+          "sample_unit": "image_pairs_or_chips",
+          "metrics": {
+            "f1": 0.7612183810110263,
+            "fn": 50551,
+            "fp": 77802,
+            "image_count": 69,
+            "iou": 0.6144895672832887,
+            "pixel_accuracy": 0.9608197889782095,
+            "precision": 0.7244893623048811,
+            "recall": 0.8018703383619253,
+            "specificity": 0.9742447755976515,
+            "tn": 2943022,
+            "tp": 204590
+          },
+          "path": "reports/labelled-task-coverage/kuro-siwo-grd-fc20072a/summary.json",
+          "sha256": "be9d50f2a65892232e4fed9250db56c34e6ef230971beee83eaa60ef76c8ccb2",
+          "protocol": {
+            "limit": "Shared scores use the published flood class; generic SAR change has no reference for non-flood changes. Undocumented code 3 is excluded from scoring only. Offline array scoring, without adding CRS or acquisition metadata.",
+            "scope": "All complete source records in four fixed test-shard prefixes, not the full benchmark or a geographically representative sample."
+          },
+          "weight_binding": "exact_hash",
+          "eligible_for_routing": false,
+          "cost": {
+            "device": "cuda"
+          }
+        }
+      ],
+      "reference_evidence": []
+    },
+    {
+      "model_id": "R056",
+      "checkpoint_id": "R056:f2ffb06e3d2ed71501267492e2b253548ddc113e95f40f19367e97734689f5b8",
+      "algorithm": "WorldFloodsV2 UNet WF2_unetv2_rgbi",
+      "tool": "rs_worldfloods_compare_optical_water",
+      "service": "multidomain",
+      "status": "precheck_passed",
+      "reasons": [],
+      "missing_conditions": [],
+      "remaining_checks": [
+        "Complete algorithm-specific validation, radiometry, quality masks and physical alignment"
+      ],
+      "input_requirements": "Compare two dated Sentinel-2 L1C B02/B03/B04/B08 physical-reflectance GeoTIFFs using WorldFloodsV2 UNet. Predict cloud/water per date and newly-water candidates in joint clear/valid pixels. New water is not verified flood attribution.",
+      "output_labels": null,
+      "evaluations": [],
+      "reference_evidence": []
+    },
+    {
+      "model_id": "R057",
+      "checkpoint_id": null,
+      "algorithm": "现有双期SAR功率比值基线",
+      "tool": "rs_sentinel1_detect_new_flood",
+      "service": "sar_flood",
+      "status": "incompatible",
+      "reasons": [
+        "before.sensor requires 'Sentinel-1', found 'Sentinel-2'",
+        "after.sensor requires 'Sentinel-1', found 'Sentinel-2'"
+      ],
+      "missing_conditions": [
+        "after.radiometric_calibrated",
+        "after.terrain_corrected",
+        "before.radiometric_calibrated",
+        "before.terrain_corrected",
+        "event_date",
+        "permanent_water.path",
+        "policy_profile",
+        "pre_event_water.path",
+        "slope.path",
+        "task_id",
+        "valid_mask"
+      ],
+      "remaining_checks": [
+        "Complete algorithm-specific validation, radiometry, quality masks and physical alignment"
+      ],
+      "input_requirements": "Compute after/before LINEAR power-ratio flood candidates and explicit water/terrain/component filters. Outputs continuous ratio/dB change, candidate GeoTIFFs, validity mask and provenance. Not a dB-value ratio, raw SAR processor or confirmed/vegetation-covered/urban flood detector.",
+      "output_labels": null,
+      "evaluations": [],
+      "reference_evidence": []
+    }
+  ],
+  "recommended_tool": null,
+  "selection_contract_sha256": "782253c5cde59588544d5f1976dbf16b72dde8eed03c2ec1b264e6830abeec5e",
+  "scope": "Task and input prechecks with local file/header verification. Dataset identity is caller-declared. Candidate order follows registry IDs. Model tools perform complete validation.",
+  "recommendation_requirement": "Exact-domain frozen routing references and a task-specific selection policy"
+}

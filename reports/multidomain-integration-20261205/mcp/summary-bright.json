@@ -1,0 +1,16 @@
+{
+  "cases": [
+    {
+      "case": "bright",
+      "tool": "rs_changemamba_bright_assess_damage",
+      "inference_succeeded": false,
+      "contract_passed": true,
+      "expected_error": "Checkpoint incompatible",
+      "scope": "synthetic uint8 optical/SAR-format contract fixture, not acquired disaster data",
+      "record": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\mcp\\bright\\invocations.json",
+      "error": "RuntimeError: Error executing tool rs_changemamba_bright_assess_damage: changemamba_bright: ValueError: Checkpoint incompatible: missing=['decoder_building.stage_blocks.3.1.mlp.fc1.bias', 'decoder_building.stage_blocks.3.1.mlp.fc1.weight', 'decoder_building.stage_blocks.3.1.mlp.fc2.bias', 'decoder_building.stage_blocks.3.1.mlp.fc2.weight', 'decoder_building.stage_blocks.3.1.norm.bias', 'decoder_building.stage_blocks.3.1.norm.weight', 'decoder_building.stage_blocks.3.1.norm2.bias', 'decoder_building.stage_blocks.3.1.norm2.weight', 'decoder_building.stage_blocks.3.1.op.A_logs', 'decoder_building.stage_blocks.3.1.op.Ds', 'decoder_building.stage_blocks.3.1.op.conv2d.weight', 'decoder_building.stage_blocks.3.1.op.dt_projs_bias', 'decoder_building.stage_blocks.3.1.op.dt_projs_weight', 'decoder_building.stage_blocks.3.1.op.in_proj.weight', 'decoder_building.stage_blocks.3.1.op.out_norm.bias', 'decoder_building.stage_blocks.3.1.op.out_norm.weight', 'decoder_building.stage_blocks.3.1.op.out_proj.weight', 'decoder_building.stage_blocks.3.1.op.x_proj_weight'], unexpected=['decoder_building.st_block_1_semantic.0.bias', 'decoder_building.st_block_1_semantic.0.weight', 'decoder_building.st_block_1_semantic.1.bias', 'decoder_building.st_block_1_semantic.1.num_batches_tracked', 'decoder_building.st_block_1_semantic.1.running_mean', 'decoder_building.st_block_1_semantic.1.running_var', 'decoder_building.st_block_1_semantic.1.weight'], mismatched=[]"
+    }
+  ],
+  "all_contract_checks_passed": true,
+  "independent_domain_accuracy_validated": false
+}

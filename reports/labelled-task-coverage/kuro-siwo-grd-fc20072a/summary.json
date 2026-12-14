@@ -1,0 +1,155 @@
+{
+  "checkpoint": {
+    "conversion": "pinned hash, restricted unpickler mapping only official torch/einops/model classes, all state_dict tensors exported",
+    "input_order": [
+      "post_VV",
+      "post_VH",
+      "pre1_VV",
+      "pre1_VH",
+      "pre2_VV",
+      "pre2_VH"
+    ],
+    "normalization_origin": "embedded checkpoint configs, not newer repository GRD/SLC defaults",
+    "original_checkpoint_sha256": "baab500abd89b7b383a675ae9b6916dcd8589b71f87c6b23444150400e56e74e",
+    "source_commit": "4347ed173c4e48f5a9d578bb5fe8453706b08e5e",
+    "source_url": "https://www.dropbox.com/scl/fi/srw7u4cw1gtxrf4xzmsh7/floodvit.pt?rlkey=snskpq1qrdav5u2jya8k2bocg&dl=1",
+    "tensor_checkpoint_sha256": "75772dc4d5308c43f8db8f86fb6e80b1032d5444f9933195992a3cc3bedbbf19",
+    "tensor_count": 280
+  },
+  "dataset": "Kuro Siwo BlackBench GRD",
+  "dataset_source": "https://huggingface.co/datasets/orion-ai-lab/Kuro-Siwo-Webdataset",
+  "device": "cuda",
+  "event_counts": {
+    "1111007": 14,
+    "1111009": 14,
+    "118": 27,
+    "492": 14
+  },
+  "floodvit_flood_scores": {
+    "f1": 0.7612183810110263,
+    "fn": 50551,
+    "fp": 77802,
+    "image_count": 69,
+    "iou": 0.6144895672832887,
+    "pixel_accuracy": 0.9608197889782095,
+    "precision": 0.7244893623048811,
+    "recall": 0.8018703383619253,
+    "specificity": 0.9742447755976515,
+    "tn": 2943022,
+    "tp": 204590
+  },
+  "floodvit_semantic": {
+    "class_ids": [
+      0,
+      1,
+      2
+    ],
+    "confusion_gt_rows": [
+      [
+        2817622,
+        24608,
+        71408
+      ],
+      [
+        9887,
+        90905,
+        6394
+      ],
+      [
+        49137,
+        1414,
+        204590
+      ]
+    ],
+    "macro_f1": 0.8485616783741733,
+    "metrics_per_class": {
+      "0": {
+        "f1": 0.9732241112871147,
+        "fn": 96016,
+        "fp": 59024,
+        "iou": 0.9478447263765608,
+        "pixel_accuracy": 0.9526734870488544,
+        "precision": 0.9794816602390423,
+        "recall": 0.9670460091473272,
+        "specificity": 0.8370974285659087,
+        "tn": 303303,
+        "tp": 2817622
+      },
+      "1": {
+        "f1": 0.8112425428243788,
+        "fn": 16281,
+        "fp": 26022,
+        "iou": 0.6824289832442496,
+        "pixel_accuracy": 0.9870868583760816,
+        "precision": 0.7774508881609893,
+        "recall": 0.8481051629877037,
+        "specificity": 0.9917880041492323,
+        "tn": 3142757,
+        "tp": 90905
+      },
+      "2": {
+        "f1": 0.7612183810110263,
+        "fn": 50551,
+        "fp": 77802,
+        "iou": 0.6144895672832887,
+        "pixel_accuracy": 0.9608197889782095,
+        "precision": 0.7244893623048811,
+        "recall": 0.8018703383619253,
+        "specificity": 0.9742447755976515,
+        "tn": 2943022,
+        "tp": 204590
+      }
+    },
+    "miou": 0.7482544256346997,
+    "valid_pixels": 3275965
+  },
+  "limit": "Shared scores use the published flood class; generic SAR change has no reference for non-flood changes. Undocumented code 3 is excluded from scoring only. Offline array scoring, without adding CRS or acquisition metadata.",
+  "revision": "6c04bdb6cab5018638778963cbeff8e1a4de1963",
+  "sample_count": 69,
+  "sar_change_flood_scores": {
+    "f1": 0.2992586993750439,
+    "fn": 103897,
+    "fp": 604406,
+    "image_count": 69,
+    "iou": 0.17595780102775066,
+    "pixel_accuracy": 0.7837879830828474,
+    "precision": 0.2001508634950043,
+    "recall": 0.5927859497297573,
+    "specificity": 0.7999201542360628,
+    "tn": 2416418,
+    "tp": 151244
+  },
+  "sar_change_policy": {
+    "calibration_status": "experimental",
+    "degenerate_otsu_behavior": "use_minimum_change_db",
+    "description": "Engineering baseline only: scene-adaptive Otsu plus an uncalibrated 2dB minimum floor. Degenerate distributions explicitly use that floor. No semantic/cause or operating-accuracy claim.",
+    "direction": "both",
+    "method": "prepared_sar_after_minus_before_db",
+    "minimum_change_db": 2.0,
+    "otsu_bins": 256,
+    "otsu_min_dynamic_range_db": 0.5,
+    "otsu_min_valid_pixels": 32,
+    "profile_id": "sar-change-otsu-floor-research-v1",
+    "schema_version": "0.1",
+    "threshold_strategy": "otsu"
+  },
+  "scope": "All complete source records in four fixed test-shard prefixes, not the full benchmark or a geographically representative sample.",
+  "sources": {
+    "test-grd-shard0-prefix.tar": {
+      "bytes": 50331648,
+      "sha256": "2f8a361c85642157c18dd2a37293d35f9cf78ea93d3317dc5924ba3c4ab24366"
+    },
+    "test-grd-shard3-prefix.tar": {
+      "bytes": 26214400,
+      "sha256": "65f488a71ebdbe70931e8319a8c14e0a306e8770a923594c2727d821817fbbe6"
+    },
+    "test-grd-shard6-prefix.tar": {
+      "bytes": 26214400,
+      "sha256": "9add6e9ccd43cc6b49a30b2f190da8e724c65dc949609bf55e016292d415afca"
+    },
+    "test-grd-shard9-prefix.tar": {
+      "bytes": 26214400,
+      "sha256": "62500211e9016acec68d5a2412a26d6068b9a0328e55f3c6fdd4ab2c3844a932"
+    }
+  }
+}

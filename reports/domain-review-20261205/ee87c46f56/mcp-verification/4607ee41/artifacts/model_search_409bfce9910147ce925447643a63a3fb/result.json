@@ -1,0 +1,72 @@
+{
+  "schema_version": "0.1",
+  "run_id": "model_search_409bfce9910147ce925447643a63a3fb",
+  "summary": "model_search",
+  "artifacts": [
+    {
+      "kind": "run_record",
+      "path": "D:\\AIProjects\\Change-Agent\\reports\\domain-review-20261205\\ee87c46f56\\mcp-verification\\4607ee41\\artifacts\\model_search_409bfce9910147ce925447643a63a3fb\\result.json"
+    }
+  ],
+  "diagnostics": {
+    "matches": 2,
+    "models": [
+      {
+        "model_id": "R001",
+        "tool_id": "rs_tinycd_detect_buildings",
+        "service": "tinycd",
+        "local_checkpoint_sha256": "743645b87199c96bd0c3271ae5df6f0918b3f1d84618dfb9396843ca08ee4a3e",
+        "algorithm": "TinyCD",
+        "dataset_id": "levir",
+        "checkpoint": {
+          "file": "levir_best.pth",
+          "url": "https://github.com/AndreaCodegoni/Tiny_model_4_CD/blob/main/pretrained_models/levir_best.pth"
+        },
+        "trained_on": {
+          "dataset_id": "levir",
+          "evidence": "作者/发布者任务配置或本机历史记录；完整split与上游预训练另核"
+        },
+        "evaluated_on": [],
+        "status": "official",
+        "integration_state": "既有TinyCD-LEVIR已集成；本轮未重测",
+        "input": "双期RGB；现服务256，WHU配置仍须适配",
+        "output_contract": "建筑变化二值Mask",
+        "license": "代码/权重/数据许可需分开核对；本轮未做完整许可审计",
+        "evidence_urls": [
+          "https://github.com/AndreaCodegoni/Tiny_model_4_CD/blob/main/README.md"
+        ]
+      },
+      {
+        "model_id": "R002",
+        "tool_id": "rs_tinycd_whu_detect_buildings",
+        "service": "tinycd_whu",
+        "local_checkpoint_sha256": "13759cd8ccaa1397ad086a848f6d306ccc51df1ae468aecdfc2a7722fc5a8fb4",
+        "algorithm": "TinyCD",
+        "dataset_id": "whu",
+        "checkpoint": {
+          "file": "whu_best.pth",
+          "url": "https://github.com/AndreaCodegoni/Tiny_model_4_CD/blob/main/pretrained_models/whu_best.pth"
+        },
+        "trained_on": {
+          "dataset_id": "whu",
+          "evidence": "作者/发布者任务配置或本机历史记录；完整split与上游预训练另核"
+        },
+        "evaluated_on": [],
+        "status": "official",
+        "integration_state": "新WHU权重仅元数据核查",
+        "input": "双期RGB；现服务256，WHU配置仍须适配",
+        "output_contract": "建筑变化二值Mask",
+        "license": "代码/权重/数据许可需分开核对；本轮未做完整许可审计",
+        "evidence_urls": [
+          "https://github.com/AndreaCodegoni/Tiny_model_4_CD/blob/main/README.md"
+        ]
+      }
+    ]
+  },
+  "warnings": [],
+  "elapsed_seconds": 0.0,
+  "provenance": {
+    "algorithm": "model_search",
+    "scope": "domain review"
+  }
+}

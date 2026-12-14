@@ -1,0 +1,143 @@
+{
+  "date": "2026-12-05",
+  "scope": "batch2/3/4 integration, not independent scene accuracy",
+  "new_services": [
+    "multidomain",
+    "prithvi_burn"
+  ],
+  "new_tool_interfaces": 10,
+  "operational_new_tools": 8,
+  "blocked_new_candidates": 2,
+  "all_new_contract_checks_passed": true,
+  "configured_service_count": 22,
+  "configured_tool_count": 32,
+  "old_tools_retested_this_run": false,
+  "unit_checks": {
+    "algorithm_and_input_contracts": 11,
+    "agent_regression": 16,
+    "passed_this_session": true
+  },
+  "artifact_checks": {
+    "passed": true,
+    "successful_cases_checked": 8,
+    "record": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\artifacts-validation.json"
+  },
+  "original_lagent_scripted_cases": {
+    "passed": true,
+    "count": 3,
+    "record": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\agent\\summary.json"
+  },
+  "live_deepseek_task_routing": {
+    "passed": true,
+    "cases": 4,
+    "successful_tool_cases": 3,
+    "record": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\live-routing\\summary.json"
+  },
+  "floodvit_reference_parity": {
+    "original_sha256": "baab500abd89b7b383a675ae9b6916dcd8589b71f87c6b23444150400e56e74e",
+    "tensor_sha256": "75772dc4d5308c43f8db8f86fb6e80b1032d5444f9933195992a3cc3bedbbf19",
+    "strict_tensors": 280,
+    "reference_logits_maximum_absolute_error": 0.0,
+    "fixture": "seeded synthetic numerical parity; not scene accuracy"
+  },
+  "independent_domain_accuracy_validated": false,
+  "autonomous_best_model_selection_validated": false,
+  "cases": [
+    {
+      "case": "bifa_sysu",
+      "tool": "rs_bifa_sysu_detect_changes",
+      "status": "inference_passed",
+      "contract_check_passed": true,
+      "scope": "synthetic RGB contract input, not target-domain accuracy",
+      "record": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\mcp\\bifa_sysu\\invocations.json",
+      "limitation": null
+    },
+    {
+      "case": "bifa_dsifn",
+      "tool": "rs_bifa_dsifn_detect_changes",
+      "status": "inference_passed",
+      "contract_check_passed": true,
+      "scope": "synthetic RGB contract input, not target-domain accuracy",
+      "record": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\mcp\\bifa_dsifn\\invocations.json",
+      "limitation": null
+    },
+    {
+      "case": "bifa_clcd",
+      "tool": "rs_bifa_clcd_detect_changes",
+      "status": "inference_passed",
+      "contract_check_passed": true,
+      "scope": "synthetic RGB contract input, not target-domain accuracy",
+      "record": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\mcp\\bifa_clcd\\invocations.json",
+      "limitation": null
+    },
+    {
+      "case": "worldfloods",
+      "tool": "rs_worldfloods_compare_optical_water",
+      "status": "inference_passed",
+      "contract_check_passed": true,
+      "scope": "synthetic calibrated-range data, not actual Sentinel-2 or flood accuracy",
+      "record": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\mcp\\worldfloods\\invocations.json",
+      "limitation": null
+    },
+    {
+      "case": "floodvit",
+      "tool": "rs_floodvit_detect_sar_floods",
+      "status": "inference_passed",
+      "contract_check_passed": true,
+      "scope": "synthetic SAR-like numbers, not acquired SAR or flood accuracy",
+      "record": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\mcp\\floodvit\\invocations.json",
+      "limitation": null
+    },
+    {
+      "case": "bright",
+      "tool": "rs_changemamba_bright_assess_damage",
+      "status": "blocked_expected_error",
+      "contract_check_passed": true,
+      "scope": "synthetic uint8 optical/SAR-format contract fixture, not acquired disaster data",
+      "record": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\mcp\\bright\\invocations.json",
+      "limitation": "RuntimeError: Error executing tool rs_changemamba_bright_assess_damage: changemamba_bright: ValueError: Checkpoint incompatible: missing=['decoder_building.stage_blocks.3.1.mlp.fc1.bias', 'decoder_building.stage_blocks.3.1.mlp.fc1.weight', 'decoder_building.stage_blocks.3.1.mlp.fc2.bias', 'decoder_building.stage_blocks.3.1.mlp.fc2.weight', 'decoder_building.stage_blocks.3.1.norm.bias', 'decoder_building.stage_blocks.3.1.norm.weight', 'decoder_building.stage_blocks.3.1.norm2.bias', 'decoder_building.stage_blocks.3.1.norm2.weight', 'decoder_building.stage_blocks.3.1.op.A_logs', 'decoder_building.stage_blocks.3.1.op.Ds', 'decoder_building.stage_blocks.3.1.op.conv2d.weight', 'decoder_building.stage_blocks.3.1.op.dt_projs_bias', 'decoder_building.stage_blocks.3.1.op.dt_projs_weight', 'decoder_building.stage_blocks.3.1.op.in_proj.weight', 'decoder_building.stage_blocks.3.1.op.out_norm.bias', 'decoder_building.stage_blocks.3.1.op.out_norm.weight', 'decoder_building.stage_blocks.3.1.op.out_proj.weight', 'decoder_building.stage_blocks.3.1.op.x_proj_weight'], unexpected=['decoder_building.st_block_1_semantic.0.bias', 'decoder_building.st_block_1_semantic.0.weight', 'decoder_building.st_block_1_semantic.1.bias', 'decoder_building.st_block_1_semantic.1.num_batches_tracked', 'decoder_building.st_block_1_semantic.1.running_mean', 'decoder_building.st_block_1_semantic.1.running_var', 'decoder_building.st_block_1_semantic.1.weight'], mismatched=[]"
+    },
+    {
+      "case": "irmad",
+      "tool": "rs_irmad_detect_spectral_changes",
+      "status": "inference_passed",
+      "contract_check_passed": true,
+      "scope": "synthetic planted spectral change; numerical/contract check",
+      "record": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\mcp\\irmad\\invocations.json",
+      "limitation": null
+    },
+    {
+      "case": "c2c",
+      "tool": "rs_c2c_compare_pointclouds",
+      "status": "inference_passed",
+      "contract_check_passed": true,
+      "scope": "synthetic analytic point clouds; exact-neighbour check",
+      "record": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\mcp\\c2c\\invocations.json",
+      "limitation": null
+    },
+    {
+      "case": "landslide4sense_missing_checkpoint",
+      "tool": "rs_landslide4sense_segment_landslides",
+      "status": "blocked_expected_error",
+      "contract_check_passed": true,
+      "scope": "explicit missing-weight rejection, NOT successful inference",
+      "record": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\mcp\\landslide4sense_missing_checkpoint\\invocations.json",
+      "limitation": "RuntimeError: Error executing tool rs_landslide4sense_segment_landslides: landslide4sense: ValueError: Official Landslide4Sense checkpoint unavailable locally. The published IARAI Nextcloud link currently fails TLS; supply and audit the official batch3500_F1_7396.pth first. No random-weight prediction is returned."
+    },
+    {
+      "case": "prithvi_burn_real",
+      "tool": "rs_prithvi_segment_burn_scars",
+      "status": "inference_passed",
+      "contract_check_passed": true,
+      "scope": "real author HLS example, no independent GT; source NoData only, cloud QA not independently checked",
+      "record": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\mcp\\prithvi_burn_real\\invocations.json",
+      "limitation": null
+    }
+  ],
+  "real_input_scope": "Prithvi author-public HLS example, without independent GT; other new inference fixtures explicitly synthetic",
+  "additional_not_integrated": [
+    "ForestChat LEVIR-MCI-Trees: pixel label/checkpoint semantics not sufficiently verified; existing Forest-Change backend retained",
+    "MambaBCD extra backup: not added in this selected implementation scope",
+    "Separate Prithvi optical-flood model: WorldFloods selected instead"
+  ]
+}

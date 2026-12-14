@@ -1,0 +1,208 @@
+{
+  "schema_version": "0.1",
+  "run_id": "28d0ae2a8cf547dbb34a91795002e788",
+  "summary": "Quality measurements computed; heuristic review status=metrics_only; not a blur diagnosis",
+  "artifacts": [
+    {
+      "kind": "measurement_visualization",
+      "path": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-final\\tool_runs\\image_quality_check_28d0ae2a8cf547dbb34a91795002e788\\laplacian_tiles_before.png",
+      "sha256": "02c52e4619f74ac009cebb108177879191359d6d57a35323b3632c6470c99902",
+      "encoding": "uint8 display of tile log1p(Laplacian variance), shared pair min/max; not a quality/NoData mask",
+      "display_range_log1p": [
+        7.258755153935407,
+        7.3521949345153
+      ],
+      "bbox_convention": "[x0,y0,x1,y1), exclusive upper bounds",
+      "reference_image": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-final\\inputs\\integer_negative_A.png",
+      "size": [
+        256,
+        256
+      ],
+      "coordinate_system": "pixel_xy_top_left"
+    },
+    {
+      "kind": "measurement_visualization",
+      "path": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-final\\tool_runs\\image_quality_check_28d0ae2a8cf547dbb34a91795002e788\\laplacian_tiles_after.png",
+      "sha256": "10f0978bd4803c6b7c2cf104445270496e2440d640588fff0a68a779031aff41",
+      "encoding": "uint8 display of tile log1p(Laplacian variance), shared pair min/max; not a quality/NoData mask",
+      "display_range_log1p": [
+        7.258755153935407,
+        7.3521949345153
+      ],
+      "bbox_convention": "[x0,y0,x1,y1), exclusive upper bounds",
+      "reference_image": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-final\\inputs\\integer_negative_B.png",
+      "size": [
+        256,
+        256
+      ],
+      "coordinate_system": "pixel_xy_top_left"
+    },
+    {
+      "kind": "quality_measurements",
+      "path": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-final\\tool_runs\\image_quality_check_28d0ae2a8cf547dbb34a91795002e788\\quality_metrics.json",
+      "sha256": "ff3df7293cca09786c97c90f8913e344912e03af0319573d34ae36e0a8d0c380"
+    },
+    {
+      "kind": "tool_record",
+      "path": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-final\\tool_runs\\image_quality_check_28d0ae2a8cf547dbb34a91795002e788\\result.json"
+    }
+  ],
+  "diagnostics": {
+    "assessment": "metrics_only",
+    "threshold_profile": "uncalibrated_v1",
+    "heuristic_flags": [],
+    "pair": {
+      "sharpness_comparison": {
+        "laplacian_variance_after_over_before": 1.0056559504159441,
+        "tenengrad_energy_after_over_before": 0.9934204755314415,
+        "direction": "mixed_or_similar",
+        "assessment": "metrics_only",
+        "heuristic_flags": [],
+        "interpretation": "Relative gradient measurements are review clues, not a blur diagnosis or quality ranking. Texture, noise, compression, exposure, and scene content can change these values."
+      }
+    },
+    "images": {
+      "before": {
+        "validation": {
+          "valid": true,
+          "format": "PNG",
+          "mode": "RGB",
+          "size": [
+            256,
+            256
+          ],
+          "width": 256,
+          "height": 256,
+          "dtype": "uint8",
+          "observed_value_range": [
+            35,
+            216
+          ],
+          "checks": {
+            "supported_format": true,
+            "rgb_mode": true,
+            "required_size": true,
+            "uint8_dtype": true,
+            "value_range_0_255": true
+          }
+        },
+        "brightness": {
+          "mean": 126.619873046875,
+          "p05": 97.0,
+          "p50": 127.0,
+          "p95": 156.0,
+          "variance": 325.39142268896103
+        },
+        "clipping": {
+          "channel_zero_fraction": 0.0,
+          "channel_255_fraction": 0.0,
+          "black_pixel_fraction": 0.0,
+          "white_pixel_fraction": 0.0
+        },
+        "sharpness": {
+          "laplacian_variance": 1464.77332852385,
+          "tenengrad_energy": 12250.975158691406
+        },
+        "texture_assessment": "measurable",
+        "assessment": "metrics_only",
+        "heuristic_flags": [],
+        "local_review_regions": []
+      },
+      "after": {
+        "validation": {
+          "valid": true,
+          "format": "PNG",
+          "mode": "RGB",
+          "size": [
+            256,
+            256
+          ],
+          "width": 256,
+          "height": 256,
+          "dtype": "uint8",
+          "observed_value_range": [
+            35,
+            216
+          ],
+          "checks": {
+            "supported_format": true,
+            "rgb_mode": true,
+            "required_size": true,
+            "uint8_dtype": true,
+            "value_range_0_255": true
+          }
+        },
+        "brightness": {
+          "mean": 126.56517028808594,
+          "p05": 97.0,
+          "p50": 127.0,
+          "p95": 156.0,
+          "variance": 323.18526699370705
+        },
+        "clipping": {
+          "channel_zero_fraction": 0.0,
+          "channel_255_fraction": 0.0,
+          "black_pixel_fraction": 0.0,
+          "white_pixel_fraction": 0.0
+        },
+        "sharpness": {
+          "laplacian_variance": 1473.0580138405785,
+          "tenengrad_energy": 12170.369567871094
+        },
+        "texture_assessment": "measurable",
+        "assessment": "metrics_only",
+        "heuristic_flags": [],
+        "local_review_regions": []
+      }
+    }
+  },
+  "warnings": [
+    "Thresholds are uncalibrated screening settings; no confidence or probability is estimated.",
+    "Low gradients can reflect blur or low texture; noise can increase gradient measurements.",
+    "Black and white samples remain valid pixels; NoData is not inferred.",
+    "The pair is not tested for unchanged content or against a change-detection ground truth."
+  ],
+  "elapsed_seconds": 0.05444670000000018,
+  "provenance": {
+    "algorithm": "OpenCV quality statistics",
+    "algorithm_version": "1.0.0",
+    "weights": "not_applicable",
+    "capability": {
+      "output_encoding": "diagnostics_json",
+      "target_object": "image_quality",
+      "trained_on": "not_applicable",
+      "input_size": 256,
+      "method_family": "classical_image_statistics"
+    },
+    "configuration": {
+      "tile_size": 64,
+      "min_variance": 4.0,
+      "min_laplacian_variance": 20.0,
+      "min_tenengrad_energy": 100.0,
+      "min_mean_brightness": 15.0,
+      "max_mean_brightness": 240.0,
+      "max_clipped_fraction": 0.2,
+      "relative_sharpness_ratio": 0.5
+    },
+    "inputs": {
+      "image_before": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-final\\inputs\\integer_negative_A.png",
+      "image_after": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-final\\inputs\\integer_negative_B.png"
+    },
+    "input_sha256": {
+      "image_before": "338fd3a522c5b74934d9dad68804183ca28dc6358095ee210a23cc7774d353d1",
+      "image_after": "c3a7119c8fb4557d6989aa9cc5392554bd549b36bf01007718f18bc675395839"
+    },
+    "source_sha256": {
+      "tools/review_tool_utils.py": "a27d00bf6d3b574d975be7fcee948cccc89d67f6ac65ec4431be2d0b6aaacd9a",
+      "tools/image_quality_tool.py": "143c1cd1e9d3a1c434bb985fe5a198c487f95c25928203af119d47efc9f3face",
+      "algorithms/image_quality/inference.py": "f7260a183aa00325872136f39e8f118363ed4252464082819ef70f2f6984b862"
+    },
+    "runtime": {
+      "numpy": "1.25.2",
+      "opencv": "4.8.0"
+    },
+    "timing_scope": "input hashes+reads+validation+algorithm+artifact writes; excludes final result.json write",
+    "original_inputs_modified": false,
+    "coordinate_system": "raw pixel_xy_top_left; no georeferencing"
+  }
+}

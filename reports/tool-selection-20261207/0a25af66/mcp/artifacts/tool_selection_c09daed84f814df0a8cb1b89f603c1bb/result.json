@@ -1,0 +1,515 @@
+{
+  "schema_version": "0.1",
+  "run_id": "tool_selection_c09daed84f814df0a8cb1b89f603c1bb",
+  "summary": "tool_selection",
+  "artifacts": [
+    {
+      "kind": "run_record",
+      "path": "D:\\AIProjects\\Change-Agent\\reports\\tool-selection-20261207\\0a25af66\\mcp\\artifacts\\tool_selection_c09daed84f814df0a8cb1b89f603c1bb\\result.json"
+    }
+  ],
+  "diagnostics": {
+    "task_id": "T01",
+    "declared_dataset_id": "levir-mci",
+    "operation": "detect",
+    "decision": "candidates_available",
+    "compatible_tools": [
+      "rs_tinycd_detect_buildings",
+      "rs_tinycd_whu_detect_buildings"
+    ],
+    "candidates": [
+      {
+        "model_id": "R001",
+        "checkpoint_id": "R001:743645b87199c96bd0c3271ae5df6f0918b3f1d84618dfb9396843ca08ee4a3e",
+        "algorithm": "TinyCD",
+        "tool": "rs_tinycd_detect_buildings",
+        "service": "tinycd",
+        "status": "precheck_passed",
+        "reasons": [],
+        "missing_conditions": [],
+        "remaining_checks": [
+          "Independent alignment evidence"
+        ],
+        "input_requirements": "Detect binary building changes between two aligned RGB optical images using TinyCD (LEVIR-CD weights). Requires native 256x256 PNG/JPEG; no resizing. Returns a 0/1 label mask, separate colour preview, pixel statistics and provenance. Creates new local output files. Does not classify roads, vegetation, construction/demolition direction, or validate result quality.",
+        "output_labels": {
+          "0": "unchanged_or_other",
+          "1": "building_change"
+        },
+        "evaluations": [
+          {
+            "evaluation_id": "six-model-suitability-20261123:R001:historical_building_test",
+            "dataset_id": "levir-mci",
+            "evaluation_kind": "historical_building_test",
+            "sample_count": 1929,
+            "sample_unit": "image_pairs_or_chips",
+            "metrics": {
+              "cost_basis": "fresh six-model same-window matched60 serial audit; unfiltered",
+              "cost_load_seconds": 0.36362560000000066,
+              "cost_max_ms": 23.451599999999573,
+              "cost_pairs": 60,
+              "cost_peak_allocated_mib": 55.251953125,
+              "cost_peak_reserved_mib": 80.0,
+              "display_name": "TinyCD",
+              "f1": 0.9041652304254829,
+              "fn": 728874,
+              "fp": 551433,
+              "full_pass_max_ms": 30.975499999996714,
+              "full_pass_mean_ms": 17.067327838258155,
+              "full_pass_median_ms": 16.87869999999947,
+              "full_pass_p95_ms": 19.86361999999957,
+              "image_count": 1929,
+              "iou": 0.8250926649977951,
+              "mean_ms": 16.618338333333295,
+              "median_ms": 16.210899999999917,
+              "model": "tinycd",
+              "no_building_any_fp_images": 61,
+              "no_building_fp_pixel_rate": 0.0005974011915735014,
+              "no_building_images": 1051,
+              "p95_ms": 19.1324350000003,
+              "peak_allocated_mib": 55.251953125,
+              "peak_reserved_mib": 80.0,
+              "precision": 0.9163359905763003,
+              "recall": 0.8923135361350542,
+              "tn": 119099028,
+              "tp": 6039609
+            },
+            "path": "reports/six-model-suitability-20261123/results.json",
+            "sha256": "49d5221930ed971ff5e7dbe9785290482eedb4c4b46b87cccc556b3db1a7ad64",
+            "protocol": {
+              "protocol": {
+                "dataset": {
+                  "archive": "D:\\AIProjects\\datasets\\LEVIR-MCI-dataset.zip",
+                  "archive_bytes": 2771943190,
+                  "archive_members_verified": 5787,
+                  "archive_sha256": "8f7d52298fa3ca32aec983e84addef80f61ad7d981c0ff97a92c5880c4b83e9d",
+                  "data_root": "work/cdd-building-eval-20261118",
+                  "groups": {
+                    "building_positive": 878,
+                    "no_annotated_change": 953,
+                    "road_only": 98
+                  },
+                  "manifest_sha256": "4975fceb5c5c9efbef3cd88a30022deb5e6f8476d194b9d46bc4b19b853dd806",
+                  "name": "LEVIR-MCI official test",
+                  "pairs": 1929,
+                  "test_list": "Multi_change/data/LEVIR_MCI/test.txt",
+                  "test_list_sha256": "ddcb0ad75067ce14f67d162ba2631cba98a1ddf38b78b5fb7f27cbb1183e4877"
+                },
+                "inference": {
+                  "batch_size": 1,
+                  "bit": "RGB [0,1],mean/std=.5; argmax",
+                  "changeformer": "RGB [0,1],mean/std=.5; final head argmax",
+                  "cudnn_benchmark": false,
+                  "ddpm_cd": "official decoder t=50/100/400; independent A/B/t noise; seed0 per detect",
+                  "dtype": "float32",
+                  "postprocessing": false,
+                  "resize": false,
+                  "seed": 0,
+                  "tf32": false,
+                  "threads": 2,
+                  "threshold_tuning": false,
+                  "time_exchange": false,
+                  "tinycd": "RGB [0,1],ImageNet mean/std; sigmoid strictly >0.5",
+                  "tta": false,
+                  "warmups": 3
+                },
+                "limits": [
+                  "Not the published LEVIR-CD evaluation or independent OOD generalization",
+                  "LEVIR-CD training / LEVIR-MCI geographic and sample overlap not excluded",
+                  "No training, threshold selection, checkpoint/seed selection on these labels",
+                  "GT-derived scenarios and post-hoc oracle choices are descriptive, not deployable routing or Agent gains",
+                  "Unannotated changes may exist; negative groups mean no annotated building change"
+                ],
+                "schema_version": 1,
+                "suites": {
+                  "clean": {
+                    "manifest": "manifest.json",
+                    "manifest_sha256": "4975fceb5c5c9efbef3cd88a30022deb5e6f8476d194b9d46bc4b19b853dd806",
+                    "pairs": 1929
+                  },
+                  "stress": {
+                    "clean_reference_names": [
+                      "test_000001.png",
+                      "test_000002.png",
+                      "test_000003.png",
+                      "test_000004.png",
+                      "test_000005.png",
+                      "test_000006.png",
+                      "test_000007.png",
+                      "test_000008.png",
+                      "test_000009.png",
+                      "test_000010.png",
+                      "test_000011.png",
+                      "test_000012.png",
+                      "test_000013.png",
+                      "test_000014.png",
+                      "test_000015.png",
+                      "test_000016.png",
+                      "test_000017.png",
+                      "test_000018.png",
+                      "test_000019.png",
+                      "test_000020.png",
+                      "test_000021.png",
+                      "test_000022.png",
+                      "test_000023.png",
+                      "test_000024.png",
+                      "test_000025.png",
+                      "test_000032.png",
+                      "test_000044.png",
+                      "test_000045.png",
+                      "test_000046.png",
+                      "test_000047.png",
+                      "test_000048.png",
+                      "test_000049.png",
+                      "test_000050.png",
+                      "test_000051.png",
+                      "test_000062.png",
+                      "test_000063.png",
+                      "test_000064.png",
+                      "test_000068.png",
+                      "test_000076.png",
+                      "test_000079.png",
+                      "test_000080.png",
+                      "test_000247.png",
+                      "test_000248.png",
+                      "test_000262.png",
+                      "test_000316.png",
+                      "test_000320.png",
+                      "test_000564.png",
+                      "test_000613.png",
+                      "test_000614.png",
+                      "test_000617.png",
+                      "test_000629.png",
+                      "test_000645.png",
+                      "test_000646.png",
+                      "test_000740.png",
+                      "test_000749.png",
+                      "test_000789.png",
+                      "test_000808.png",
+                      "test_000810.png",
+                      "test_000811.png",
+                      "test_000812.png"
+                    ],
+                    "generator_versions": {
+                      "Pillow": "10.0.1",
+                      "numpy": "1.25.2"
+                    },
+                    "gt_policy": "A and GT unchanged; original A coordinates/original scene semantics",
+                    "interpretation": "controlled observation-quality pressure test, not real registration or routing gains",
+                    "manifest": "stress_manifest.json",
+                    "manifest_sha256": "07240c119be0095a1f279e07b760dc8a2b3fc9b2b57bf70eaf341527cc6d893e",
+                    "noise_seed": "PCG64(int.from_bytes(SHA256('0:'+original_filename)[:8],'little'))",
+                    "pairs": 180,
+                    "selection": "first20 in official test order from each of three GT groups; selected60 sorted by test order",
+                    "transforms": {
+                      "blur_1_5": "B only: PIL GaussianBlur(radius=1.5)",
+                      "noise_10": "B only: iid RGB Gaussian sigma10 intensity units; rint/clip[0,255]",
+                      "shift_4_4": "B only: right4/down4 pixels, edge replication"
+                    }
+                  }
+                },
+                "task": {
+                  "aggregation": "global pixel TP/FP/FN/TN; foreground IoU/F1, precision/recall",
+                  "building_area_bins": "small:0<area<=1%;medium:1%<area<=5%;large:area>5%",
+                  "color": "RGB",
+                  "empty_gt_and_prediction_iou": null,
+                  "negative": "128=road;0=background",
+                  "ordering": "A before, B after",
+                  "positive": "RGB label first channel 255=building",
+                  "shape": [
+                    256,
+                    256
+                  ]
+                },
+                "timing": {
+                  "excluded": "loading, hashing, labels, metrics, warmups, result writes, LLM",
+                  "memory": "peak torch allocated/reserved including resident model, after warmups; not nvidia-smi or concurrent residency",
+                  "scope": "existing detect: image reads/validation/preprocessing, GPU inference, CPU mask",
+                  "statistics": "mean,median,p95; batch1; serialized independent model processes",
+                  "synchronization": "CUDA before and after each timed detect"
+                }
+              }
+            },
+            "weight_binding": "exact_hash",
+            "eligible_for_routing": false,
+            "cost": {}
+          },
+          {
+            "evaluation_id": "existing-entries-0",
+            "dataset_id": "levir-mci",
+            "evaluation_kind": "routing_reference",
+            "sample_count": 24,
+            "sample_unit": "image_pairs_or_chips",
+            "metrics": {
+              "f1": 0.9335125393285885,
+              "fn": 5821,
+              "fp": 5062,
+              "iou": 0.8753150634709683,
+              "pixel_accuracy": 0.9930807749430338,
+              "precision": 0.9378613603721935,
+              "recall": 0.9292038627131425,
+              "specificity": 0.996604147743053,
+              "tn": 1485580,
+              "tp": 76401
+            },
+            "path": "configs/agent/domain-routing-evidence.json",
+            "sha256": "861f2503bcecb2774e25bb89979bde4837707054fa4c37d7636dec191b7eddce",
+            "protocol": {
+              "limit": "local tile subset; geographic and training overlap unverified",
+              "protocol_id": "53fdd2f0f174f38c1a0f58404b4ee9427d41f2e9f71daa0b4df7b41a4287711d"
+            },
+            "weight_binding": "exact_hash",
+            "eligible_for_routing": true,
+            "cost": {}
+          }
+        ],
+        "reference_evidence": [
+          {
+            "evaluation_id": "existing-entries-0",
+            "dataset_id": "levir-mci",
+            "evaluation_kind": "routing_reference",
+            "sample_count": 24,
+            "sample_unit": "image_pairs_or_chips",
+            "metrics": {
+              "f1": 0.9335125393285885,
+              "fn": 5821,
+              "fp": 5062,
+              "iou": 0.8753150634709683,
+              "pixel_accuracy": 0.9930807749430338,
+              "precision": 0.9378613603721935,
+              "recall": 0.9292038627131425,
+              "specificity": 0.996604147743053,
+              "tn": 1485580,
+              "tp": 76401
+            },
+            "path": "configs/agent/domain-routing-evidence.json",
+            "sha256": "861f2503bcecb2774e25bb89979bde4837707054fa4c37d7636dec191b7eddce",
+            "protocol": {
+              "limit": "local tile subset; geographic and training overlap unverified",
+              "protocol_id": "53fdd2f0f174f38c1a0f58404b4ee9427d41f2e9f71daa0b4df7b41a4287711d"
+            },
+            "weight_binding": "exact_hash",
+            "eligible_for_routing": true,
+            "cost": {}
+          }
+        ]
+      },
+      {
+        "model_id": "R002",
+        "checkpoint_id": "R002:13759cd8ccaa1397ad086a848f6d306ccc51df1ae468aecdfc2a7722fc5a8fb4",
+        "algorithm": "TinyCD",
+        "tool": "rs_tinycd_whu_detect_buildings",
+        "service": "tinycd_whu",
+        "status": "precheck_passed",
+        "reasons": [],
+        "missing_conditions": [],
+        "remaining_checks": [
+          "Independent alignment evidence"
+        ],
+        "input_requirements": "Detect binary building changes with the official TinyCD WHU-CD checkpoint (aerial building-change candidate). Distinct from TinyCD LEVIR weights. Requires native aligned RGB PNG/JPEG 256x256; no resizing. Returns 0/1 mask, red preview, pixel statistics and exact weight provenance. No road classes, construction/demolition direction, alignment check, calibrated confidence or guarantee of best domain accuracy.",
+        "output_labels": {
+          "0": "unchanged_or_other",
+          "1": "building_change"
+        },
+        "evaluations": [
+          {
+            "evaluation_id": "existing-entries-1",
+            "dataset_id": "levir-mci",
+            "evaluation_kind": "routing_reference",
+            "sample_count": 24,
+            "sample_unit": "image_pairs_or_chips",
+            "metrics": {
+              "f1": 0.6187562037406114,
+              "fn": 42638,
+              "fp": 6141,
+              "iou": 0.44797030431289114,
+              "pixel_accuracy": 0.9689871470133463,
+              "precision": 0.8656971022416621,
+              "recall": 0.4814283281846708,
+              "specificity": 0.9958802985559242,
+              "tn": 1484501,
+              "tp": 39584
+            },
+            "path": "configs/agent/domain-routing-evidence.json",
+            "sha256": "861f2503bcecb2774e25bb89979bde4837707054fa4c37d7636dec191b7eddce",
+            "protocol": {
+              "limit": "local tile subset; geographic and training overlap unverified",
+              "protocol_id": "53fdd2f0f174f38c1a0f58404b4ee9427d41f2e9f71daa0b4df7b41a4287711d"
+            },
+            "weight_binding": "exact_hash",
+            "eligible_for_routing": true,
+            "cost": {}
+          }
+        ],
+        "reference_evidence": [
+          {
+            "evaluation_id": "existing-entries-1",
+            "dataset_id": "levir-mci",
+            "evaluation_kind": "routing_reference",
+            "sample_count": 24,
+            "sample_unit": "image_pairs_or_chips",
+            "metrics": {
+              "f1": 0.6187562037406114,
+              "fn": 42638,
+              "fp": 6141,
+              "iou": 0.44797030431289114,
+              "pixel_accuracy": 0.9689871470133463,
+              "precision": 0.8656971022416621,
+              "recall": 0.4814283281846708,
+              "specificity": 0.9958802985559242,
+              "tn": 1484501,
+              "tp": 39584
+            },
+            "path": "configs/agent/domain-routing-evidence.json",
+            "sha256": "861f2503bcecb2774e25bb89979bde4837707054fa4c37d7636dec191b7eddce",
+            "protocol": {
+              "limit": "local tile subset; geographic and training overlap unverified",
+              "protocol_id": "53fdd2f0f174f38c1a0f58404b4ee9427d41f2e9f71daa0b4df7b41a4287711d"
+            },
+            "weight_binding": "exact_hash",
+            "eligible_for_routing": true,
+            "cost": {}
+          }
+        ]
+      },
+      {
+        "model_id": "R003",
+        "checkpoint_id": "R003:c159ba76143447f58c9f367ce8126a0014f2e4ba218cdb97cca173952c38cb3b",
+        "algorithm": "BIT",
+        "tool": "rs_bit_detect_buildings",
+        "service": "bit",
+        "status": "unavailable",
+        "reasons": [
+          "Tool is absent from the supplied discovery results"
+        ],
+        "missing_conditions": [],
+        "remaining_checks": [],
+        "input_requirements": "Detect building changes with the LEVIR-CD BIT checkpoint on aligned RGB256 PNG/JPEG. Returns a binary building-change candidate mask.",
+        "output_labels": {
+          "0": "unchanged_or_other",
+          "1": "building_change"
+        },
+        "evaluations": [],
+        "reference_evidence": []
+      },
+      {
+        "model_id": "R006",
+        "checkpoint_id": "R006:db0dd783c3c3f27d02f55f24fa8199d2b2b47c422c7f7bd2e4d96e2fa65d69f2",
+        "algorithm": "ChangeFormerV6",
+        "tool": "rs_changeformer_levir_detect_buildings",
+        "service": "changeformer_levir",
+        "status": "unavailable",
+        "reasons": [
+          "Tool is absent from the supplied discovery results"
+        ],
+        "missing_conditions": [],
+        "remaining_checks": [],
+        "input_requirements": "Detect building changes with the LEVIR-CD ChangeFormerV6 checkpoint on aligned RGB256 PNG/JPEG. Returns a binary building-change candidate mask.",
+        "output_labels": {
+          "0": "unchanged_or_other",
+          "1": "building_change"
+        },
+        "evaluations": [],
+        "reference_evidence": []
+      },
+      {
+        "model_id": "R009",
+        "checkpoint_id": "R009:314d74b0b16261e6d0917b995673de660c7b13e02e475aeec019dca9e98ef671",
+        "algorithm": "SNUNet-CD C16 / Open-CD复现",
+        "tool": "rs_snunet_c16_detect_buildings",
+        "service": "snunet",
+        "status": "unavailable",
+        "reasons": [
+          "Tool is absent from the supplied discovery results"
+        ],
+        "missing_conditions": [],
+        "remaining_checks": [],
+        "input_requirements": "Detect building changes with Open-CD SNUNet C16 LEVIR-CD weights on aligned RGB256 PNG/JPEG. Uses native tile inference and returns a binary candidate mask.",
+        "output_labels": {
+          "0": "unchanged_or_other",
+          "1": "building_change"
+        },
+        "evaluations": [],
+        "reference_evidence": []
+      },
+      {
+        "model_id": "R012",
+        "checkpoint_id": "R012:195afd9ca505d63b209682d0b7e4a982c971cb3c07e57f94e3a82e9aa299f73c",
+        "algorithm": "DDPM-CD t=50-100-400",
+        "tool": "rs_ddpm_cd_detect_buildings",
+        "service": "ddpm_cd",
+        "status": "unavailable",
+        "reasons": [
+          "Tool is absent from the supplied discovery results"
+        ],
+        "missing_conditions": [],
+        "remaining_checks": [],
+        "input_requirements": "Detect building changes with two local DDPM-CD LEVIR-CD checkpoints on aligned RGB256 PNG/JPEG. Uses deterministic seed 0 and can have substantial compute and memory cost.",
+        "output_labels": {
+          "0": "unchanged_or_other",
+          "1": "building_change"
+        },
+        "evaluations": [],
+        "reference_evidence": []
+      },
+      {
+        "model_id": "R028",
+        "checkpoint_id": "R028:cd61dfdec9c5511bb21de781325ccf2522b26ab5da69f1b72dd17c89e37d8022",
+        "algorithm": "ChangerEx-R18",
+        "tool": "rs_changer_s2looking_detect_buildings",
+        "service": "changer_s2looking",
+        "status": "unavailable",
+        "reasons": [
+          "Tool is absent from the supplied discovery results"
+        ],
+        "missing_conditions": [],
+        "remaining_checks": [],
+        "input_requirements": "Detect binary building changes using ChangerEx-R18 S2Looking task weights, a candidate for side-looking rural optical imagery. Requires native aligned RGB PNG/JPEG exactly 1024x1024, matching the author's whole-image test scale; no resizing. Rejects 256/512 inputs instead of silently enlarging them. Returns 0/1 mask, red preview, pixel statistics and weight provenance. No roads, construction/demolition direction, registration correction or calibrated confidence. Side-looking domain suitability is not independently verified.",
+        "output_labels": {
+          "0": "unchanged_or_other",
+          "1": "building_change"
+        },
+        "evaluations": [],
+        "reference_evidence": []
+      },
+      {
+        "model_id": "R031",
+        "checkpoint_id": "R031:34c6926342c40fdd6d50b43d50257cb46cb6b61763448de9ee551828a64b3eb9",
+        "algorithm": "MCI",
+        "tool": "rs_mci_detect_semantic_changes",
+        "service": "mci_road",
+        "status": "unavailable",
+        "reasons": [
+          "Tool is absent from the supplied discovery results"
+        ],
+        "missing_conditions": [],
+        "remaining_checks": [],
+        "input_requirements": "Return the original MCI three-class mask (0 background, 1 road, 2 building) from aligned RGB256 PNG/JPEG.",
+        "output_labels": null,
+        "evaluations": [],
+        "reference_evidence": []
+      }
+    ],
+    "recommended_tool": null,
+    "selection_contract_sha256": "782253c5cde59588544d5f1976dbf16b72dde8eed03c2ec1b264e6830abeec5e",
+    "scope": "Task and input prechecks with local file/header verification. Dataset identity is caller-declared. Candidate order follows registry IDs. Model tools perform complete validation.",
+    "recommendation_requirement": "Exact-domain frozen routing references and a task-specific selection policy",
+    "registry_manifest_sha256": "54033253f629fc4ee41d5eddb2de21f0ecaab271b56793bfd412d0a998fc3f71",
+    "selection_implementation_sha256": "2c0ac07ed9ea22e7b5ae843becd8ea15b580af29decb5db987012898c64bf9c5",
+    "input_evidence": [
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\work\\cdd-building-eval-20261118\\test\\A\\test_000237.png",
+        "sha256": "faa2bb1db9f4345060d308c1d4bbadb02d33d53cb09643839919d533c4ee3028"
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\work\\cdd-building-eval-20261118\\test\\B\\test_000237.png",
+        "sha256": "aa937b3880e8fc18b768547e2f94906d2d5cd2e631678fcb6144bde39c466bd0"
+      }
+    ]
+  },
+  "warnings": [],
+  "elapsed_seconds": 0.11367070001142565,
+  "provenance": {
+    "algorithm": "tool_selection",
+    "scope": "domain review"
+  }
+}

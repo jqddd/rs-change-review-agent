@@ -1,0 +1,193 @@
+{
+  "protocol": {
+    "dataset": "LEVIR-MCI official test split",
+    "pairs": 1929,
+    "archive": "D:\\AIProjects\\datasets\\LEVIR-MCI-dataset.zip",
+    "archive_bytes": 2771943190,
+    "test_list_sha256": "ddcb0ad75067ce14f67d162ba2631cba98a1ddf38b78b5fb7f27cbb1183e4877",
+    "label_mapping": "RGB first channel:255=building positive;128=road negative;0=unchanged negative",
+    "aggregation": "global pixel TP/FP/FN/TN, foreground IoU/F1; no tuning, no augmentation or resizing",
+    "snunet_preprocessing": "RGB float32 0..255; official pinned upstream, no normalization",
+    "snunet_code": "aed3f1833f3d9d3eccba8c894fd097f358b5329e",
+    "snunet_weight_sha256": "45b0634c0101b5246dd8e5962966d202b6bd449ead7564bf7045bb0ebdfdd920",
+    "mci_weight_sha256": "34c6926342c40fdd6d50b43d50257cb46cb6b61763448de9ee551828a64b3eb9",
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "torch": "2.1.2+cu121",
+    "timing_scope": "batch1 existing inference adapters incl file validation/preprocessing; synchronized GPU and CPU result; excludes labels/metrics/loading; 3 warmups",
+    "timing_caveat": "Adapters have different CPU validation costs; MCI loads full model including unused caption decoder. Memory is deployment-specific, not pure detection architecture comparison.",
+    "limits": "Single LEVIR-MCI test set, not LEVIR-CD benchmark reproduction; no confidence calibration, no Agent scheduling, no CDD in-domain validation.",
+    "snunet_model_configuration": {
+      "attention_pooling": {
+        "ca": {
+          "avg_pool": "AdaptiveAvgPool2d",
+          "max_pool": "AdaptiveAvgPool2d"
+        },
+        "ca1": {
+          "avg_pool": "AdaptiveAvgPool2d",
+          "max_pool": "AdaptiveAvgPool2d"
+        }
+      }
+    },
+    "conversion_fidelity_check": "Legacy original module vs reconstructed module logits exactly equal on demo A/B; maximum absolute error 0.0",
+    "conversion_correction": "Preserved original ca/ca1 max_pool=AdaptiveAvgPool2d, not current-source AdaptiveMaxPool2d. Earlier pre-fix SNUNet metrics are invalid and archived separately. No preprocessing/threshold tuning.",
+    "mci_results_reused": true,
+    "adapter_source_sha256": {
+      "algorithms/snunet/inference.py": "3eb0436d1536d2660236f84aa527e8cdb994aa0e8660ade6313cc1146bbc6d15",
+      "algorithms/snunet/convert_checkpoint.py": "a3e5ea18fb7f106c9553607ef5c74a69e7c138eca37795984d15c41d99024a1f"
+    }
+  },
+  "snunet_cdd": {
+    "image_count": 1929,
+    "tp": 1630571,
+    "fp": 11906547,
+    "fn": 5137912,
+    "tn": 107743914,
+    "iou": 0.08731289856027005,
+    "f1": 0.1606030769539892,
+    "precision": 0.12045185688711585,
+    "recall": 0.2409064187647365,
+    "specificity": 0.9004889166285787,
+    "pixel_accuracy": 0.8651748032320219,
+    "groups": {
+      "building_positive": {
+        "image_count": 878,
+        "tp": 1630571,
+        "fp": 7066849,
+        "fn": 5137912,
+        "tn": 43705276,
+        "iou": 0.11785557440905646,
+        "f1": 0.21086010949376832,
+        "precision": 0.18747755081391954,
+        "recall": 0.2409064187647365,
+        "specificity": 0.8608124241402147,
+        "pixel_accuracy": 0.7878930823949584
+      },
+      "no_annotated_change": {
+        "image_count": 953,
+        "tp": 0,
+        "fp": 4233940,
+        "fn": 0,
+        "tn": 58221868,
+        "iou": 0.0,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": null,
+        "specificity": 0.932209026901069,
+        "pixel_accuracy": 0.932209026901069
+      },
+      "road_only": {
+        "image_count": 98,
+        "tp": 0,
+        "fp": 605758,
+        "fn": 0,
+        "tn": 5816770,
+        "iou": 0.0,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": null,
+        "specificity": 0.9056823107661033,
+        "pixel_accuracy": 0.9056823107661033
+      }
+    },
+    "no_building_image_count": 1051,
+    "no_building_images_with_any_prediction": 1020,
+    "no_building_mean_false_positive_pixels": 4604.850618458611,
+    "no_annotated_change_images_with_any_prediction": 922,
+    "all_annotated_change_diagnostic": {
+      "image_count": 1929,
+      "tp": 2761355,
+      "fp": 10775763,
+      "fn": 8231602,
+      "tn": 104650224,
+      "iou": 0.12684967237393838,
+      "f1": 0.22514036341103727,
+      "precision": 0.20398396468140412,
+      "recall": 0.2511931048215689,
+      "specificity": 0.9066435273366993,
+      "pixel_accuracy": 0.8496478106952072
+    },
+    "mean_inference_pipeline_ms": 30.50424064282006,
+    "median_inference_pipeline_ms": 30.415900000001272,
+    "p95_inference_pipeline_ms": 32.30234000000394,
+    "loading_seconds": 0.22665580000000052,
+    "peak_allocated_gpu_mib": 248.103515625,
+    "evaluation_wall_seconds": 62.574704999999994
+  },
+  "mci_building": {
+    "image_count": 1929,
+    "tp": 6062733,
+    "fp": 625102,
+    "fn": 705750,
+    "tn": 119025359,
+    "iou": 0.819999093809025,
+    "f1": 0.9010983539479374,
+    "precision": 0.9065314858993979,
+    "recall": 0.8957299589878559,
+    "specificity": 0.9947755989005341,
+    "pixel_accuracy": 0.9894726853595613,
+    "groups": {
+      "building_positive": {
+        "image_count": 878,
+        "tp": 6062733,
+        "fp": 583275,
+        "fn": 705750,
+        "tn": 50188850,
+        "iou": 0.8246643863957437,
+        "f1": 0.9039080200657632,
+        "precision": 0.9122367893628777,
+        "recall": 0.8957299589878559,
+        "specificity": 0.9885119049084512,
+        "pixel_accuracy": 0.9775979947935204
+      },
+      "no_annotated_change": {
+        "image_count": 953,
+        "tp": 0,
+        "fp": 17783,
+        "fn": 0,
+        "tn": 62438025,
+        "iou": 0.0,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": null,
+        "specificity": 0.9997152706758673,
+        "pixel_accuracy": 0.9997152706758673
+      },
+      "road_only": {
+        "image_count": 98,
+        "tp": 0,
+        "fp": 24044,
+        "fn": 0,
+        "tn": 6398484,
+        "iou": 0.0,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": null,
+        "specificity": 0.9962563028140944,
+        "pixel_accuracy": 0.9962563028140944
+      }
+    },
+    "no_building_image_count": 1051,
+    "no_building_images_with_any_prediction": 86,
+    "no_building_mean_false_positive_pixels": 39.797335870599426,
+    "no_annotated_change_images_with_any_prediction": 64,
+    "all_annotated_change_diagnostic": {
+      "image_count": 1929,
+      "tp": 6070616,
+      "fp": 617219,
+      "fn": 4922341,
+      "tn": 114808768,
+      "iou": 0.5228702820697981,
+      "f1": 0.686690505719427,
+      "precision": 0.907710193209013,
+      "recall": 0.5522277581909945,
+      "specificity": 0.9946526859675022,
+      "pixel_accuracy": 0.9561809344017301
+    },
+    "mean_inference_pipeline_ms": 39.53317034733016,
+    "median_inference_pipeline_ms": 39.47679999998854,
+    "p95_inference_pipeline_ms": 41.821919999995316,
+    "loading_seconds": 8.402408000000008,
+    "peak_allocated_gpu_mib": 702.6796875,
+    "evaluation_wall_seconds": 80.0610682
+  }
+}

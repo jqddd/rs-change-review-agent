@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "source_class_bodies": "Open-CD 6c1ee51605311338f860eec7bc8a06b9f4f39abb, registry decorators removed only",
+  "reference_dependencies": {
+    "mmcv": "1.5.0",
+    "mmseg": "0.24.1",
+    "torch": "2.1.2+cu121"
+  },
+  "strict_tensor_count": 173,
+  "cases": [
+    {
+      "size": 64,
+      "logit_max_absolute_error": 0.0,
+      "argmax_equal": true
+    },
+    {
+      "size": 128,
+      "logit_max_absolute_error": 0.0,
+      "argmax_equal": true
+    }
+  ],
+  "scope": "Random normalized tensor numerical compatibility, not scene precision or full original software environment"
+}

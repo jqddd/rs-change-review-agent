@@ -1,0 +1,119 @@
+{
+  "task_id": "T13",
+  "declared_dataset_id": null,
+  "operation": "detect",
+  "decision": "candidates_available",
+  "compatible_tools": [
+    "rs_irg_mcs_detect_heterogeneous_changes"
+  ],
+  "candidates": [
+    {
+      "model_id": "R066",
+      "checkpoint_id": "R066:83fe78691f3ef5b1eea5c774a3663f5f3d64069a06161bc569b31310a5c067b2",
+      "algorithm": "ChangeMamba / MambaBDA-Tiny（BRIGHT标准划分）",
+      "tool": "rs_changemamba_bright_assess_damage",
+      "service": "multidomain",
+      "status": "blocked",
+      "reasons": [
+        "blocked_checkpoint_graph_mismatch"
+      ],
+      "missing_conditions": [],
+      "remaining_checks": [],
+      "input_requirements": "Currently unavailable: official BRIGHT checkpoint and published building-decoder stage1 are structurally incompatible; strict loading refuses inference. Reserved contract for paired optical RGB BEFORE and grayscale SAR AFTER in published BRIGHT uint8 radiometry, native1024x1024. Do not select as an operational detector.",
+      "output_labels": null,
+      "evaluations": [],
+      "reference_evidence": []
+    },
+    {
+      "model_id": "R072",
+      "checkpoint_id": null,
+      "algorithm": "IRG-McS",
+      "tool": "rs_irg_mcs_detect_heterogeneous_changes",
+      "service": "irg_mcs",
+      "status": "precheck_passed",
+      "reasons": [],
+      "missing_conditions": [],
+      "remaining_checks": [
+        "Complete algorithm-specific validation, radiometry, quality masks and physical alignment"
+      ],
+      "input_requirements": "Run official MATLAB superpixel/robust graph/MRF co-segmentation and return native binary change Mask and bidirectional difference GeoTIFFs. Reject missing pixels, unsupported units or absent native runtime. Results are not semantic change classes or calibrated confidence.",
+      "output_labels": null,
+      "evaluations": [
+        {
+          "evaluation_id": "california-irg-mcs-1fc8cd38:R072:core_diagnostic",
+          "dataset_id": "california",
+          "evaluation_kind": "core_diagnostic",
+          "sample_count": 2,
+          "sample_unit": "image_pairs_or_chips",
+          "metrics": {
+            "f1": 0.48274924553437915,
+            "fn": 10257,
+            "fp": 8768,
+            "image_count": 2,
+            "iou": 0.3181736730817475,
+            "pixel_accuracy": 0.9565142857142858,
+            "precision": 0.5031168536778874,
+            "recall": 0.4639665534361118,
+            "specificity": 0.9790422238954023,
+            "tn": 409597,
+            "tp": 8878
+          },
+          "path": "reports/labelled-task-coverage/california-irg-mcs-1fc8cd38/summary.json",
+          "sha256": "25b048aa0d6b2e0ea8ecc67ee21d6b83d6c5de1fa8e7333d55d621ccc8f372f8",
+          "protocol": {
+            "limit": "Publisher reference thresholds another SAR image pair by hand. One flood, prepared array offline scoring; graph split differs from the paper's original protocol.",
+            "policy": {
+              "iterations": 6,
+              "lambda": 0.05,
+              "rng_seed": 42,
+              "superpixels": 2000
+            },
+            "scope": "Landsat 8 and log-transformed Sentinel-1A. Whole 875x500 stride-four grid, two nonoverlapping graph runs."
+          },
+          "weight_binding": "not_applicable",
+          "eligible_for_routing": false,
+          "cost": {}
+        },
+        {
+          "evaluation_id": "italy-irg-mcs-4fa17148:R072:core_diagnostic",
+          "dataset_id": "italy",
+          "evaluation_kind": "core_diagnostic",
+          "sample_count": null,
+          "sample_unit": "image_pairs_or_chips",
+          "metrics": {
+            "f1": 0.7905267456104532,
+            "fn": 1818,
+            "fp": 1260,
+            "iou": 0.6536124240378123,
+            "pixel_accuracy": 0.9750970873786408,
+            "precision": 0.8217317487266553,
+            "recall": 0.7616050354051928,
+            "specificity": 0.9891354958870091,
+            "tn": 114714,
+            "tp": 5808
+          },
+          "path": "reports/labelled-task-coverage/italy-irg-mcs-4fa17148/summary.json",
+          "sha256": "6002c80616f8459c910590e8877551d3d95453e233a362086aee615dbf966660",
+          "protocol": {
+            "limit": "Native algorithm benchmark without geospatial metadata; 2000 superpixels use the project's maximum, not the author's 5000 demo setting or a multi-scene optical-SAR comparison",
+            "policy": {
+              "iterations": 6,
+              "lambda": 0.05,
+              "rng_seed": 42,
+              "superpixels": 2000
+            },
+            "scope": "single optical-optical author pair, native BMP grid"
+          },
+          "weight_binding": "not_applicable",
+          "eligible_for_routing": false,
+          "cost": {}
+        }
+      ],
+      "reference_evidence": []
+    }
+  ],
+  "recommended_tool": null,
+  "selection_contract_sha256": "782253c5cde59588544d5f1976dbf16b72dde8eed03c2ec1b264e6830abeec5e",
+  "scope": "Task and input prechecks with local file/header verification. Dataset identity is caller-declared. Candidate order follows registry IDs. Model tools perform complete validation.",
+  "recommendation_requirement": "Exact-domain frozen routing references and a task-specific selection policy"
+}

@@ -1,0 +1,23 @@
+{
+  "study_sha256": "5da5fc7a58ed287d3f7c8768a9fb5836c029628469c00f8026df4db6b05fb713",
+  "row": {
+    "dataset_id": "s2looking",
+    "id": "scene-3259-cell-7",
+    "strategy": "llm_agent",
+    "selected_tool": null,
+    "accepted": false,
+    "model_calls": 0,
+    "model_seconds": 0,
+    "scheduler_seconds": 1.6312441000000035,
+    "estimated_inference_and_scheduler_seconds": 1.6312441000000035,
+    "reason": "上游输入检查显示 shared_gate_passed=false 且 known_alignment_failure=true（alignment_status=misaligned），共同策略不允许候选推理；同时当前可用工具仅有 rs_evaluate_result 与 rs_compare_predictions，没有可实际获取预测的变化检测推理工具，无法生成预测并调用 rs_evaluate_result 检查。参考集中各候选 F1 均为 0.0，仅满足下限但无区分度，且无独立精度证据。故不选择主模型，转人工复核。"
+  },
+  "metadata": {
+    "sample": "s2looking-scene-3259-cell-7",
+    "execution_status": "completed",
+    "model_attempts": 0,
+    "accepted": false,
+    "agent_record": "D:\\AIProjects\\Change-Agent\\reports\\building-external-20261208\\frozen-v1\\llm\\s2looking-scene-3259-cell-7\\agent_result.json",
+    "decision_parsing": "strict_json"
+  }
+}

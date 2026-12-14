@@ -1,0 +1,125 @@
+{
+  "date": "2026-12-05",
+  "basis": "依据reports/dataset-model-research-20261205/research.json首轮调研，未新增外部资源核验",
+  "groups": [
+    {
+      "task": "T01",
+      "name": "建筑变化",
+      "datasets": "LEVIR-CD、WHU-CD、S2Looking、LEVIR-CD+；LEVIR-MCI建筑标签可作补充",
+      "difference": "同为建筑变化，分别覆盖常规建筑、航空影像和侧视条件；LEVIR系列先审来源重叠。",
+      "tier": "优先多数据集试点"
+    },
+    {
+      "task": "T02",
+      "name": "道路变化",
+      "datasets": "LEVIR-MCI；QFabric、Hi-UCD为待转换候选",
+      "difference": "前者有道路变化类；工程多边形和两期道路地类需重新定义日期/Mask，不能直接混评。",
+      "tier": "专用资源仍不足"
+    },
+    {
+      "task": "T03",
+      "name": "通用光学变化",
+      "datasets": "SYSU-CD、DSIFN-CD、CDD/SVCD",
+      "difference": "包含建筑、植被、施工等不同范围的变化；季节外观变化的标注规则必须逐集确认。",
+      "tier": "标签范围需核对"
+    },
+    {
+      "task": "T04",
+      "name": "语义变化",
+      "datasets": "SECOND、HRSCD、Hi-UCD/mini、Landsat-SCD",
+      "difference": "要回答变化前后是什么地类；类别数量、未变化区是否有地类、分辨率与输入通道不同。Landsat发布包仍待核。",
+      "tier": "需类别映射"
+    },
+    {
+      "task": "T05",
+      "name": "森林/树覆盖变化",
+      "datasets": "Forest-Change、JL1-CD-Trees；LEVIR-MCI-Trees为条件候选",
+      "difference": "Trees子集先核Mask，不能只凭树相关Caption认定有森林像素真值。GFC另列为产品证据。",
+      "tier": "标签需审计"
+    },
+    {
+      "task": "T06",
+      "name": "耕地/土地覆盖转移",
+      "datasets": "CLCD；HRSCD可派生粗粒度农业地类变化",
+      "difference": "CLCD只标耕地变化，不直接标转成建筑；Dynamic World是可用于转移分析的产品，不是独立人工GT。",
+      "tier": "变化与去向分开"
+    },
+    {
+      "task": "T08",
+      "name": "洪水/水域",
+      "datasets": "SAR：Sen1Floods11、Kuro Siwo、UrbanSARFloods；光学：WorldFloods、Sen1Floods11的S2数据",
+      "difference": "城市洪水可能需相干性；光学与SAR输入不同。水域范围不自动等于新增淹水，后者需前期水体证据。",
+      "tier": "先按模态分支"
+    },
+    {
+      "task": "T09",
+      "name": "火烧",
+      "datasets": "HLS Burn Scars、Burn2Scar；MTBS提供事件/火烧烈度参考",
+      "difference": "烧痕分割与烈度分级分开；FireCCI属于产品系列。指数生成标签/产品不能当完全独立实测GT。",
+      "tier": "范围与烈度分开"
+    },
+    {
+      "task": "T10",
+      "name": "滑坡",
+      "datasets": "BBUnet作者双时相事件资源；Landslide4Sense",
+      "difference": "前者针对前后对比的新增滑坡，后者是单期滑坡分割，输入与GT不直接等价。",
+      "tier": "子任务不同"
+    },
+    {
+      "task": "T11",
+      "name": "建筑毁损",
+      "datasets": "xBD/xView2、BRIGHT",
+      "difference": "xBD主为灾前后RGB，BRIGHT为灾前光学/灾后SAR；定位、毁损等级、实例版本与事件划分分开。",
+      "tier": "先按模态/等级分支"
+    },
+    {
+      "task": "T12",
+      "name": "同模态SAR变化",
+      "datasets": "Ottawa SAR、Yellow River SAR（已查Gao发布版）",
+      "difference": "先核定标、幅度/功率/dB、极化及斑点差异；不要把同名数据集不同版本混合。",
+      "tier": "物理单位待核"
+    },
+    {
+      "task": "T13",
+      "name": "异构影像变化",
+      "datasets": "California、Italy；Shuguang、Gloucester I/II为待补证候选",
+      "difference": "不同传感器对/预处理差异大。California已log和归一化；Shuguang与Gloucester原始包及元信息未核全。",
+      "tier": "部分资源待确认"
+    },
+    {
+      "task": "T14",
+      "name": "多光谱变化",
+      "datasets": "OSCD、Landsat-SCD（发布包待核）",
+      "difference": "OSCD聚焦城市二值变化；Landsat-SCD是语义变化。波段和任务字典不同，不直接比较一个总分。",
+      "tier": "输入与标签需适配"
+    },
+    {
+      "task": "T15",
+      "name": "高光谱变化",
+      "datasets": "Bay Area、Santa Barbara、Hermiston、Farmland；River为待补证候选",
+      "difference": "同为高光谱变化基准，波段/波长、去噪带、辐射单位和忽略值需逐包确认；River原包未确认。",
+      "tier": "谱段元信息待核"
+    },
+    {
+      "task": "T07 / T16",
+      "name": "多日期时序监测",
+      "datasets": "Landsat/HLS密集时序；pyxccd作者S2农业点历史样例",
+      "difference": "这是观测/教程资源，不是两套完整标注基准；需补独立扰动/物候/作物真值，农业异常与森林扰动分别验收。",
+      "tier": "缺独立事件GT"
+    },
+    {
+      "task": "T17",
+      "name": "三维几何变化",
+      "datasets": "MultiChange3D及其不同场景/传感器子集",
+      "difference": "当前只核实一套含多场景的基准；部分场景无GT或有模拟变化，分别报告，统一坐标与单位。",
+      "tier": "一套多场景基准"
+    }
+  ],
+  "products": [
+    "Hansen Global Forest Change：森林年度产品",
+    "Dynamic World：地类概率/标签产品",
+    "FireCCI：火烧产品系列"
+  ],
+  "T18": "AnyChange零样本/点查询是一种使用方式；复用与目标任务匹配的建筑/森林/通用变化数据，不天然对应另一套独立数据集。",
+  "priority": "先用LEVIR-CD、WHU-CD、S2Looking做建筑三域试点；权重在目标域训练的同域测试与冻结源域权重的跨域测试分开。"
+}

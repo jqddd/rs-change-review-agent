@@ -1,0 +1,51 @@
+{
+  "schema_version": "0.1",
+  "run_id": "dataset_match_54e55106c37b49aa89d52ce03fa1415c",
+  "summary": "dataset_match",
+  "artifacts": [
+    {
+      "kind": "run_record",
+      "path": "D:\\AIProjects\\Change-Agent\\outputs\\building-seven-validation\\2b936864\\artifacts\\dataset_match_54e55106c37b49aa89d52ce03fa1415c\\result.json"
+    }
+  ],
+  "diagnostics": {
+    "candidates": [
+      {
+        "dataset_id": "valaiscd",
+        "distance": 0.8287134447482627,
+        "reference_samples": 16,
+        "feature_distances": {
+          "brightness": 1.634040689072261,
+          "contrast": 0.43959039283579265,
+          "entropy": 1.008964521143052,
+          "texture": 0.23225817594194514
+        }
+      },
+      {
+        "dataset_id": "levir-mci",
+        "distance": 1.3466783304031513,
+        "reference_samples": 24,
+        "feature_distances": {
+          "brightness": 3.625733130829878,
+          "contrast": 0.7114916248694909,
+          "entropy": 0.707275685050107,
+          "texture": 0.34221288086312973
+        }
+      }
+    ],
+    "missing_fields": [
+      "sensor",
+      "time",
+      "pixel_size",
+      "cloud_fraction"
+    ],
+    "score_kind": "descriptive_statistical_distance",
+    "uncertainty": "limited_reference_coverage"
+  },
+  "warnings": [],
+  "elapsed_seconds": 0.0,
+  "provenance": {
+    "algorithm": "dataset_match",
+    "scope": "domain review"
+  }
+}

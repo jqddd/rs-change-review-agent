@@ -1,5 +1,5 @@
 param(
-    [ValidateSet('all', 'tinycd', 'mci_road', 'changeformer_dsifn', 'mambascd_second', 'forest_change', 'dynamicworld_transition', 'sccd_monitor', 'sar_flood', 'burn_change', 'bbunet', 'changeos', 'sar_change', 'irg_mcs', 'fc_siam_diff', 'hyperspectral_cva', 'cold_monitor', 'm3c2', 'anychange')][string]$Service = 'all',
+    [string]$Service = 'all',
     [string]$BootstrapPython = 'python',
     [string]$Python = '3.11'
 )
@@ -21,8 +21,16 @@ if (-not (Test-Path -LiteralPath $UvPath)) {
     if ($LASTEXITCODE -ne 0) { throw 'uv installation failed' }
 }
 # A path to an existing Python 3.11 is also accepted. uv venvs never inherit its packages.
-$Services = if ($Service -eq 'all') { @('tinycd', 'mci_road', 'changeformer_dsifn', 'mambascd_second', 'forest_change', 'dynamicworld_transition', 'sccd_monitor', 'sar_flood', 'burn_change', 'bbunet', 'changeos', 'sar_change', 'irg_mcs', 'fc_siam_diff', 'hyperspectral_cva', 'cold_monitor', 'm3c2', 'anychange') } else { @($Service) }
-foreach ($Name in $Services) {
+$Config = Get-Content -LiteralPath (Join-Path $ProjectRoot 'configs/agent/services.json') -Raw | ConvertFrom-Json
+$Registered = $Config.services.PSObject.Properties
+if ($Service -ne 'all' -and $Service -notin $Registered.Name) {
+    throw "Unknown MCP service: $Service"
+}
+$Services = if ($Service -eq 'all') { $Registered.Name } else { @($Service) }
+$Runtimes = $Services | ForEach-Object {
+    if ($Registered[$_].Value.runtime_service) { $Registered[$_].Value.runtime_service } else { $_ }
+} | Select-Object -Unique
+foreach ($Name in $Runtimes) {
     & $UvPath sync --directory (Join-Path $ProjectRoot "mcp_services\$Name") --frozen --python $Python
     if ($LASTEXITCODE -ne 0) { throw "$Name environment setup failed" }
 }

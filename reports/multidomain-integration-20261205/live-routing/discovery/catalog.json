@@ -1,0 +1,1153 @@
+{
+  "tools": {
+    "rs_bifa_sysu_detect_changes": {
+      "server": "multidomain",
+      "name": "rs_bifa_sysu_detect_changes",
+      "description": "Run official BiFA SYSU-CD weights for mixed_landcover_change, native RGB256x256. Binary candidates only; no semantic destination, alignment check, calibrated confidence or accuracy guarantee.",
+      "input_schema": {
+        "properties": {
+          "image_before": {
+            "description": "Absolute aligned before RGB PNG/JPEG, native256x256; no resize.",
+            "title": "Image Before",
+            "type": "string"
+          },
+          "image_after": {
+            "description": "Absolute aligned after RGB PNG/JPEG, native256x256.",
+            "title": "Image After",
+            "type": "string"
+          },
+          "output_dir": {
+            "description": "Absolute output directory; unique child created.",
+            "title": "Output Dir",
+            "type": "string"
+          }
+        },
+        "required": [
+          "image_before",
+          "image_after",
+          "output_dir"
+        ],
+        "title": "detectArguments",
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "default": "0.1",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "artifacts": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Artifacts",
+            "type": "array"
+          },
+          "diagnostics": {
+            "additionalProperties": true,
+            "title": "Diagnostics",
+            "type": "object"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          },
+          "elapsed_seconds": {
+            "title": "Elapsed Seconds",
+            "type": "number"
+          },
+          "provenance": {
+            "additionalProperties": true,
+            "title": "Provenance",
+            "type": "object"
+          }
+        },
+        "required": [
+          "run_id",
+          "summary",
+          "artifacts",
+          "diagnostics",
+          "warnings",
+          "elapsed_seconds",
+          "provenance"
+        ],
+        "title": "InferenceResult",
+        "type": "object"
+      },
+      "capabilities": [
+        {
+          "schema_version": "0.1",
+          "algorithm": "BiFA mit_b0",
+          "tool_name": "rs_bifa_sysu_detect_changes",
+          "task": "mixed_landcover_change",
+          "training_dataset": "SYSU-CD",
+          "input_modality": "RGB optical",
+          "input_size": [
+            256,
+            256
+          ],
+          "automatic_resize": false,
+          "requires_model_weights": true,
+          "weights_present": true,
+          "supported_devices": [
+            "cpu",
+            "cuda:0"
+          ],
+          "reports_semantic_destination": false,
+          "independent_domain_accuracy_validated": false,
+          "original_paper_metrics_reproduced": false
+        }
+      ],
+      "result_contract": "rs_inference"
+    },
+    "rs_bifa_dsifn_detect_changes": {
+      "server": "multidomain",
+      "name": "rs_bifa_dsifn_detect_changes",
+      "description": "Run official BiFA DSIFN-CD weights for mixed_landcover_change, native RGB512x512. Binary candidates only; no semantic destination, alignment check, calibrated confidence or accuracy guarantee.",
+      "input_schema": {
+        "properties": {
+          "image_before": {
+            "description": "Absolute aligned before RGB PNG/JPEG, native512x512; no resize.",
+            "title": "Image Before",
+            "type": "string"
+          },
+          "image_after": {
+            "description": "Absolute aligned after RGB PNG/JPEG, native512x512.",
+            "title": "Image After",
+            "type": "string"
+          },
+          "output_dir": {
+            "description": "Absolute output directory; unique child created.",
+            "title": "Output Dir",
+            "type": "string"
+          }
+        },
+        "required": [
+          "image_before",
+          "image_after",
+          "output_dir"
+        ],
+        "title": "detectArguments",
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "default": "0.1",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "artifacts": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Artifacts",
+            "type": "array"
+          },
+          "diagnostics": {
+            "additionalProperties": true,
+            "title": "Diagnostics",
+            "type": "object"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          },
+          "elapsed_seconds": {
+            "title": "Elapsed Seconds",
+            "type": "number"
+          },
+          "provenance": {
+            "additionalProperties": true,
+            "title": "Provenance",
+            "type": "object"
+          }
+        },
+        "required": [
+          "run_id",
+          "summary",
+          "artifacts",
+          "diagnostics",
+          "warnings",
+          "elapsed_seconds",
+          "provenance"
+        ],
+        "title": "InferenceResult",
+        "type": "object"
+      },
+      "capabilities": [
+        {
+          "schema_version": "0.1",
+          "algorithm": "BiFA mit_b0",
+          "tool_name": "rs_bifa_dsifn_detect_changes",
+          "task": "mixed_landcover_change",
+          "training_dataset": "DSIFN-CD",
+          "input_modality": "RGB optical",
+          "input_size": [
+            512,
+            512
+          ],
+          "automatic_resize": false,
+          "requires_model_weights": true,
+          "weights_present": true,
+          "supported_devices": [
+            "cpu",
+            "cuda:0"
+          ],
+          "reports_semantic_destination": false,
+          "independent_domain_accuracy_validated": false,
+          "original_paper_metrics_reproduced": false
+        }
+      ],
+      "result_contract": "rs_inference"
+    },
+    "rs_bifa_clcd_detect_changes": {
+      "server": "multidomain",
+      "name": "rs_bifa_clcd_detect_changes",
+      "description": "Run official BiFA CLCD weights for cropland_change, native RGB512x512. Binary candidates only; no semantic destination, alignment check, calibrated confidence or accuracy guarantee.",
+      "input_schema": {
+        "properties": {
+          "image_before": {
+            "description": "Absolute aligned before RGB PNG/JPEG, native512x512; no resize.",
+            "title": "Image Before",
+            "type": "string"
+          },
+          "image_after": {
+            "description": "Absolute aligned after RGB PNG/JPEG, native512x512.",
+            "title": "Image After",
+            "type": "string"
+          },
+          "output_dir": {
+            "description": "Absolute output directory; unique child created.",
+            "title": "Output Dir",
+            "type": "string"
+          }
+        },
+        "required": [
+          "image_before",
+          "image_after",
+          "output_dir"
+        ],
+        "title": "detectArguments",
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "default": "0.1",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "artifacts": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Artifacts",
+            "type": "array"
+          },
+          "diagnostics": {
+            "additionalProperties": true,
+            "title": "Diagnostics",
+            "type": "object"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          },
+          "elapsed_seconds": {
+            "title": "Elapsed Seconds",
+            "type": "number"
+          },
+          "provenance": {
+            "additionalProperties": true,
+            "title": "Provenance",
+            "type": "object"
+          }
+        },
+        "required": [
+          "run_id",
+          "summary",
+          "artifacts",
+          "diagnostics",
+          "warnings",
+          "elapsed_seconds",
+          "provenance"
+        ],
+        "title": "InferenceResult",
+        "type": "object"
+      },
+      "capabilities": [
+        {
+          "schema_version": "0.1",
+          "algorithm": "BiFA mit_b0",
+          "tool_name": "rs_bifa_clcd_detect_changes",
+          "task": "cropland_change",
+          "training_dataset": "CLCD",
+          "input_modality": "RGB optical",
+          "input_size": [
+            512,
+            512
+          ],
+          "automatic_resize": false,
+          "requires_model_weights": true,
+          "weights_present": true,
+          "supported_devices": [
+            "cpu",
+            "cuda:0"
+          ],
+          "reports_semantic_destination": false,
+          "independent_domain_accuracy_validated": false,
+          "original_paper_metrics_reproduced": false
+        }
+      ],
+      "result_contract": "rs_inference"
+    },
+    "rs_worldfloods_compare_optical_water": {
+      "server": "multidomain",
+      "name": "rs_worldfloods_compare_optical_water",
+      "description": "Compare two dated Sentinel-2 L1C B02/B03/B04/B08 physical-reflectance GeoTIFFs using WorldFloodsV2 UNet. Predict cloud/water per date and newly-water candidates in joint clear/valid pixels. New water is not verified flood attribution.",
+      "input_schema": {
+        "properties": {
+          "analysis_manifest": {
+            "description": "Absolute schema0.1 task=worldfloods_water_pair JSON; aligned=true; dated before/after Sentinel-2 L1C toa_reflectance path/bands/band_ids=[B02,B03,B04,B08]/scale/offset/valid_mask. Native H,W64..512 divisible8. Experimental policy water_probability_threshold and cloud_probability_threshold.",
+            "title": "Analysis Manifest",
+            "type": "string"
+          },
+          "output_dir": {
+            "description": "Absolute local output directory; unique child created.",
+            "title": "Output Dir",
+            "type": "string"
+          }
+        },
+        "required": [
+          "analysis_manifest",
+          "output_dir"
+        ],
+        "title": "runArguments",
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "default": "0.1",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "artifacts": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Artifacts",
+            "type": "array"
+          },
+          "diagnostics": {
+            "additionalProperties": true,
+            "title": "Diagnostics",
+            "type": "object"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          },
+          "elapsed_seconds": {
+            "title": "Elapsed Seconds",
+            "type": "number"
+          },
+          "provenance": {
+            "additionalProperties": true,
+            "title": "Provenance",
+            "type": "object"
+          }
+        },
+        "required": [
+          "run_id",
+          "summary",
+          "artifacts",
+          "diagnostics",
+          "warnings",
+          "elapsed_seconds",
+          "provenance"
+        ],
+        "title": "InferenceResult",
+        "type": "object"
+      },
+      "capabilities": [
+        {
+          "schema_version": "0.1",
+          "tool_name": "rs_worldfloods_compare_optical_water",
+          "algorithm": "worldfloods",
+          "input_kind": "absolute_local_json_manifest",
+          "training_tool_exposed": false,
+          "online_data_access": false,
+          "automatic_registration_or_resampling": false,
+          "independent_domain_accuracy_validated": false,
+          "task_id": "T08",
+          "task": "optical_new_water_candidates",
+          "training_dataset": "WorldFloodsV2",
+          "input_bands": [
+            "B02",
+            "B03",
+            "B04",
+            "B08"
+          ],
+          "requires_model_weights": true,
+          "weights_present": true,
+          "supported_devices": [
+            "cpu",
+            "cuda:0"
+          ],
+          "requires_dates": 2,
+          "reports_verified_flood_cause": false,
+          "license": "weights/data CC-BY-NC-4.0; code LGPL-3.0"
+        }
+      ],
+      "result_contract": "rs_inference"
+    },
+    "rs_floodvit_detect_sar_floods": {
+      "server": "multidomain",
+      "name": "rs_floodvit_detect_sar_floods",
+      "description": "Run official FloodViT KuroSiwo GRD weights on three dated native224x224 Sentinel-1 VV/VH sigma0 linear-power patches. Return no-water/permanent-water/flood candidates. Requires TWO pre-event images and one post-event image, not a two-date RGB pair.",
+      "input_schema": {
+        "properties": {
+          "analysis_manifest": {
+            "description": "Absolute schema0.1 task=floodvit_sar JSON; aligned=true; pre_event_1/pre_event_2/post_event each date,sensor=Sentinel-1,product=GRD,unit=sigma0_linear_power,preprocessing_profile=kuro_siwo_grd,band_ids=[VV,VH],path,bands,valid_mask,orbit_direction,relative_orbit,geometry_id. No SLC/dB input.",
+            "title": "Analysis Manifest",
+            "type": "string"
+          },
+          "output_dir": {
+            "description": "Absolute local output directory; unique child created.",
+            "title": "Output Dir",
+            "type": "string"
+          }
+        },
+        "required": [
+          "analysis_manifest",
+          "output_dir"
+        ],
+        "title": "runArguments",
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "default": "0.1",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "artifacts": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Artifacts",
+            "type": "array"
+          },
+          "diagnostics": {
+            "additionalProperties": true,
+            "title": "Diagnostics",
+            "type": "object"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          },
+          "elapsed_seconds": {
+            "title": "Elapsed Seconds",
+            "type": "number"
+          },
+          "provenance": {
+            "additionalProperties": true,
+            "title": "Provenance",
+            "type": "object"
+          }
+        },
+        "required": [
+          "run_id",
+          "summary",
+          "artifacts",
+          "diagnostics",
+          "warnings",
+          "elapsed_seconds",
+          "provenance"
+        ],
+        "title": "InferenceResult",
+        "type": "object"
+      },
+      "capabilities": [
+        {
+          "schema_version": "0.1",
+          "tool_name": "rs_floodvit_detect_sar_floods",
+          "algorithm": "floodvit",
+          "input_kind": "absolute_local_json_manifest",
+          "training_tool_exposed": false,
+          "online_data_access": false,
+          "automatic_registration_or_resampling": false,
+          "independent_domain_accuracy_validated": false,
+          "task_id": "T08",
+          "task": "SAR_flood_candidates",
+          "training_dataset": "KuroSiwo RandomEvents",
+          "input_modality": "Sentinel-1 GRD VV/VH linear power",
+          "requires_dates": 3,
+          "native_size": [
+            224,
+            224
+          ],
+          "requires_model_weights": true,
+          "weights_present": true,
+          "supported_devices": [
+            "cpu",
+            "cuda:0"
+          ],
+          "checkpoint_specific_normalization": {
+            "clamp": [
+              0,
+              0.15
+            ],
+            "mean": [
+              0.0953,
+              0.0264
+            ],
+            "std": [
+              0.0427,
+              0.0215
+            ]
+          }
+        }
+      ],
+      "result_contract": "rs_inference"
+    },
+    "rs_changemamba_bright_assess_damage": {
+      "server": "multidomain",
+      "name": "rs_changemamba_bright_assess_damage",
+      "description": "Currently unavailable: official BRIGHT checkpoint and published building-decoder stage1 are structurally incompatible; strict loading refuses inference. Reserved contract for paired optical RGB BEFORE and grayscale SAR AFTER in published BRIGHT uint8 radiometry, native1024x1024. Do not select as an operational detector.",
+      "input_schema": {
+        "properties": {
+          "analysis_manifest": {
+            "description": "Absolute schema0.1 task=changemamba_bright JSON; aligned=true; radiometric_profile=BRIGHT_published_uint8; before/after date,path,valid_mask,unit=BRIGHT_published_uint8 and modality optical/SAR respectively. GeoTIFF same grid. Before3bands uint8; after1band uint8.",
+            "title": "Analysis Manifest",
+            "type": "string"
+          },
+          "output_dir": {
+            "description": "Absolute local output directory; unique child created.",
+            "title": "Output Dir",
+            "type": "string"
+          }
+        },
+        "required": [
+          "analysis_manifest",
+          "output_dir"
+        ],
+        "title": "runArguments",
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "default": "0.1",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "artifacts": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Artifacts",
+            "type": "array"
+          },
+          "diagnostics": {
+            "additionalProperties": true,
+            "title": "Diagnostics",
+            "type": "object"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          },
+          "elapsed_seconds": {
+            "title": "Elapsed Seconds",
+            "type": "number"
+          },
+          "provenance": {
+            "additionalProperties": true,
+            "title": "Provenance",
+            "type": "object"
+          }
+        },
+        "required": [
+          "run_id",
+          "summary",
+          "artifacts",
+          "diagnostics",
+          "warnings",
+          "elapsed_seconds",
+          "provenance"
+        ],
+        "title": "InferenceResult",
+        "type": "object"
+      },
+      "capabilities": [
+        {
+          "schema_version": "0.1",
+          "tool_name": "rs_changemamba_bright_assess_damage",
+          "algorithm": "changemamba_bright",
+          "input_kind": "absolute_local_json_manifest",
+          "training_tool_exposed": false,
+          "online_data_access": false,
+          "automatic_registration_or_resampling": false,
+          "independent_domain_accuracy_validated": false,
+          "task_id": "T11",
+          "task": "multimodal_building_damage",
+          "training_dataset": "BRIGHT standard ML split",
+          "input_modality": [
+            "optical",
+            "SAR"
+          ],
+          "native_size": [
+            1024,
+            1024
+          ],
+          "requires_model_weights": true,
+          "weights_present": true,
+          "operational_status": "blocked_checkpoint_graph_mismatch",
+          "available_for_inference": false,
+          "supported_devices": [
+            "cpu",
+            "cuda:0"
+          ],
+          "reports_instance_damage": false
+        }
+      ],
+      "result_contract": "rs_inference"
+    },
+    "rs_landslide4sense_segment_landslides": {
+      "server": "multidomain",
+      "name": "rs_landslide4sense_segment_landslides",
+      "description": "Single-date Landslide4Sense official14-channel U-Net segmentation on benchmark-prepared HDF5128x128 patches. Does not identify NEW landslides. Official checkpoint is currently unavailable locally; report missing weights instead of fabricating predictions.",
+      "input_schema": {
+        "properties": {
+          "analysis_manifest": {
+            "description": "Absolute schema0.1 task=landslide4sense JSON; data_profile=official_landslide4sense_h5; image_path refers to HDF5 img128x128x14; band_ids=[B1,B2,B3,B4,B5,B6,B7,B8,B9,B10,B11,B12,ALOS_slope,ALOS_DEM]. Raw S2/terrain cannot substitute for benchmark preprocessing.",
+            "title": "Analysis Manifest",
+            "type": "string"
+          },
+          "output_dir": {
+            "description": "Absolute local output directory; unique child created.",
+            "title": "Output Dir",
+            "type": "string"
+          }
+        },
+        "required": [
+          "analysis_manifest",
+          "output_dir"
+        ],
+        "title": "runArguments",
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "default": "0.1",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "artifacts": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Artifacts",
+            "type": "array"
+          },
+          "diagnostics": {
+            "additionalProperties": true,
+            "title": "Diagnostics",
+            "type": "object"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          },
+          "elapsed_seconds": {
+            "title": "Elapsed Seconds",
+            "type": "number"
+          },
+          "provenance": {
+            "additionalProperties": true,
+            "title": "Provenance",
+            "type": "object"
+          }
+        },
+        "required": [
+          "run_id",
+          "summary",
+          "artifacts",
+          "diagnostics",
+          "warnings",
+          "elapsed_seconds",
+          "provenance"
+        ],
+        "title": "InferenceResult",
+        "type": "object"
+      },
+      "capabilities": [
+        {
+          "schema_version": "0.1",
+          "tool_name": "rs_landslide4sense_segment_landslides",
+          "algorithm": "landslide4sense",
+          "input_kind": "absolute_local_json_manifest",
+          "training_tool_exposed": false,
+          "online_data_access": false,
+          "automatic_registration_or_resampling": false,
+          "independent_domain_accuracy_validated": false,
+          "task_id": "T10",
+          "task": "single_date_landslide_segmentation",
+          "training_dataset": "Landslide4Sense2022",
+          "requires_model_weights": true,
+          "weights_present": false,
+          "operational_status": "blocked_missing_official_checkpoint",
+          "available_for_inference": false,
+          "download_url": "https://cloud.iarai.ac.at/index.php/s/CgbjDRK6B5KYaLE",
+          "supported_devices": [
+            "cpu",
+            "cuda:0"
+          ],
+          "georeferencing": null,
+          "reports_new_landslides": false
+        }
+      ],
+      "result_contract": "rs_inference"
+    },
+    "rs_irmad_detect_spectral_changes": {
+      "server": "multidomain",
+      "name": "rs_irmad_detect_spectral_changes",
+      "description": "Compute IR-MAD iteratively reweighted canonical-variate spectral-change candidates on same-sensor optical reflectance GeoTIFFs with2..32 matched bands. Untrained CPU baseline, not semantic land-cover classes or calibrated confidence.",
+      "input_schema": {
+        "properties": {
+          "analysis_manifest": {
+            "description": "Absolute schema0.1 task=irmad JSON; aligned=true; dated before/after optical sensor/unit(surface_reflectance or toa_reflectance)/path/bands/band_ids/scale/offset/valid_mask. Matching sensors, ordered bands, units, grids. Experimental policy change_tail_threshold,max_iterations,tolerance.",
+            "title": "Analysis Manifest",
+            "type": "string"
+          },
+          "output_dir": {
+            "description": "Absolute local output directory; unique child created.",
+            "title": "Output Dir",
+            "type": "string"
+          }
+        },
+        "required": [
+          "analysis_manifest",
+          "output_dir"
+        ],
+        "title": "runArguments",
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "default": "0.1",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "artifacts": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Artifacts",
+            "type": "array"
+          },
+          "diagnostics": {
+            "additionalProperties": true,
+            "title": "Diagnostics",
+            "type": "object"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          },
+          "elapsed_seconds": {
+            "title": "Elapsed Seconds",
+            "type": "number"
+          },
+          "provenance": {
+            "additionalProperties": true,
+            "title": "Provenance",
+            "type": "object"
+          }
+        },
+        "required": [
+          "run_id",
+          "summary",
+          "artifacts",
+          "diagnostics",
+          "warnings",
+          "elapsed_seconds",
+          "provenance"
+        ],
+        "title": "InferenceResult",
+        "type": "object"
+      },
+      "capabilities": [
+        {
+          "schema_version": "0.1",
+          "tool_name": "rs_irmad_detect_spectral_changes",
+          "algorithm": "irmad",
+          "input_kind": "absolute_local_json_manifest",
+          "training_tool_exposed": false,
+          "online_data_access": false,
+          "automatic_registration_or_resampling": false,
+          "independent_domain_accuracy_validated": false,
+          "task_ids": [
+            "T03",
+            "T06",
+            "T15"
+          ],
+          "task": "class_agnostic_spectral_change",
+          "requires_model_weights": false,
+          "supported_devices": [
+            "cpu"
+          ],
+          "reports_semantics": false,
+          "calibrated_confidence": false
+        }
+      ],
+      "result_contract": "rs_inference"
+    },
+    "rs_c2c_compare_pointclouds": {
+      "server": "multidomain",
+      "name": "rs_c2c_compare_pointclouds",
+      "description": "Compute exact unsigned directed AFTER-to-BEFORE nearest-neighbour point-cloud distances and threshold candidates in metres. Cheap C2C contrast to M3C2; not signed motion, significance, volume, or damage classes.",
+      "input_schema": {
+        "properties": {
+          "analysis_manifest": {
+            "description": "Absolute schema0.1 task=pointcloud_c2c JSON; dated before/after format=xyz_csv,path,matching coordinate_system(type projected/local_cartesian,id,unit=metre,vertical_reference). Exact x,y,z CSV header; aligned=true,common_coverage_verified=true,registration_error_m. Experimental policy distance_threshold_m exceeding registration error.",
+            "title": "Analysis Manifest",
+            "type": "string"
+          },
+          "output_dir": {
+            "description": "Absolute local output directory; unique child created.",
+            "title": "Output Dir",
+            "type": "string"
+          }
+        },
+        "required": [
+          "analysis_manifest",
+          "output_dir"
+        ],
+        "title": "runArguments",
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "default": "0.1",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "artifacts": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Artifacts",
+            "type": "array"
+          },
+          "diagnostics": {
+            "additionalProperties": true,
+            "title": "Diagnostics",
+            "type": "object"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          },
+          "elapsed_seconds": {
+            "title": "Elapsed Seconds",
+            "type": "number"
+          },
+          "provenance": {
+            "additionalProperties": true,
+            "title": "Provenance",
+            "type": "object"
+          }
+        },
+        "required": [
+          "run_id",
+          "summary",
+          "artifacts",
+          "diagnostics",
+          "warnings",
+          "elapsed_seconds",
+          "provenance"
+        ],
+        "title": "InferenceResult",
+        "type": "object"
+      },
+      "capabilities": [
+        {
+          "schema_version": "0.1",
+          "tool_name": "rs_c2c_compare_pointclouds",
+          "algorithm": "c2c",
+          "input_kind": "absolute_local_json_manifest",
+          "training_tool_exposed": false,
+          "online_data_access": false,
+          "automatic_registration_or_resampling": false,
+          "independent_domain_accuracy_validated": false,
+          "task_id": "T17",
+          "task": "unsigned_pointcloud_geometric_change",
+          "requires_model_weights": false,
+          "supported_devices": [
+            "cpu"
+          ],
+          "direction": "after_to_before",
+          "reports_semantics": false,
+          "reports_volume": false,
+          "reports_statistical_significance": false
+        }
+      ],
+      "result_contract": "rs_inference"
+    },
+    "rs_prithvi_segment_burn_scars": {
+      "server": "prithvi_burn",
+      "name": "rs_prithvi_segment_burn_scars",
+      "description": "Run official Prithvi EO2 300M UNet BurnScars task weights on a single prepared HLS observation. Return burn-scar candidate labels0/1/255 and validity in original grid. Not a generic two-image detector; no event date, severity or calibrated confidence inference.",
+      "input_schema": {
+        "properties": {
+          "analysis_manifest": {
+            "description": "Absolute schema0.1 task=prithvi_burn_scars JSON; observation date,sensor=HLS.S30/HLS.L30,processing_profile=HLS_BurnScars,unit=surface_reflectance,path,bands,band_ids=[BLUE,GREEN,RED,NIR_NARROW,SWIR_1,SWIR_2],scale,offset,valid_mask. Native512x512 six-band georeferenced GeoTIFF.",
+            "title": "Analysis Manifest",
+            "type": "string"
+          },
+          "output_dir": {
+            "description": "Absolute output directory; creates unique child.",
+            "title": "Output Dir",
+            "type": "string"
+          }
+        },
+        "required": [
+          "analysis_manifest",
+          "output_dir"
+        ],
+        "title": "detectArguments",
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "default": "0.1",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "artifacts": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Artifacts",
+            "type": "array"
+          },
+          "diagnostics": {
+            "additionalProperties": true,
+            "title": "Diagnostics",
+            "type": "object"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          },
+          "elapsed_seconds": {
+            "title": "Elapsed Seconds",
+            "type": "number"
+          },
+          "provenance": {
+            "additionalProperties": true,
+            "title": "Provenance",
+            "type": "object"
+          }
+        },
+        "required": [
+          "run_id",
+          "summary",
+          "artifacts",
+          "diagnostics",
+          "warnings",
+          "elapsed_seconds",
+          "provenance"
+        ],
+        "title": "InferenceResult",
+        "type": "object"
+      },
+      "capabilities": [
+        {
+          "schema_version": "0.1",
+          "task_id": "T09",
+          "algorithm": "Prithvi EO2 300M UNet BurnScars",
+          "tool_name": "rs_prithvi_segment_burn_scars",
+          "training_dataset": "HLS BurnScars author splits",
+          "requires_model_weights": true,
+          "weights_present": true,
+          "supported_devices": [
+            "cpu"
+          ],
+          "input_dates": 1,
+          "input_size": [
+            512,
+            512
+          ],
+          "input_bands": [
+            "BLUE",
+            "GREEN",
+            "RED",
+            "NIR_NARROW",
+            "SWIR_1",
+            "SWIR_2"
+          ],
+          "input_sensor": [
+            "HLS.S30",
+            "HLS.L30"
+          ],
+          "input_unit": "surface_reflectance",
+          "input_kind": "absolute_local_json_manifest",
+          "automatic_resize": false,
+          "outputs": [
+            "mask_label",
+            "valid_mask",
+            "run_record"
+          ],
+          "reports_burn_severity": false,
+          "reports_new_burn_event": false,
+          "independent_domain_accuracy_validated": false,
+          "training_tool_exposed": false
+        }
+      ],
+      "result_contract": "rs_inference"
+    }
+  },
+  "discovery_errors": {}
+}

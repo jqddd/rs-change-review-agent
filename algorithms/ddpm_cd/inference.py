@@ -130,7 +130,9 @@ class DDPMCD:
     def _preprocess(path: Path) -> torch.Tensor:
         with Image.open(path) as image:
             array = np.asarray(image, dtype=np.float32).copy().transpose(2, 0, 1)
-        return torch.from_numpy(array).unsqueeze(0).div_(255).mul_(2).sub_(1)
+        # Official torchvision.ToTensor + DataLoader produce contiguous NCHW.
+        # Layout also controls randn_like's seeded noise-to-pixel mapping.
+        return torch.from_numpy(array).unsqueeze(0).contiguous().div_(255).mul_(2).sub_(1)
 
     @torch.inference_mode()
     def _predict_logits(self, a: torch.Tensor, b: torch.Tensor) -> torch.Tensor:

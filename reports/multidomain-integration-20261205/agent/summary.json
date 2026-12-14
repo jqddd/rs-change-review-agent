@@ -1,0 +1,40 @@
+{
+  "mode": "scripted LLM plumbing only",
+  "discovered_services": 2,
+  "discovered_tools": 10,
+  "cases": [
+    {
+      "case": "bifa_clcd",
+      "expected_tool": "rs_bifa_clcd_detect_changes",
+      "successful_tools": [
+        "rs_bifa_clcd_detect_changes"
+      ],
+      "passed": true,
+      "record": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\agent\\bifa_clcd\\agent_result.json",
+      "reused_completed_record": true
+    },
+    {
+      "case": "floodvit",
+      "expected_tool": "rs_floodvit_detect_sar_floods",
+      "successful_tools": [
+        "rs_floodvit_detect_sar_floods"
+      ],
+      "passed": true,
+      "record": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\agent\\floodvit\\agent_result.json",
+      "reused_completed_record": true
+    },
+    {
+      "case": "c2c",
+      "expected_tool": "rs_c2c_compare_pointclouds",
+      "successful_tools": [
+        "rs_c2c_compare_pointclouds"
+      ],
+      "passed": true,
+      "record": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\agent\\c2c\\agent_result.json",
+      "reused_completed_record": true
+    }
+  ],
+  "passed": true,
+  "independent_domain_accuracy_validated": false,
+  "autonomous_best_model_selection_validated": false
+}

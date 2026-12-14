@@ -1,0 +1,60 @@
+{
+  "schema_version": "0.1",
+  "run_id": "building_route_cdedcbce0e6d451dbf9b47fd6a8488cf",
+  "summary": "building_route",
+  "artifacts": [
+    {
+      "kind": "run_record",
+      "path": "D:\\AIProjects\\Change-Agent\\reports\\domain-review-20261205\\ee87c46f56\\mcp-verification\\4607ee41\\artifacts\\building_route_cdedcbce0e6d451dbf9b47fd6a8488cf\\result.json"
+    }
+  ],
+  "diagnostics": {
+    "decision": "manual_review",
+    "declared_dataset_id": null,
+    "primary": null,
+    "secondary": null,
+    "candidates": [
+      {
+        "tool": "rs_tinycd_detect_buildings",
+        "training_dataset_id": "levir",
+        "input_size": [
+          256,
+          256
+        ],
+        "checkpoint_sha256": "743645b87199c96bd0c3271ae5df6f0918b3f1d84618dfb9396843ca08ee4a3e",
+        "status": "compatible_unverified",
+        "reason": "no_matching_local_accuracy_evidence"
+      },
+      {
+        "tool": "rs_tinycd_whu_detect_buildings",
+        "training_dataset_id": "whu",
+        "input_size": [
+          256,
+          256
+        ],
+        "checkpoint_sha256": "13759cd8ccaa1397ad086a848f6d306ccc51df1ae468aecdfc2a7722fc5a8fb4",
+        "status": "compatible_unverified",
+        "reason": "no_matching_local_accuracy_evidence"
+      },
+      {
+        "tool": "rs_changer_s2looking_detect_buildings",
+        "training_dataset_id": "s2looking",
+        "input_size": [
+          1024,
+          1024
+        ],
+        "status": "input_incompatible",
+        "reason": "rgb_grid_or_alignment"
+      }
+    ],
+    "evidence_comparable": true,
+    "secondary_budget": 1,
+    "scope": "building_change; dataset identity supplied by caller, local references have stated limits"
+  },
+  "warnings": [],
+  "elapsed_seconds": 0.0,
+  "provenance": {
+    "algorithm": "building_route",
+    "scope": "domain review"
+  }
+}

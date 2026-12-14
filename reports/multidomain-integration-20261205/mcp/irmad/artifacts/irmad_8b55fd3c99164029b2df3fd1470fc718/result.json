@@ -1,0 +1,194 @@
+{
+  "schema_version": "0.1",
+  "run_id": "irmad_8b55fd3c99164029b2df3fd1470fc718",
+  "summary": "IR-MAD produced 990 spectral-change candidate pixels.",
+  "artifacts": [
+    {
+      "kind": "chi_square",
+      "path": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\mcp\\irmad\\artifacts\\irmad_8b55fd3c99164029b2df3fd1470fc718\\chi_square.tif",
+      "dtype": "float32",
+      "nodata": -9999.0,
+      "shape": [
+        64,
+        64
+      ],
+      "crs": "EPSG:32650",
+      "transform": [
+        10.0,
+        0.0,
+        500000.0,
+        0.0,
+        -10.0,
+        3500000.0
+      ]
+    },
+    {
+      "kind": "unchanged_tail",
+      "path": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\mcp\\irmad\\artifacts\\irmad_8b55fd3c99164029b2df3fd1470fc718\\unchanged_tail.tif",
+      "dtype": "float32",
+      "nodata": -9999.0,
+      "shape": [
+        64,
+        64
+      ],
+      "crs": "EPSG:32650",
+      "transform": [
+        10.0,
+        0.0,
+        500000.0,
+        0.0,
+        -10.0,
+        3500000.0
+      ]
+    },
+    {
+      "kind": "mad_variates",
+      "path": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\mcp\\irmad\\artifacts\\irmad_8b55fd3c99164029b2df3fd1470fc718\\mad_variates.tif",
+      "dtype": "float32",
+      "nodata": -9999.0,
+      "shape": [
+        64,
+        64
+      ],
+      "crs": "EPSG:32650",
+      "transform": [
+        10.0,
+        0.0,
+        500000.0,
+        0.0,
+        -10.0,
+        3500000.0
+      ]
+    },
+    {
+      "kind": "mask_label",
+      "path": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\mcp\\irmad\\artifacts\\irmad_8b55fd3c99164029b2df3fd1470fc718\\mask_label.tif",
+      "dtype": "uint8",
+      "nodata": 255,
+      "shape": [
+        64,
+        64
+      ],
+      "crs": "EPSG:32650",
+      "transform": [
+        10.0,
+        0.0,
+        500000.0,
+        0.0,
+        -10.0,
+        3500000.0
+      ],
+      "labels": {
+        "0": "below_threshold",
+        "1": "spectral_change_candidate",
+        "255": "invalid"
+      }
+    },
+    {
+      "kind": "valid_mask",
+      "path": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\mcp\\irmad\\artifacts\\irmad_8b55fd3c99164029b2df3fd1470fc718\\valid_mask.tif",
+      "dtype": "uint8",
+      "nodata": null,
+      "shape": [
+        64,
+        64
+      ],
+      "crs": "EPSG:32650",
+      "transform": [
+        10.0,
+        0.0,
+        500000.0,
+        0.0,
+        -10.0,
+        3500000.0
+      ]
+    },
+    {
+      "kind": "run_record",
+      "path": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\mcp\\irmad\\artifacts\\irmad_8b55fd3c99164029b2df3fd1470fc718\\result.json"
+    }
+  ],
+  "diagnostics": {
+    "candidate_pixels": 990,
+    "valid_pixels": 4096,
+    "iterations": 4,
+    "converged": true,
+    "iteration_history": [
+      {
+        "iteration": 1,
+        "correlations": [
+          0.9997407230935218,
+          0.9997334250620045,
+          0.9997197003977427,
+          0.818840540512207
+        ],
+        "maximum_correlation_delta": null,
+        "effective_samples": 4096.0
+      },
+      {
+        "iteration": 2,
+        "correlations": [
+          0.999835807772948,
+          0.9998319605627165,
+          0.9998222795905092,
+          0.9988096746887754
+        ],
+        "maximum_correlation_delta": 0.17996913417656835,
+        "effective_samples": 3168.761110584004
+      },
+      {
+        "iteration": 3,
+        "correlations": [
+          0.9998703343787799,
+          0.9998641413557878,
+          0.9998576278969805,
+          0.9997569539486831
+        ],
+        "maximum_correlation_delta": 0.000947279259907785,
+        "effective_samples": 2589.0821977843875
+      },
+      {
+        "iteration": 4,
+        "correlations": [
+          0.9998905133642979,
+          0.9998821641190305,
+          0.9998773390453012,
+          0.9998424921115387
+        ],
+        "maximum_correlation_delta": 8.5538162855614e-05,
+        "effective_samples": 2036.09378639804
+      }
+    ],
+    "policy": {
+      "calibration_status": "experimental",
+      "change_tail_threshold": 0.01,
+      "max_iterations": 50,
+      "tolerance": 0.0001
+    }
+  },
+  "warnings": [
+    "Class-agnostic spectral candidates; no building/forest/change-cause classification.",
+    "Chi-square tails rely on the unchanged Gaussian model; they are not calibrated probabilities.",
+    "Alignment and QA are caller declarations. Iteration-budget exhaustion is reported, not hidden."
+  ],
+  "elapsed_seconds": 0.29612379998434335,
+  "provenance": {
+    "algorithm": "IR-MAD weighted CCA",
+    "device": "cpu",
+    "weights": "not_applicable",
+    "input_source": {
+      "kind": "synthetic_contract_fixture",
+      "not_accuracy_data": true
+    },
+    "independent_domain_accuracy_validated": false,
+    "sources": [
+      "https://doi.org/10.1109/TIP.2006.888195"
+    ],
+    "inputs_sha256": {
+      "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\multidomain\\irmad.json": "e390269878ed8e915a800fdf5ea3afa5510fc24db9f2217ed4df1f32bfd26236",
+      "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\multidomain\\irmad_after.tif": "2dcd6fc6bef4b3c66371b3134a3dc18a0d35d6549debe3c4aa726f9aa1ab89a3",
+      "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\multidomain\\irmad_before.tif": "e373a2b9439f10f15d298cf04efbe9863c1c497e07c29fece40cec1382c93a3a",
+      "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\multidomain\\irmad_valid.tif": "59a3887d22b9e7f8aed246fac38fe7a9a18f5de8aa5727d06cbe7236fba70d7a"
+    }
+  }
+}

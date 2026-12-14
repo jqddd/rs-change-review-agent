@@ -1,0 +1,385 @@
+{
+  "validation_type": "implementation/contract + known synthetic shift on real imagery",
+  "offline_synthetic_cases": [
+    {
+      "case": "identity",
+      "known_displacement_reference_to_moving_px": [
+        0,
+        0
+      ],
+      "quality_status": "metrics_only",
+      "alignment_status": "aligned",
+      "registration_status": "noop",
+      "reason": "within_noop_tolerance",
+      "record_path": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-final\\tool_runs\\registration_correct_ad56e5523a0f495ca95090b775e34990\\result.json",
+      "known_transform_error_px": 0.0,
+      "valid_fraction": 1.0,
+      "reference_target_mae_on_valid": 0.0
+    },
+    {
+      "case": "integer_positive",
+      "known_displacement_reference_to_moving_px": [
+        4,
+        -3
+      ],
+      "quality_status": "metrics_only",
+      "alignment_status": "misaligned",
+      "registration_status": "registered",
+      "reason": "translation_supported_by_internal_checks",
+      "record_path": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-final\\tool_runs\\registration_correct_15f58eb2585a4678a69007fb9b88cded\\result.json",
+      "known_transform_error_px": 0.008535688983580873,
+      "valid_fraction": 0.97283935546875,
+      "reference_target_mae_on_valid": 0.0
+    },
+    {
+      "case": "integer_negative",
+      "known_displacement_reference_to_moving_px": [
+        -5,
+        4
+      ],
+      "quality_status": "metrics_only",
+      "alignment_status": "misaligned",
+      "registration_status": "registered",
+      "reason": "translation_supported_by_internal_checks",
+      "record_path": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-final\\tool_runs\\registration_correct_bbd3e66c7f584650a6589c972cff5022\\result.json",
+      "known_transform_error_px": 0.0034207331612128547,
+      "valid_fraction": 0.96514892578125,
+      "reference_target_mae_on_valid": 0.0
+    },
+    {
+      "case": "subpixel",
+      "known_displacement_reference_to_moving_px": [
+        2.4,
+        -3.6
+      ],
+      "quality_status": "metrics_only",
+      "alignment_status": "misaligned",
+      "registration_status": "registered",
+      "reason": "translation_supported_by_internal_checks",
+      "record_path": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-final\\tool_runs\\registration_correct_48fea3e8a47540d7a5caa388c4e42846\\result.json",
+      "known_transform_error_px": 0.01811622313156199,
+      "valid_fraction": 0.97283935546875,
+      "reference_target_mae_on_valid": 10.104398017441495
+    },
+    {
+      "case": "true_change_no_shift",
+      "known_displacement_reference_to_moving_px": [
+        0,
+        0
+      ],
+      "quality_status": "metrics_only",
+      "alignment_status": "aligned",
+      "registration_status": "noop",
+      "reason": "within_noop_tolerance",
+      "record_path": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-final\\tool_runs\\registration_correct_d9357bab06f447f09c06bb0f71b74182\\result.json",
+      "known_transform_error_px": 0.0,
+      "valid_fraction": 1.0,
+      "reference_target_mae_on_valid": 0.0
+    },
+    {
+      "case": "true_change_and_shift",
+      "known_displacement_reference_to_moving_px": [
+        4,
+        -3
+      ],
+      "quality_status": "metrics_only",
+      "alignment_status": "misaligned",
+      "registration_status": "registered",
+      "reason": "translation_supported_by_internal_checks",
+      "record_path": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-final\\tool_runs\\registration_correct_8793d228f0ac43daa6c0d07dbc4d901e\\result.json",
+      "known_transform_error_px": 0.020199331294259493,
+      "valid_fraction": 0.9689788818359375,
+      "reference_target_mae_on_valid": 0.5646347416657481,
+      "changed_patch_mae_from_true_changed_B": 0.09010416666666667
+    },
+    {
+      "case": "too_large",
+      "known_displacement_reference_to_moving_px": [
+        40,
+        0
+      ],
+      "quality_status": "metrics_only",
+      "alignment_status": "refused",
+      "registration_status": "refused",
+      "reason": "displacement_exceeds_limit",
+      "record_path": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-final\\tool_runs\\registration_correct_e678078a435244fcb4c5c7043467a9b0\\result.json"
+    },
+    {
+      "case": "constant",
+      "known_displacement_reference_to_moving_px": [
+        0,
+        0
+      ],
+      "quality_status": "review",
+      "alignment_status": "unknown",
+      "registration_status": "unknown",
+      "reason": "insufficient_texture",
+      "record_path": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-final\\tool_runs\\registration_correct_671fceb0e5a244c4b329863197acfc9a\\result.json"
+    },
+    {
+      "case": "unrelated",
+      "known_displacement_reference_to_moving_px": [
+        0,
+        0
+      ],
+      "quality_status": "review",
+      "alignment_status": "unknown",
+      "registration_status": "unknown",
+      "reason": "weak_or_ambiguous_phase_peak",
+      "record_path": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-final\\tool_runs\\registration_correct_c0b902ee995a4792a860db727420a2b4\\result.json"
+    },
+    {
+      "case": "blurred",
+      "known_displacement_reference_to_moving_px": [
+        0,
+        0
+      ],
+      "quality_status": "review",
+      "alignment_status": "aligned",
+      "registration_status": "noop",
+      "reason": "within_noop_tolerance",
+      "record_path": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-final\\tool_runs\\registration_correct_78b657a7621741c5b827c95d1303e210\\result.json",
+      "known_transform_error_px": 0.0,
+      "valid_fraction": 1.0,
+      "reference_target_mae_on_valid": 0.0
+    }
+  ],
+  "real_source_known_shift_cases": [
+    {
+      "name": "test_000001.png",
+      "status": "registered",
+      "reason": "translation_supported_by_internal_checks",
+      "known_shift_px": [
+        4,
+        -3
+      ],
+      "record_path": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-final\\tool_runs\\registration_correct_63f67f63a8934c4fbfb4f30033a02bb2\\result.json",
+      "known_transform_error_px": 0.007747401367934239
+    },
+    {
+      "name": "test_000002.png",
+      "status": "registered",
+      "reason": "translation_supported_by_internal_checks",
+      "known_shift_px": [
+        -4,
+        3
+      ],
+      "record_path": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-final\\tool_runs\\registration_correct_63e429e624804447a34839a29f4ee572\\result.json",
+      "known_transform_error_px": 0.01399877831725869
+    },
+    {
+      "name": "test_000003.png",
+      "status": "registered",
+      "reason": "translation_supported_by_internal_checks",
+      "known_shift_px": [
+        4,
+        -3
+      ],
+      "record_path": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-final\\tool_runs\\registration_correct_589585028af64fef9c38c0c5e4f036d0\\result.json",
+      "known_transform_error_px": 0.007843109466872803
+    },
+    {
+      "name": "test_000004.png",
+      "status": "registered",
+      "reason": "translation_supported_by_internal_checks",
+      "known_shift_px": [
+        -4,
+        3
+      ],
+      "record_path": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-final\\tool_runs\\registration_correct_7ef07513f4384703bcc3532c95c5faa3\\result.json",
+      "known_transform_error_px": 0.005827786317129751
+    },
+    {
+      "name": "test_000005.png",
+      "status": "registered",
+      "reason": "translation_supported_by_internal_checks",
+      "known_shift_px": [
+        4,
+        -3
+      ],
+      "record_path": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-final\\tool_runs\\registration_correct_f4bc302fce724623a1cc88969c833487\\result.json",
+      "known_transform_error_px": 0.008727682685721272
+    },
+    {
+      "name": "test_000006.png",
+      "status": "registered",
+      "reason": "translation_supported_by_internal_checks",
+      "known_shift_px": [
+        -4,
+        3
+      ],
+      "record_path": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-final\\tool_runs\\registration_correct_6d772385d5fc401790de236be9dcb835\\result.json",
+      "known_transform_error_px": 0.008174089677703212
+    },
+    {
+      "name": "test_000007.png",
+      "status": "registered",
+      "reason": "translation_supported_by_internal_checks",
+      "known_shift_px": [
+        4,
+        -3
+      ],
+      "record_path": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-final\\tool_runs\\registration_correct_6932e2d83379490ab8036d775153baf0\\result.json",
+      "known_transform_error_px": 0.005077507476332848
+    },
+    {
+      "name": "test_000008.png",
+      "status": "registered",
+      "reason": "translation_supported_by_internal_checks",
+      "known_shift_px": [
+        -4,
+        3
+      ],
+      "record_path": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-final\\tool_runs\\registration_correct_735d5dbfbb0d4d8c9e934fc7f93d6724\\result.json",
+      "known_transform_error_px": 0.0019455119236327198
+    },
+    {
+      "name": "test_000009.png",
+      "status": "registered",
+      "reason": "translation_supported_by_internal_checks",
+      "known_shift_px": [
+        4,
+        -3
+      ],
+      "record_path": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-final\\tool_runs\\registration_correct_a6d6fcadd1ee431fa301a47fb556f485\\result.json",
+      "known_transform_error_px": 0.01905272433415854
+    },
+    {
+      "name": "test_000010.png",
+      "status": "registered",
+      "reason": "translation_supported_by_internal_checks",
+      "known_shift_px": [
+        -4,
+        3
+      ],
+      "record_path": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-final\\tool_runs\\registration_correct_927d7654fcf14c4f8ca0102e4c01965f\\result.json",
+      "known_transform_error_px": 0.011971983425450573
+    },
+    {
+      "name": "test_000011.png",
+      "status": "registered",
+      "reason": "translation_supported_by_internal_checks",
+      "known_shift_px": [
+        4,
+        -3
+      ],
+      "record_path": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-final\\tool_runs\\registration_correct_f6e84a89ab2e44ce95ba9f9b8a304772\\result.json",
+      "known_transform_error_px": 0.012095950836102248
+    },
+    {
+      "name": "test_000012.png",
+      "status": "registered",
+      "reason": "translation_supported_by_internal_checks",
+      "known_shift_px": [
+        -4,
+        3
+      ],
+      "record_path": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-final\\tool_runs\\registration_correct_dfdb2e1129b649f68d5870ee04477134\\result.json",
+      "known_transform_error_px": 0.011963001691828904
+    },
+    {
+      "name": "test_000013.png",
+      "status": "registered",
+      "reason": "translation_supported_by_internal_checks",
+      "known_shift_px": [
+        4,
+        -3
+      ],
+      "record_path": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-final\\tool_runs\\registration_correct_5686cc9a9d054b0394cc65391c4d0707\\result.json",
+      "known_transform_error_px": 0.009485268976943665
+    },
+    {
+      "name": "test_000014.png",
+      "status": "registered",
+      "reason": "translation_supported_by_internal_checks",
+      "known_shift_px": [
+        -4,
+        3
+      ],
+      "record_path": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-final\\tool_runs\\registration_correct_86a963d5641b4a3aaed7af2c93f281c7\\result.json",
+      "known_transform_error_px": 0.007006463481968205
+    },
+    {
+      "name": "test_000015.png",
+      "status": "registered",
+      "reason": "translation_supported_by_internal_checks",
+      "known_shift_px": [
+        4,
+        -3
+      ],
+      "record_path": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-final\\tool_runs\\registration_correct_536c5f081cf644368079f3023ed9b9b8\\result.json",
+      "known_transform_error_px": 0.015501232871574662
+    },
+    {
+      "name": "test_000016.png",
+      "status": "registered",
+      "reason": "translation_supported_by_internal_checks",
+      "known_shift_px": [
+        -4,
+        3
+      ],
+      "record_path": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-final\\tool_runs\\registration_correct_6bb9298ace2c4383927f437b4348fdab\\result.json",
+      "known_transform_error_px": 0.0057485346069590364
+    },
+    {
+      "name": "test_000017.png",
+      "status": "registered",
+      "reason": "translation_supported_by_internal_checks",
+      "known_shift_px": [
+        4,
+        -3
+      ],
+      "record_path": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-final\\tool_runs\\registration_correct_6a8d3607637245a1a1566ddefa34a940\\result.json",
+      "known_transform_error_px": 0.00454055454083722
+    },
+    {
+      "name": "test_000018.png",
+      "status": "registered",
+      "reason": "translation_supported_by_internal_checks",
+      "known_shift_px": [
+        -4,
+        3
+      ],
+      "record_path": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-final\\tool_runs\\registration_correct_f0538ee96e8444fc9927616a1d9ca03c\\result.json",
+      "known_transform_error_px": 0.004684240228037129
+    },
+    {
+      "name": "test_000019.png",
+      "status": "registered",
+      "reason": "translation_supported_by_internal_checks",
+      "known_shift_px": [
+        4,
+        -3
+      ],
+      "record_path": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-final\\tool_runs\\registration_correct_94b4df4ec7ed4855a2d47816f13d86bd\\result.json",
+      "known_transform_error_px": 0.0019447908866524857
+    },
+    {
+      "name": "test_000020.png",
+      "status": "registered",
+      "reason": "translation_supported_by_internal_checks",
+      "known_shift_px": [
+        -4,
+        3
+      ],
+      "record_path": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-final\\tool_runs\\registration_correct_4dd4c02e218944aeb047eb4746c8c91a\\result.json",
+      "known_transform_error_px": 0.002467847955189921
+    }
+  ],
+  "limits": [
+    "No ground truth or perturbation parameter passed to any tool",
+    "Heuristic thresholds are uncalibrated; no real-world registration accuracy or adaptive policy claim",
+    "No downstream detector was invoked on invalid borders",
+    "ActionExecutor calls verified; real DeepSeek invocation requires the user API key"
+  ],
+  "schema_version": "0.1",
+  "real_source_summary": {
+    "total": 20,
+    "accepted": 20,
+    "statuses": {
+      "registered": 20
+    },
+    "median_known_transform_error_px": 0.007795255417403521,
+    "max_known_transform_error_px": 0.01905272433415854
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "study_sha256": "1ac08dc7f999ac4f0026196631d1e1b21e730664cc7575f13fddbe0a03a5ab2b",
+  "row": {
+    "dataset_id": "valaiscd",
+    "id": "test-689",
+    "strategy": "llm_agent",
+    "selected_tool": null,
+    "accepted": false,
+    "model_calls": 2,
+    "model_seconds": 0.28648739999334794,
+    "scheduler_seconds": 6.324546200004988,
+    "estimated_inference_and_scheduler_seconds": 6.611033599998336,
+    "reason": "参考F1≥0.5且可运行的候选为 ChangeFormer-LEVIR（F1 0.688，耗时0.118s）与 MCI（F1 0.577，耗时0.154s），按F1优先选 ChangeFormer 为主模型；但其预测经 rs_evaluate_result 确认为全背景（foreground_pixels=0/65536，state=all_background），属退化结果。唯一合规备选 MCI 回放同样为全背景，且其 source_prediction_sha256 与主模型一致（39962cd5…），未构成独立证据，故不视为有效备选。两候选均退化，保留候选并转人工复核。限制：配准状态 unknown；预测为已验证回放而非实时推理；参考成绩来自开发/复验划分，非盲测泛化结论；像素数不等于栋数。"
+  },
+  "metadata": {
+    "sample": "valaiscd-test-689",
+    "execution_status": "completed",
+    "model_attempts": 2,
+    "accepted": false,
+    "agent_record": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm-context-v2\\llm\\valaiscd-test-689\\agent_result.json",
+    "decision_parsing": "strict_json"
+  }
+}

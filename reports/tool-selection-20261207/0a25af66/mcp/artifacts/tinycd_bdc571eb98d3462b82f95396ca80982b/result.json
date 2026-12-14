@@ -1,0 +1,98 @@
+{
+  "schema_version": "0.1",
+  "run_id": "tinycd_bdc571eb98d3462b82f95396ca80982b",
+  "summary": "TinyCD: 1177 predicted building_change pixels; not an object count or a quality guarantee.",
+  "artifacts": [
+    {
+      "kind": "mask_label",
+      "path": "D:\\AIProjects\\Change-Agent\\reports\\tool-selection-20261207\\0a25af66\\mcp\\artifacts\\tinycd_bdc571eb98d3462b82f95396ca80982b\\mask_label.png",
+      "encoding": "uint8",
+      "labels": {
+        "0": "unchanged_or_other",
+        "1": "building_change"
+      },
+      "shape": [
+        256,
+        256
+      ],
+      "reference": "D:\\AIProjects\\Change-Agent\\work\\cdd-building-eval-20261118\\test\\A\\test_000237.png",
+      "coordinate_system": "pixel",
+      "origin": "top_left",
+      "x_direction": "right",
+      "y_direction": "down",
+      "valid_region": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "alignment_verified": false,
+      "georeferencing": null
+    },
+    {
+      "kind": "mask_viz",
+      "path": "D:\\AIProjects\\Change-Agent\\reports\\tool-selection-20261207\\0a25af66\\mcp\\artifacts\\tinycd_bdc571eb98d3462b82f95396ca80982b\\mask_viz.png",
+      "encoding": "RGB",
+      "foreground_color": "red",
+      "shape": [
+        256,
+        256
+      ],
+      "reference": "D:\\AIProjects\\Change-Agent\\work\\cdd-building-eval-20261118\\test\\A\\test_000237.png",
+      "coordinate_system": "pixel",
+      "origin": "top_left",
+      "x_direction": "right",
+      "y_direction": "down",
+      "valid_region": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "alignment_verified": false,
+      "georeferencing": null
+    },
+    {
+      "kind": "run_record",
+      "path": "D:\\AIProjects\\Change-Agent\\reports\\tool-selection-20261207\\0a25af66\\mcp\\artifacts\\tinycd_bdc571eb98d3462b82f95396ca80982b\\result.json"
+    }
+  ],
+  "diagnostics": {
+    "changed_pixels": 1177,
+    "total_pixels": 65536,
+    "changed_fraction": 0.0179595947265625,
+    "area_unit": "pixel",
+    "model_loaded_this_call": true,
+    "elapsed_includes_first_load_when_needed": true,
+    "elapsed_includes_weight_hash_and_image_writes": true,
+    "elapsed_excludes_final_record_write": true
+  },
+  "warnings": [
+    "Inputs must already share a spatial grid; this tool does not check or correct alignment.",
+    "Binary change does not distinguish construction from demolition; no calibrated confidence or square-metre area is returned."
+  ],
+  "elapsed_seconds": 17.99778370000422,
+  "provenance": {
+    "algorithm": "TinyCD",
+    "task": "building_change",
+    "device": "cuda:0",
+    "weight_path": "D:\\AIProjects\\Change-Agent\\RS-Weight\\tinycd\\levir_best.pth",
+    "weight_sha256": "743645b87199c96bd0c3271ae5df6f0918b3f1d84618dfb9396843ca08ee4a3e",
+    "python_executable": "D:\\AIProjects\\Change-Agent\\mcp_services\\tinycd\\.venv\\Scripts\\python.exe",
+    "inputs": {
+      "image_before": "D:\\AIProjects\\Change-Agent\\work\\cdd-building-eval-20261118\\test\\A\\test_000237.png",
+      "image_after": "D:\\AIProjects\\Change-Agent\\work\\cdd-building-eval-20261118\\test\\B\\test_000237.png"
+    },
+    "algorithm_details": {
+      "implementation": "algorithms/tinycd/inference.py",
+      "torch": "2.1.2+cu121",
+      "torchvision": "0.16.2+cu121",
+      "cuda_runtime": "12.1",
+      "preprocessing": "RGB 256x256; ToTensor; ImageNet mean/std; no resizing",
+      "prediction": "sigmoid > 0.5",
+      "training_dataset": "LEVIR-CD",
+      "checkpoint": "official levir_best.pth",
+      "pretrained_downloads": false
+    }
+  }
+}

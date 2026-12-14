@@ -1,0 +1,537 @@
+{
+  "started_at": "2026-12-05T06:28:47.564810+00:00",
+  "client_python": "3.11.18 (main, Nov 24 2026, 16:57:14) [MSC v.1944 64 bit (AMD64)]",
+  "mcp_sdk_version": "1.30.0",
+  "scope": "stdio interface and inference artifact contract; not model accuracy or autonomous routing",
+  "services": [
+    {
+      "server": "changer_s2looking",
+      "command": [
+        "D:\\AIProjects\\Change-Agent\\work\\mcp-tooling\\bin\\uv.exe",
+        "--directory",
+        "D:\\AIProjects\\Change-Agent\\mcp_services\\changer_s2looking",
+        "run",
+        "--frozen",
+        "--no-sync",
+        "python",
+        "server.py"
+      ],
+      "requested_device": "cpu",
+      "inference_requested": true,
+      "stderr_log": "D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\protocol-changer\\20261205T062847Z-4ecfbbb7\\changer_s2looking\\server_stderr.log",
+      "calls": [
+        {
+          "case": "missing_before",
+          "wall_seconds": 0.011671000043861568,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_changer_s2looking_detect_buildings: image_before: image file does not exist: D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\protocol-changer\\20261205T062847Z-4ecfbbb7\\changer_s2looking\\fixtures\\missing_image.png"
+          ]
+        },
+        {
+          "case": "missing_after",
+          "wall_seconds": 0.35844430001452565,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_changer_s2looking_detect_buildings: image_after: image file does not exist: D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\protocol-changer\\20261205T062847Z-4ecfbbb7\\changer_s2looking\\fixtures\\missing_image.png"
+          ]
+        },
+        {
+          "case": "grayscale_before",
+          "wall_seconds": 0.016724799992516637,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_changer_s2looking_detect_buildings: image_before: expected RGB PNG/JPEG, exactly 1024x1024; no automatic resizing or channel conversion"
+          ]
+        },
+        {
+          "case": "grayscale_after",
+          "wall_seconds": 0.015717800008133054,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_changer_s2looking_detect_buildings: image_after: expected RGB PNG/JPEG, exactly 1024x1024; no automatic resizing or channel conversion"
+          ]
+        },
+        {
+          "case": "wrong_size",
+          "wall_seconds": 0.029010600061155856,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_changer_s2looking_detect_buildings: image_before: expected RGB PNG/JPEG, exactly 1024x1024; no automatic resizing or channel conversion"
+          ]
+        },
+        {
+          "case": "corrupt_image",
+          "wall_seconds": 1.5491279000416398,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_changer_s2looking_detect_buildings: image_after: cannot decode image: D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\protocol-changer\\20261205T062847Z-4ecfbbb7\\changer_s2looking\\fixtures\\invalid_bytes.png"
+          ]
+        },
+        {
+          "case": "missing_required_argument",
+          "wall_seconds": 0.002637699944898486,
+          "isError": true,
+          "messages": [
+            "Error executing tool rs_changer_s2looking_detect_buildings: 1 validation error for detectArguments\nimage_after\n  Field required [type=missing, input_value={'image_before': 'D:\\\\AIP...\\\\invalid_call_outputs'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+          ]
+        },
+        {
+          "case": "valid_inference_1",
+          "wall_seconds": 60.33966800000053,
+          "result": {
+            "schema_version": "0.1",
+            "run_id": "changer_s2looking_71b80b03766542e3b1ac80462306bc89",
+            "summary": "Changer_S2Looking: 0 predicted building_change pixels; not an object count or a quality guarantee.",
+            "artifacts": [
+              {
+                "kind": "mask_label",
+                "path": "D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\protocol-changer\\20261205T062847Z-4ecfbbb7\\changer_s2looking\\inference\\changer_s2looking_71b80b03766542e3b1ac80462306bc89\\mask_label.png",
+                "encoding": "uint8",
+                "labels": {
+                  "0": "unchanged_or_other",
+                  "1": "building_change"
+                },
+                "shape": [
+                  1024,
+                  1024
+                ],
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\building-domains\\A.png",
+                "coordinate_system": "pixel",
+                "origin": "top_left",
+                "x_direction": "right",
+                "y_direction": "down",
+                "valid_region": [
+                  0,
+                  0,
+                  1024,
+                  1024
+                ],
+                "alignment_verified": false,
+                "georeferencing": null
+              },
+              {
+                "kind": "mask_viz",
+                "path": "D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\protocol-changer\\20261205T062847Z-4ecfbbb7\\changer_s2looking\\inference\\changer_s2looking_71b80b03766542e3b1ac80462306bc89\\mask_viz.png",
+                "encoding": "RGB",
+                "foreground_color": "red",
+                "shape": [
+                  1024,
+                  1024
+                ],
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\building-domains\\A.png",
+                "coordinate_system": "pixel",
+                "origin": "top_left",
+                "x_direction": "right",
+                "y_direction": "down",
+                "valid_region": [
+                  0,
+                  0,
+                  1024,
+                  1024
+                ],
+                "alignment_verified": false,
+                "georeferencing": null
+              },
+              {
+                "kind": "run_record",
+                "path": "D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\protocol-changer\\20261205T062847Z-4ecfbbb7\\changer_s2looking\\inference\\changer_s2looking_71b80b03766542e3b1ac80462306bc89\\result.json"
+              }
+            ],
+            "diagnostics": {
+              "changed_pixels": 0,
+              "total_pixels": 1048576,
+              "changed_fraction": 0.0,
+              "area_unit": "pixel",
+              "model_loaded_this_call": true,
+              "elapsed_includes_first_load_when_needed": true,
+              "elapsed_includes_weight_hash_and_image_writes": true,
+              "elapsed_excludes_final_record_write": true
+            },
+            "warnings": [
+              "Inputs must already share a spatial grid; this tool does not check or correct alignment.",
+              "Binary change does not distinguish construction from demolition; no calibrated confidence or square-metre area is returned.",
+              "Inference port; protocol/numerical checks are not S2Looking test accuracy reproduction."
+            ],
+            "elapsed_seconds": 60.10507980000693,
+            "provenance": {
+              "algorithm": "Changer_S2Looking",
+              "task": "building_change",
+              "device": "cpu",
+              "weight_path": "D:\\AIProjects\\Change-Agent\\RS-Weight\\changer_s2looking\\changer_r18_s2looking_state_dict.pt",
+              "weight_sha256": "cd61dfdec9c5511bb21de781325ccf2522b26ab5da69f1b72dd17c89e37d8022",
+              "python_executable": "D:\\AIProjects\\Change-Agent\\mcp_services\\changer_s2looking\\.venv\\Scripts\\python.exe",
+              "inputs": {
+                "image_before": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\building-domains\\A.png",
+                "image_after": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\building-domains\\B.png"
+              },
+              "algorithm_details": {
+                "training_dataset": "S2Looking",
+                "checkpoint_id": "changer-r18-s2looking-official-20220726",
+                "architecture": "ChangerEx, IA_ResNetV1c18, exchange stages 1/2/3, FDAF, MixFFN",
+                "upstream_reference_commit": "6c1ee51605311338f860eec7bc8a06b9f4f39abb",
+                "implementation": "algorithms/changer_s2looking/model.py; inference-only port, eval BN for SyncBN",
+                "preprocessing": "PIL RGB; (uint8 - RGB mean) / std; native 1024; no image resize/TTA",
+                "prediction": "whole-image; bilinear resize logits align_corners=False; two-class argmax",
+                "load_report": {
+                  "strict": true,
+                  "tensor_count": 173,
+                  "missing": [],
+                  "unexpected": [],
+                  "shape_mismatches": []
+                },
+                "pretrained_downloads": false,
+                "paper_metrics_reproduced": false,
+                "torch": "2.1.2+cu121"
+              }
+            }
+          },
+          "artifacts_verified": [
+            {
+              "kind": "mask_label",
+              "path": "D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\protocol-changer\\20261205T062847Z-4ecfbbb7\\changer_s2looking\\inference\\changer_s2looking_71b80b03766542e3b1ac80462306bc89\\mask_label.png",
+              "sha256": "c8b6bb3e837f846489438b47ae42f3960b820a17095ea66df3c5fa00fcd60665",
+              "size_bytes": 1097
+            },
+            {
+              "kind": "mask_viz",
+              "path": "D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\protocol-changer\\20261205T062847Z-4ecfbbb7\\changer_s2looking\\inference\\changer_s2looking_71b80b03766542e3b1ac80462306bc89\\mask_viz.png",
+              "sha256": "79238174f0b3e2441720c46339b8cce2c8be2c19a1507831e726b51b8bbe3b82",
+              "size_bytes": 3129
+            },
+            {
+              "kind": "run_record",
+              "path": "D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\protocol-changer\\20261205T062847Z-4ecfbbb7\\changer_s2looking\\inference\\changer_s2looking_71b80b03766542e3b1ac80462306bc89\\result.json",
+              "sha256": "0b45f4edf2ddc5381f88edcaf7ff966dcbf34d5019f07b663a12c6b1e83aa810",
+              "size_bytes": 4428
+            }
+          ],
+          "mask_verified": {
+            "mode": "L",
+            "size": [
+              1024,
+              1024
+            ],
+            "values": [
+              0
+            ],
+            "foreground_pixels": 0
+          }
+        },
+        {
+          "case": "valid_inference_2",
+          "wall_seconds": 2.7253187999594957,
+          "result": {
+            "schema_version": "0.1",
+            "run_id": "changer_s2looking_82722c4300654d2eafe89c672ca1794a",
+            "summary": "Changer_S2Looking: 0 predicted building_change pixels; not an object count or a quality guarantee.",
+            "artifacts": [
+              {
+                "kind": "mask_label",
+                "path": "D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\protocol-changer\\20261205T062847Z-4ecfbbb7\\changer_s2looking\\inference\\changer_s2looking_82722c4300654d2eafe89c672ca1794a\\mask_label.png",
+                "encoding": "uint8",
+                "labels": {
+                  "0": "unchanged_or_other",
+                  "1": "building_change"
+                },
+                "shape": [
+                  1024,
+                  1024
+                ],
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\building-domains\\A.png",
+                "coordinate_system": "pixel",
+                "origin": "top_left",
+                "x_direction": "right",
+                "y_direction": "down",
+                "valid_region": [
+                  0,
+                  0,
+                  1024,
+                  1024
+                ],
+                "alignment_verified": false,
+                "georeferencing": null
+              },
+              {
+                "kind": "mask_viz",
+                "path": "D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\protocol-changer\\20261205T062847Z-4ecfbbb7\\changer_s2looking\\inference\\changer_s2looking_82722c4300654d2eafe89c672ca1794a\\mask_viz.png",
+                "encoding": "RGB",
+                "foreground_color": "red",
+                "shape": [
+                  1024,
+                  1024
+                ],
+                "reference": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\building-domains\\A.png",
+                "coordinate_system": "pixel",
+                "origin": "top_left",
+                "x_direction": "right",
+                "y_direction": "down",
+                "valid_region": [
+                  0,
+                  0,
+                  1024,
+                  1024
+                ],
+                "alignment_verified": false,
+                "georeferencing": null
+              },
+              {
+                "kind": "run_record",
+                "path": "D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\protocol-changer\\20261205T062847Z-4ecfbbb7\\changer_s2looking\\inference\\changer_s2looking_82722c4300654d2eafe89c672ca1794a\\result.json"
+              }
+            ],
+            "diagnostics": {
+              "changed_pixels": 0,
+              "total_pixels": 1048576,
+              "changed_fraction": 0.0,
+              "area_unit": "pixel",
+              "model_loaded_this_call": false,
+              "elapsed_includes_first_load_when_needed": true,
+              "elapsed_includes_weight_hash_and_image_writes": true,
+              "elapsed_excludes_final_record_write": true
+            },
+            "warnings": [
+              "Inputs must already share a spatial grid; this tool does not check or correct alignment.",
+              "Binary change does not distinguish construction from demolition; no calibrated confidence or square-metre area is returned.",
+              "Inference port; protocol/numerical checks are not S2Looking test accuracy reproduction."
+            ],
+            "elapsed_seconds": 2.509468699921854,
+            "provenance": {
+              "algorithm": "Changer_S2Looking",
+              "task": "building_change",
+              "device": "cpu",
+              "weight_path": "D:\\AIProjects\\Change-Agent\\RS-Weight\\changer_s2looking\\changer_r18_s2looking_state_dict.pt",
+              "weight_sha256": "cd61dfdec9c5511bb21de781325ccf2522b26ab5da69f1b72dd17c89e37d8022",
+              "python_executable": "D:\\AIProjects\\Change-Agent\\mcp_services\\changer_s2looking\\.venv\\Scripts\\python.exe",
+              "inputs": {
+                "image_before": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\building-domains\\A.png",
+                "image_after": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\building-domains\\B.png"
+              },
+              "algorithm_details": {
+                "training_dataset": "S2Looking",
+                "checkpoint_id": "changer-r18-s2looking-official-20220726",
+                "architecture": "ChangerEx, IA_ResNetV1c18, exchange stages 1/2/3, FDAF, MixFFN",
+                "upstream_reference_commit": "6c1ee51605311338f860eec7bc8a06b9f4f39abb",
+                "implementation": "algorithms/changer_s2looking/model.py; inference-only port, eval BN for SyncBN",
+                "preprocessing": "PIL RGB; (uint8 - RGB mean) / std; native 1024; no image resize/TTA",
+                "prediction": "whole-image; bilinear resize logits align_corners=False; two-class argmax",
+                "load_report": {
+                  "strict": true,
+                  "tensor_count": 173,
+                  "missing": [],
+                  "unexpected": [],
+                  "shape_mismatches": []
+                },
+                "pretrained_downloads": false,
+                "paper_metrics_reproduced": false,
+                "torch": "2.1.2+cu121"
+              }
+            }
+          },
+          "artifacts_verified": [
+            {
+              "kind": "mask_label",
+              "path": "D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\protocol-changer\\20261205T062847Z-4ecfbbb7\\changer_s2looking\\inference\\changer_s2looking_82722c4300654d2eafe89c672ca1794a\\mask_label.png",
+              "sha256": "c8b6bb3e837f846489438b47ae42f3960b820a17095ea66df3c5fa00fcd60665",
+              "size_bytes": 1097
+            },
+            {
+              "kind": "mask_viz",
+              "path": "D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\protocol-changer\\20261205T062847Z-4ecfbbb7\\changer_s2looking\\inference\\changer_s2looking_82722c4300654d2eafe89c672ca1794a\\mask_viz.png",
+              "sha256": "79238174f0b3e2441720c46339b8cce2c8be2c19a1507831e726b51b8bbe3b82",
+              "size_bytes": 3129
+            },
+            {
+              "kind": "run_record",
+              "path": "D:\\AIProjects\\Change-Agent\\reports\\building-domain-integration-20261205\\protocol-changer\\20261205T062847Z-4ecfbbb7\\changer_s2looking\\inference\\changer_s2looking_82722c4300654d2eafe89c672ca1794a\\result.json",
+              "sha256": "a77bae1873d86c9b390aeacbf85af3a4014e229b1389a1668458f689d2ebebb2",
+              "size_bytes": 4429
+            }
+          ],
+          "mask_verified": {
+            "mode": "L",
+            "size": [
+              1024,
+              1024
+            ],
+            "values": [
+              0
+            ],
+            "foreground_pixels": 0
+          }
+        }
+      ],
+      "status": "passed",
+      "initialize": {
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "experimental": {},
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "subscribe": false,
+            "listChanged": false
+          },
+          "tools": {
+            "listChanged": false
+          }
+        },
+        "serverInfo": {
+          "name": "rs_changer_s2looking_mcp",
+          "version": "1.30.0"
+        },
+        "instructions": "Local inference only. Inputs must be aligned RGB 1024x1024 PNG/JPEG files. No training or testing tools are exposed."
+      },
+      "tool": {
+        "name": "rs_changer_s2looking_detect_buildings",
+        "description": "Detect binary building changes using ChangerEx-R18 S2Looking task weights, a candidate for side-looking rural optical imagery. Requires native aligned RGB PNG/JPEG exactly 1024x1024, matching the author's whole-image test scale; no resizing. Rejects 256/512 inputs instead of silently enlarging them. Returns 0/1 mask, red preview, pixel statistics and weight provenance. No roads, construction/demolition direction, registration correction or calibrated confidence. Side-looking domain suitability is not independently verified.",
+        "inputSchema": {
+          "properties": {
+            "image_before": {
+              "description": "Absolute local path of T1, before-change RGB PNG/JPEG, exactly 1024x1024.",
+              "title": "Image Before",
+              "type": "string"
+            },
+            "image_after": {
+              "description": "Absolute local path of T2, after-change RGB PNG/JPEG, exactly 1024x1024, aligned with T1.",
+              "title": "Image After",
+              "type": "string"
+            },
+            "output_dir": {
+              "description": "Absolute local output directory; a unique child directory is created, without modifying inputs.",
+              "title": "Output Dir",
+              "type": "string"
+            }
+          },
+          "required": [
+            "image_before",
+            "image_after",
+            "output_dir"
+          ],
+          "title": "detectArguments",
+          "type": "object"
+        },
+        "outputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "schema_version": {
+              "default": "0.1",
+              "title": "Schema Version",
+              "type": "string"
+            },
+            "run_id": {
+              "title": "Run Id",
+              "type": "string"
+            },
+            "summary": {
+              "title": "Summary",
+              "type": "string"
+            },
+            "artifacts": {
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "title": "Artifacts",
+              "type": "array"
+            },
+            "diagnostics": {
+              "additionalProperties": true,
+              "title": "Diagnostics",
+              "type": "object"
+            },
+            "warnings": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Warnings",
+              "type": "array"
+            },
+            "elapsed_seconds": {
+              "title": "Elapsed Seconds",
+              "type": "number"
+            },
+            "provenance": {
+              "additionalProperties": true,
+              "title": "Provenance",
+              "type": "object"
+            }
+          },
+          "required": [
+            "run_id",
+            "summary",
+            "artifacts",
+            "diagnostics",
+            "warnings",
+            "elapsed_seconds",
+            "provenance"
+          ],
+          "title": "InferenceResult",
+          "type": "object"
+        },
+        "annotations": {
+          "title": "Detect binary building changes using ChangerEx-R18 S2Looking task weights, a candidate for side-looking rural optical imagery",
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "idempotentHint": false,
+          "openWorldHint": false
+        }
+      },
+      "capability_profile": {
+        "schema_version": "0.1",
+        "algorithm": "Changer_S2Looking",
+        "tool_name": "rs_changer_s2looking_detect_buildings",
+        "task": "building_change",
+        "input_modality": "RGB optical",
+        "input_formats": [
+          "PNG",
+          "JPEG"
+        ],
+        "input_size": [
+          1024,
+          1024
+        ],
+        "input_paths": "absolute paths on the MCP server computer",
+        "alignment": "inputs must already be aligned; not checked or corrected here",
+        "automatic_resize": false,
+        "supported_devices": [
+          "cpu",
+          "cuda:0"
+        ],
+        "device_selection": "server environment RS_DEVICE; auto prefers CUDA when available",
+        "training_dataset": "S2Looking",
+        "output_labels": {
+          "0": "unchanged_or_other",
+          "1": "building_change"
+        },
+        "original_target_class": null,
+        "output_artifacts": [
+          "mask_label",
+          "mask_viz",
+          "run_record"
+        ],
+        "area_unit": "pixel",
+        "reports_construction_or_demolition": false,
+        "reports_calibrated_confidence": false,
+        "training_tool_exposed": false,
+        "model_loading": "lazy, cached within this service process",
+        "integration_validation_scope": "protocol and sample numerical compatibility; not autonomous scheduling or cross-dataset accuracy",
+        "trained_on": "S2Looking",
+        "target_object": "building",
+        "output_encoding": "binary",
+        "method_family": "cnn",
+        "checkpoint_id": "changer-r18-s2looking-official-20220726",
+        "domain_notes": "Side-looking rural building-change task candidate; no claim of best accuracy for arbitrary side-looking images",
+        "test_protocol": "native1024 whole-image; author training crop512; no automatic resizing/TTA",
+        "cross_dataset_accuracy_verified": false,
+        "warnings": [
+          "Inference port; protocol/numerical checks are not S2Looking test accuracy reproduction."
+        ]
+      },
+      "input_files_unchanged": true,
+      "wall_seconds": 71.69968900003005
+    }
+  ],
+  "status": "passed"
+}

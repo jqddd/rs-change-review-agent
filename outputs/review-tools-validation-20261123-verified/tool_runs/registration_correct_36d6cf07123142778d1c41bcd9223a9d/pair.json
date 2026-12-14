@@ -1,0 +1,57 @@
+{
+  "image_before": "D:\\AIProjects\\Change-Agent\\work\\cdd-building-eval-20261118\\test\\A\\test_000019.png",
+  "image_after": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-verified\\tool_runs\\registration_correct_36d6cf07123142778d1c41bcd9223a9d\\image_after_aligned.png",
+  "valid_mask": "D:\\AIProjects\\Change-Agent\\outputs\\review-tools-validation-20261123-verified\\tool_runs\\registration_correct_36d6cf07123142778d1c41bcd9223a9d\\valid_mask.png",
+  "reference_image": "D:\\AIProjects\\Change-Agent\\work\\cdd-building-eval-20261118\\test\\A\\test_000019.png",
+  "shape": [
+    256,
+    256
+  ],
+  "coordinate_system": "pixel_xy_top_left",
+  "transform": {
+    "model": "translation",
+    "units": "pixels",
+    "reference": "image_before",
+    "moving": "image_after",
+    "output_grid": "image_before",
+    "output_shape": [
+      256,
+      256,
+      3
+    ],
+    "coordinate_system": "raw pixel centers; origin top-left; x right; y down; no georeferencing",
+    "sampling_matrix_reference_to_moving": [
+      [
+        1.0,
+        0.0,
+        3.999279737472534
+      ],
+      [
+        0.0,
+        1.0,
+        -3.0018064975738525
+      ]
+    ],
+    "forward_matrix_moving_to_reference": [
+      [
+        1.0,
+        0.0,
+        -3.999279737472534
+      ],
+      [
+        0.0,
+        1.0,
+        3.0018064975738525
+      ]
+    ],
+    "sampling_equation": "output_B_on_A[y,x] = B[y+dy,x+dx]",
+    "opencv_flags": "INTER_LINEAR | WARP_INVERSE_MAP",
+    "valid_mask_definition": "1 iff 0 <= x+dx <= 255 and 0 <= y+dy <= 255; 0 otherwise"
+  },
+  "downstream": {
+    "fully_valid_rgb256": false,
+    "compatible_with_existing_full_valid_256_detectors": false,
+    "requires_mask_aware_processing": true,
+    "explanation": "Existing detector contracts require fully valid RGB256. Invalid borders require an explicit mask/grid handling strategy before detection; do not treat fill as change."
+  }
+}

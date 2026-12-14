@@ -1,0 +1,1177 @@
+{
+  "models": {
+    "bit": {
+      "integration_branch": "feat/bit-tool",
+      "integration_tip": "cac8d7c4907423a161dcd8391d4fa1202fd4aa96",
+      "official_repository": "https://github.com/justchenhao/BIT_CD",
+      "official_revision_reviewed": "adcd7aea6f234586ffffdd4e9959404f96271711",
+      "pretrained_dataset": "LEVIR-CD",
+      "weights": [
+        {
+          "bytes": 60048699,
+          "path": "algorithms\\bit\\checkpoints\\best_ckpt.pt",
+          "sha256": "c159ba76143447f58c9f367ce8126a0014f2e4ba218cdb97cca173952c38cb3b"
+        }
+      ]
+    },
+    "changeformer": {
+      "integration_branch": "feat/changeformer-tool",
+      "integration_tip": "ca8323107d167e872e08e5065556bdb29cd4f296",
+      "official_repository": "https://github.com/wgcban/ChangeFormer",
+      "official_revision_reviewed": "afd1b7ed640aa265a2c730de958416ae7356a2f9",
+      "pretrained_dataset": "LEVIR-CD",
+      "weights": [
+        {
+          "bytes": 492671152,
+          "path": "algorithms\\changeformer\\checkpoints\\best_ckpt.pt",
+          "sha256": "db0dd783c3c3f27d02f55f24fa8199d2b2b47c422c7f7bd2e4d96e2fa65d69f2"
+        }
+      ]
+    },
+    "ddpm_cd": {
+      "integration_branch": "feat/ddpm-cd-tool",
+      "integration_tip": "c62319860aa073f64ef1d5c0534c0428041a6f2b",
+      "official_repository": "https://github.com/wgcban/ddpm-cd",
+      "official_revision_reviewed": "4970792f65227958ffaa1de787649ce2c5839f12",
+      "pretrained_dataset": "LEVIR-CD",
+      "weights": [
+        {
+          "bytes": 1564451029,
+          "path": "algorithms\\ddpm_cd\\checkpoints\\diffusion-model-I190000_E97_gen.pth",
+          "sha256": "fbc657dad536ec4ee7a43599d9d6f497d68dda7ebff49fa6d3af66f3432d56df"
+        },
+        {
+          "bytes": 185642343,
+          "path": "algorithms\\ddpm_cd\\checkpoints\\cd-levir-50-100-400-best_cd_model_gen.pth",
+          "sha256": "ed871000590ca88986b33b568705782643f4e972cb3374a28c35cb120e55197c"
+        }
+      ]
+    },
+    "mci": {
+      "deployment": {
+        "checkpoint_bytes": 913762855,
+        "checkpoint_compatibility": "CPU audit: encoder176 keys and decoder52 keys match strictly. Current encoder_trans uses966 keys, all present; checkpoint has1908 keys, leaving942 checkpoint-only keys ignored by original predict.py. Exact ignored names/count/elements and strict load reports are in adapter configuration and sessions. This is the current repository deployment, not proof of complete paper architecture reproduction.",
+        "checkpoint_path": "D:\\AIProjects\\Change-Agent\\Multi_change\\models_ckpt\\MCI_model.pth",
+        "checkpoint_sha256": "34c6926342c40fdd6d50b43d50257cb46cb6b61763448de9ee551828a64b3eb9",
+        "classes": {
+          "0": "background",
+          "1": "road_change",
+          "2": "building_change"
+        },
+        "comparison_scope": "Building detection on current task, not full three-class MIoU, caption quality or original paper table reproduction.",
+        "inference": "torch.inference_mode(); detection IO/validation/preprocessing/model forward/CPU argmax/binary extraction included; no caption generation, output PNG writes, logging, GT or metrics inside timer",
+        "input": "RGB native256x256, batch1 FP32, no resizing or TTA",
+        "normalization": {
+          "arithmetic": "Original float32 CHW arrays, sequential per-channel subtract/divide using Python scalar mean/std",
+          "mean": [
+            99.63615,
+            98.48865,
+            84.12195
+          ],
+          "range_before": [
+            0,
+            255
+          ],
+          "std": [
+            39.088950000000004,
+            37.3014,
+            34.8024
+          ]
+        },
+        "note": "Append-only MCI supplement; generic data/scoring/stress/runtime settings remain frozen.",
+        "output": "Original three-class logits -> NumPy argmax(axis=1) -> class2 equals building1; classes0/1 equal binary0; no threshold or postprocessing",
+        "profile": "mci_original_full_resident",
+        "protocol_sha256": "daf1b124777a53c577f79d8c64466784d8782ca808a5600957d2326abd6f179f",
+        "residency": "Original complete encoder + encoder_trans + caption decoder all resident in eval FP32 on GPU. Caption decoder is not sampled in the detection timing; its weights count in memory. Encoder_trans.forward includes original caption-neck operations without pruning.",
+        "source": {
+          "checkpoint_origin": "Existing local official MCI_model.pth used in reproduced demo; pinned by exact SHA256. Training source revision not established.",
+          "deployment": "Current repository architecture and weights actually used by original Change_Perception; qualified local imports; complete coverage of all current state tensors with shape checks. Checkpoint-only encoder_trans keys ignored by original strict=False are explicitly recorded and excluded, then remaining state loads strictly. Redundant backbone initialization bypassed before complete encoder weights load.",
+          "implementation": "Multi_change/model",
+          "repository": "https://github.com/Chen-Yang-Liu/Change-Agent"
+        }
+      },
+      "display_name": "MCI",
+      "pretrained_dataset": "LEVIR-MCI",
+      "profile": "mci_original_full_resident",
+      "source": {
+        "Multi_change/data/LEVIR_MCI/vocab.json": "c9323565663797aac437e1ad4cd5f0f0a7da8b08d8d438bcfa70708ddcca8fc5",
+        "Multi_change/model/model_decoder.py": "b9a23acd40ddbbcda39ccdaf5d97277a2369f46951c0452fc85da87cf9d3d4f7",
+        "Multi_change/model/model_encoder_att.py": "a93c1d2d4516a565684cf8a9711f98a6860b55ba58a5b4c67462b66286a5dc10",
+        "Multi_change/model/segformer.py": "661dad3a812d3a69aee25ef38877c0d5fd63a9982dd78c0bbbcbe59ac11a2d27",
+        "Multi_change/predict.py": "6c64bd34bca50a33b5f71262851923afca006661011a2039936c15b4c267f1a5",
+        "evaluation/mci_adapter.py": "a3cd609e1449e7a01c1f139cd2aabd4d1733697fbcc158abb6fd25a54014f79c"
+      },
+      "weights": [
+        {
+          "bytes": 913762855,
+          "path": "D:\\AIProjects\\Change-Agent\\Multi_change\\models_ckpt\\MCI_model.pth",
+          "sha256": "34c6926342c40fdd6d50b43d50257cb46cb6b61763448de9ee551828a64b3eb9"
+        }
+      ]
+    },
+    "snunet": {
+      "display_name": "SNUNet-CD C16",
+      "normalization": {
+        "mean": [
+          123.675,
+          116.28,
+          103.53
+        ],
+        "range_before": [
+          0,
+          255
+        ],
+        "std": [
+          58.395,
+          57.12,
+          57.375
+        ]
+      },
+      "output": "argmax over two logits; class1=building change; no postprocessing",
+      "pretrained_dataset": "LEVIR-CD",
+      "profile": "levir_c16",
+      "source": {
+        "checkpoint": {
+          "converted_path": "checkpoints/snunet_levir_c16.pth",
+          "converted_tensor_count": 236,
+          "converted_tensor_elements": 3015856,
+          "converter": "convert_opencd_checkpoint.py",
+          "embedded_config": "Stored verbatim as upstream_config in the converted checkpoint; never executed.",
+          "experiment_name": "snunet_c16_256x256_40k_levircd_20240704_225510",
+          "git_lfs_pointer_blob_sha1": "a0b94000a8a0b7c99dd06ccd9dbc140cb4514dd7",
+          "iteration": 40000,
+          "path": "LEVIR-CD/snunet_c16_256x256_40k_levircd.pth",
+          "repository": "https://huggingface.co/likyoo/Open-CD_Model_Zoo",
+          "revision": "07de9dd7027827cb47bdbe9bcece7ff9b8da73ad",
+          "saved_at": "20240705_010024",
+          "sha256": "984bfd07e0a30bbea5cd5a2fec918c994208c63b6c69e67a6592e06871811572",
+          "size_bytes": 40792765,
+          "source_code_revision": null,
+          "state_dict": {
+            "backbone_tensor_count": 234,
+            "data_preprocessor_buffers": false,
+            "head_keys": {
+              "decode_head.conv_seg.bias": [
+                2
+              ],
+              "decode_head.conv_seg.weight": [
+                2,
+                64,
+                1,
+                1
+              ]
+            },
+            "loading": "Strict loading of the complete mapping; no renamed, ignored, or missing network tensors."
+          },
+          "url": "https://huggingface.co/likyoo/Open-CD_Model_Zoo/resolve/07de9dd7027827cb47bdbe9bcece7ff9b8da73ad/LEVIR-CD/snunet_c16_256x256_40k_levircd.pth",
+          "version_note": "The embedded cfg is an MMEngine/OpenMMLab 2.0 configuration consistent with Open-CD 1.x. Plain checkpoint metadata does not identify the exact Open-CD or MMSegmentation revision. Inference settings below are verified against that embedded cfg, not inferred from the filename."
+        },
+        "implementation": "models/opencd_c16.py",
+        "inference_configuration": {
+          "backbone": {
+            "attention_avg_pool": "AdaptiveAvgPool2d(1)",
+            "attention_max_pool": "AdaptiveMaxPool2d(1)",
+            "base_channel": 16,
+            "encoder_pool": "MaxPool2d(kernel_size=2, stride=2)",
+            "in_channels": 3,
+            "normalization": "torch.nn.BatchNorm2d, eps=1e-5, momentum=0.1; the backbone does not consume the config's top-level SyncBN setting",
+            "output_channels": 64,
+            "type": "SNUNet_ECAM",
+            "upsampling": "ConvTranspose2d(kernel_size=2, stride=2), bilinear=False; the unused bilinear branch specifies align_corners=True"
+          },
+          "classes": [
+            "unchanged",
+            "changed"
+          ],
+          "decode_head": {
+            "channels": 64,
+            "concat_input": false,
+            "dropout_ratio": 0.1,
+            "in_channels": 64,
+            "in_index": -1,
+            "inference_behavior": "Identity feature transform, Dropout2d(0.1) disabled by eval(), then Conv2d(64, 2, 1). No head batch normalization is instantiated.",
+            "num_classes": 2,
+            "num_convs": 0,
+            "type": "mmseg.FCNHead"
+          },
+          "deployment": {
+            "note": "Native 256x256 inference is a deployment adaptation. Tiles are not enlarged to 1024x1024. Official whole-image LEVIR-CD test scores are not reproduced or implied by this adaptation.",
+            "resize": false,
+            "tile_size": [
+              256,
+              256
+            ]
+          },
+          "prediction": "argmax over two logits; class 1 means changed",
+          "preprocessing": {
+            "deployment_rgb_note": "The deployment decoder already supplies RGB, so it applies mean/std without reversing channels again.",
+            "input": "RGB float32 in the original 0-255 value range before normalization",
+            "mean": [
+              123.675,
+              116.28,
+              103.53
+            ],
+            "std": [
+              58.395,
+              57.12,
+              57.375
+            ],
+            "upstream_bgr_to_rgb": true,
+            "upstream_pad_val": 0,
+            "upstream_seg_pad_val": 255,
+            "upstream_size_divisor": 32
+          },
+          "upstream_test": {
+            "keep_ratio": true,
+            "mode": "whole",
+            "resize_scale": [
+              1024,
+              1024
+            ],
+            "training_crop_size": [
+              256,
+              256
+            ]
+          }
+        },
+        "local_adaptations": [
+          "Normalize trailing whitespace and the final newline in the vendored module; numerical code is unchanged.",
+          "Remove the Open-CD registry import/decorator and the global torch.nn.Module.dump_patches assignment so the network runs with plain PyTorch without changing global serialization settings. These edits do not change numerical operations.",
+          "Expose the official C16 backbone under backbone and the minimal num_convs=0 FCN classifier under decode_head, preserving checkpoint key names.",
+          "Return N x 2 x H x W logits from forward(image_a, image_b); preprocessing and final argmax belong to the deployment inference layer.",
+          "Do not apply the legacy CDD C32 checkpoint's historical attention-pooling configuration to this independent Open-CD profile.",
+          "Retain the existing torch/MMCV/MMSegmentation environment without requiring Open-CD, MMEngine, or a dependency upgrade."
+        ],
+        "schema_version": 1,
+        "upstream": {
+          "backbone": {
+            "download_url": "https://raw.githubusercontent.com/likyoo/open-cd/790a1972b538baaaffd4c3022a4d9afaa3f861e5/opencd/models/backbones/snunet.py",
+            "git_blob_api_url": "https://api.github.com/repos/likyoo/open-cd/git/blobs/1d673ac65c6f0dc61e229290c3dbd8ad922ce554",
+            "git_blob_sha1": "1d673ac65c6f0dc61e229290c3dbd8ad922ce554",
+            "line_endings": "LF",
+            "paper": "S. Fang, K. Li, J. Shao, and Z. Li, SNUNet-CD: A Densely Connected Siamese Network for Change Detection of VHR Images, IEEE Geoscience and Remote Sensing Letters, 2021, doi:10.1109/LGRS.2021.3056416",
+            "path": "opencd/models/backbones/snunet.py",
+            "sha256": "2d5f493ae923a138e49433a5255f30704f80a0e3e5a756c7d5628ce253c6d7ae",
+            "size_bytes": 6321
+          },
+          "commit": "790a1972b538baaaffd4c3022a4d9afaa3f861e5",
+          "copyright_notice": "Copyright [2022] [The Open-CD Authors.]",
+          "license": "Apache-2.0",
+          "license_file": "LICENSE.opencd",
+          "license_url": "https://github.com/likyoo/open-cd/blob/790a1972b538baaaffd4c3022a4d9afaa3f861e5/LICENSE",
+          "reference_configs": [
+            "https://github.com/likyoo/open-cd/blob/790a1972b538baaaffd4c3022a4d9afaa3f861e5/configs/_base_/models/snunet_c16.py",
+            "https://github.com/likyoo/open-cd/blob/790a1972b538baaaffd4c3022a4d9afaa3f861e5/configs/snunet/snunet_c16_256x256_40k_levircd.py",
+            "https://github.com/likyoo/open-cd/blob/790a1972b538baaaffd4c3022a4d9afaa3f861e5/configs/common/standard_256x256_40k_levircd.py"
+          ],
+          "repository": "https://github.com/likyoo/open-cd",
+          "revision_note": "The repository main revision was resolved through the GitHub commit API. The downloaded backbone is additionally pinned by its exact SHA256 and Git blob ID below. This source revision is not a claim about the code revision used to train the checkpoint."
+        },
+        "verified_on": "2026-11-22"
+      },
+      "weights": [
+        {
+          "bytes": 12143386,
+          "path": "D:\\AIProjects\\Change-Agent\\algorithms\\snunet\\checkpoints\\snunet_levir_c16.pth",
+          "sha256": "314d74b0b16261e6d0917b995673de660c7b13e02e475aeec019dca9e98ef671"
+        }
+      ]
+    },
+    "tinycd": {
+      "integration_branch": "feat/tinycd-tool",
+      "integration_tip": "b03b50ab072e61602349191ab109150efabcbd6a",
+      "official_repository": "https://github.com/AndreaCodegoni/Tiny_model_4_CD",
+      "official_revision_reviewed": "1696827ffb7473c448591aaaa4434d4d4934a1ba",
+      "pretrained_dataset": "LEVIR-CD",
+      "weights": [
+        {
+          "bytes": 1276499,
+          "path": "algorithms\\tinycd\\pretrained_models\\levir_best.pth",
+          "sha256": "743645b87199c96bd0c3271ae5df6f0918b3f1d84618dfb9396843ca08ee4a3e"
+        }
+      ]
+    }
+  },
+  "provenance_note": "Official current source revisions reviewed; exact evaluated vendored source hashes are recorded by each worker identity.json. Reviewed revision is not a claim of byte-identical vendor code. Integration refs fetched before evaluation.",
+  "review_date": "2026-11-22",
+  "six_model_display_names": {
+    "bit": "BIT",
+    "changeformer": "ChangeFormer",
+    "ddpm_cd": "DDPM-CD",
+    "mci": "MCI",
+    "snunet": "SNUNet-CD C16",
+    "tinycd": "TinyCD"
+  },
+  "six_model_exact_evaluation_identities": {
+    "bit": {
+      "base": "D:\\AIProjects\\Change-Agent\\work\\model-suitability-eval-20261122",
+      "clean_identity": {
+        "checkpoint_selection": "predeclared LEVIR checkpoint; no test-label tuning",
+        "environment": {
+          "CUBLAS_WORKSPACE_CONFIG": null,
+          "batch_size": 1,
+          "cuda_runtime": "12.1",
+          "cudnn": 8801,
+          "cudnn_benchmark": false,
+          "cudnn_deterministic": false,
+          "deterministic_algorithms": false,
+          "device": "cuda:0",
+          "dtype": "float32",
+          "executable": "D:\\Anaconda3\\envs\\change-agent\\python.exe",
+          "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "gpu_capability": [
+            8,
+            9
+          ],
+          "gpu_total_memory_bytes": 8585216000,
+          "interop_threads": 2,
+          "packages": {
+            "Pillow": "10.0.1",
+            "einops": "0.7.0",
+            "numpy": "1.25.2",
+            "scipy": "1.13.1",
+            "timm": "0.9.12",
+            "torch": "2.1.2+cu121",
+            "torchvision": "0.16.2+cu121"
+          },
+          "platform": "Windows-10-10.0.26200-SP0",
+          "python": "3.9.25 (main, Nov  3 2025, 22:44:01) [MSC v.1929 64 bit (AMD64)]",
+          "seed": 0,
+          "tf32": false,
+          "threads": 2,
+          "torch": "2.1.2+cu121"
+        },
+        "evaluation_source_sha256": {
+          "core.py": "3d7bf6a67f0f218763e89eb9e268bcdd867ea8254b77bb765a2a98f09a46d5e6",
+          "prepare.py": "a23558579bb5f64cc8fe16cf9a15245336c1da2865838fa8088ccd8d171b25ca",
+          "worker.py": "ca79866ac31177d0f9378757e0eccfc10c20940ec74c2e4abb2cfa881029eee9"
+        },
+        "model": "bit",
+        "model_source_sha256": {
+          "algorithms/bit/inference.py": "8c9c7137085c7270818b7da5314c9851be535e9c2d4e86f0b802288b89b80e80",
+          "algorithms/bit/models/__init__.py": "6613eb1d536ae39594606d336c645c206166c4223b0d7c3ced7207c09c43649f",
+          "algorithms/bit/models/basic_model.py": "da74feba3e8e98f41ab83b2ca5d89a7645b3039191d49b258a1fbbeec5df866f",
+          "algorithms/bit/models/evaluator.py": "3ef3573ad890c94a8bd4799825ac7232adf0a9182e948f0fde04d93a99837481",
+          "algorithms/bit/models/help_funcs.py": "5313e7e87f5024c53caa2042361823202dc993a2449a8de344372e00c3fc8ca8",
+          "algorithms/bit/models/losses.py": "163decea89e53f0a7f2f5c2e21fe73ef9b716621f2ddc07de7a4bac90b1739ae",
+          "algorithms/bit/models/networks.py": "7dc424d212715ae5e8db361c9d9791d764838f462adb62f8998daf6d197fd84a",
+          "algorithms/bit/models/resnet.py": "5990e355cc81c454800fcd1ec5998bde8c259b6d3d5b9156a873fa118455bfb2",
+          "algorithms/bit/models/trainer.py": "f6322a08fccb8299a3730bfd531bcef86b966ceec08505e962e6a52ff83a94dc"
+        },
+        "protocol_sha256": "daf1b124777a53c577f79d8c64466784d8782ca808a5600957d2326abd6f179f",
+        "schema_version": 1,
+        "seed": 0,
+        "suite": "clean",
+        "weights": [
+          {
+            "bytes": 60048699,
+            "path": "D:\\AIProjects\\Change-Agent\\algorithms\\bit\\checkpoints\\best_ckpt.pt",
+            "sha256": "c159ba76143447f58c9f367ce8126a0014f2e4ba218cdb97cca173952c38cb3b"
+          }
+        ]
+      },
+      "clean_identity_sha256": "82641ea660423f08dd8152f4bb1e633dcfabf98646efdab8ee14734bd07a18d9",
+      "clean_per_image_sha256": "eb34253c9d05aeddb254489cafa13f7e06fd846a3753b59aa006c3472437d32f",
+      "clean_predictions_sha256": "03b2be451bd657970522bec4cc620cfa82f0240c3927266651707a66a7253464",
+      "cost_sha256": "3f8e7f5f13b21d6ca4fd827c957e28c7cfd70500e4f2fa7689400b0083f4c250",
+      "stress_identity": {
+        "checkpoint_selection": "predeclared LEVIR checkpoint; no test-label tuning",
+        "environment": {
+          "CUBLAS_WORKSPACE_CONFIG": null,
+          "batch_size": 1,
+          "cuda_runtime": "12.1",
+          "cudnn": 8801,
+          "cudnn_benchmark": false,
+          "cudnn_deterministic": false,
+          "deterministic_algorithms": false,
+          "device": "cuda:0",
+          "dtype": "float32",
+          "executable": "D:\\Anaconda3\\envs\\change-agent\\python.exe",
+          "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "gpu_capability": [
+            8,
+            9
+          ],
+          "gpu_total_memory_bytes": 8585216000,
+          "interop_threads": 2,
+          "packages": {
+            "Pillow": "10.0.1",
+            "einops": "0.7.0",
+            "numpy": "1.25.2",
+            "scipy": "1.13.1",
+            "timm": "0.9.12",
+            "torch": "2.1.2+cu121",
+            "torchvision": "0.16.2+cu121"
+          },
+          "platform": "Windows-10-10.0.26200-SP0",
+          "python": "3.9.25 (main, Nov  3 2025, 22:44:01) [MSC v.1929 64 bit (AMD64)]",
+          "seed": 0,
+          "tf32": false,
+          "threads": 2,
+          "torch": "2.1.2+cu121"
+        },
+        "evaluation_source_sha256": {
+          "core.py": "3d7bf6a67f0f218763e89eb9e268bcdd867ea8254b77bb765a2a98f09a46d5e6",
+          "prepare.py": "a23558579bb5f64cc8fe16cf9a15245336c1da2865838fa8088ccd8d171b25ca",
+          "worker.py": "ca79866ac31177d0f9378757e0eccfc10c20940ec74c2e4abb2cfa881029eee9"
+        },
+        "model": "bit",
+        "model_source_sha256": {
+          "algorithms/bit/inference.py": "8c9c7137085c7270818b7da5314c9851be535e9c2d4e86f0b802288b89b80e80",
+          "algorithms/bit/models/__init__.py": "6613eb1d536ae39594606d336c645c206166c4223b0d7c3ced7207c09c43649f",
+          "algorithms/bit/models/basic_model.py": "da74feba3e8e98f41ab83b2ca5d89a7645b3039191d49b258a1fbbeec5df866f",
+          "algorithms/bit/models/evaluator.py": "3ef3573ad890c94a8bd4799825ac7232adf0a9182e948f0fde04d93a99837481",
+          "algorithms/bit/models/help_funcs.py": "5313e7e87f5024c53caa2042361823202dc993a2449a8de344372e00c3fc8ca8",
+          "algorithms/bit/models/losses.py": "163decea89e53f0a7f2f5c2e21fe73ef9b716621f2ddc07de7a4bac90b1739ae",
+          "algorithms/bit/models/networks.py": "7dc424d212715ae5e8db361c9d9791d764838f462adb62f8998daf6d197fd84a",
+          "algorithms/bit/models/resnet.py": "5990e355cc81c454800fcd1ec5998bde8c259b6d3d5b9156a873fa118455bfb2",
+          "algorithms/bit/models/trainer.py": "f6322a08fccb8299a3730bfd531bcef86b966ceec08505e962e6a52ff83a94dc"
+        },
+        "protocol_sha256": "daf1b124777a53c577f79d8c64466784d8782ca808a5600957d2326abd6f179f",
+        "schema_version": 1,
+        "seed": 0,
+        "suite": "stress",
+        "weights": [
+          {
+            "bytes": 60048699,
+            "path": "D:\\AIProjects\\Change-Agent\\algorithms\\bit\\checkpoints\\best_ckpt.pt",
+            "sha256": "c159ba76143447f58c9f367ce8126a0014f2e4ba218cdb97cca173952c38cb3b"
+          }
+        ]
+      },
+      "stress_identity_sha256": "30028c7de4ad3a4d36c71180b6025718046d6d638dd0eb6fed1d20632695bf27",
+      "stress_per_image_sha256": "4108919c2701882b19660cbfe8c122bc7c1b7ae6ad7979b0611833c2d1d0e916",
+      "stress_predictions_sha256": "3c931bab220a88df94e29d4b5a70a9e06fd91ba2a558b2588bc16912f3e7ccfa"
+    },
+    "changeformer": {
+      "base": "D:\\AIProjects\\Change-Agent\\work\\model-suitability-eval-20261122",
+      "clean_identity": {
+        "checkpoint_selection": "predeclared LEVIR checkpoint; no test-label tuning",
+        "environment": {
+          "CUBLAS_WORKSPACE_CONFIG": null,
+          "batch_size": 1,
+          "cuda_runtime": "12.1",
+          "cudnn": 8801,
+          "cudnn_benchmark": false,
+          "cudnn_deterministic": false,
+          "deterministic_algorithms": false,
+          "device": "cuda:0",
+          "dtype": "float32",
+          "executable": "D:\\Anaconda3\\envs\\change-agent\\python.exe",
+          "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "gpu_capability": [
+            8,
+            9
+          ],
+          "gpu_total_memory_bytes": 8585216000,
+          "interop_threads": 2,
+          "packages": {
+            "Pillow": "10.0.1",
+            "einops": "0.7.0",
+            "numpy": "1.25.2",
+            "scipy": "1.13.1",
+            "timm": "0.9.12",
+            "torch": "2.1.2+cu121",
+            "torchvision": "0.16.2+cu121"
+          },
+          "platform": "Windows-10-10.0.26200-SP0",
+          "python": "3.9.25 (main, Nov  3 2025, 22:44:01) [MSC v.1929 64 bit (AMD64)]",
+          "seed": 0,
+          "tf32": false,
+          "threads": 2,
+          "torch": "2.1.2+cu121"
+        },
+        "evaluation_source_sha256": {
+          "core.py": "3d7bf6a67f0f218763e89eb9e268bcdd867ea8254b77bb765a2a98f09a46d5e6",
+          "prepare.py": "a23558579bb5f64cc8fe16cf9a15245336c1da2865838fa8088ccd8d171b25ca",
+          "worker.py": "ca79866ac31177d0f9378757e0eccfc10c20940ec74c2e4abb2cfa881029eee9"
+        },
+        "model": "changeformer",
+        "model_source_sha256": {
+          "algorithms/changeformer/inference.py": "05f6a90a8518ec06a27f8cdb00450ec727b35fcc08ada3840e9396b8b1cfb3fb",
+          "algorithms/changeformer/models/ChangeFormer.py": "5b0fcf51d2d4fb2cbd790b76646dcc7c7da37a07b2296043fa14111ee61fb074",
+          "algorithms/changeformer/models/ChangeFormerBaseNetworks.py": "c16e6d9032a6ae542863f5576471a840aae101649716f29ae9a9d50a587935ed",
+          "algorithms/changeformer/models/DTCDSCN.py": "c267f758e2160face076f41d7b48c246e9a65b4e9efa9d4d30072157ab5a5547",
+          "algorithms/changeformer/models/SiamUnet_conc.py": "86af2bd1cae7905704739ba50db2ea8d081adf1c048ea090b3eb91282144839b",
+          "algorithms/changeformer/models/SiamUnet_diff.py": "975513a5ee9c6f82a420bc6f00b5a11c254ee137effaa33da1d415599ae4fdd2",
+          "algorithms/changeformer/models/Unet.py": "d41c52c4e48958695419f2af0f532711bb6acce68c663c2f334831f00ce806f5",
+          "algorithms/changeformer/models/__init__.py": "6613eb1d536ae39594606d336c645c206166c4223b0d7c3ced7207c09c43649f",
+          "algorithms/changeformer/models/basic_model.py": "c3a66b6a3208729f0877ea7ecd203508c838502dd20be35018ab6ffc1cea4093",
+          "algorithms/changeformer/models/evaluator.py": "4645ea13b59744c44a5ab588515132ecf747ca786ebac52adefca1ee3c7baaa9",
+          "algorithms/changeformer/models/help_funcs.py": "2ff8a572d3aeea8e35228d3f2d7b4b2e4fc94aba09a6dacb3895bd42d4a23f08",
+          "algorithms/changeformer/models/losses.py": "bd3d496cd49d3d28ee3b11e765af9db791e9b9dd337af8d8b5163ef671aded00",
+          "algorithms/changeformer/models/networks.py": "0880aba0d8cc5e0fd184e0f6b1b9d76e7ae1888f43be8169023b8de5bd1c690b",
+          "algorithms/changeformer/models/pixel_shuffel_up.py": "47fc13599ff5b288e09a37608980c17cda76ecaf081d4b0bcddc5d2669b1bd82",
+          "algorithms/changeformer/models/resnet.py": "fe8d87ab7c9c5e041c4878e50c52ac73d476399bbb75682c218616bfefd360bf",
+          "algorithms/changeformer/models/trainer.py": "b3bec48ee6b8077eaa16cdbc82abc538c06c729509a5f6b38f32ed543389592b"
+        },
+        "protocol_sha256": "daf1b124777a53c577f79d8c64466784d8782ca808a5600957d2326abd6f179f",
+        "schema_version": 1,
+        "seed": 0,
+        "suite": "clean",
+        "weights": [
+          {
+            "bytes": 492671152,
+            "path": "D:\\AIProjects\\Change-Agent\\algorithms\\changeformer\\checkpoints\\best_ckpt.pt",
+            "sha256": "db0dd783c3c3f27d02f55f24fa8199d2b2b47c422c7f7bd2e4d96e2fa65d69f2"
+          }
+        ]
+      },
+      "clean_identity_sha256": "d8cb1350a536a0b05e336ae95855cd813da2d209348412a879d6fdaa033cfb40",
+      "clean_per_image_sha256": "fbba50d2885025c909a8815e113d9cf624032344b275e9346ea192d1beb8b5ad",
+      "clean_predictions_sha256": "10572d6a98961fa3b645a4e985125b3b809788b9c84153269b190ea02f7ec5d5",
+      "cost_sha256": "14240a20f91a91fa22ab1adcb95df7a2da49ceee40a6e052ad8eb070b2152503",
+      "stress_identity": {
+        "checkpoint_selection": "predeclared LEVIR checkpoint; no test-label tuning",
+        "environment": {
+          "CUBLAS_WORKSPACE_CONFIG": null,
+          "batch_size": 1,
+          "cuda_runtime": "12.1",
+          "cudnn": 8801,
+          "cudnn_benchmark": false,
+          "cudnn_deterministic": false,
+          "deterministic_algorithms": false,
+          "device": "cuda:0",
+          "dtype": "float32",
+          "executable": "D:\\Anaconda3\\envs\\change-agent\\python.exe",
+          "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "gpu_capability": [
+            8,
+            9
+          ],
+          "gpu_total_memory_bytes": 8585216000,
+          "interop_threads": 2,
+          "packages": {
+            "Pillow": "10.0.1",
+            "einops": "0.7.0",
+            "numpy": "1.25.2",
+            "scipy": "1.13.1",
+            "timm": "0.9.12",
+            "torch": "2.1.2+cu121",
+            "torchvision": "0.16.2+cu121"
+          },
+          "platform": "Windows-10-10.0.26200-SP0",
+          "python": "3.9.25 (main, Nov  3 2025, 22:44:01) [MSC v.1929 64 bit (AMD64)]",
+          "seed": 0,
+          "tf32": false,
+          "threads": 2,
+          "torch": "2.1.2+cu121"
+        },
+        "evaluation_source_sha256": {
+          "core.py": "3d7bf6a67f0f218763e89eb9e268bcdd867ea8254b77bb765a2a98f09a46d5e6",
+          "prepare.py": "a23558579bb5f64cc8fe16cf9a15245336c1da2865838fa8088ccd8d171b25ca",
+          "worker.py": "ca79866ac31177d0f9378757e0eccfc10c20940ec74c2e4abb2cfa881029eee9"
+        },
+        "model": "changeformer",
+        "model_source_sha256": {
+          "algorithms/changeformer/inference.py": "05f6a90a8518ec06a27f8cdb00450ec727b35fcc08ada3840e9396b8b1cfb3fb",
+          "algorithms/changeformer/models/ChangeFormer.py": "5b0fcf51d2d4fb2cbd790b76646dcc7c7da37a07b2296043fa14111ee61fb074",
+          "algorithms/changeformer/models/ChangeFormerBaseNetworks.py": "c16e6d9032a6ae542863f5576471a840aae101649716f29ae9a9d50a587935ed",
+          "algorithms/changeformer/models/DTCDSCN.py": "c267f758e2160face076f41d7b48c246e9a65b4e9efa9d4d30072157ab5a5547",
+          "algorithms/changeformer/models/SiamUnet_conc.py": "86af2bd1cae7905704739ba50db2ea8d081adf1c048ea090b3eb91282144839b",
+          "algorithms/changeformer/models/SiamUnet_diff.py": "975513a5ee9c6f82a420bc6f00b5a11c254ee137effaa33da1d415599ae4fdd2",
+          "algorithms/changeformer/models/Unet.py": "d41c52c4e48958695419f2af0f532711bb6acce68c663c2f334831f00ce806f5",
+          "algorithms/changeformer/models/__init__.py": "6613eb1d536ae39594606d336c645c206166c4223b0d7c3ced7207c09c43649f",
+          "algorithms/changeformer/models/basic_model.py": "c3a66b6a3208729f0877ea7ecd203508c838502dd20be35018ab6ffc1cea4093",
+          "algorithms/changeformer/models/evaluator.py": "4645ea13b59744c44a5ab588515132ecf747ca786ebac52adefca1ee3c7baaa9",
+          "algorithms/changeformer/models/help_funcs.py": "2ff8a572d3aeea8e35228d3f2d7b4b2e4fc94aba09a6dacb3895bd42d4a23f08",
+          "algorithms/changeformer/models/losses.py": "bd3d496cd49d3d28ee3b11e765af9db791e9b9dd337af8d8b5163ef671aded00",
+          "algorithms/changeformer/models/networks.py": "0880aba0d8cc5e0fd184e0f6b1b9d76e7ae1888f43be8169023b8de5bd1c690b",
+          "algorithms/changeformer/models/pixel_shuffel_up.py": "47fc13599ff5b288e09a37608980c17cda76ecaf081d4b0bcddc5d2669b1bd82",
+          "algorithms/changeformer/models/resnet.py": "fe8d87ab7c9c5e041c4878e50c52ac73d476399bbb75682c218616bfefd360bf",
+          "algorithms/changeformer/models/trainer.py": "b3bec48ee6b8077eaa16cdbc82abc538c06c729509a5f6b38f32ed543389592b"
+        },
+        "protocol_sha256": "daf1b124777a53c577f79d8c64466784d8782ca808a5600957d2326abd6f179f",
+        "schema_version": 1,
+        "seed": 0,
+        "suite": "stress",
+        "weights": [
+          {
+            "bytes": 492671152,
+            "path": "D:\\AIProjects\\Change-Agent\\algorithms\\changeformer\\checkpoints\\best_ckpt.pt",
+            "sha256": "db0dd783c3c3f27d02f55f24fa8199d2b2b47c422c7f7bd2e4d96e2fa65d69f2"
+          }
+        ]
+      },
+      "stress_identity_sha256": "fe9d6487f3836cac3c3b12517ab80df290e0266a00e2196d5250081f5564fc97",
+      "stress_per_image_sha256": "52afd25b2349dcf10eaf15e725f5f93108a0d48c623eac516cc46c7d6d031956",
+      "stress_predictions_sha256": "b71ab211a4e3e45c215aa9baab73f8da617b17637b4514672b349e26fa123274"
+    },
+    "ddpm_cd": {
+      "base": "D:\\AIProjects\\Change-Agent\\work\\model-suitability-eval-20261122",
+      "clean_identity": {
+        "checkpoint_selection": "predeclared LEVIR checkpoint; no test-label tuning",
+        "environment": {
+          "CUBLAS_WORKSPACE_CONFIG": null,
+          "batch_size": 1,
+          "cuda_runtime": "12.1",
+          "cudnn": 8801,
+          "cudnn_benchmark": false,
+          "cudnn_deterministic": false,
+          "deterministic_algorithms": false,
+          "device": "cuda:0",
+          "dtype": "float32",
+          "executable": "D:\\Anaconda3\\envs\\change-agent\\python.exe",
+          "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "gpu_capability": [
+            8,
+            9
+          ],
+          "gpu_total_memory_bytes": 8585216000,
+          "interop_threads": 2,
+          "packages": {
+            "Pillow": "10.0.1",
+            "einops": "0.7.0",
+            "numpy": "1.25.2",
+            "scipy": "1.13.1",
+            "timm": "0.9.12",
+            "torch": "2.1.2+cu121",
+            "torchvision": "0.16.2+cu121"
+          },
+          "platform": "Windows-10-10.0.26200-SP0",
+          "python": "3.9.25 (main, Nov  3 2025, 22:44:01) [MSC v.1929 64 bit (AMD64)]",
+          "seed": 0,
+          "tf32": false,
+          "threads": 2,
+          "torch": "2.1.2+cu121"
+        },
+        "evaluation_source_sha256": {
+          "core.py": "3d7bf6a67f0f218763e89eb9e268bcdd867ea8254b77bb765a2a98f09a46d5e6",
+          "prepare.py": "a23558579bb5f64cc8fe16cf9a15245336c1da2865838fa8088ccd8d171b25ca",
+          "worker.py": "ca79866ac31177d0f9378757e0eccfc10c20940ec74c2e4abb2cfa881029eee9"
+        },
+        "model": "ddpm_cd",
+        "model_source_sha256": {
+          "algorithms/ddpm_cd/config/levir_50_100_400.json": "af24ef535ded310819baa86e4391c3f768093b5372e79cacc246a6200292a369",
+          "algorithms/ddpm_cd/inference.py": "2d890cda529eb2b6f97caec962dfb3ad566d3c9b9058c5d901faf8f4a2ad9b15",
+          "algorithms/ddpm_cd/models/__init__.py": "a0999a30d38fb8db38c0c15741c0e9498da68db5671565c9a3216f3d6b36c8c6",
+          "algorithms/ddpm_cd/models/cd_modules/__init__.py": "a0999a30d38fb8db38c0c15741c0e9498da68db5671565c9a3216f3d6b36c8c6",
+          "algorithms/ddpm_cd/models/cd_modules/cd_head_v2.py": "1164f57567f33af353340b6ad95aebdc3573792f3e9140664300276b27390a37",
+          "algorithms/ddpm_cd/models/cd_modules/psp.py": "a32762b49518946d5713d613b283c6be50271fb2540ce069d6c247ea361fd1b7",
+          "algorithms/ddpm_cd/models/cd_modules/se.py": "daa774f2dd6621aec316c250e11eabf95119c4757e1407582d46c8f00d2f5247",
+          "algorithms/ddpm_cd/models/sr3_modules/__init__.py": "a0999a30d38fb8db38c0c15741c0e9498da68db5671565c9a3216f3d6b36c8c6",
+          "algorithms/ddpm_cd/models/sr3_modules/diffusion.py": "390c4b105458a5c818eee3eb4efed8d5d930a659c25fd091146f075ff86510e0",
+          "algorithms/ddpm_cd/models/sr3_modules/unet.py": "1caac90960fd3ac092208c4540829a00dd76a6059a009a81147b45c0996a65fa",
+          "algorithms/ddpm_cd/upstream_manifest.json": "9315765b8494d7f8fd934cd1d444597b5f5177281201705d3e725484a2927433"
+        },
+        "protocol_sha256": "daf1b124777a53c577f79d8c64466784d8782ca808a5600957d2326abd6f179f",
+        "schema_version": 1,
+        "seed": 0,
+        "suite": "clean",
+        "weights": [
+          {
+            "bytes": 1564451029,
+            "path": "D:\\AIProjects\\Change-Agent\\algorithms\\ddpm_cd\\checkpoints\\diffusion-model-I190000_E97_gen.pth",
+            "sha256": "fbc657dad536ec4ee7a43599d9d6f497d68dda7ebff49fa6d3af66f3432d56df"
+          },
+          {
+            "bytes": 185642343,
+            "path": "D:\\AIProjects\\Change-Agent\\algorithms\\ddpm_cd\\checkpoints\\cd-levir-50-100-400-best_cd_model_gen.pth",
+            "sha256": "ed871000590ca88986b33b568705782643f4e972cb3374a28c35cb120e55197c"
+          }
+        ]
+      },
+      "clean_identity_sha256": "825b1460442fc424f3ef6f1dca030d6d98b43f71cd7dfa0856ef30f12a07efb4",
+      "clean_per_image_sha256": "0752f85220a921c0ddaea17cbad2e05f4769359c84e2545ec0619821beef5bff",
+      "clean_predictions_sha256": "0a159ce7a02b2cf67e00de2273452f21b6748de43249ce806bdeb26e1243383f",
+      "cost_sha256": "2ea9b2e0c167e7918fdfb553f7864385e8dcc677b6d3923ee4d0487c91761f20",
+      "stress_identity": {
+        "checkpoint_selection": "predeclared LEVIR checkpoint; no test-label tuning",
+        "environment": {
+          "CUBLAS_WORKSPACE_CONFIG": null,
+          "batch_size": 1,
+          "cuda_runtime": "12.1",
+          "cudnn": 8801,
+          "cudnn_benchmark": false,
+          "cudnn_deterministic": false,
+          "deterministic_algorithms": false,
+          "device": "cuda:0",
+          "dtype": "float32",
+          "executable": "D:\\Anaconda3\\envs\\change-agent\\python.exe",
+          "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "gpu_capability": [
+            8,
+            9
+          ],
+          "gpu_total_memory_bytes": 8585216000,
+          "interop_threads": 2,
+          "packages": {
+            "Pillow": "10.0.1",
+            "einops": "0.7.0",
+            "numpy": "1.25.2",
+            "scipy": "1.13.1",
+            "timm": "0.9.12",
+            "torch": "2.1.2+cu121",
+            "torchvision": "0.16.2+cu121"
+          },
+          "platform": "Windows-10-10.0.26200-SP0",
+          "python": "3.9.25 (main, Nov  3 2025, 22:44:01) [MSC v.1929 64 bit (AMD64)]",
+          "seed": 0,
+          "tf32": false,
+          "threads": 2,
+          "torch": "2.1.2+cu121"
+        },
+        "evaluation_source_sha256": {
+          "core.py": "3d7bf6a67f0f218763e89eb9e268bcdd867ea8254b77bb765a2a98f09a46d5e6",
+          "prepare.py": "a23558579bb5f64cc8fe16cf9a15245336c1da2865838fa8088ccd8d171b25ca",
+          "worker.py": "ca79866ac31177d0f9378757e0eccfc10c20940ec74c2e4abb2cfa881029eee9"
+        },
+        "model": "ddpm_cd",
+        "model_source_sha256": {
+          "algorithms/ddpm_cd/config/levir_50_100_400.json": "af24ef535ded310819baa86e4391c3f768093b5372e79cacc246a6200292a369",
+          "algorithms/ddpm_cd/inference.py": "2d890cda529eb2b6f97caec962dfb3ad566d3c9b9058c5d901faf8f4a2ad9b15",
+          "algorithms/ddpm_cd/models/__init__.py": "a0999a30d38fb8db38c0c15741c0e9498da68db5671565c9a3216f3d6b36c8c6",
+          "algorithms/ddpm_cd/models/cd_modules/__init__.py": "a0999a30d38fb8db38c0c15741c0e9498da68db5671565c9a3216f3d6b36c8c6",
+          "algorithms/ddpm_cd/models/cd_modules/cd_head_v2.py": "1164f57567f33af353340b6ad95aebdc3573792f3e9140664300276b27390a37",
+          "algorithms/ddpm_cd/models/cd_modules/psp.py": "a32762b49518946d5713d613b283c6be50271fb2540ce069d6c247ea361fd1b7",
+          "algorithms/ddpm_cd/models/cd_modules/se.py": "daa774f2dd6621aec316c250e11eabf95119c4757e1407582d46c8f00d2f5247",
+          "algorithms/ddpm_cd/models/sr3_modules/__init__.py": "a0999a30d38fb8db38c0c15741c0e9498da68db5671565c9a3216f3d6b36c8c6",
+          "algorithms/ddpm_cd/models/sr3_modules/diffusion.py": "390c4b105458a5c818eee3eb4efed8d5d930a659c25fd091146f075ff86510e0",
+          "algorithms/ddpm_cd/models/sr3_modules/unet.py": "1caac90960fd3ac092208c4540829a00dd76a6059a009a81147b45c0996a65fa",
+          "algorithms/ddpm_cd/upstream_manifest.json": "9315765b8494d7f8fd934cd1d444597b5f5177281201705d3e725484a2927433"
+        },
+        "protocol_sha256": "daf1b124777a53c577f79d8c64466784d8782ca808a5600957d2326abd6f179f",
+        "schema_version": 1,
+        "seed": 0,
+        "suite": "stress",
+        "weights": [
+          {
+            "bytes": 1564451029,
+            "path": "D:\\AIProjects\\Change-Agent\\algorithms\\ddpm_cd\\checkpoints\\diffusion-model-I190000_E97_gen.pth",
+            "sha256": "fbc657dad536ec4ee7a43599d9d6f497d68dda7ebff49fa6d3af66f3432d56df"
+          },
+          {
+            "bytes": 185642343,
+            "path": "D:\\AIProjects\\Change-Agent\\algorithms\\ddpm_cd\\checkpoints\\cd-levir-50-100-400-best_cd_model_gen.pth",
+            "sha256": "ed871000590ca88986b33b568705782643f4e972cb3374a28c35cb120e55197c"
+          }
+        ]
+      },
+      "stress_identity_sha256": "f43c4a5122c32ce19a93e99bf6404c5cbec95cbf49639080dcb32837b75fed9a",
+      "stress_per_image_sha256": "16709022ed190a345a139c8f0c406c75e6295ccc3f341c5261b3718404ad470b",
+      "stress_predictions_sha256": "825cdc6e6f9ed5603fc53e86472ab552cfc5c200c953910464a8a428d7a44f69"
+    },
+    "mci": {
+      "base": "D:\\AIProjects\\Change-Agent\\work\\mci-unified-eval-20261123",
+      "clean_identity": {
+        "checkpoint_selection": "Existing official MCI checkpoint used by the demo; no test-label tuning",
+        "deployment": {
+          "profile": "mci_original_full_resident",
+          "supplement_sha256": "e195c914de6cdd4245e2bf79a7e01bb06b81f885107f68e563ed6b7f6d6a969f"
+        },
+        "environment": {
+          "CUBLAS_WORKSPACE_CONFIG": null,
+          "batch_size": 1,
+          "cuda_runtime": "12.1",
+          "cudnn": 8801,
+          "cudnn_benchmark": false,
+          "cudnn_deterministic": false,
+          "deterministic_algorithms": false,
+          "device": "cuda:0",
+          "dtype": "float32",
+          "executable": "D:\\Anaconda3\\envs\\change-agent\\python.exe",
+          "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "gpu_capability": [
+            8,
+            9
+          ],
+          "gpu_total_memory_bytes": 8585216000,
+          "interop_threads": 2,
+          "packages": {
+            "Pillow": "10.0.1",
+            "einops": "0.7.0",
+            "numpy": "1.25.2",
+            "scipy": "1.13.1",
+            "timm": "0.9.12",
+            "torch": "2.1.2+cu121",
+            "torchvision": "0.16.2+cu121"
+          },
+          "platform": "Windows-10-10.0.26200-SP0",
+          "python": "3.9.25 (main, Nov  3 2025, 22:44:01) [MSC v.1929 64 bit (AMD64)]",
+          "seed": 0,
+          "tf32": false,
+          "threads": 2,
+          "torch": "2.1.2+cu121"
+        },
+        "evaluation_source_sha256": {
+          "core.py": "3d7bf6a67f0f218763e89eb9e268bcdd867ea8254b77bb765a2a98f09a46d5e6",
+          "extend_mci.py": "c346399ca28719e4d7831d1da7a9877611c4473ba55a46ebd45b439e2ceef662",
+          "mci_adapter.py": "a3cd609e1449e7a01c1f139cd2aabd4d1733697fbcc158abb6fd25a54014f79c",
+          "mci_worker.py": "e6a86720cb8ecaaf4ebaf221f916683d86954b89214e38c1ddf46e973724ee85",
+          "prepare.py": "a23558579bb5f64cc8fe16cf9a15245336c1da2865838fa8088ccd8d171b25ca",
+          "worker.py": "ca79866ac31177d0f9378757e0eccfc10c20940ec74c2e4abb2cfa881029eee9"
+        },
+        "model": "mci",
+        "model_source_sha256": {
+          "Multi_change/data/LEVIR_MCI/vocab.json": "c9323565663797aac437e1ad4cd5f0f0a7da8b08d8d438bcfa70708ddcca8fc5",
+          "Multi_change/model/model_decoder.py": "b9a23acd40ddbbcda39ccdaf5d97277a2369f46951c0452fc85da87cf9d3d4f7",
+          "Multi_change/model/model_encoder_att.py": "a93c1d2d4516a565684cf8a9711f98a6860b55ba58a5b4c67462b66286a5dc10",
+          "Multi_change/model/segformer.py": "661dad3a812d3a69aee25ef38877c0d5fd63a9982dd78c0bbbcbe59ac11a2d27",
+          "Multi_change/predict.py": "6c64bd34bca50a33b5f71262851923afca006661011a2039936c15b4c267f1a5",
+          "evaluation/mci_adapter.py": "a3cd609e1449e7a01c1f139cd2aabd4d1733697fbcc158abb6fd25a54014f79c"
+        },
+        "protocol_sha256": "daf1b124777a53c577f79d8c64466784d8782ca808a5600957d2326abd6f179f",
+        "schema_version": 1,
+        "seed": 0,
+        "suite": "clean",
+        "weights": [
+          {
+            "bytes": 913762855,
+            "path": "D:\\AIProjects\\Change-Agent\\Multi_change\\models_ckpt\\MCI_model.pth",
+            "sha256": "34c6926342c40fdd6d50b43d50257cb46cb6b61763448de9ee551828a64b3eb9"
+          }
+        ]
+      },
+      "clean_identity_sha256": "bc5c3cb567e3276cb520ebc46a679e42c6055321f427ada078af60e06a4c1033",
+      "clean_per_image_sha256": "b4e2b91dddc0d1deceaa62e6c8797f5191beb6478402b25f83c11e11c90ca0e1",
+      "clean_predictions_sha256": "792e0713ff1abfa3aa85c9f9add4036d8455804267562d5bb378c1f4defeda14",
+      "cost_sha256": "09834b714baa61d449bd5aca1c892e47a23d4c837b3dff64778d21e2e264c3df",
+      "stress_identity": {
+        "checkpoint_selection": "Existing official MCI checkpoint used by the demo; no test-label tuning",
+        "deployment": {
+          "profile": "mci_original_full_resident",
+          "supplement_sha256": "e195c914de6cdd4245e2bf79a7e01bb06b81f885107f68e563ed6b7f6d6a969f"
+        },
+        "environment": {
+          "CUBLAS_WORKSPACE_CONFIG": null,
+          "batch_size": 1,
+          "cuda_runtime": "12.1",
+          "cudnn": 8801,
+          "cudnn_benchmark": false,
+          "cudnn_deterministic": false,
+          "deterministic_algorithms": false,
+          "device": "cuda:0",
+          "dtype": "float32",
+          "executable": "D:\\Anaconda3\\envs\\change-agent\\python.exe",
+          "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "gpu_capability": [
+            8,
+            9
+          ],
+          "gpu_total_memory_bytes": 8585216000,
+          "interop_threads": 2,
+          "packages": {
+            "Pillow": "10.0.1",
+            "einops": "0.7.0",
+            "numpy": "1.25.2",
+            "scipy": "1.13.1",
+            "timm": "0.9.12",
+            "torch": "2.1.2+cu121",
+            "torchvision": "0.16.2+cu121"
+          },
+          "platform": "Windows-10-10.0.26200-SP0",
+          "python": "3.9.25 (main, Nov  3 2025, 22:44:01) [MSC v.1929 64 bit (AMD64)]",
+          "seed": 0,
+          "tf32": false,
+          "threads": 2,
+          "torch": "2.1.2+cu121"
+        },
+        "evaluation_source_sha256": {
+          "core.py": "3d7bf6a67f0f218763e89eb9e268bcdd867ea8254b77bb765a2a98f09a46d5e6",
+          "extend_mci.py": "c346399ca28719e4d7831d1da7a9877611c4473ba55a46ebd45b439e2ceef662",
+          "mci_adapter.py": "a3cd609e1449e7a01c1f139cd2aabd4d1733697fbcc158abb6fd25a54014f79c",
+          "mci_worker.py": "e6a86720cb8ecaaf4ebaf221f916683d86954b89214e38c1ddf46e973724ee85",
+          "prepare.py": "a23558579bb5f64cc8fe16cf9a15245336c1da2865838fa8088ccd8d171b25ca",
+          "worker.py": "ca79866ac31177d0f9378757e0eccfc10c20940ec74c2e4abb2cfa881029eee9"
+        },
+        "model": "mci",
+        "model_source_sha256": {
+          "Multi_change/data/LEVIR_MCI/vocab.json": "c9323565663797aac437e1ad4cd5f0f0a7da8b08d8d438bcfa70708ddcca8fc5",
+          "Multi_change/model/model_decoder.py": "b9a23acd40ddbbcda39ccdaf5d97277a2369f46951c0452fc85da87cf9d3d4f7",
+          "Multi_change/model/model_encoder_att.py": "a93c1d2d4516a565684cf8a9711f98a6860b55ba58a5b4c67462b66286a5dc10",
+          "Multi_change/model/segformer.py": "661dad3a812d3a69aee25ef38877c0d5fd63a9982dd78c0bbbcbe59ac11a2d27",
+          "Multi_change/predict.py": "6c64bd34bca50a33b5f71262851923afca006661011a2039936c15b4c267f1a5",
+          "evaluation/mci_adapter.py": "a3cd609e1449e7a01c1f139cd2aabd4d1733697fbcc158abb6fd25a54014f79c"
+        },
+        "protocol_sha256": "daf1b124777a53c577f79d8c64466784d8782ca808a5600957d2326abd6f179f",
+        "schema_version": 1,
+        "seed": 0,
+        "suite": "stress",
+        "weights": [
+          {
+            "bytes": 913762855,
+            "path": "D:\\AIProjects\\Change-Agent\\Multi_change\\models_ckpt\\MCI_model.pth",
+            "sha256": "34c6926342c40fdd6d50b43d50257cb46cb6b61763448de9ee551828a64b3eb9"
+          }
+        ]
+      },
+      "stress_identity_sha256": "288dd5628b3781d1142403ca628030974f9eed6221fcaa5da8218e8bbbc5a536",
+      "stress_per_image_sha256": "46ab5c63f260a70e41e31565ce462940a5fccfe22fb8c7effbb53384ff04333a",
+      "stress_predictions_sha256": "320bbd37e080750595fd2038db0fdbb2ec8f17dd491996b9eefb4dbddf28a351"
+    },
+    "snunet": {
+      "base": "D:\\AIProjects\\Change-Agent\\work\\snunet-unified-eval-20261123",
+      "clean_identity": {
+        "checkpoint_selection": "predeclared LEVIR checkpoint; no test-label tuning",
+        "deployment": {
+          "profile": "levir_c16",
+          "supplement_sha256": "1f17d8e14cf46b2da9a55fee893a55b7ee2a53f54196495f0271206ad54cd6f2"
+        },
+        "environment": {
+          "CUBLAS_WORKSPACE_CONFIG": null,
+          "batch_size": 1,
+          "cuda_runtime": "12.1",
+          "cudnn": 8801,
+          "cudnn_benchmark": false,
+          "cudnn_deterministic": false,
+          "deterministic_algorithms": false,
+          "device": "cuda:0",
+          "dtype": "float32",
+          "executable": "D:\\Anaconda3\\envs\\change-agent\\python.exe",
+          "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "gpu_capability": [
+            8,
+            9
+          ],
+          "gpu_total_memory_bytes": 8585216000,
+          "interop_threads": 2,
+          "packages": {
+            "Pillow": "10.0.1",
+            "einops": "0.7.0",
+            "numpy": "1.25.2",
+            "scipy": "1.13.1",
+            "timm": "0.9.12",
+            "torch": "2.1.2+cu121",
+            "torchvision": "0.16.2+cu121"
+          },
+          "platform": "Windows-10-10.0.26200-SP0",
+          "python": "3.9.25 (main, Nov  3 2025, 22:44:01) [MSC v.1929 64 bit (AMD64)]",
+          "seed": 0,
+          "tf32": false,
+          "threads": 2,
+          "torch": "2.1.2+cu121"
+        },
+        "evaluation_source_sha256": {
+          "core.py": "3d7bf6a67f0f218763e89eb9e268bcdd867ea8254b77bb765a2a98f09a46d5e6",
+          "extend_snunet.py": "510b219a98666b381276bcd6e899106c43c2fea39e8e811433ecfe47c01edd33",
+          "prepare.py": "a23558579bb5f64cc8fe16cf9a15245336c1da2865838fa8088ccd8d171b25ca",
+          "snunet_worker.py": "05ca1abcb4659a4b30530ce7e443b91f10eef2d8e375ead94d90a428b3b8f6e1",
+          "worker.py": "ca79866ac31177d0f9378757e0eccfc10c20940ec74c2e4abb2cfa881029eee9"
+        },
+        "model": "snunet",
+        "model_source_sha256": {
+          "algorithms/snunet/inference.py": "3874234ef090d8320060531670ffbab1cb2b728e1a6c4396496123331d14a3da",
+          "algorithms/snunet/models/Models.py": "20f1a3228745da22904b41a5f8092ce0904d24cac1c3a5520817955d45a2b131",
+          "algorithms/snunet/models/__init__.py": "683a7fb1bedbe6d9088da7583a33bd95b559f30a1d7338783ca13712f2b2932c",
+          "algorithms/snunet/models/opencd_c16.py": "9246b7ccf4a72deee23c42eb32d4ad20fd5459db8386bed34596bc7456969ee8",
+          "algorithms/snunet/opencd_source.json": "976fafaa5411544d85ac5b5a796c578cefb31342c98c15094dd542a8f3ccbbd1"
+        },
+        "protocol_sha256": "daf1b124777a53c577f79d8c64466784d8782ca808a5600957d2326abd6f179f",
+        "schema_version": 1,
+        "seed": 0,
+        "suite": "clean",
+        "weights": [
+          {
+            "bytes": 12143386,
+            "path": "D:\\AIProjects\\Change-Agent\\algorithms\\snunet\\checkpoints\\snunet_levir_c16.pth",
+            "sha256": "314d74b0b16261e6d0917b995673de660c7b13e02e475aeec019dca9e98ef671"
+          }
+        ]
+      },
+      "clean_identity_sha256": "1c0d31414a579c9c20a90c0f206b34827cad16f07381a211f34c7a9bfaf2f521",
+      "clean_per_image_sha256": "c469dc5b8f0d8205425f0950d458dbd75e5e1488659044d9ccdf0fc2cbec3481",
+      "clean_predictions_sha256": "cbfb90755bfde41723daef19c9c4c3373adc1ed6fd69d1033259abc08812079b",
+      "cost_sha256": "babdd70560ff3832eba50c3fe25b13368da21acc78fe43a842d1e9beb31bb50b",
+      "stress_identity": {
+        "checkpoint_selection": "predeclared LEVIR checkpoint; no test-label tuning",
+        "deployment": {
+          "profile": "levir_c16",
+          "supplement_sha256": "1f17d8e14cf46b2da9a55fee893a55b7ee2a53f54196495f0271206ad54cd6f2"
+        },
+        "environment": {
+          "CUBLAS_WORKSPACE_CONFIG": null,
+          "batch_size": 1,
+          "cuda_runtime": "12.1",
+          "cudnn": 8801,
+          "cudnn_benchmark": false,
+          "cudnn_deterministic": false,
+          "deterministic_algorithms": false,
+          "device": "cuda:0",
+          "dtype": "float32",
+          "executable": "D:\\Anaconda3\\envs\\change-agent\\python.exe",
+          "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "gpu_capability": [
+            8,
+            9
+          ],
+          "gpu_total_memory_bytes": 8585216000,
+          "interop_threads": 2,
+          "packages": {
+            "Pillow": "10.0.1",
+            "einops": "0.7.0",
+            "numpy": "1.25.2",
+            "scipy": "1.13.1",
+            "timm": "0.9.12",
+            "torch": "2.1.2+cu121",
+            "torchvision": "0.16.2+cu121"
+          },
+          "platform": "Windows-10-10.0.26200-SP0",
+          "python": "3.9.25 (main, Nov  3 2025, 22:44:01) [MSC v.1929 64 bit (AMD64)]",
+          "seed": 0,
+          "tf32": false,
+          "threads": 2,
+          "torch": "2.1.2+cu121"
+        },
+        "evaluation_source_sha256": {
+          "core.py": "3d7bf6a67f0f218763e89eb9e268bcdd867ea8254b77bb765a2a98f09a46d5e6",
+          "extend_snunet.py": "510b219a98666b381276bcd6e899106c43c2fea39e8e811433ecfe47c01edd33",
+          "prepare.py": "a23558579bb5f64cc8fe16cf9a15245336c1da2865838fa8088ccd8d171b25ca",
+          "snunet_worker.py": "05ca1abcb4659a4b30530ce7e443b91f10eef2d8e375ead94d90a428b3b8f6e1",
+          "worker.py": "ca79866ac31177d0f9378757e0eccfc10c20940ec74c2e4abb2cfa881029eee9"
+        },
+        "model": "snunet",
+        "model_source_sha256": {
+          "algorithms/snunet/inference.py": "3874234ef090d8320060531670ffbab1cb2b728e1a6c4396496123331d14a3da",
+          "algorithms/snunet/models/Models.py": "20f1a3228745da22904b41a5f8092ce0904d24cac1c3a5520817955d45a2b131",
+          "algorithms/snunet/models/__init__.py": "683a7fb1bedbe6d9088da7583a33bd95b559f30a1d7338783ca13712f2b2932c",
+          "algorithms/snunet/models/opencd_c16.py": "9246b7ccf4a72deee23c42eb32d4ad20fd5459db8386bed34596bc7456969ee8",
+          "algorithms/snunet/opencd_source.json": "976fafaa5411544d85ac5b5a796c578cefb31342c98c15094dd542a8f3ccbbd1"
+        },
+        "protocol_sha256": "daf1b124777a53c577f79d8c64466784d8782ca808a5600957d2326abd6f179f",
+        "schema_version": 1,
+        "seed": 0,
+        "suite": "stress",
+        "weights": [
+          {
+            "bytes": 12143386,
+            "path": "D:\\AIProjects\\Change-Agent\\algorithms\\snunet\\checkpoints\\snunet_levir_c16.pth",
+            "sha256": "314d74b0b16261e6d0917b995673de660c7b13e02e475aeec019dca9e98ef671"
+          }
+        ]
+      },
+      "stress_identity_sha256": "581877ab486094d088dd6f8aa37d156e036993d1070862cb1e7da78b35185c7a",
+      "stress_per_image_sha256": "d310f6a0c5afa362b42e9063410ebb0011f90e3f106f9c37c6ac9b1e968cf294",
+      "stress_predictions_sha256": "712422744e261980c755d8f6c4f5c314a2b5c27b7745d6bfbc896ad5cb3fe4f9"
+    },
+    "tinycd": {
+      "base": "D:\\AIProjects\\Change-Agent\\work\\model-suitability-eval-20261122",
+      "clean_identity": {
+        "checkpoint_selection": "predeclared LEVIR checkpoint; no test-label tuning",
+        "environment": {
+          "CUBLAS_WORKSPACE_CONFIG": null,
+          "batch_size": 1,
+          "cuda_runtime": "12.1",
+          "cudnn": 8801,
+          "cudnn_benchmark": false,
+          "cudnn_deterministic": false,
+          "deterministic_algorithms": false,
+          "device": "cuda:0",
+          "dtype": "float32",
+          "executable": "D:\\Anaconda3\\envs\\change-agent\\python.exe",
+          "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "gpu_capability": [
+            8,
+            9
+          ],
+          "gpu_total_memory_bytes": 8585216000,
+          "interop_threads": 2,
+          "packages": {
+            "Pillow": "10.0.1",
+            "einops": "0.7.0",
+            "numpy": "1.25.2",
+            "scipy": "1.13.1",
+            "timm": "0.9.12",
+            "torch": "2.1.2+cu121",
+            "torchvision": "0.16.2+cu121"
+          },
+          "platform": "Windows-10-10.0.26200-SP0",
+          "python": "3.9.25 (main, Nov  3 2025, 22:44:01) [MSC v.1929 64 bit (AMD64)]",
+          "seed": 0,
+          "tf32": false,
+          "threads": 2,
+          "torch": "2.1.2+cu121"
+        },
+        "evaluation_source_sha256": {
+          "core.py": "3d7bf6a67f0f218763e89eb9e268bcdd867ea8254b77bb765a2a98f09a46d5e6",
+          "prepare.py": "a23558579bb5f64cc8fe16cf9a15245336c1da2865838fa8088ccd8d171b25ca",
+          "worker.py": "ca79866ac31177d0f9378757e0eccfc10c20940ec74c2e4abb2cfa881029eee9"
+        },
+        "model": "tinycd",
+        "model_source_sha256": {
+          "algorithms/tinycd/inference.py": "a77da77cb338c9912f59c0e75a2085c853cda14b74b285f9a0c874f51ecae1ba",
+          "algorithms/tinycd/models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "algorithms/tinycd/models/change_classifier.py": "b9ec63a09859afe48617f4ffcb2a71990b4627bad082e39cc71e24e5ba291eab",
+          "algorithms/tinycd/models/layers.py": "5fcfef498f68b53e069722d3d98dc6019f44fca2f59dc926d4aeabed9802c7fc"
+        },
+        "protocol_sha256": "daf1b124777a53c577f79d8c64466784d8782ca808a5600957d2326abd6f179f",
+        "schema_version": 1,
+        "seed": 0,
+        "suite": "clean",
+        "weights": [
+          {
+            "bytes": 1276499,
+            "path": "D:\\AIProjects\\Change-Agent\\algorithms\\tinycd\\pretrained_models\\levir_best.pth",
+            "sha256": "743645b87199c96bd0c3271ae5df6f0918b3f1d84618dfb9396843ca08ee4a3e"
+          }
+        ]
+      },
+      "clean_identity_sha256": "361e97d112827ceae0c1af2792ae5c183fe50734c454022108dac8550af360dc",
+      "clean_per_image_sha256": "d6fc634642ce8437f329292f5cd7c85ffefbbebf1976b43b52c999eefa32d1c6",
+      "clean_predictions_sha256": "24ac46c65daaf7b89290e9d3611915462d1506a0914769f7dc8cebea2cbf4be9",
+      "cost_sha256": "502fc5bfd490d8adb8b49e4e782b54dcd7c231b767f094b6373f5bc919bb87e2",
+      "stress_identity": {
+        "checkpoint_selection": "predeclared LEVIR checkpoint; no test-label tuning",
+        "environment": {
+          "CUBLAS_WORKSPACE_CONFIG": null,
+          "batch_size": 1,
+          "cuda_runtime": "12.1",
+          "cudnn": 8801,
+          "cudnn_benchmark": false,
+          "cudnn_deterministic": false,
+          "deterministic_algorithms": false,
+          "device": "cuda:0",
+          "dtype": "float32",
+          "executable": "D:\\Anaconda3\\envs\\change-agent\\python.exe",
+          "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "gpu_capability": [
+            8,
+            9
+          ],
+          "gpu_total_memory_bytes": 8585216000,
+          "interop_threads": 2,
+          "packages": {
+            "Pillow": "10.0.1",
+            "einops": "0.7.0",
+            "numpy": "1.25.2",
+            "scipy": "1.13.1",
+            "timm": "0.9.12",
+            "torch": "2.1.2+cu121",
+            "torchvision": "0.16.2+cu121"
+          },
+          "platform": "Windows-10-10.0.26200-SP0",
+          "python": "3.9.25 (main, Nov  3 2025, 22:44:01) [MSC v.1929 64 bit (AMD64)]",
+          "seed": 0,
+          "tf32": false,
+          "threads": 2,
+          "torch": "2.1.2+cu121"
+        },
+        "evaluation_source_sha256": {
+          "core.py": "3d7bf6a67f0f218763e89eb9e268bcdd867ea8254b77bb765a2a98f09a46d5e6",
+          "prepare.py": "a23558579bb5f64cc8fe16cf9a15245336c1da2865838fa8088ccd8d171b25ca",
+          "worker.py": "ca79866ac31177d0f9378757e0eccfc10c20940ec74c2e4abb2cfa881029eee9"
+        },
+        "model": "tinycd",
+        "model_source_sha256": {
+          "algorithms/tinycd/inference.py": "a77da77cb338c9912f59c0e75a2085c853cda14b74b285f9a0c874f51ecae1ba",
+          "algorithms/tinycd/models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "algorithms/tinycd/models/change_classifier.py": "b9ec63a09859afe48617f4ffcb2a71990b4627bad082e39cc71e24e5ba291eab",
+          "algorithms/tinycd/models/layers.py": "5fcfef498f68b53e069722d3d98dc6019f44fca2f59dc926d4aeabed9802c7fc"
+        },
+        "protocol_sha256": "daf1b124777a53c577f79d8c64466784d8782ca808a5600957d2326abd6f179f",
+        "schema_version": 1,
+        "seed": 0,
+        "suite": "stress",
+        "weights": [
+          {
+            "bytes": 1276499,
+            "path": "D:\\AIProjects\\Change-Agent\\algorithms\\tinycd\\pretrained_models\\levir_best.pth",
+            "sha256": "743645b87199c96bd0c3271ae5df6f0918b3f1d84618dfb9396843ca08ee4a3e"
+          }
+        ]
+      },
+      "stress_identity_sha256": "b3838c1483ee06c668fb0b4b888c68f38114c47ab52e6a51ab18b91b51df1269",
+      "stress_per_image_sha256": "6136290228cd34547359a826adf7bf9c02ba21a30e931166ae33d10b90bdac00",
+      "stress_predictions_sha256": "46ec538e81204d90a4206ecc1e479095709cfd8f69a1195d66d3aa637d1bdb0b"
+    }
+  }
+}

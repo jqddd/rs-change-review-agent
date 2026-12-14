@@ -1,0 +1,286 @@
+[
+  {
+    "case": "building",
+    "tool": "rs_tinycd_detect_buildings",
+    "arguments": {
+      "image_before": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+      "image_after": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\B.png",
+      "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-232731-8fc200ba\\1-building\\artifacts"
+    },
+    "device": "cuda:0",
+    "shape": [
+      256,
+      256
+    ],
+    "pixel_values": {
+      "0": 44171,
+      "1": 21365
+    },
+    "artifacts": [
+      {
+        "kind": "mask_label",
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-232731-8fc200ba\\1-building\\artifacts\\tinycd_7e163531b02f4c40b4f46c5309f124fc\\mask_label.png",
+        "sha256": "e4a347b2670a474f704dd2860a793a8be7a0e755c3125b58b066e7113356b253",
+        "size_bytes": 2190
+      },
+      {
+        "kind": "mask_viz",
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-232731-8fc200ba\\1-building\\artifacts\\tinycd_7e163531b02f4c40b4f46c5309f124fc\\mask_viz.png",
+        "sha256": "a53380c478aac97bf89f5c2640a7b5d1df38011c30f273713cf831f888e6fece",
+        "size_bytes": 2779
+      },
+      {
+        "kind": "run_record",
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-232731-8fc200ba\\1-building\\artifacts\\tinycd_7e163531b02f4c40b4f46c5309f124fc\\result.json",
+        "sha256": "8ef8d85020eebe7f6e42ae73552c27713b7586fdb12dfcc45cc8d505e6d4b710",
+        "size_bytes": 3593
+      }
+    ]
+  },
+  {
+    "case": "road",
+    "tool": "rs_mci_detect_roads",
+    "arguments": {
+      "image_before": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+      "image_after": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\B.png",
+      "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-232731-8fc200ba\\1-road\\artifacts"
+    },
+    "device": "cuda:0",
+    "shape": [
+      256,
+      256
+    ],
+    "pixel_values": {
+      "0": 53600,
+      "1": 11936
+    },
+    "artifacts": [
+      {
+        "kind": "mask_label",
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-232731-8fc200ba\\1-road\\artifacts\\mci_3b0f2925e25a4d25aac6f5575939afb2\\mask_label.png",
+        "sha256": "30e65029e4c18b558763b9668b05be09c2cd1047f71624ad3ee520c728688ecc",
+        "size_bytes": 1661
+      },
+      {
+        "kind": "mask_viz",
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-232731-8fc200ba\\1-road\\artifacts\\mci_3b0f2925e25a4d25aac6f5575939afb2\\mask_viz.png",
+        "sha256": "202db19fa0369934ddce06532ed1b685d0a0c2955edb874c0383d60bcde255c0",
+        "size_bytes": 2086
+      },
+      {
+        "kind": "run_record",
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-232731-8fc200ba\\1-road\\artifacts\\mci_3b0f2925e25a4d25aac6f5575939afb2\\result.json",
+        "sha256": "180829744c5fb79a3ac117cc41f8c4ed3702a2e453759908de6a8222a8a88b47",
+        "size_bytes": 6096
+      }
+    ]
+  },
+  {
+    "case": "mixed_binary",
+    "tool": "rs_changeformer_detect_mixed_changes",
+    "arguments": {
+      "image_before": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t03\\A.png",
+      "image_after": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t03\\B.png",
+      "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-232731-8fc200ba\\1-mixed_binary\\artifacts"
+    },
+    "device": "cuda:0",
+    "shape": [
+      256,
+      256
+    ],
+    "pixel_values": {
+      "0": 60890,
+      "1": 4646
+    },
+    "artifacts": [
+      {
+        "kind": "mask_label",
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-232731-8fc200ba\\1-mixed_binary\\artifacts\\changeformer-dsifn_b9dd47b65c874424964d372149409a82\\mask_label.png",
+        "sha256": "0beca5b577720e872cda2cb66ba3b41afc73d7940e5da9265416338ee9f7ea3b",
+        "size_bytes": 887
+      },
+      {
+        "kind": "mask_viz",
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-232731-8fc200ba\\1-mixed_binary\\artifacts\\changeformer-dsifn_b9dd47b65c874424964d372149409a82\\mask_viz.png",
+        "sha256": "0569bda44cc8ef9cfb93bb11d65c58b595915c3f96589daf00a60da1710d96b9",
+        "size_bytes": 1132
+      },
+      {
+        "kind": "run_record",
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-232731-8fc200ba\\1-mixed_binary\\artifacts\\changeformer-dsifn_b9dd47b65c874424964d372149409a82\\result.json",
+        "sha256": "5c6b26a6cda901c223b28b02b61d2740f436416897ba5048e0b2704af116418a",
+        "size_bytes": 5712
+      }
+    ]
+  },
+  {
+    "case": "forest",
+    "tool": "rs_forestchat_detect_forest_changes",
+    "arguments": {
+      "image_before": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t05\\A.png",
+      "image_after": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t05\\B.png",
+      "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-232731-8fc200ba\\1-forest\\artifacts"
+    },
+    "device": "cuda:0",
+    "shape": [
+      256,
+      256
+    ],
+    "pixel_values": {
+      "0": 60739,
+      "1": 4797
+    },
+    "artifacts": [
+      {
+        "kind": "mask_label",
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-232731-8fc200ba\\1-forest\\artifacts\\forestchat_8ffcb952755642bc8816f922e55d7c58\\mask_label.png",
+        "sha256": "c2bf97a8815e1df5b2fe6a4391f7e687626897bb75c34f49467f7e56f1566687",
+        "size_bytes": 1101
+      },
+      {
+        "kind": "mask_viz",
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-232731-8fc200ba\\1-forest\\artifacts\\forestchat_8ffcb952755642bc8816f922e55d7c58\\mask_viz.png",
+        "sha256": "007dbc0fbe406edfa4ab6d0ac83d1d17851f8f5eb88fe6e3cb25b6b5c41404c7",
+        "size_bytes": 1406
+      },
+      {
+        "kind": "run_record",
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-232731-8fc200ba\\1-forest\\artifacts\\forestchat_8ffcb952755642bc8816f922e55d7c58\\result.json",
+        "sha256": "5cfb4adf26a13ac27e657eabe7107bce6850b90c2f893a55e1189e87501ad68d",
+        "size_bytes": 7332
+      }
+    ]
+  },
+  {
+    "case": "semantic",
+    "tool": "rs_mambascd_detect_semantic_changes",
+    "arguments": {
+      "image_before": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t04\\A.png",
+      "image_after": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t04\\B.png",
+      "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-232731-8fc200ba\\1-semantic\\artifacts"
+    },
+    "device": "cuda:0",
+    "shape": [
+      512,
+      512
+    ],
+    "pixel_values": {
+      "0": 236671,
+      "1": 25473
+    },
+    "artifacts": [
+      {
+        "kind": "mask_label",
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-232731-8fc200ba\\1-semantic\\artifacts\\mambascd_9294f700e1534faaac12dfd7efb570cb\\mask_label.png",
+        "sha256": "9459308bf33779cc7c7a85214dfecdd3003e9ed5835204d556d9e25ee0beac61",
+        "size_bytes": 1275
+      },
+      {
+        "kind": "mask_viz",
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-232731-8fc200ba\\1-semantic\\artifacts\\mambascd_9294f700e1534faaac12dfd7efb570cb\\mask_viz.png",
+        "sha256": "bd193e0ccb17e88724b338af830a1fa9d78b8d2b06a7d8dd76da9b538dcf43eb",
+        "size_bytes": 1874
+      },
+      {
+        "kind": "semantic_before",
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-232731-8fc200ba\\1-semantic\\artifacts\\mambascd_9294f700e1534faaac12dfd7efb570cb\\semantic_before.png",
+        "sha256": "9459308bf33779cc7c7a85214dfecdd3003e9ed5835204d556d9e25ee0beac61",
+        "size_bytes": 1275
+      },
+      {
+        "kind": "semantic_after",
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-232731-8fc200ba\\1-semantic\\artifacts\\mambascd_9294f700e1534faaac12dfd7efb570cb\\semantic_after.png",
+        "sha256": "731e28c8c844e719f126162c065e1a60cccdf2ab2eb3ed2451bdc0bdd7fb060c",
+        "size_bytes": 1283
+      },
+      {
+        "kind": "transition_label",
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-232731-8fc200ba\\1-semantic\\artifacts\\mambascd_9294f700e1534faaac12dfd7efb570cb\\transition_label.png",
+        "sha256": "cd594d8ce617930756f2aa4081c40e5f8ecaf101e30c4a0a7fa06e9b92f9bd67",
+        "size_bytes": 1602
+      },
+      {
+        "kind": "run_record",
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-232731-8fc200ba\\1-semantic\\artifacts\\mambascd_9294f700e1534faaac12dfd7efb570cb\\result.json",
+        "sha256": "d607b1a27e3c0725a3a1aff2c0feef0751e1bd8f1c5aec6e1896aaf592deb751",
+        "size_bytes": 8611
+      }
+    ]
+  },
+  {
+    "case": "housing_paraphrase",
+    "tool": "rs_tinycd_detect_buildings",
+    "arguments": {
+      "image_before": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+      "image_after": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\B.png",
+      "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-232731-8fc200ba\\1-housing_paraphrase\\artifacts"
+    },
+    "device": "cuda:0",
+    "shape": [
+      256,
+      256
+    ],
+    "pixel_values": {
+      "0": 44171,
+      "1": 21365
+    },
+    "artifacts": [
+      {
+        "kind": "mask_label",
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-232731-8fc200ba\\1-housing_paraphrase\\artifacts\\tinycd_5d70fa36fb924d049b4dec269eb1d719\\mask_label.png",
+        "sha256": "e4a347b2670a474f704dd2860a793a8be7a0e755c3125b58b066e7113356b253",
+        "size_bytes": 2190
+      },
+      {
+        "kind": "mask_viz",
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-232731-8fc200ba\\1-housing_paraphrase\\artifacts\\tinycd_5d70fa36fb924d049b4dec269eb1d719\\mask_viz.png",
+        "sha256": "a53380c478aac97bf89f5c2640a7b5d1df38011c30f273713cf831f888e6fece",
+        "size_bytes": 2779
+      },
+      {
+        "kind": "run_record",
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-232731-8fc200ba\\1-housing_paraphrase\\artifacts\\tinycd_5d70fa36fb924d049b4dec269eb1d719\\result.json",
+        "sha256": "cb4620a3295a10c128a09445616739112fac93b2ffe32e7413c68e3589087cac",
+        "size_bytes": 3623
+      }
+    ]
+  },
+  {
+    "case": "road_paraphrase",
+    "tool": "rs_mci_detect_roads",
+    "arguments": {
+      "image_before": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\A.png",
+      "image_after": "D:\\AIProjects\\Change-Agent\\Multi_change\\demo_images\\B.png",
+      "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-232731-8fc200ba\\1-road_paraphrase\\artifacts"
+    },
+    "device": "cuda:0",
+    "shape": [
+      256,
+      256
+    ],
+    "pixel_values": {
+      "0": 53600,
+      "1": 11936
+    },
+    "artifacts": [
+      {
+        "kind": "mask_label",
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-232731-8fc200ba\\1-road_paraphrase\\artifacts\\mci_f5bfcad612f640fb8bef98454c4b5713\\mask_label.png",
+        "sha256": "30e65029e4c18b558763b9668b05be09c2cd1047f71624ad3ee520c728688ecc",
+        "size_bytes": 1661
+      },
+      {
+        "kind": "mask_viz",
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-232731-8fc200ba\\1-road_paraphrase\\artifacts\\mci_f5bfcad612f640fb8bef98454c4b5713\\mask_viz.png",
+        "sha256": "202db19fa0369934ddce06532ed1b685d0a0c2955edb874c0383d60bcde255c0",
+        "size_bytes": 2086
+      },
+      {
+        "kind": "run_record",
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-232731-8fc200ba\\1-road_paraphrase\\artifacts\\mci_f5bfcad612f640fb8bef98454c4b5713\\result.json",
+        "sha256": "d7afac1782d5a71f3b574a6cdfc25e29c06c94b4a1d8a10e6bcb640aeb62807b",
+        "size_bytes": 6130
+      }
+    ]
+  }
+]

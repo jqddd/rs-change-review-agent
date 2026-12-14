@@ -1,0 +1,23 @@
+{
+  "study_sha256": "1ac08dc7f999ac4f0026196631d1e1b21e730664cc7575f13fddbe0a03a5ab2b",
+  "row": {
+    "dataset_id": "valaiscd",
+    "id": "test-378",
+    "strategy": "llm_agent",
+    "selected_tool": null,
+    "accepted": false,
+    "model_calls": 2,
+    "model_seconds": 0.2071568999963347,
+    "scheduler_seconds": 5.94691579999926,
+    "estimated_inference_and_scheduler_seconds": 6.154072699995595,
+    "reason": "参考F1≥0.5的候选为ChangeFormer(0.688)与MCI(0.577)，按F1优先选ChangeFormer为主模型；实际预测changed_pixels=0，rs_evaluate_result判定state=all_background（前景0/65536），主结果退化。调用唯一备选MCI后同样为全背景，且两者源预测SHA256相同，无可用差异证据。按策略保留候选并转人工；配准状态unknown作为限制保留。"
+  },
+  "metadata": {
+    "sample": "valaiscd-test-378",
+    "execution_status": "completed",
+    "model_attempts": 2,
+    "accepted": false,
+    "agent_record": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm-context-v2\\llm\\valaiscd-test-378\\agent_result.json",
+    "decision_parsing": "strict_json"
+  }
+}

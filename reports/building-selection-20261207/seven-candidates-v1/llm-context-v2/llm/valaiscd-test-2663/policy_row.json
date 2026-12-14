@@ -1,0 +1,23 @@
+{
+  "study_sha256": "1ac08dc7f999ac4f0026196631d1e1b21e730664cc7575f13fddbe0a03a5ab2b",
+  "row": {
+    "dataset_id": "valaiscd",
+    "id": "test-2663",
+    "strategy": "llm_agent",
+    "selected_tool": null,
+    "accepted": false,
+    "model_calls": 2,
+    "model_seconds": 0.2534731999912765,
+    "scheduler_seconds": 7.783225200008019,
+    "estimated_inference_and_scheduler_seconds": 8.036698399999295,
+    "reason": "参考F1达标候选为 rs_changeformer_levir_detect_buildings（0.688，耗时0.118s）与 rs_mci_detect_buildings（0.577，耗时0.154s），按F1优先选前者为主模型；但主模型实际预测为全背景（changed_pixels=0/65536），属退化结果，已按策略调用唯一备选 rs_mci_detect_buildings，其预测23个前景像素、rs_evaluate_result 判定 nondegenerate（foreground_pixels=23, valid_pixels=65536），非全背景也非全前景。主模型退化、备选仅作保留候选，故转人工复核。限制：配准状态 unknown 保留为限制；shared_gate_passed=true 仅表示通过前置筛选，算法仍需完整验证；本次为已验证预测回放（verified_prediction_replay），非新盲测泛化结论；参考F1来自复用 LEVIR-MCI 与 ValaisCD 划分的开发/复验成绩，未做阈值搜索；像素数不等于栋数，变化不自动等于新增或拆除。文件：主模型掩膜 D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm-context-v2\\llm\\valaiscd-test-2663\\artifacts\\e8987a9b\\mask_label.png；备选掩膜 D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm-context-v2\\llm\\valaiscd-test-2663\\artifacts\\85d37e3f\\mask_label.png；质量检查记录 D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm-context-v2\\llm\\valaiscd-test-2663\\artifacts\\9fefbe7b\\result.json"
+  },
+  "metadata": {
+    "sample": "valaiscd-test-2663",
+    "execution_status": "completed",
+    "model_attempts": 2,
+    "accepted": false,
+    "agent_record": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm-context-v2\\llm\\valaiscd-test-2663\\agent_result.json",
+    "decision_parsing": "strict_json"
+  }
+}

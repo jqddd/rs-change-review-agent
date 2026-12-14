@@ -1,0 +1,22 @@
+{
+  "study_sha256": "1ac08dc7f999ac4f0026196631d1e1b21e730664cc7575f13fddbe0a03a5ab2b",
+  "row": {
+    "dataset_id": "valaiscd",
+    "id": "test-1147",
+    "strategy": "llm_agent",
+    "selected_tool": null,
+    "accepted": false,
+    "model_calls": 2,
+    "model_seconds": 0.2287512000038987,
+    "scheduler_seconds": 4.58377680000558,
+    "estimated_inference_and_scheduler_seconds": 4.812528000009479,
+    "reason": "参考F1达标候选为 ChangeFormer-LEVIR(0.688) 与 MCI(0.577)，但主模型 ChangeFormer-LEVIR 实际预测全背景（foreground_pixels=0，经 rs_evaluate_result 确认 all_background），唯一备选 MCI 亦为全背景（changed_pixels=0），两候选均退化，故保留候选并转人工复核。"
+  },
+  "metadata": {
+    "sample": "valaiscd-test-1147",
+    "execution_status": "completed",
+    "model_attempts": 2,
+    "accepted": false,
+    "agent_record": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\valaiscd-test-1147\\agent_result.json"
+  }
+}

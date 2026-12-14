@@ -259,3 +259,143 @@ PYTHONUNBUFFERED = "1"
 RS_DEVICE = "auto"
 TEMP = "D:/AIProjects/Change-Agent/work/mcp-temp"
 TMP = "D:/AIProjects/Change-Agent/work/mcp-temp"
+
+[mcp_servers.rs_tinycd_whu]
+command = "D:/AIProjects/Change-Agent/work/mcp-tooling/bin/uv.exe"
+args = ["--directory", "D:/AIProjects/Change-Agent/mcp_services/tinycd_whu", "run", "--frozen", "--no-sync", "python", "server.py"]
+startup_timeout_sec = 120
+tool_timeout_sec = 600
+
+[mcp_servers.rs_tinycd_whu.env]
+UV_CACHE_DIR = "D:/AIProjects/Change-Agent/work/uv-cache"
+UV_PYTHON_INSTALL_DIR = "D:/AIProjects/Change-Agent/work/uv-python"
+RS_DEVICE = "auto"
+RS_NUM_THREADS = "4"
+PYTHONIOENCODING = "utf-8"
+PYTHONDONTWRITEBYTECODE = "1"
+
+[mcp_servers.rs_changer_s2looking]
+command = "D:/AIProjects/Change-Agent/work/mcp-tooling/bin/uv.exe"
+args = ["--directory", "D:/AIProjects/Change-Agent/mcp_services/changer_s2looking", "run", "--frozen", "--no-sync", "python", "server.py"]
+startup_timeout_sec = 120
+tool_timeout_sec = 600
+
+[mcp_servers.rs_changer_s2looking.env]
+UV_CACHE_DIR = "D:/AIProjects/Change-Agent/work/uv-cache"
+UV_PYTHON_INSTALL_DIR = "D:/AIProjects/Change-Agent/work/uv-python"
+RS_DEVICE = "auto"
+RS_NUM_THREADS = "4"
+PYTHONIOENCODING = "utf-8"
+PYTHONDONTWRITEBYTECODE = "1"
+
+[mcp_servers.rs_multidomain]
+command = "D:/AIProjects/Change-Agent/work/mcp-tooling/bin/uv.exe"
+args = ["--directory", "D:/AIProjects/Change-Agent/mcp_services/multidomain", "run", "--frozen", "--no-sync", "python", "server.py"]
+startup_timeout_sec = 180
+tool_timeout_sec = 900
+
+[mcp_servers.rs_multidomain.env]
+UV_CACHE_DIR = "D:/AIProjects/Change-Agent/work/uv-cache"
+UV_PYTHON_INSTALL_DIR = "D:/AIProjects/Change-Agent/work/uv-python"
+RS_DEVICE = "auto"
+RS_NUM_THREADS = "4"
+PYTHONIOENCODING = "utf-8"
+PYTHONDONTWRITEBYTECODE = "1"
+
+[mcp_servers.rs_prithvi_burn]
+command = "D:/AIProjects/Change-Agent/work/mcp-tooling/bin/uv.exe"
+args = ["--directory", "D:/AIProjects/Change-Agent/mcp_services/prithvi_burn", "run", "--frozen", "--no-sync", "python", "server.py"]
+startup_timeout_sec = 180
+tool_timeout_sec = 900
+
+[mcp_servers.rs_prithvi_burn.env]
+UV_CACHE_DIR = "D:/AIProjects/Change-Agent/work/uv-cache"
+UV_PYTHON_INSTALL_DIR = "D:/AIProjects/Change-Agent/work/uv-python"
+RS_DEVICE = "cpu"
+RS_NUM_THREADS = "4"
+PYTHONIOENCODING = "utf-8"
+PYTHONDONTWRITEBYTECODE = "1"
+
+[mcp_servers.rs_snunet]
+command = "D:/AIProjects/Change-Agent/work/mcp-tooling/bin/uv.exe"
+args = ["--directory", "D:/AIProjects/Change-Agent/mcp_services/tinycd", "run", "--frozen", "--no-sync", "python", "D:/AIProjects/Change-Agent/mcp_services/snunet/server.py"]
+startup_timeout_sec = 180
+tool_timeout_sec = 900
+
+[mcp_servers.rs_snunet.env]
+UV_CACHE_DIR = "D:/AIProjects/Change-Agent/work/uv-cache"
+UV_PYTHON_INSTALL_DIR = "D:/AIProjects/Change-Agent/work/uv-python"
+RS_DEVICE = "auto"
+RS_NUM_THREADS = "4"
+PYTHONIOENCODING = "utf-8"
+PYTHONDONTWRITEBYTECODE = "1"
+
+[mcp_servers.rs_ddpm_cd]
+command = "D:/AIProjects/Change-Agent/work/mcp-tooling/bin/uv.exe"
+args = ["--directory", "D:/AIProjects/Change-Agent/mcp_services/changeformer_dsifn", "run", "--frozen", "--no-sync", "python", "D:/AIProjects/Change-Agent/mcp_services/ddpm_cd/server.py"]
+startup_timeout_sec = 180
+tool_timeout_sec = 900
+
+[mcp_servers.rs_ddpm_cd.env]
+UV_CACHE_DIR = "D:/AIProjects/Change-Agent/work/uv-cache"
+UV_PYTHON_INSTALL_DIR = "D:/AIProjects/Change-Agent/work/uv-python"
+RS_DEVICE = "auto"
+RS_NUM_THREADS = "4"
+PYTHONIOENCODING = "utf-8"
+PYTHONDONTWRITEBYTECODE = "1"
+
+[mcp_servers.rs_bit]
+command = "D:/AIProjects/Change-Agent/work/mcp-tooling/bin/uv.exe"
+args = ["--directory", "D:/AIProjects/Change-Agent/mcp_services/changeformer_dsifn", "run", "--frozen", "--no-sync", "python", "D:/AIProjects/Change-Agent/mcp_services/bit/server.py"]
+startup_timeout_sec = 180
+tool_timeout_sec = 900
+
+[mcp_servers.rs_bit.env]
+UV_CACHE_DIR = "D:/AIProjects/Change-Agent/work/uv-cache"
+UV_PYTHON_INSTALL_DIR = "D:/AIProjects/Change-Agent/work/uv-python"
+RS_DEVICE = "auto"
+RS_NUM_THREADS = "4"
+PYTHONIOENCODING = "utf-8"
+PYTHONDONTWRITEBYTECODE = "1"
+
+[mcp_servers.rs_changeformer_levir]
+command = "D:/AIProjects/Change-Agent/work/mcp-tooling/bin/uv.exe"
+args = ["--directory", "D:/AIProjects/Change-Agent/mcp_services/changeformer_dsifn", "run", "--frozen", "--no-sync", "python", "D:/AIProjects/Change-Agent/mcp_services/changeformer_levir/server.py"]
+startup_timeout_sec = 180
+tool_timeout_sec = 900
+
+[mcp_servers.rs_changeformer_levir.env]
+UV_CACHE_DIR = "D:/AIProjects/Change-Agent/work/uv-cache"
+UV_PYTHON_INSTALL_DIR = "D:/AIProjects/Change-Agent/work/uv-python"
+RS_DEVICE = "auto"
+RS_NUM_THREADS = "4"
+PYTHONIOENCODING = "utf-8"
+PYTHONDONTWRITEBYTECODE = "1"
+
+[mcp_servers.rs_domain_review]
+command = "D:/AIProjects/Change-Agent/work/mcp-tooling/bin/uv.exe"
+args = ["--directory", "D:/AIProjects/Change-Agent/mcp_services/domain_review", "run", "--frozen", "--no-sync", "python", "D:/AIProjects/Change-Agent/mcp_services/domain_review/server.py"]
+startup_timeout_sec = 180
+tool_timeout_sec = 900
+
+[mcp_servers.rs_domain_review.env]
+UV_CACHE_DIR = "D:/AIProjects/Change-Agent/work/uv-cache"
+UV_PYTHON_INSTALL_DIR = "D:/AIProjects/Change-Agent/work/uv-python"
+RS_DEVICE = "auto"
+RS_NUM_THREADS = "4"
+PYTHONIOENCODING = "utf-8"
+PYTHONDONTWRITEBYTECODE = "1"
+
+[mcp_servers.rs_scene_review]
+command = "D:/AIProjects/Change-Agent/work/mcp-tooling/bin/uv.exe"
+args = ["--directory", "D:/AIProjects/Change-Agent/mcp_services/scene_review", "run", "--frozen", "--no-sync", "python", "D:/AIProjects/Change-Agent/mcp_services/scene_review/server.py"]
+startup_timeout_sec = 180
+tool_timeout_sec = 900
+
+[mcp_servers.rs_scene_review.env]
+UV_CACHE_DIR = "D:/AIProjects/Change-Agent/work/uv-cache"
+UV_PYTHON_INSTALL_DIR = "D:/AIProjects/Change-Agent/work/uv-python"
+RS_DEVICE = "auto"
+RS_NUM_THREADS = "4"
+PYTHONIOENCODING = "utf-8"
+PYTHONDONTWRITEBYTECODE = "1"

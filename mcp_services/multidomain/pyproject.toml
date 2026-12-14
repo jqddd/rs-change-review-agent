@@ -1,0 +1,34 @@
+[project]
+name = "rs-multidomain-mcp"
+version = "0.1.0"
+description = "Additional domain candidates: BiFA, WorldFloods, FloodViT, BRIGHT and classical IR-MAD/C2C"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+  "setuptools==69.5.1",
+  "mcp==1.30.0",
+  "numpy==1.26.4",
+  "pillow==10.0.1",
+  "torch==2.1.2+cu121",
+  "torchvision==0.16.2+cu121",
+  "segmentation-models-pytorch==0.3.3",
+  "rasterio==1.4.4",
+  "six==1.17.0", "scipy==1.11.4", "einops==0.7.0", "h5py==3.12.1", "fvcore==0.1.5.post20221221",
+]
+
+[tool.uv]
+package = false
+
+[[tool.uv.index]]
+name = "pytorch-cu121"
+url = "https://download.pytorch.org/whl/cu121"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu121" }
+torchvision = { index = "pytorch-cu121" }
+
+[[tool.uv.index]]
+name = 'tuna'
+url = 'https://pypi.tuna.tsinghua.edu.cn/simple'
+default = true
+

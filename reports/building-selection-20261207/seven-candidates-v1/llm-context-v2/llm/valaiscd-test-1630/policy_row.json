@@ -1,0 +1,23 @@
+{
+  "study_sha256": "1ac08dc7f999ac4f0026196631d1e1b21e730664cc7575f13fddbe0a03a5ab2b",
+  "row": {
+    "dataset_id": "valaiscd",
+    "id": "test-1630",
+    "strategy": "llm_agent",
+    "selected_tool": null,
+    "accepted": false,
+    "model_calls": 2,
+    "model_seconds": 0.29391300000133924,
+    "scheduler_seconds": 6.552342300012242,
+    "estimated_inference_and_scheduler_seconds": 6.846255300013581,
+    "reason": "按参考F1≥0.5筛选出 rs_changeformer_levir_detect_buildings（F1 0.6883，0.1178s）与 rs_mci_detect_buildings（F1 0.5774，0.1539s），主模型选 ChangeFormer-LEVIR。实际获取预测后，主模型输出全背景（changed_pixels=0/65536），rs_evaluate_result 确认 state=all_background；唯一备选 MCI 同样输出全背景，且两者源预测 SHA256 相同（39962cd5…），无可用差异证据。主结果退化，按策略保留候选并转人工。限制：配准状态 unknown；结果为已验证预测回放而非新推理；参考成绩来自开发/复验划分，非盲测泛化结论；像素数不等于栋数。产物路径：主模型掩膜 D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm-context-v2\\llm\\valaiscd-test-1630\\artifacts\\689764d2\\mask_label.png，备选掩膜 D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm-context-v2\\llm\\valaiscd-test-1630\\artifacts\\09800502\\mask_label.png，质量检查记录 D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm-context-v2\\llm\\valaiscd-test-1630\\artifacts\\271b6be5\\result.json。"
+  },
+  "metadata": {
+    "sample": "valaiscd-test-1630",
+    "execution_status": "completed",
+    "model_attempts": 2,
+    "accepted": false,
+    "agent_record": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm-context-v2\\llm\\valaiscd-test-1630\\agent_result.json",
+    "decision_parsing": "strict_json"
+  }
+}

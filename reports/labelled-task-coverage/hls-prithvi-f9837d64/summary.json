@@ -1,0 +1,43 @@
+{
+  "available_test_pairs": 120,
+  "checkpoint": {
+    "license": "Apache-2.0",
+    "model_revision": "a3f2c410e45b8ac7417976614528a872f024d831",
+    "runtime": "terratorch0.99.8 / torch2.6.0+cpu / SMP0.4.0 / timm1.0.15",
+    "sha256": "0c5f9334be9a75c9006387ab8f3dc05a55ea7fb5ef7956717316be57c62954d3",
+    "source_url": "https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-2.0-300M-BurnScars/resolve/a3f2c410e45b8ac7417976614528a872f024d831/Prithvi_EO_V2_300M_BurnScars.pt",
+    "task": "single-date HLS burn-scar segmentation"
+  },
+  "dataset": "HLS BurnScars",
+  "device": "cpu",
+  "evaluated_tile_ids_in_training": [
+    "T10TGS",
+    "T10UGU",
+    "T11TPL",
+    "T11TQH",
+    "T13TCM",
+    "T13TDL",
+    "T15RVQ",
+    "T15SXB"
+  ],
+  "loaded_tensors": 355,
+  "manifest": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\HLS-BurnScars\\annotated-test-24\\manifest.json",
+  "manifest_sha256": "a29211e0b9bbae7feaad13d13ca7ee280fb1e70eb4858d44c2093502d7e0cab5",
+  "model": "Prithvi EO2 300M + UNet",
+  "preprocessing": "Source nodata and finite mask only for inference, label ignore used only in scoring",
+  "scope": "Author checkpoint test split, fixed hash sample, native 512, single-date burn scar segmentation",
+  "scores": {
+    "f1": 0.9547944367295035,
+    "fn": 30972,
+    "fp": 36998,
+    "image_count": 24,
+    "iou": 0.9134991912422544,
+    "pixel_accuracy": 0.9891935755432982,
+    "precision": 0.9509831068056349,
+    "recall": 0.9586364395178792,
+    "specificity": 0.9933228683187626,
+    "tn": 5504004,
+    "tp": 717803
+  },
+  "source": "https://huggingface.co/datasets/ibm-nasa-geospatial/hls_burn_scars"
+}

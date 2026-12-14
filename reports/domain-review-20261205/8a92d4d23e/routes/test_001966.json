@@ -1,0 +1,108 @@
+{
+  "alignment": "misaligned",
+  "declared_domain_route": {
+    "candidates": [
+      {
+        "input_size": [
+          256,
+          256
+        ],
+        "reason": "rgb_grid_or_alignment",
+        "status": "input_incompatible",
+        "tool": "rs_tinycd_detect_buildings",
+        "training_dataset_id": "levir"
+      },
+      {
+        "input_size": [
+          256,
+          256
+        ],
+        "reason": "rgb_grid_or_alignment",
+        "status": "input_incompatible",
+        "tool": "rs_tinycd_whu_detect_buildings",
+        "training_dataset_id": "whu"
+      },
+      {
+        "input_size": [
+          1024,
+          1024
+        ],
+        "reason": "rgb_grid_or_alignment",
+        "status": "input_incompatible",
+        "tool": "rs_changer_s2looking_detect_buildings",
+        "training_dataset_id": "s2looking"
+      }
+    ],
+    "decision": "manual_review",
+    "declared_dataset_id": "levir-mci",
+    "evidence_comparable": true,
+    "primary": null,
+    "scope": "building_change; dataset identity supplied by caller, local references have stated limits",
+    "secondary": null,
+    "secondary_budget": 1
+  },
+  "matcher": {
+    "candidates": [
+      {
+        "dataset_id": "levir-mci",
+        "distance": 0.7842844096555329,
+        "feature_distances": {
+          "brightness": 1.4044387056362129,
+          "contrast": 0.8423550258644567,
+          "entropy": 0.5568701530364945,
+          "texture": 0.3334737540849675
+        },
+        "reference_samples": 24
+      }
+    ],
+    "missing_fields": [
+      "sensor",
+      "time",
+      "pixel_size",
+      "cloud_fraction"
+    ],
+    "score_kind": "descriptive_statistical_distance",
+    "uncertainty": "limited_reference_coverage"
+  },
+  "unidentified_domain_route": {
+    "candidates": [
+      {
+        "input_size": [
+          256,
+          256
+        ],
+        "reason": "rgb_grid_or_alignment",
+        "status": "input_incompatible",
+        "tool": "rs_tinycd_detect_buildings",
+        "training_dataset_id": "levir"
+      },
+      {
+        "input_size": [
+          256,
+          256
+        ],
+        "reason": "rgb_grid_or_alignment",
+        "status": "input_incompatible",
+        "tool": "rs_tinycd_whu_detect_buildings",
+        "training_dataset_id": "whu"
+      },
+      {
+        "input_size": [
+          1024,
+          1024
+        ],
+        "reason": "rgb_grid_or_alignment",
+        "status": "input_incompatible",
+        "tool": "rs_changer_s2looking_detect_buildings",
+        "training_dataset_id": "s2looking"
+      }
+    ],
+    "decision": "manual_review",
+    "declared_dataset_id": null,
+    "evidence_comparable": true,
+    "primary": null,
+    "scope": "building_change; dataset identity supplied by caller, local references have stated limits",
+    "secondary": null,
+    "secondary_budget": 1
+  }
+}

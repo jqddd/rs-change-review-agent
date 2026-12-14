@@ -1,0 +1,26 @@
+{
+  "study_sha256": "1ac08dc7f999ac4f0026196631d1e1b21e730664cc7575f13fddbe0a03a5ab2b",
+  "row": {
+    "dataset_id": "valaiscd",
+    "id": "test-2259",
+    "strategy": "llm_agent",
+    "selected_tool": "rs_changeformer_levir_detect_buildings",
+    "accepted": true,
+    "model_calls": 1,
+    "model_seconds": 0.15173850000428502,
+    "scheduler_seconds": 3.851563599993824,
+    "estimated_inference_and_scheduler_seconds": 4.003302099998109,
+    "reason": "参考F1=0.688（≥0.5，且为可用候选中最高），耗时0.118s；实际预测973/65536前景像素，rs_evaluate_result判定nondegenerate，无需备选。",
+    "tp": 0,
+    "fp": 973,
+    "fn": 0,
+    "tn": 64563
+  },
+  "metadata": {
+    "sample": "valaiscd-test-2259",
+    "execution_status": "completed",
+    "model_attempts": 1,
+    "accepted": true,
+    "agent_record": "D:\\AIProjects\\Change-Agent\\reports\\building-selection-20261207\\seven-candidates-v1\\llm\\valaiscd-test-2259\\agent_result.json"
+  }
+}

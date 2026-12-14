@@ -1,0 +1,26 @@
+﻿id,section,item,status,note
+a201,2.1,LEVIR-CD算法/权重,首轮已核,TinyCD、BIT、ChangeFormer、DDPM、BiFA；SNUNet-C16为既有Open-CD复现来源；FC-Siam RGB专用权重待确认。
+a202,2.1,WHU-CD算法/权重,首轮已核,TinyCD whu_best、DDPM-WHU、BiFA-WHU、MambaBCD-WHU；原场景/裁片与空间划分待冻结。
+a203,2.1,S2Looking侧视,首轮已核,ChangerEx-R18有配置、权重入口和作者测试值；BAN未核准精确任务文件。
+a204,2.1,SYSU/CDD/DSIFN,首轮已核,DSIFN有ChangeFormer/DDPM/BiFA；SYSU有BiFA/Mamba；CDD有SNUNet/DDPM；标签范围不可混用。
+a205,2.1,补充强基线,首轮已核,新增BiFA、MambaBCD、ChangerEx/BAN资源；未按不同论文分数做总排名。
+a206,2.1,二值标签语义,规则草案,建筑、混合变化、耕地与季节外观分开；同为二值不表示同任务。
+a207,2.2,LEVIR-MCI,首轮已核,MCI三类与Caption；道路专项效果和第二个道路任务权重仍缺。
+a208,2.2,SECOND/HRSCD/Hi-UCD,部分确认,SECOND Tiny/Base文件已核；HRSCD/Hi-UCD专项完整权重未确认。
+a209,2.2,QFabric,部分确认,已读原论文和当前发布卡；原代码链接失败，来源关联、影像授权、完整权重与转换待核。
+a210,2.2,类别映射,规则草案,保存源类别/忽略类/不可细分项；HRSCD人工地表不能拆道路建筑；SECOND未变化区无完整地类。
+a211,2.3,Forest-Change,首轮已核,Forest-Change与LEVIR-MCI-Trees有任务入口；JL1目标域权重待确认，Trees原Mask需审。
+a212,2.3,HRSCD/CLCD/GFC,首轮已核,CLCD是耕地变化；GFC是年度派生产品；不能都当森林人工GT。
+a213,2.3,产品/时序算法,首轮已核,DW产品与SavedModel、COLD/S-CCD/CCDC/LandTrendr区分；当前工具实现范围另列。
+a214,2.3,森林事件定义,规则草案,损失/增益/火灾/采伐与一般地类变化分开；无原因证据不得自动赋因。
+a215,2.4,洪水,部分确认,Kuro、WorldFloods、Prithvi有入口；Prithvi洪水用S2，UrbanSARFloods完整权重未确认。
+a216,2.4,火烧,部分确认,MTBS/FireCCI/Burn2Scar与指数法；HLS-Prithvi完整文件；Burn2Scar专用权重未确认。
+a217,2.4,滑坡,首轮已核,BBUnet双期与L4S单期U-Net均有入口；输出目标不同。
+a218,2.4,建筑毁损,首轮已核,ChangeOS-xBD、ChangeMamba-BRIGHT和DamageFormer跨事件；Bi-SRNet不等于毁损模型。
+a219,2.4,灾种/实例/等级,规则草案,事件留出；定位与等级分开；2026实例扩展与原栅格任务分别处理。
+a220,2.5,SAR,部分确认,Gao版Ottawa/Yellow River资源已查；单位和专用深度任务权重有缺口，经典法不需神经权重。
+a221,2.5,异构,部分确认,Italy内置、California归一化已核；Shuguang仅demo分支；Gloucester原包待绑定。
+a222,2.5,多光谱,部分确认,OSCD13波段与第三方FC-Siam已核；Landsat-SCD发布页失败，通道/任务权重待核。
+a223,2.5,高光谱,部分确认,四数据集作者入口、CVA/IR-MAD代码；River原包/SFA实现/完整深度CD权重未确认。
+a224,2.5,长时序,首轮已核,COLD/S-CCD/CCDC密集观测与LandTrendr年度协议分开；独立断点GT仍需补。
+a225,2.5,点云,首轮已核,MultiChange3D资源/许可已查；M3C2/C2C对照；学习型权重待核；Vineyard无GT。

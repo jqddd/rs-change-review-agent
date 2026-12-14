@@ -1,0 +1,87 @@
+[
+  {
+    "tool": "rs_c2c_compare_pointclouds",
+    "arguments": {
+      "analysis_manifest": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\multidomain\\c2c.json",
+      "output_dir": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\mcp\\c2c\\artifacts"
+    },
+    "ok": true,
+    "result": {
+      "schema_version": "0.1",
+      "run_id": "c2c_d4e60f8e9dcb44c4b5fc03b8d9aa3e94",
+      "summary": "27 T2 points exceed the directed C2C distance threshold.",
+      "artifacts": [
+        {
+          "kind": "point_changes",
+          "path": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\mcp\\c2c\\artifacts\\c2c_d4e60f8e9dcb44c4b5fc03b8d9aa3e94\\point_changes.csv",
+          "coordinate_system": {
+            "type": "local_cartesian",
+            "id": "synthetic_fixture",
+            "unit": "metre",
+            "vertical_reference": "synthetic_plane"
+          },
+          "direction": "after_to_before",
+          "distance_unit": "metre",
+          "signed": false,
+          "labels": {
+            "0": "within_threshold",
+            "1": "distance_candidate"
+          }
+        },
+        {
+          "kind": "run_record",
+          "path": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\mcp\\c2c\\artifacts\\c2c_d4e60f8e9dcb44c4b5fc03b8d9aa3e94\\result.json"
+        }
+      ],
+      "diagnostics": {
+        "after_points": 200,
+        "before_points": 200,
+        "candidate_points": 27,
+        "maximum_distance_m": 2.0,
+        "mean_distance_m": 0.1836663162910939,
+        "policy": {
+          "calibration_status": "experimental",
+          "distance_threshold_m": 0.3
+        },
+        "registration_error_m": 0.01
+      },
+      "warnings": [
+        "Unsigned directed nearest-neighbour distance; not M3C2 significance, displacement, volume or semantic damage.",
+        "Sampling density, occlusion and acquisition coverage can create distance candidates. This direction alone does not detect removals that leave no T2 points."
+      ],
+      "elapsed_seconds": 0.039971099933609366,
+      "provenance": {
+        "algorithm": "Exact directed cloud-to-cloud nearest neighbour",
+        "device": "cpu",
+        "weights": "not_applicable",
+        "direction": "after_to_before",
+        "input_source": {
+          "kind": "synthetic_contract_fixture",
+          "not_accuracy_data": true
+        },
+        "independent_domain_accuracy_validated": false,
+        "sources": [
+          "https://www.cloudcompare.org/doc/wiki/index.php/Cloud-to-Cloud_Distance"
+        ],
+        "inputs_sha256": {
+          "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\multidomain\\after_points.csv": "a57d414897c8cd52b60241946c9819e3044e00f0ecf2ec2fe7c1d27640eb5c3f",
+          "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\multidomain\\before_points.csv": "4e2416015bb9fe4afd222e650794776bb460ee5c346fa07732b3186b26e804b6",
+          "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\multidomain\\c2c.json": "f4a15b87908e93b1cd50a699b77a0f5f4141261d7291127108c13f296e9e3458"
+        }
+      }
+    },
+    "verified_artifacts": [
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\mcp\\c2c\\artifacts\\c2c_d4e60f8e9dcb44c4b5fc03b8d9aa3e94\\point_changes.csv",
+        "sha256": "7405933c372a6f151328074921c79e2ab81060fd79eb4ce60d1d5899f4e29e68",
+        "size_bytes": 14228
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\reports\\multidomain-integration-20261205\\mcp\\c2c\\artifacts\\c2c_d4e60f8e9dcb44c4b5fc03b8d9aa3e94\\result.json",
+        "sha256": "7bf84bec841e8820df0dce1a8260eaa75d2b9c47e1687ccd4535d7c1ec60c7c6",
+        "size_bytes": 2614
+      }
+    ],
+    "elapsed_seconds": 7.297000000020489
+  }
+]

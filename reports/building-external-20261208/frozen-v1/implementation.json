@@ -1,0 +1,17 @@
+{
+  "files": {
+    "agent_framework/building_policy_experiment.py": "c959a37868a71523e8c3521e23da6d87affc3ff3d3f744d289bb130be67b25f3",
+    "scripts/evaluate_building_selection.py": "f1a83d6966044c16d958c098aa86c99f5233ce4958c480a332c6c02916e1aff2",
+    "scripts/evaluate_external_building.py": "bc14e2347140c72a44cb42197a5e4feb6a39a4d6ba9f9fbfcac7ecd6334d9507",
+    "scripts/prepare_external_building_study.py": "f6c56d4fce36381ee5a61864c9595fe2c205da93840b6ca07c24ba3eedb6cf33"
+  },
+  "reporting_corrections": [
+    {
+      "change": "Reporting only: derive shared_gate_failures from actual image profiles instead of free-text LLM refusal reasons. Frozen selections and saved LLM decisions unchanged.",
+      "file": "scripts/evaluate_external_building.py",
+      "final_sha256": "8808d78bf30988e9bf974a4c533761f2cd5fb335d0180ec6e71b9cde78b42437",
+      "prior_sha256": "bc14e2347140c72a44cb42197a5e4feb6a39a4d6ba9f9fbfcac7ecd6334d9507"
+    }
+  ],
+  "scope": "Protocol implementation fingerprints recorded during native inference and before reference selection / evaluation scoring"
+}

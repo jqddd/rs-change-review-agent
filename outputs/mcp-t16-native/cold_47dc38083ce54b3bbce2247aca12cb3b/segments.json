@@ -1,0 +1,241 @@
+{
+  "algorithm": "official_pyxccd_cold_flex",
+  "bands": [
+    "blue",
+    "green",
+    "red",
+    "nir",
+    "swir1",
+    "swir2"
+  ],
+  "segments": [
+    {
+      "segment_index": 0,
+      "t_start": 730136,
+      "start_date": "2000-01-17",
+      "t_end": 733768,
+      "end_date": "2009-12-27",
+      "t_break": 733784,
+      "break_date": "2010-01-12",
+      "num_observations": 217,
+      "native_category": 8,
+      "number_of_coefficients": 8,
+      "native_change_support_percent": 100,
+      "coefficient_order": [
+        "intercept",
+        "slope_times10000",
+        "cos_annual",
+        "sin_annual",
+        "cos_semiannual",
+        "sin_semiannual",
+        "cos_trimodal",
+        "sin_trimodal"
+      ],
+      "coefs": [
+        [
+          1300.4266357421875,
+          0.0,
+          0.0,
+          11.517316818237305,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1800.0712890625,
+          0.0,
+          0.0,
+          26.944303512573242,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1499.7322998046875,
+          0.0,
+          0.0,
+          12.093249320983887,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          5200.23828125,
+          0.0,
+          0.0,
+          101.90729522705078,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          2800.34619140625,
+          0.0,
+          0.0,
+          46.546470642089844,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          2100.466064453125,
+          0.0,
+          0.0,
+          31.675731658935547,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "rmse": [
+        20.974163055419922,
+        20.966083526611328,
+        20.962486267089844,
+        20.994583129882812,
+        21.102102279663086,
+        21.00109100341797
+      ],
+      "magnitude": [
+        319.58203125,
+        265.06353759765625,
+        517.3517456054688,
+        -2181.0185546875,
+        717.9666748046875,
+        913.6712646484375
+      ]
+    },
+    {
+      "segment_index": 1,
+      "t_start": 733784,
+      "start_date": "2010-01-12",
+      "t_end": 737784,
+      "end_date": "2020-12-25",
+      "t_break": 0,
+      "break_date": null,
+      "num_observations": 231,
+      "native_category": 8,
+      "number_of_coefficients": 8,
+      "native_change_support_percent": 0,
+      "coefficient_order": [
+        "intercept",
+        "slope_times10000",
+        "cos_annual",
+        "sin_annual",
+        "cos_semiannual",
+        "sin_semiannual",
+        "cos_trimodal",
+        "sin_trimodal"
+      ],
+      "coefs": [
+        [
+          1600.666015625,
+          0.0,
+          0.0,
+          11.270612716674805,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          2050.726318359375,
+          0.0,
+          0.0,
+          26.737686157226562,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          2000.61181640625,
+          0.0,
+          0.0,
+          11.527835845947266,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          3001.037353515625,
+          0.0,
+          0.0,
+          102.20549774169922,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          3501.227294921875,
+          0.0,
+          0.0,
+          46.557430267333984,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          3001.15771484375,
+          0.0,
+          0.0,
+          32.15495681762695,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "rmse": [
+        20.890514373779297,
+        21.00400161743164,
+        20.97275733947754,
+        20.87973976135254,
+        21.008108139038086,
+        21.01239776611328
+      ],
+      "magnitude": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "breakpoints": [
+    {
+      "segment_index": 0,
+      "ordinal": 733784,
+      "date": "2010-01-12",
+      "confirmed_by_native_consecutive_rule": true,
+      "native_change_support_percent": 100,
+      "native_support_is_calibrated_probability": false,
+      "magnitude": [
+        319.58203125,
+        265.06353759765625,
+        517.3517456054688,
+        -2181.0185546875,
+        717.9666748046875,
+        913.6712646484375
+      ],
+      "empirical_spectral_rule": {
+        "code": 1,
+        "name": "land_disturbance_empirical_hypothesis",
+        "source": "official pyxccd.utils.getcategory_cold_flex",
+        "is_semantic_ground_truth": false,
+        "independent_validation": false
+      },
+      "cause_identified": false
+    }
+  ]
+}

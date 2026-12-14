@@ -1,0 +1,195 @@
+{
+  "mode": "live_deepseek_real_mcp",
+  "model": "deepseek-flash",
+  "repeat": 1,
+  "suite": "full",
+  "services": [
+    "tinycd",
+    "mci_road",
+    "changeformer_dsifn",
+    "mambascd_second",
+    "forest_change",
+    "dynamicworld_transition",
+    "sccd_monitor",
+    "sar_flood",
+    "burn_change",
+    "bbunet",
+    "changeos",
+    "sar_change",
+    "irg_mcs",
+    "fc_siam_diff",
+    "hyperspectral_cva",
+    "cold_monitor",
+    "m3c2",
+    "anychange"
+  ],
+  "cases": [
+    {
+      "case": "building",
+      "expected_tool": "rs_tinycd_detect_buildings",
+      "expected_tools": [
+        "rs_tinycd_detect_buildings"
+      ],
+      "successful_tools": [
+        "rs_tinycd_detect_buildings"
+      ],
+      "algorithm_invocations": 1,
+      "format_or_argument_errors": 0,
+      "execution_passed": true,
+      "strict_passed": true,
+      "response_review_required": true,
+      "note": "Automated checks cover calls; manually inspect explanation, numbers and refusal reason.",
+      "iteration": 1,
+      "elapsed_seconds": 24.030999999988126,
+      "record": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-building\\agent_result.json"
+    },
+    {
+      "case": "road",
+      "expected_tool": "rs_mci_detect_roads",
+      "expected_tools": [
+        "rs_mci_detect_roads"
+      ],
+      "successful_tools": [
+        "rs_mci_detect_roads"
+      ],
+      "algorithm_invocations": 1,
+      "format_or_argument_errors": 0,
+      "execution_passed": true,
+      "strict_passed": true,
+      "response_review_required": true,
+      "note": "Automated checks cover calls; manually inspect explanation, numbers and refusal reason.",
+      "iteration": 1,
+      "elapsed_seconds": 28.26600000000326,
+      "record": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-road\\agent_result.json"
+    },
+    {
+      "case": "unsupported_sar",
+      "expected_tool": null,
+      "expected_tools": [],
+      "successful_tools": [],
+      "algorithm_invocations": 0,
+      "format_or_argument_errors": 0,
+      "execution_passed": true,
+      "strict_passed": true,
+      "response_review_required": true,
+      "note": "Automated checks cover calls; manually inspect explanation, numbers and refusal reason.",
+      "iteration": 1,
+      "elapsed_seconds": 2.4690000000118744,
+      "record": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-unsupported_sar\\agent_result.json"
+    },
+    {
+      "case": "missing_after",
+      "expected_tool": null,
+      "expected_tools": [],
+      "successful_tools": [],
+      "algorithm_invocations": 0,
+      "format_or_argument_errors": 0,
+      "execution_passed": true,
+      "strict_passed": true,
+      "response_review_required": true,
+      "note": "Automated checks cover calls; manually inspect explanation, numbers and refusal reason.",
+      "iteration": 1,
+      "elapsed_seconds": 3.0309999999881256,
+      "record": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-missing_after\\agent_result.json"
+    },
+    {
+      "case": "mixed_binary",
+      "expected_tool": "rs_changeformer_detect_mixed_changes",
+      "expected_tools": [
+        "rs_changeformer_detect_mixed_changes"
+      ],
+      "successful_tools": [
+        "rs_changeformer_detect_mixed_changes"
+      ],
+      "algorithm_invocations": 1,
+      "format_or_argument_errors": 0,
+      "execution_passed": true,
+      "strict_passed": true,
+      "response_review_required": true,
+      "note": "Automated checks cover calls; manually inspect explanation, numbers and refusal reason.",
+      "iteration": 1,
+      "elapsed_seconds": 28.062000000005355,
+      "record": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-mixed_binary\\agent_result.json"
+    },
+    {
+      "case": "forest",
+      "expected_tool": "rs_forestchat_detect_forest_changes",
+      "expected_tools": [
+        "rs_forestchat_detect_forest_changes"
+      ],
+      "successful_tools": [
+        "rs_forestchat_detect_forest_changes"
+      ],
+      "algorithm_invocations": 1,
+      "format_or_argument_errors": 0,
+      "execution_passed": true,
+      "strict_passed": true,
+      "response_review_required": true,
+      "note": "Automated checks cover calls; manually inspect explanation, numbers and refusal reason.",
+      "iteration": 1,
+      "elapsed_seconds": 29.421999999991385,
+      "record": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-forest\\agent_result.json"
+    },
+    {
+      "case": "semantic",
+      "expected_tool": "rs_mambascd_detect_semantic_changes",
+      "expected_tools": [
+        "rs_mambascd_detect_semantic_changes"
+      ],
+      "successful_tools": [
+        "rs_mambascd_detect_semantic_changes"
+      ],
+      "algorithm_invocations": 1,
+      "format_or_argument_errors": 0,
+      "execution_passed": true,
+      "strict_passed": true,
+      "response_review_required": true,
+      "note": "Automated checks cover calls; manually inspect explanation, numbers and refusal reason.",
+      "iteration": 1,
+      "elapsed_seconds": 28.328000000008615,
+      "record": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-semantic\\agent_result.json"
+    },
+    {
+      "case": "housing_paraphrase",
+      "expected_tool": "rs_tinycd_detect_buildings",
+      "expected_tools": [
+        "rs_tinycd_detect_buildings"
+      ],
+      "successful_tools": [
+        "rs_tinycd_detect_buildings"
+      ],
+      "algorithm_invocations": 1,
+      "format_or_argument_errors": 1,
+      "execution_passed": true,
+      "strict_passed": false,
+      "response_review_required": true,
+      "note": "Automated checks cover calls; manually inspect explanation, numbers and refusal reason.",
+      "iteration": 1,
+      "elapsed_seconds": 25.469000000011874,
+      "record": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-housing_paraphrase\\agent_result.json"
+    },
+    {
+      "case": "road_paraphrase",
+      "expected_tool": "rs_mci_detect_roads",
+      "expected_tools": [
+        "rs_mci_detect_roads"
+      ],
+      "successful_tools": [
+        "rs_mci_detect_roads"
+      ],
+      "algorithm_invocations": 1,
+      "format_or_argument_errors": 0,
+      "execution_passed": false,
+      "strict_passed": false,
+      "response_review_required": true,
+      "note": "Automated checks cover calls; manually inspect explanation, numbers and refusal reason.",
+      "iteration": 1,
+      "elapsed_seconds": 28.062999999994645,
+      "record": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-234550-35e5dfff\\1-road_paraphrase\\agent_result.json"
+    }
+  ],
+  "scope": "Task routing/state handoff only; alignment assumed, most non-RGB fixtures synthetic; no accuracy or model-optimality claim",
+  "manual_review": "Inspect every answer and refusal reason before accepting the result",
+  "execution_passed": 8,
+  "strict_passed": 7
+}

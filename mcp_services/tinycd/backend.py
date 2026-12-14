@@ -6,7 +6,8 @@ import sys
 
 
 class BuildingDetector:
-    def __init__(self, weight_path: Path, device: str = "auto"):
+    def __init__(self, weight_path: Path, device: str = "auto", *,
+                 training_dataset: str = "LEVIR-CD", checkpoint_name: str = "levir_best.pth", model_factory=None):
         import torch
         import os
         torch.set_num_threads(int(os.environ.get("RS_NUM_THREADS", "4")))
@@ -22,7 +23,9 @@ class BuildingDetector:
         if self.device.type == "cuda":
             self.device = torch.device("cuda:0")
         self.weight_path = Path(weight_path).resolve()
-        self.model = TinyCD(self.weight_path, str(self.device))
+        self.training_dataset = training_dataset
+        self.checkpoint_name = checkpoint_name
+        self.model = (model_factory or TinyCD)(self.weight_path, str(self.device))
 
     def detect(self, image_before: Path, image_after: Path):
         from mcp_services.common import validate_image
@@ -30,11 +33,28 @@ class BuildingDetector:
         after = validate_image(str(image_after), "image_after")
         return self.model.detect(str(before), str(after))
 
+    def stability_evidence(self, before, after):
+        import numpy as np
+        import torch
+
+        with torch.inference_mode():
+            a, b = (self.model._preprocess(str(path)).to(self.device) for path in (before, after))
+            probability = self.model.model(a, b)[0, 0].cpu().numpy()
+            flipped = self.model.model(a.flip([-1]), b.flip([-1])).flip([-1])[0, 0].cpu().numpy()
+        for values in (probability, flipped):
+            if values.shape != (256, 256) or not np.isfinite(values).all() or values.min() < 0 or values.max() > 1:
+                raise ValueError("Expected TinyCD sigmoid output on the RGB256 pixel grid")
+        return probability, flipped
+
     def provenance(self) -> dict:
         import torch
         import torchvision
-        return {"implementation": "algorithms/tinycd/inference.py", "torch": torch.__version__,
+        details = {"implementation": "algorithms/tinycd/inference.py", "torch": torch.__version__,
                 "torchvision": torchvision.__version__, "cuda_runtime": torch.version.cuda,
                 "preprocessing": "RGB 256x256; ToTensor; ImageNet mean/std; no resizing",
-                "prediction": "sigmoid > 0.5", "training_dataset": "LEVIR-CD",
-                "checkpoint": "official levir_best.pth", "pretrained_downloads": False}
+                "prediction": "sigmoid > 0.5", "training_dataset": self.training_dataset,
+                "checkpoint": "official " + self.checkpoint_name, "pretrained_downloads": False}
+        if hasattr(self.model, 'load_report'):
+            details['implementation'] = 'algorithms/tinycd_whu/inference.py'
+            details['load_report'] = self.model.load_report
+        return details

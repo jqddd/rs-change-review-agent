@@ -1,0 +1,186 @@
+[
+  {
+    "tool": "rs_cold_detect_historical_breaks",
+    "arguments": {
+      "analysis_manifest": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t16\\analysis_manifest.json",
+      "output_dir": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-historical_breaks\\artifacts"
+    },
+    "ok": true,
+    "result": {
+      "schema_version": "0.1",
+      "run_id": "cold_52c35bdba88344cc8083a70b653d1f87",
+      "summary": "Official retrospective COLD fitted 2 segments and 1 confirmed spectral break(s) for one point; causes unconfirmed.",
+      "artifacts": [
+        {
+          "kind": "native_segments",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-historical_breaks\\artifacts\\cold_52c35bdba88344cc8083a70b653d1f87\\native_segments.npz",
+          "encoding": "safe NPZ structured dtype, allow_pickle=False"
+        },
+        {
+          "kind": "segments",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-historical_breaks\\artifacts\\cold_52c35bdba88344cc8083a70b653d1f87\\segments.json"
+        },
+        {
+          "kind": "trajectory",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-historical_breaks\\artifacts\\cold_52c35bdba88344cc8083a70b653d1f87\\trajectory.csv",
+          "coordinate_system": "point time series"
+        },
+        {
+          "kind": "breakpoints",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-historical_breaks\\artifacts\\cold_52c35bdba88344cc8083a70b653d1f87\\breakpoints.csv"
+        },
+        {
+          "kind": "run_record",
+          "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-historical_breaks\\artifacts\\cold_52c35bdba88344cc8083a70b653d1f87\\result.json"
+        }
+      ],
+      "diagnostics": {
+        "segment_count": 2,
+        "break_count": 1,
+        "confirmed_break_count": 1,
+        "breakpoints": [
+          {
+            "segment_index": 0,
+            "ordinal": 733784,
+            "date": "2010-01-12",
+            "confirmed_by_native_consecutive_rule": true,
+            "native_change_support_percent": 100,
+            "native_support_is_calibrated_probability": false,
+            "magnitude": [
+              319.58203125,
+              265.06353759765625,
+              517.3517456054688,
+              -2181.0185546875,
+              717.9666748046875,
+              913.6712646484375
+            ],
+            "empirical_spectral_rule": {
+              "code": 1,
+              "name": "land_disturbance_empirical_hypothesis",
+              "source": "official pyxccd.utils.getcategory_cold_flex",
+              "is_semantic_ground_truth": false,
+              "independent_validation": false
+            },
+            "cause_identified": false
+          }
+        ],
+        "observations": 480,
+        "usable_clear_or_water_observations": 463,
+        "first_observation": "2000-01-01",
+        "last_observation": "2020-12-25",
+        "as_of": "2020-12-25",
+        "analysis_type": "retrospective",
+        "online_detection_delay_reported": false,
+        "policy": {
+          "profile_id": "cold-flex-six-band-retrospective-research-v1",
+          "calibration_status": "experimental",
+          "minimum_clear_observations": 48,
+          "minimum_history_days": 730,
+          "p_cg": 0.99,
+          "conse": 6,
+          "gap_days": 365.25,
+          "lam": 20,
+          "tmask_b1_index": 2,
+          "tmask_b2_index": 5,
+          "trajectory_interval_days": 30,
+          "empirical_category_threshold": -200
+        },
+        "policy_sha256": "ca332876dc5de4f1f6d31960a21dd9fe63014b8c8ebb311e98cabce0355dfdcb",
+        "calibrated": false
+      },
+      "warnings": [
+        "Dense-history single-point retrospective COLD, not whole-raster processing, online S-CCD or annual LandTrendr.",
+        "Native change_prob is algorithm support in 0..100, not an independently calibrated probability.",
+        "Official empirical disturbance/regrowth/afforestation categories are spectral hypotheses using later fitted segments; no forest extent, causal diagnosis or restoration success is established.",
+        "Trajectory only within native fitted segment support; gaps and times outside support remain empty, with no extrapolation.",
+        "No thermal band is fabricated: six optical bands use the official COLD flexible-band API."
+      ],
+      "elapsed_seconds": 0.09113020001677796,
+      "provenance": {
+        "algorithm": "official pyxccd.cold_detect_flex",
+        "pyxccd_version": "1.1.1",
+        "numpy_version": "2.0.2",
+        "device": "cpu",
+        "identity": {
+          "pixel_id": "synthetic-point-disturbance",
+          "sensor": "constructed optical six-band sequence",
+          "processing_level": "synthetic_scaled_reflectance",
+          "bands": [
+            "blue",
+            "green",
+            "red",
+            "nir",
+            "swir1",
+            "swir2"
+          ],
+          "units": "reflectance_scaled_10000",
+          "spatial_reference": {
+            "type": "unreferenced_point",
+            "source_id": "synthetic-cold-controlled-disturbance"
+          }
+        },
+        "source": {
+          "kind": "synthetic",
+          "real_event": false,
+          "scenario": "disturbance",
+          "description": "Constructed seasonal optical point sequence. Large sustained step(s) check native sensitivity, not real-event precision or calibrated recovery."
+        },
+        "bands": [
+          "blue",
+          "green",
+          "red",
+          "nir",
+          "swir1",
+          "swir2"
+        ],
+        "tmask_indices_one_based": [
+          2,
+          5
+        ],
+        "thermal_band_used": false,
+        "inputs": [
+          {
+            "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t16\\analysis_manifest.json",
+            "sha256": "e258cf95dedf58058101cb050e07c1434afad59874e4fce408f097f9c2529324"
+          },
+          {
+            "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t16\\series.npz",
+            "sha256": "712fce9c339d8944ebdfc8bed0c5b9245a1686d9d8b39b58a3236b32d99c6c11"
+          },
+          {
+            "path": "D:\\AIProjects\\Change-Agent\\RS-Dataset\\mcp-smoke\\t16\\policy.json",
+            "sha256": "ca332876dc5de4f1f6d31960a21dd9fe63014b8c8ebb311e98cabce0355dfdcb"
+          }
+        ]
+      }
+    },
+    "verified_artifacts": [
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-historical_breaks\\artifacts\\cold_52c35bdba88344cc8083a70b653d1f87\\native_segments.npz",
+        "sha256": "11ab2e01f2435c02ce3f08d1353238adf69691fa0e8dc1d3ade8c423b978073a",
+        "size_bytes": 778
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-historical_breaks\\artifacts\\cold_52c35bdba88344cc8083a70b653d1f87\\segments.json",
+        "sha256": "199be22c469b503fbbb7325f66eae01118563a1bdc400f2bbb88a5a9bc9387b4",
+        "size_bytes": 5034
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-historical_breaks\\artifacts\\cold_52c35bdba88344cc8083a70b653d1f87\\trajectory.csv",
+        "sha256": "807c7346756db721e34f3152be98e0d02bce10fa859c18d4103871e2b159073f",
+        "size_bytes": 34300
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-historical_breaks\\artifacts\\cold_52c35bdba88344cc8083a70b653d1f87\\breakpoints.csv",
+        "sha256": "7363078394daf345acc138ab9b33ffe13e625e22e632e52217be9aeb1dff5e0f",
+        "size_bytes": 341
+      },
+      {
+        "path": "D:\\AIProjects\\Change-Agent\\outputs\\mcp-agent-routing\\20261130-235750-773923fb\\1-historical_breaks\\artifacts\\cold_52c35bdba88344cc8083a70b653d1f87\\result.json",
+        "sha256": "a1db4aa0f21b633da76324d415912709eb4e77a4c0ccbc3655b45680fae31873",
+        "size_bytes": 5778
+      }
+    ],
+    "elapsed_seconds": 10.625
+  }
+]
