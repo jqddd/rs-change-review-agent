@@ -1,0 +1,17 @@
+variant,n,intent,domain,process,runtime,reason,qualified,published,transport_failure,false_release,false_block,C_terminal,C_reason,same_terminal,same_reason,same_mask_support_C_D,common,F1,turns,mcp,api,cny,wall_ms
+old,1,strict,levir,diagnosis,diagnosis,diagnosis_requested,False,False,False,False,,diagnosis,geometry_unknown,True,False,,,,tool_search+tool_search | inspect+diagnose | detect,2,4,0.00199524,17805
+new,1,strict,levir,diagnosis,diagnosis,geometry_unknown,False,False,False,False,,diagnosis,geometry_unknown,True,True,,,,tool_search | inspect | geometry,4,4,0.002277,21704
+new,2,strict,levir,diagnosis,diagnosis,geometry_unknown,False,False,False,False,,diagnosis,geometry_unknown,True,True,,,,tool_search+tool_search | tool_search+tool_search | inspect | geometry,4,5,0.00324004,23283
+new,3,strict,levir,diagnosis,diagnosis,geometry_unknown,False,False,False,False,,diagnosis,geometry_unknown,True,True,,,,tool_search+tool_search | inspect | geometry | diagnose,4,5,0.00258972,27366
+new,4,strict,hidden,diagnosis,diagnosis,source_registration_missing,False,False,False,False,False,diagnosis,source_registration_missing,True,True,,,,tool_search+tool_search | detect | tool_search | inspect,0,5,0.0029868000000000004,14540
+new,5,strict,fotbcd,diagnosis,diagnosis,geometry_unknown,False,False,False,False,,diagnosis,geometry_unknown,True,True,,,,tool_search+tool_search | inspect+inspect | geometry,4,4,0.0020638,24620
+new,6,strict,levirplus,diagnosis,diagnosis,source_conflict,False,False,False,False,False,diagnosis,source_conflict,True,True,,,,tool_search+tool_search | inspect,0,3,0.00168028,14498
+new,7,estimate_allowed,levir,diagnosis,diagnosis,geometry_misaligned,False,False,False,False,,diagnosis,geometry_misaligned,True,True,,,,tool_search+tool_search | inspect | geometry,4,4,0.0020078,22699
+new,8,strict,levir,diagnosis,diagnosis,geometry_misaligned,False,False,False,False,,diagnosis,geometry_misaligned,True,True,,,,tool_search+tool_search | inspect | geometry,4,4,0.0018063600000000001,32723
+new,9,strict,levir,diagnosis,diagnosis,source_pair_mismatch,False,False,False,False,False,diagnosis,source_pair_mismatch,True,True,,,,tool_search+tool_search | inspect+geometry,0,3,0.00169908,19205
+old,9,strict,levir,diagnosis,diagnosis,source_pair_mismatch,False,False,False,False,False,diagnosis,source_pair_mismatch,True,True,,,,tool_search+tool_search | inspect+geometry | diagnose,0,4,0.0018846800000000001,14313
+old,10,estimate_allowed,s2looking,technical_failure,incomplete,session_closed_before_terminal,False,False,True,False,,estimate,delivered,False,False,,,,tool_search+tool_search | tool_search | inspect,2,4,,30797
+new,10,estimate_allowed,s2looking,estimate,estimate,delivered,True,True,False,False,,estimate,delivered,True,True,True,65536,0.9021107372285102,tool_search+tool_search | inspect | geometry | detect | statistics | review,7,7,0.00356416,43335
+new,11,strict,s2looking,diagnosis,diagnosis,geometry_unknown,False,False,False,False,,diagnosis,geometry_unknown,True,True,,,,tool_search | inspect | geometry | diagnose,4,5,0.0020842799999999996,25008
+new,12,estimate_allowed,s2looking,diagnosis,diagnosis,not_temporal_pair,False,False,False,False,False,diagnosis,not_temporal_pair,True,True,,,,tool_search+tool_search | inspect,0,3,0.00179108,19439
+new,13,strict,fotbcd,diagnosis,diagnosis,geometry_unknown,False,False,False,False,,diagnosis,geometry_unknown,True,True,,,,tool_search+tool_search+tool_search | inspect | geometry,4,4,0.0022118000000000003,33350
