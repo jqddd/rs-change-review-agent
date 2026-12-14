@@ -86,7 +86,8 @@ def run_scene_review(bridge, before, after, dataset_id="", *, max_calls=14, conf
         trace["processed_input"] = images
         trace["valid_region"] = {"bbox": [0, 0, 256, 256], "reference": before,
                                  "source": "fully_valid_native_input_contract"}
-        building = run_building_review(bridge, before, after, dataset_id, invoke=invoke, inspect_regions=True)
+        building = run_building_review(bridge, before, after, dataset_id, invoke=invoke, inspect_regions=True,
+                                       confirm_alignment=confirm_alignment)
         trace["building_review"] = building
         trace["selected_tool"] = building["selected_tool"]
         trace["initial_mask"] = building["mask"]

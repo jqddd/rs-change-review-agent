@@ -117,7 +117,11 @@ def manifest_checks(manifest, contract, manifest_path, operation):
         for name in ("point.x", "point.y", "point.temporal", "point.coordinate_system"):
             if field(manifest, name) is None:
                 missing.append(name)
-        point = manifest.get("point", {})
+        point = manifest.get("point")
+        if not isinstance(point, dict):
+            if point is not None:
+                mismatches.append("point must be an object")
+            point = {}
         if point and (point.get("temporal") not in {"before", "after"}
                       or point.get("coordinate_system") != "pixel_xy_zero_based"):
             mismatches.append("point requires before/after identity and pixel_xy_zero_based coordinates")

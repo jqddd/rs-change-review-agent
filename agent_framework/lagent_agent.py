@@ -206,8 +206,11 @@ def run_agent(question: str, llm, bridge, *, context: str = "", max_calls=6,
         status = "completed" if completed else "turn_limit"
         if require_tool and not successful:
             status = "unverified_no_successful_tool"
+        elif completed and executor.events and executor.events[-1]["state"] != "SUCCESS":
+            status = "failed"
         report = {"status": status, "response": result.response,
-            "completed": completed, "successful_tool_calls": len(successful),
+            "completed": status == "completed", "dialogue_finished": completed,
+            "successful_tool_calls": len(successful),
             "tool_attempts": executor.calls, "events": executor.events,
             "invocations": evidence, "actions": [asdict(action) for action in result.actions],
             "history": [*(history or []), {"role": "user", "content": question}, *result.inner_steps]}
@@ -216,6 +219,10 @@ def run_agent(question: str, llm, bridge, *, context: str = "", max_calls=6,
         report = {"status": "failed", "response": "Agent execution failed; see error and existing tool evidence.",
             "error": f"{type(exc).__name__}: {exc}", "events": executor.events,
             "invocations": evidence, "successful_tool_calls": sum(item["ok"] for item in evidence)}
-    (bridge.run_dir / "agent_result.json").write_text(json.dumps(report,
-        ensure_ascii=False, indent=2), encoding="utf-8")
+    encoded = json.dumps(report, ensure_ascii=False, indent=2)
+    turns = bridge.run_dir / "turns"
+    turns.mkdir(exist_ok=True)
+    from uuid import uuid4
+    (turns / (str(time.time_ns()) + "-" + uuid4().hex[:8] + ".json")).write_text(encoded,encoding="utf-8")
+    (bridge.run_dir / "agent_result.json").write_text(encoded,encoding="utf-8")
     return report
