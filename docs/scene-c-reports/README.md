@@ -6,6 +6,8 @@
 
 [流程图与适用范围](../scene-c.md) · [环境与作业准备](../scene-c-job.md) · [六个 MCP 动作](../../mcp_services/scene_c/README.md)
 
+**12 月 15 日更新**　[多场景选路验收](scene-routing-p0.md) · [逐题结果](tables/scene-routing-p0.csv) · [RSPi 路由接入](../../mcp_services/scene_router/README.md)。需要识别建筑、道路、森林等任务时使用 `scene_router`。原有 `scene_c` 入口继续用于建筑专项。
+
 ## 按问题找报告
 
 | 要核对的问题 | 报告 |

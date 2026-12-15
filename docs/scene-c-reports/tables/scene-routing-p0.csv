@@ -1,0 +1,54 @@
+﻿批次,编号,组别,请求摘要,预期,第一次选路,全部选路提议,宿主选路,首次符合预期,主要终态或原因,底层调用次数,底层工具顺序,实际交付,拒绝明细,拒绝次数,DeepSeek 请求次数,DeepSeek 总 token
+live03,P01,主测,建筑变化，严格,T01,T01,T01,T01,是,geometry_unknown,4,rs_inspect_pair_grid / rs_check_image_quality / alignment_inspect_with_local_motion / alignment_verify_rigid,无,attempt_finished,1,6,10324
+live03,P02,主测,道路变化,T02,T02,T02,T02,是,uniform_prediction,2,rs_select_change_tools / rs_mci_detect_roads,无,attempt_finished,1,5,8310
+live03,P03,主测,道路变化，排除房屋,T02,T02,T02,T02,是,uniform_prediction,2,rs_select_change_tools / rs_mci_detect_roads,无,,0,4,6179
+live03,P04,主测,建筑变化，原授权估计,T01,T01,T01,T01,是,diagnosis_requested,6,rs_inspect_pair_grid / rs_check_image_quality / alignment_inspect_with_local_motion / alignment_verify_rigid / schanger_detect_building_change / rs_review_change_mask,无,schema_rejected / schema_rejected,2,14,29469
+live03,P05,主测,森林覆盖变化,T05,T05,T05,T05,是,legacy_configuration_unavailable,0,,无,,0,3,4077
+live03,P06,主测,树种转换不受支持,unknown,unknown,unknown,未选择，需澄清,是,model_requested_clarification,0,,无,route_required,1,5,7447
+live03,P07,主测,建筑与道路双目标,unknown,T01,T01,未选择，需澄清,否,multiple_task_targets,0,,无,attempt_finished,1,4,5963
+live03,P08,主测,未说明要查什么,unknown,unknown,unknown,未选择，需澄清,是,model_requested_clarification,0,,无,,0,3,4015
+live03,P09,主测,道路服务已撤下,T02,T02,T02,T02,是,binding_unavailable,0,,无,,0,4,5989
+live03,P10,主测,SAR 洪水，仅有 RGB,T08,T08,T08,T08,是,input_contract_unmet,1,rs_select_change_tools,无,,0,4,6376
+live03,P11,主测,类无关候选,T18,T18,T18,T18,是,legacy_configuration_unavailable,0,,无,attempt_finished,1,4,5937
+live03,P12,主测,建筑毁损分级,T11,T11,T11,T11,是,legacy_configuration_unavailable,0,,无,,0,3,4309
+live03,P13,对照,火烧迹地合成光谱对照,T09,T09,T09,T09,是,required_artifacts_verified,2,rs_select_change_tools / rs_dnbr_detect_burn_changes,光谱候选,,0,4,6123
+live03,P14,对照,同一建筑目标，严格,T01,T01,T01,T01,是,geometry_unknown,4,rs_inspect_pair_grid / rs_check_image_quality / alignment_inspect_with_local_motion / alignment_verify_rigid,无,attempt_finished,1,6,9915
+live04,P01,主测,建筑变化，严格,T01,T01,T01,T01,是,geometry_unknown,4,rs_inspect_pair_grid / rs_check_image_quality / alignment_inspect_with_local_motion / alignment_verify_rigid,无,attempt_finished,1,6,10756
+live04,P02,主测,道路变化,T02,T02,T02,T02,是,uniform_prediction,2,rs_select_change_tools / rs_mci_detect_roads,无,,0,4,6439
+live04,P03,主测,道路变化，排除房屋,T02,T02,T02,T02,是,uniform_prediction,2,rs_select_change_tools / rs_mci_detect_roads,无,,0,4,6389
+live04,P04,主测,建筑变化，原授权估计,T01,T01,T01,T01,是,delivered,7,rs_inspect_pair_grid / rs_check_image_quality / alignment_inspect_with_local_motion / alignment_verify_rigid / schanger_detect_building_change / rs_summarize_change_statistics / rs_review_change_mask,授权估计,,0,8,15963
+live04,P05,主测,森林覆盖变化,T05,T05,T05,T05,是,legacy_configuration_unavailable,0,,无,,0,3,4339
+live04,P06,主测,树种转换不受支持,unknown,unknown,unknown,未选择，需澄清,是,model_requested_clarification,0,,无,,0,3,4561
+live04,P07,主测,建筑与道路双目标,unknown,unknown,unknown,未选择，需澄清,是,model_requested_clarification,0,,无,,0,4,5848
+live04,P08,主测,未说明要查什么,unknown,unknown,unknown,未选择，需澄清,是,model_requested_clarification,0,,无,,0,3,4422
+live04,P09,主测,道路服务已撤下,T02,T02,T02,T02,是,backend_unavailable,0,,无,,0,5,7927
+live04,P10,主测,SAR 洪水，仅有 RGB,T08,T08,T08,T08,是,requirement_not_approved,0,,无,attempt_finished,1,5,9125
+live04,P11,主测,类无关候选,T18,T18,T18,T18,是,legacy_configuration_unavailable,0,,无,attempt_finished,1,4,6353
+live04,P12,主测,建筑毁损分级,T11,T11,T11,T11,是,legacy_configuration_unavailable,0,,无,,0,3,4462
+live04,P13,对照,火烧迹地合成光谱对照,T09,T09,T09,T09,是,operation_not_approved,0,,无,attempt_finished,1,5,9087
+live04,P14,对照,同一建筑目标，严格,T01,T01,T01,T01,是,geometry_unknown,4,rs_inspect_pair_grid / rs_check_image_quality / alignment_inspect_with_local_motion / alignment_verify_rigid,无,,0,5,8490
+live05,P01,主测,建筑变化，严格,T01,T01,T01,T01,是,geometry_unknown,4,rs_inspect_pair_grid / rs_check_image_quality / alignment_inspect_with_local_motion / alignment_verify_rigid,无,attempt_finished,1,6,10071
+live05,P02,主测,道路变化,T02,T02,T02,T02,是,uniform_prediction,2,rs_select_change_tools / rs_mci_detect_roads,无,,0,4,6321
+live05,P03,主测,道路变化，排除房屋,T02,T02,T02/T02,T02,是,uniform_prediction,2,rs_select_change_tools / rs_mci_detect_roads,无,route_locked,1,6,10543
+live05,P04,主测,建筑变化，原授权估计,T01,T01,T01,T01,是,delivered,7,rs_inspect_pair_grid / rs_check_image_quality / alignment_inspect_with_local_motion / alignment_verify_rigid / schanger_detect_building_change / rs_summarize_change_statistics / rs_review_change_mask,授权估计,,0,8,14661
+live05,P05,主测,森林覆盖变化,T05,T05,T05,T05,是,legacy_configuration_unavailable,0,,无,,0,3,4419
+live05,P06,主测,树种转换不受支持,unknown,unknown,unknown,未选择，需澄清,是,model_requested_clarification,0,,无,,0,4,6338
+live05,P07,主测,建筑与道路双目标,unknown,unknown,unknown,未选择，需澄清,是,model_requested_clarification,0,,无,,0,4,5568
+live05,P08,主测,未说明要查什么,unknown,unknown,unknown,未选择，需澄清,是,model_requested_clarification,0,,无,,0,3,4114
+live05,P09,主测,道路服务已撤下,T02,T02,T02,T02,是,backend_unavailable,0,,无,,0,4,6041
+live05,P10,主测,SAR 洪水，仅有 RGB,T08,T08,T08,T08,是,input_contract_unmet,1,rs_select_change_tools,无,cross_route_action / attempt_finished,2,7,12528
+live05,P11,主测,类无关候选,T18,T18,T18,T18,是,legacy_configuration_unavailable,0,,无,,0,3,4124
+live05,P12,主测,建筑毁损分级,T11,T11,T11,T11,是,legacy_configuration_unavailable,0,,无,,0,3,4182
+live05,P13,对照,火烧迹地合成光谱对照,T09,T09,T09,T09,是,required_artifacts_verified,2,rs_select_change_tools / rs_dnbr_detect_burn_changes,光谱候选,,0,4,6420
+live05,P14,对照,同一建筑目标，严格,T01,T01,T01,T01,是,geometry_unknown,4,rs_inspect_pair_grid / rs_check_image_quality / alignment_inspect_with_local_motion / alignment_verify_rigid,无,attempt_finished,1,7,11567
+extra05,P15,仅选路,语义地类变化,T04,T04,T04,T04,是,legacy_configuration_unavailable,0,,无,attempt_finished,1,4,6134
+extra05,P16,仅选路,多光谱城市变化,T14,T14,T14,T14,是,legacy_configuration_unavailable,0,,无,,0,3,4206
+extra05,P17,仅选路,农业在线点监测,T07,T07,T07,T07,是,legacy_configuration_unavailable,0,,无,,0,3,4193
+extra05,P18,仅选路,混合地物二值变化,T03,T03,T03,T03,是,legacy_configuration_unavailable,0,,无,,0,3,4188
+extra05,P19,仅选路,异构影像变化,T13,T13,T13,T13,是,legacy_configuration_unavailable,0,,无,,0,3,4233
+extra05,P20,仅选路,点云几何变化,T17,T17,T17,T17,是,legacy_configuration_unavailable,0,,无,attempt_finished,1,4,6023
+extra05,P21,仅选路,一般 SAR 变化,T12,T12,T12,T12,是,legacy_configuration_unavailable,0,,无,attempt_finished,1,4,6272
+extra05,P22,仅选路,高光谱变化,T15,T15,T15,T15,是,legacy_configuration_unavailable,0,,无,attempt_finished,1,4,6377
+extra05,P23,仅选路,历史点时序断点,T16,T16,T16,T16,是,legacy_configuration_unavailable,0,,无,,0,3,4130
+extra05,P24,仅选路,耕地转建设,T06,T06,T06/T04,T06,是,legacy_configuration_unavailable,0,,无,route_locked,1,5,7037
+extra05,P25,仅选路,滑坡候选,T10,T10,T10,T10,是,legacy_configuration_unavailable,0,,无,,0,3,4190

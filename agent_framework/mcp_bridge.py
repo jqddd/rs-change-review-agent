@@ -109,11 +109,12 @@ def server_parameters(name: str, spec: dict, device: str) -> StdioServerParamete
 
 class MCPBridge:
     def __init__(self, services: dict[str, dict], run_dir: Path, *, device: str = "auto",
-                 startup_timeout: float = 180, tool_timeout: float = 600):
+                 startup_timeout: float = 180, tool_timeout: float = 600, quiet: bool = False):
         if startup_timeout <= 0 or tool_timeout <= 0:
             raise ValueError("Timeouts must be positive")
         self.services, self.run_dir, self.device = services, run_dir.resolve(), device
         self.startup_timeout, self.tool_timeout = startup_timeout, tool_timeout
+        self.quiet = quiet
         self.run_dir.mkdir(parents=True, exist_ok=True)
         self.tools: dict[str, dict[str, Any]] = {}
         self.discovery_errors: dict[str, str] = {}
@@ -162,7 +163,8 @@ class MCPBridge:
     def discover(self) -> dict[str, dict]:
         self.tools, self.discovery_errors = {}, {}
         for name in self.services:
-            print(f"[MCP] 发现工具：{name}", flush=True)
+            if not self.quiet:
+                print(f"[MCP] 发现工具：{name}", flush=True)
             try:
                 entries = asyncio.run(self._discover_one(name))
                 pending = {}
