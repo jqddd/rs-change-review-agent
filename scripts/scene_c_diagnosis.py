@@ -32,6 +32,7 @@ _MESSAGES = {
     "requires_rgb256_target": "当前目标窗尺寸不受支持，请选用 256×256 像素的目标窗。",
     "requires_rgb8_source": "当前原图的通道或位深不受支持，请提供每通道 8 位的 RGB 图像，可保留透明通道。",
     "no_same_domain_backend": "当前来源没有启用适用的检测模型，请联系部署方核对模型和权重配置。",
+    "no_adaptive_backend": "本次授权范围内没有可用的建筑变化检测模型，请部署方核对候选清单、权重和输入要求。",
     "no_unique_fixed_backend": "当前来源没有唯一可用的固定检测模型，请联系部署方核对模型配置。",
     "mask_review_rejected": "候选掩膜未通过复核，请检查候选掩膜和有效范围后再试。",
 }
@@ -71,7 +72,7 @@ def render_diagnosis(responses: Sequence[dict]) -> str | None:
                     return None
                 if known_target and valid == target:
                     message = "输入像素完整，但已核实的支持范围未覆盖整个目标窗，请核对目标区对齐证据。"
-        if reason in _UNCHECKED_INPUT or (reason == "diagnosis_requested" and not inputs_checked):
+        if reason in _UNCHECKED_INPUT or (reason in {"diagnosis_requested", "no_adaptive_backend"} and not inputs_checked):
             valid = None
         sentences = ["本次未交付。", message]
         if known_target:

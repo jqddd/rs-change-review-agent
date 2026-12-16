@@ -123,12 +123,15 @@ def _validate_job(job):
             if selected is not None and _path(selected) != checkpoint:
                 raise ValueError("TinyCD service uses a different checkpoint path")
             env["RS_WEIGHT_PATH"] = str(checkpoint)
+        if alias == "fotbcd_hybridsiam" and backend["domain"] != "fotbcd":
+            raise ValueError("FOTBCD service requires the fotbcd domain")
         if alias == "fotbcd_hybridsiam" and checkpoint != _path(env.get("FOTBCD_WEIGHTS")):
             raise ValueError("FOTBCD service uses a different checkpoint path")
         if alias == "schanger":
-            suffix = {"s2looking": "s2looking", "levir-cd+": "levir_plus"}.get(backend["domain"])
+            if backend["domain"] != "s2looking":
+                raise ValueError("Approved SChanger tool requires the s2looking domain")
             root = _path(env.get("SCHANGER_HOME"))
-            if suffix is None or checkpoint != (root / f"schanger_small_{suffix}.pth").resolve(strict=True):
+            if checkpoint != (root / "schanger_small_s2looking.pth").resolve(strict=True):
                 raise ValueError("SChanger service uses a different checkpoint path")
         _verify_file(checkpoint, backend["checkpoint_sha256"], "Checkpoint")
         backend["checkpoint"] = str(checkpoint)

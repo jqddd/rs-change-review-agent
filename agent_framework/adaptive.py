@@ -4,7 +4,6 @@ import json
 from pathlib import Path
 
 from jsonschema import Draft202012Validator, ValidationError
-from requests import RequestException
 from agent_framework.vision_scene import TASKS
 
 SELECT = 'rs_select_change_tools'
@@ -146,6 +145,7 @@ def verify(record,plan,tool,previous_state=None):
 def run_adaptive(bridge,llm,question,*,before=None,after=None,manifest=None,update=None,state=None,
                  confirm_alignment=False,max_calls=6,dataset_id='',intent=None):
     """One task with bounded fallback. Explicit intent is for local integration tests."""
+    from requests import RequestException
     trace=dict(status='failed',max_calls=max_calls,stages=[],decisions=[],deliveries=[],
                planner='explicit' if intent is not None else 'llm',question=question,
                alignment_confirmed=confirm_alignment)

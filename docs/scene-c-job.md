@@ -2,6 +2,14 @@
 
 从仓库根目录用 Python 3.11 执行。准备器读取有序双期影像和已批准的本地配置，校验文件摘要并绑定请求。它在新目录内写入 `job.json`，指定 `--mcp` 时写入 `mcp.json`，最后写入 `job.sha256`。运行器独占创建其下的 `run` 子目录。重试请使用新目录，并指定新的 `--attempt`。在 POSIX 上准备目录以 0700 创建。在 Windows 上请使用仅授权用户可访问的父目录，作业继承其 ACL。
 
+## 可选的建筑变化模型选择
+
+在独立核准的来源登记 JSON 中加入 `"adaptive_backends": ["tinycd", "tinycd_whu"]`，重新核准登记摘要并生成新 Job。示例要求两套服务和对应的 LEVIR、WHU 权重都已部署。不能从用户提示、文件名或模型参数补写登记。省略该字段沿用同域选择。固定对照入口始终使用原有同域规则。
+
+通过 RSPi 的 Scene C 或场景路由 MCP 调用时，先执行 inspect 和 geometry。以 geometry 回执的 backends 为最终可选列表。严格整窗核验通过后，可在批准范围内选择跨域 TinyCD。授权估计只允许同域模型。SChanger 和 HybridSiam-CD 沿用同域适配。若没有合格候选，系统返回诊断。
+
+队友的 T01 筛选器核对 TinyCD 注册表和部署权重。Agent 根据两期特征、同域标记和可用的历史评价选择一个 backend 调用 detect。reference 为空表示缺少符合条件的历史评价。中继若自行过滤字段，须保留 geometry 的 features 和 candidates。跨域交付标记 same_domain=false，检测精度未经该来源验证。每次尝试只检测一次，复核和统计仍绑定同一掩膜。此入口不启动第二个 Lagent 会话。
+
 ## 准备锁定环境
 
 从仓库根目录执行。准备器、固定诊断入口和 MCP 门面共用 `mcp_services/scene_review/pyproject.toml` 与同目录的 `uv.lock` 锁定的 Python 3.11 环境。锁定环境包含门面预载的 SciPy、scikit-image、Shapely，以及 Windows 使用的 `pywin32`。

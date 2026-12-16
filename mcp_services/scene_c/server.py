@@ -19,7 +19,7 @@ from agent_framework.scene_runtime import open_job
 _DESCRIPTIONS = {
     "inspect": "Inspect the bound inputs and usable support at the start of an open attempt. A successful inspection records input and support evidence.",
     "geometry": "Assess geometric evidence for the bound target after a successful inspect. A successful result establishes eligibility and lists available backends.",
-    "detect": "Create a candidate mask after geometry has established eligibility. The backend must be among the eligible backends for this attempt.",
+    "detect": "After geometry, choose one of its eligible backends using task priority, features and reference metrics when provided. Without accuracy evidence do not claim optimality. Create one candidate mask.",
     "review": "Review a detected candidate without changing its mask. Review and statistics may run in either order. If statistics have already succeeded, an accepted review can complete delivery.",
     "statistics": "Measure building change pixels and regions on the supported part of a detected candidate using valid statistics questions. Review and statistics may run in either order. If review has already succeeded, successful statistics can complete delivery.",
     "diagnose": "Immediately end the open attempt with a diagnosis and abandon all remaining work, including detection. Calling this tool to check status also ends the attempt.",
@@ -46,7 +46,7 @@ _REASONS = {
     "quality_unusable_or_unknown", "insufficient_texture", "suspected_sharpness_loss",
     "no_supported_target_pixels", "explicit_support_unverified", "geometry_unknown", "grid_unverified",
     "geometry_conflict", "geometry_mismatch", "geometry_misaligned", "incomplete_target_support",
-    "no_same_domain_backend", "no_unique_fixed_backend", "mask_review_rejected",
+    "no_same_domain_backend", "no_adaptive_backend", "no_unique_fixed_backend", "mask_review_rejected",
 }
 _PIXEL_FIELDS = ("changed_pixels", "valid_pixels", "region_count", "region_min_pixels",
                  "small_region_count", "small_region_pixels")
@@ -82,9 +82,28 @@ def _visible(reply):
         result["coverage"] = coverage
     if isinstance(reply.get("public_delivery"), bool):
         result["public_delivery"] = reply["public_delivery"]
+    if reply.get("public_delivery") is True and isinstance(reply.get("same_domain"), bool):
+        result["same_domain"] = reply["same_domain"]
     backends = reply.get("backends")
     if isinstance(backends, list):
         result["backends"] = [item for item in backends if isinstance(item, str) and item in DETECTORS]
+        if result["reason"] == "target_eligible" and "candidates" in reply:
+            result["features"] = {
+                role: {key: value for key, value in reply["features"][role].items()
+                       if key in {"brightness", "contrast", "entropy", "texture"}
+                       and type(value) in (int, float) and 0 <= value <= 1}
+                for role in ("before", "after")
+            }
+            result["candidates"] = {}
+            for name in result["backends"]:
+                item = reply["candidates"][name]
+                references = []
+                for ref in item["reference"]:
+                    metrics = ref.get("metrics") or {}
+                    references.append({k: v for k, v in dict(metrics, sample_count=ref.get("sample_count")).items()
+                                       if k in {"f1", "precision", "recall", "sample_count"}
+                                       and type(v) in (int, float)})
+                result["candidates"][name] = {"same_domain": item["same_domain"] is True, "reference": references}
     return result
 
 

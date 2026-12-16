@@ -198,6 +198,17 @@ class SceneRuntimeTest(unittest.IsolatedAsyncioTestCase):
                     self.fail("Failed startup must not yield a session")
         self.assertEqual(self._result()["termination_reason"], "transport_start_failed")
 
+    async def test_schanger_levir_plus_requires_a_different_tool(self):
+        service = self.job["services"].pop("tinycd")
+        service.pop("tools", None)
+        self.job["services"]["schanger"] = service
+        backend = self.job["backends"].pop("tinycd")
+        backend.update(domain="levir-cd+", tool="schanger_detect_building_change")
+        self.job["backends"]["schanger"] = backend
+        with self.assertRaisesRegex(ValueError, "requires the s2looking domain"):
+            async with scene_runtime.open_job(*self._approve()):
+                self.fail("Wrong SChanger tool must not run")
+
     async def test_existing_backend_path_must_match_approved_checkpoint(self):
         other = self.root / "other.pth"
         other.write_bytes(b"approved")

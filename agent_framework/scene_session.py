@@ -60,6 +60,7 @@ _HELP = {
     "geometry_misaligned": "请提供经独立核验的已配准图对。",
     "incomplete_target_support": "如果目标窗缺少有效像素，请补充覆盖目标窗的两期原图。如果输入像素完整但几何支持仍不足，请核对目标区的对齐证据。",
     "no_same_domain_backend": "请部署方核验并启用同源检测模型及权重。",
+    "no_adaptive_backend": "本次核准的模型未通过建筑变化候选筛选，请核对权重和输入要求。",
     "no_unique_fixed_backend": "请部署方为该来源保留唯一已核验的固定检测后端。",
     "mask_review_rejected": "请核查当前候选掩膜和有效范围后重新处理。",
 }
@@ -164,6 +165,7 @@ class SceneSession:
         self._review_scope = None
         self._small_regions = {"small_region_count": None, "small_region_pixels": None}
         self._available = []
+        self._fixed = False
         self._backend = None
         self._checkpoint_sha256 = None
         self._delivery = None
@@ -302,6 +304,9 @@ class SceneSession:
 
     async def run_fixed(self) -> dict:
         """Execute the same steps with a single trusted same-domain backend."""
+        if self._stage != "new":
+            raise ValueError("fixed_run_requires_new_session")
+        self._fixed = True
         for action in _ACTIONS[:-1]:
             if action == "detect" and len(self._available) != 1:
                 async with self._lock:
@@ -373,6 +378,13 @@ class SceneSession:
         self._source_receipt = bind_file(_json(work / "source.json", self._source))
         self._available = sorted(name for name, config in self._backends.items()
                                  if config["domain"] == self._source["source"])
+        if not self._fixed and "adaptive_backends" in self._source:
+            approved = self._source["adaptive_backends"]
+            if (not isinstance(approved, list) or not approved
+                    or not all(isinstance(n, str) and n in self._backends for n in approved)
+                    or len(set(approved)) != len(approved)):
+                return self._diagnosis("no_adaptive_backend")
+            self._available = sorted(approved)
         if not self._available:
             return self._diagnosis("no_same_domain_backend")
         probe = work / "probe"
@@ -469,9 +481,18 @@ class SceneSession:
         support = work / "support.png"
         Image.frombytes("L", self._size, decision.support).save(support)
         self._support = bind_file(support)
+        context = {}
+        if not self._fixed and "adaptive_backends" in self._source:
+            from .scene_candidates import building_candidates
+            context = building_candidates(self._pair, self._source["source"], self._backends,
+                                          self._available, self._route)
+            self._check_geometry()
+            self._available = sorted(context["candidates"])
+            if not self._available:
+                return self._diagnosis("no_adaptive_backend")
         self._stage, self._reason = "eligible", "target_eligible"
         return self._response(self._reason, next_action="detect", coverage=total,
-                              delivery_kind=self._delivery_kind(), backends=list(self._available))
+                              delivery_kind=self._delivery_kind(), backends=list(self._available), **context)
 
     def _delivery_kind(self):
         return "estimate" if self._route is GeometryRoute.AUTHORIZED_ESTIMATE else self._route.value
@@ -614,9 +635,12 @@ class SceneSession:
         changed, valid, regions = (self._measured[key] for key in ("changed", "valid", "regions"))
         self._publish(work, mask, support, changed, valid, regions)
         self._stage, self._outcome, self._reason = "terminal", self._delivery_kind(), "delivered"
+        details = dict(self._small_regions)
+        if not self._fixed and "adaptive_backends" in self._source:
+            details["same_domain"] = self._backends[self._backend]["domain"] == self._source["source"]
         return self._response("delivered", changed_pixels=changed, valid_pixels=valid,
                               region_count=regions, region_min_pixels=_REGION_MIN_PIXELS,
-                              public_delivery=True, **self._small_regions)
+                              public_delivery=True, **details)
 
     def _assess_status(self, publication=None):
         return evaluate_scene_status(
@@ -648,6 +672,12 @@ class SceneSession:
                   "coverage": qualification, "nodata": 255,
                   "mask": {"path": "mask.png", "sha256": public_binding.sha256},
                   "support": {"path": "support.png", "sha256": support_binding.sha256}}
+        if not self._fixed and "adaptive_backends" in self._source:
+            totals["adaptive_selection"] = True
+            totals["same_domain"] = self._backends[self._backend]["domain"] == self._source["source"]
+            if not totals["same_domain"]:
+                qualification += "。本次为跨域模型检测，未验证该来源上的检测精度"
+                totals["coverage"] = qualification
         _json(staged / "report.json", totals)
         count, pixels = self._small_regions["small_region_count"], self._small_regions["small_region_pixels"]
         warning = ""

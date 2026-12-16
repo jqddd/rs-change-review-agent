@@ -153,6 +153,36 @@ class SceneSessionTest(IsolatedAsyncioTestCase):
         self.assertIsNone(result["mask"])
         self.assertIsNone(result["changed_pixels"])
 
+    async def test_adaptive_candidates_only_after_geometry(self):
+        self.relation["adaptive_backends"] = ["tinycd", "tinycd_whu"]
+        self.backends["tinycd_whu"] = dict(self.backends["tinycd"], domain="whu")
+        context = {"candidates": {"tinycd_whu": {"same_domain": False, "reference": []}},
+                   "features": {"before": {}, "after": {}}}
+        with patch("agent_framework.scene_candidates.building_candidates", return_value=context) as select:
+            session = self.session()
+            await session.act("inspect")
+            select.assert_not_called()
+            self.assertEqual((await session.act("geometry"))["backends"], ["tinycd_whu"])
+            self.assertEqual((await session.act("detect", backend="tinycd"))["reason"], "backend_unavailable")
+            self.assertEqual((await session.act("detect", backend="tinycd_whu"))["reason"], "candidate_detected")
+            await session.act("review")
+            terminal = await session.act("statistics", questions=QUESTIONS)
+            self.assertIs(terminal["same_domain"], False)
+            report = json.loads(Path(session.result()["report_json"]).read_text(encoding="utf-8"))
+            self.assertIn("跨域", report["coverage"])
+            self.select_status = GeometryStatus.UNKNOWN
+            other = self.session()
+            await other.act("inspect")
+            self.assertEqual((await other.act("geometry"))["outcome"], "diagnosis")
+            select.assert_called_once()
+
+    async def test_fixed_ignores_adaptive_approval(self):
+        self.relation["adaptive_backends"] = ["tinycd_whu"]
+        self.backends["tinycd_whu"] = dict(self.backends["tinycd"], domain="whu")
+        session = self.session()
+        await session.run_fixed()
+        self.assertEqual(session.result()["backend"], "tinycd")
+
     async def test_fixed_publishes_one_bound_portable_result(self):
         session = self.session()
         public = await session.run_fixed()
