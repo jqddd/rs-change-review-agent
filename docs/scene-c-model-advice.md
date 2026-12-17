@@ -54,3 +54,5 @@ Agent 比较两套独立的相似度排序、训练域、匹配来源的 referen
 [参考库迁移](../examples/scene_c/references/README.md) · [七模型部署模板](../examples/scene_c/experts/README.md)
 
 网页需启用 extensions/scene-c/publish-evidence.mjs 来核对本轮附件。直接 stdio 仅供受控客户端，调用方须独立绑定本次输入，服务端的项目目录检查无法证明文件属于当前消息。
+
+[十二对离线实验结果和网页链路图](scene-c-reports/m5-panel12/README.md)
