@@ -68,6 +68,8 @@ flowchart TD
 
 ## 四、复验与边界
 
+运行真实匹配前，请先看 [M3 上游仓库、权重下载与校验清单](weights.md)。
+
 从仓库根目录执行。下方两个 Python 环境分别用于几何和编排测试，可替换成本机等效环境。几何需要 NumPy、Pillow、OpenCV，编排依赖见 [环境文件](../../agent_runtime/pyproject.toml)。检查输出是否有 skipped。
 
 ```powershell
