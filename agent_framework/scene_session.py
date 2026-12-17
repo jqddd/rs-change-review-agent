@@ -17,6 +17,7 @@ from .scene_geometry import (
     Candidate, Correspondence, GeometryCheck, GeometryRoute, GeometryStatus,
     GridStatus, InputSupport, SourceEvidence, adjudicate_geometry, bind_file, bind_pair,
 )
+from .scene_overlay import OVERLAY_LEGEND, render_change_overlay
 from .scene_status import DeliveryReceipt, MaskScope, evaluate_scene_status
 
 
@@ -138,7 +139,10 @@ class SceneSession:
 
     def __init__(self, invoke, *, request: dict, registration: dict | None,
                  backends: dict, work: Path, attempt: int = 1,
-                 assist_statistics: bool = False):
+                 assist_statistics: bool = False, web_mode=None):
+        if web_mode not in (None, "quick", "strict"):
+            raise ValueError("invalid_web_mode")
+        self._web_mode = web_mode
         self._invoke_tool = invoke
         self._request = deepcopy(request)
         self._registration = deepcopy(registration)
@@ -184,8 +188,8 @@ class SceneSession:
             "calls": self._calls,
             "tool_calls": len(self._calls),
             "successful_calls": sum(call["success"] for call in self._calls),
-            "mask": None, "support": None, "report": None,
-            "changed_pixels": None, "valid_pixels": None, "public_delivery": False,
+            "mask": None, "support": None, "report": None, "overlay": None,
+            "changed_pixels": None, "valid_pixels": None, "change_ratio": None, "public_delivery": False,
             "publication": self._publication,
             **self._small_regions,
             **(self._delivery or {}),
@@ -289,17 +293,17 @@ class SceneSession:
                                       backends=list(self._available))
         if action == "statistics":
             questions = kwargs.get("questions")
-            if questions == {"building": ["regions", "pixels"]}:
+            if "questions" not in kwargs and self._assist_statistics:
+                kwargs = {"questions": deepcopy(_QUESTIONS)}
+                self._actions[-1]["statistics_assisted"] = True
+            elif questions == {"building": ["regions", "pixels"]}:
                 kwargs = {"questions": deepcopy(_QUESTIONS)}
                 self._actions[-1]["statistics_order_normalized"] = True
             elif questions != _QUESTIONS:
                 malformed = _questions_malformed(questions)
-                if not self._assist_statistics or not malformed:
-                    reason = "statistics_questions_required" if malformed else "unsupported_statistics_questions"
-                    return self._response(reason, next_action=action,
-                                          expected_questions=deepcopy(_QUESTIONS))
-                kwargs = {"questions": deepcopy(_QUESTIONS)}
-                self._actions[-1]["statistics_assisted"] = True
+                reason = "statistics_questions_required" if malformed else "unsupported_statistics_questions"
+                return self._response(reason, next_action=action,
+                                      expected_questions=deepcopy(_QUESTIONS))
         return await getattr(self, f"_{action}")(self._step(action), **kwargs)
 
     async def run_fixed(self) -> dict:
@@ -457,7 +461,7 @@ class SceneSession:
         self._geometry_files = tuple(evidence)
         comparable = self._source["published_grid_comparable"] is True
         grid = GridStatus.COMPARABLE if comparable else GridStatus.UNKNOWN
-        estimate = self._request["intent"] == "estimate_allowed"
+        estimate = self._web_mode != "strict" and self._request["intent"] == "estimate_allowed"
         decision = adjudicate_geometry(
             self._pair, SourceEvidence(self._pair, Correspondence.TRUSTED, self._source_receipt),
             Candidate(InputSupport(self._pair, grid, True, self._input_support), measured),
@@ -639,7 +643,7 @@ class SceneSession:
         if not self._fixed and "adaptive_backends" in self._source:
             details["same_domain"] = self._backends[self._backend]["domain"] == self._source["source"]
         return self._response("delivered", changed_pixels=changed, valid_pixels=valid,
-                              region_count=regions, region_min_pixels=_REGION_MIN_PIXELS,
+                              change_ratio=changed / valid, region_count=regions, region_min_pixels=_REGION_MIN_PIXELS,
                               public_delivery=True, **details)
 
     def _assess_status(self, publication=None):
@@ -660,18 +664,22 @@ class SceneSession:
         if (_png(public_binding, self._size, {0, 1, 255}) != public_mask
                 or support_binding.sha256 != self._support.sha256):
             raise ValueError("public_mask_binding_mismatch")
+        render_change_overlay(self._pair.after.path, mask, support, staged / "overlay.png")
+        overlay = bind_file(staged / "overlay.png")
         kind = self._delivery_kind()
         qualification = {"strict_full": "目标窗几何已独立核验",
                          "strict_partial": "发布仅覆盖独立核验区域",
                          "estimate": "刊发网格估计，目标区内容几何尚未独立核验"}[kind]
         totals = {"outcome": kind, "target": list(self._target), "changed_pixels": changed,
                   "valid_pixels": valid, "target_pixels": len(support), "region_count": regions,
-                  "region_min_pixels": _REGION_MIN_PIXELS,
+                  "region_min_pixels": _REGION_MIN_PIXELS, "change_ratio": changed / valid,
                   **self._small_regions,
                   "backend": self._backend, "checkpoint_sha256": self._checkpoint_sha256,
                   "coverage": qualification, "nodata": 255,
                   "mask": {"path": "mask.png", "sha256": public_binding.sha256},
-                  "support": {"path": "support.png", "sha256": support_binding.sha256}}
+                  "support": {"path": "support.png", "sha256": support_binding.sha256},
+                  "overlay": {"path": overlay.path.name, "sha256": overlay.sha256,
+                              "display_only": True, "legend": OVERLAY_LEGEND}}
         if not self._fixed and "adaptive_backends" in self._source:
             totals["adaptive_selection"] = True
             totals["same_domain"] = self._backends[self._backend]["domain"] == self._source["source"]
@@ -689,10 +697,12 @@ class SceneSession:
                 "掩膜保留这些候选，尚未证实为真实变化。\n\n"
             )
         (staged / "report.md").write_text(
-            f"# 建筑变化报告\n\n{qualification}。\n\n"
+            f"# 建筑变化报告\n\n![T2 变化叠加图](overlay.png)\n\n"
+            f"{OVERLAY_LEGEND['change']}。{OVERLAY_LEGEND['unsupported']}。此图仅供展示。\n\n"
+            f"{qualification}。\n\n"
             f"检测后端为 `{self._backend}`，权重 SHA-256 为 `{self._checkpoint_sha256}`。\n\n"
             f"目标窗左上及宽高（T1 像素）为 {list(self._target)}。"
-            f"有效范围 {valid}/{len(support)} 像素，共识别 {changed} 个变化像素。"
+            f"有效范围 {valid}/{len(support)} 像素，共识别 {changed} 个变化像素，占有效范围 {changed / valid:.2%}。"
             f"至少含 {_REGION_MIN_PIXELS} 个变化像素的连通区域有 {regions} 个。"
             "连通区域的数量不能换算为建筑数量。"
             "掩膜值 255 表示未覆盖，统计仅使用有效区。检测结果为模型判断，"
@@ -701,7 +711,8 @@ class SceneSession:
             encoding="utf-8",
         )
         files = {file.path.name: file.sha256 for file in
-                 (public_binding, support_binding, bind_file(staged / "report.json"), bind_file(staged / "report.md"))}
+                 (public_binding, support_binding, overlay,
+                  bind_file(staged / "report.json"), bind_file(staged / "report.md"))}
         self._check_post_detection()
         status = self._assess_status(DeliveryReceipt(self._scope, self._route.value))
         if status.business != self._route.value:
@@ -722,6 +733,7 @@ class SceneSession:
         self._publication["verified"] = True
         self._delivery = {
             "mask": str(final / "mask.png"), "support": str(final / "support.png"),
+            "overlay": str(final / overlay.path.name), "change_ratio": changed / valid,
             "report": str(final / "report.md"), "report_json": str(final / "report.json"),
             "changed_pixels": changed, "valid_pixels": valid, "region_count": regions,
             "region_min_pixels": _REGION_MIN_PIXELS,

@@ -1,4 +1,4 @@
-"""Expose the approved single-job Scene C session over local MCP stdio."""
+"""Expose approved Scene C jobs over local MCP stdio."""
 
 import argparse
 import asyncio
@@ -14,6 +14,7 @@ from mcp.types import CallToolResult, TextContent, Tool
 
 from agent_framework.scene_detector import _TOOLS as DETECTORS
 from agent_framework.scene_runtime import open_job
+from mcp_services.scene_c.web_jobs import WebJobs
 
 
 _DESCRIPTIONS = {
@@ -40,6 +41,7 @@ _REASONS = {
     "unknown_action", "invalid_action_parameters", "step_out_of_order", "backend_unavailable",
     "statistics_questions_required", "unsupported_statistics_questions", "step_failed",
     "source_registration_missing", "source_registration_mismatch", "source_conflict", "source_pair_mismatch",
+    "web_job_inactive", "grid_unverified", "requires_rgb256_target",
     "not_temporal_pair", "source_not_verified", "unregistered_raster_sidecar", "input_sha_mismatch",
     "ambiguous_source_frames", "ambiguous_source_orientation", "unsupported_source_format",
     "grid_metadata_disagree", "invalid_target", "target_out_of_bounds", "requires_rgb256_target", "requires_rgb8_source",
@@ -87,7 +89,7 @@ def _visible(reply):
     backends = reply.get("backends")
     if isinstance(backends, list):
         result["backends"] = [item for item in backends if isinstance(item, str) and item in DETECTORS]
-        if result["reason"] == "target_eligible" and "candidates" in reply:
+        if result["reason"] in {"inputs_inspected", "target_eligible"} and "candidates" in reply:
             result["features"] = {
                 role: {key: value for key, value in reply["features"][role].items()
                        if key in {"brightness", "contrast", "entropy", "texture"}
@@ -119,31 +121,73 @@ def _error(reason):
     return _result({"outcome": "technical_failure", "reason": reason}, error=True)
 
 
-def create_server(session):
+def create_server(session=None, *, web_jobs=None):
     server = Server("scene_c")
+    descriptions = dict(_DESCRIPTIONS)
+    properties = {action: dict(_PROPERTIES.get(action, {})) for action in descriptions}
+    if web_jobs is not None:
+        # Web jobs enable SceneSession's standard building statistics.
+        properties["statistics"] = {}
+        descriptions["statistics"] = (
+            "Pass only job_id. Automatically count changed building pixels and regions "
+            "and compute the change ratio. Do not supply questions or extra fields."
+        )
+        for fields in properties.values():
+            fields["job_id"] = {"type": "string", "description": "Job ID returned by start in this turn."}
+        descriptions["start"] = (
+            "Open a fresh job using only the project upload paths attached to the current user message, "
+            "in order T1 then T2. If there is only one image, ask for the second. After start succeeds, "
+            "use its job_id in all Scene C actions to keep results bound to this pair."
+        )
+        properties["start"] = {"attachments": {"type": "array", "items": {"type": "string"}}}
+        properties["start"]["mode"] = {"type": "string", "enum": ["quick", "strict"], "default": "quick",
+                "description": "Default quick screening permits labelled estimates. Use strict for verified geometry only."}
 
     @server.list_tools()
     async def list_tools():
-        return [
-            Tool(name=action, description=description, inputSchema={
+        tools = []
+        for action, description in descriptions.items():
+            required = ["backend"] if action == "detect" else []
+            if web_jobs is not None:
+                required.append("attachments" if action == "start" else "job_id")
+            tools.append(Tool(name=action, description=description, inputSchema={
                 "type": "object",
-                "properties": _PROPERTIES.get(action, {}),
-                "required": ["backend"] if action == "detect" else [],
+                "properties": properties[action],
+                "required": required,
                 "additionalProperties": False,
-            })
-            for action, description in _DESCRIPTIONS.items()
-        ]
+            }))
+        return tools
 
     @server.call_tool(validate_input=False)
     async def call_tool(action, arguments):
         # Keep SDK validation errors and private backend exceptions out of tool results.
-        if action not in _DESCRIPTIONS:
+        if action not in descriptions:
             return _error("unknown_action")
-        if not isinstance(arguments, dict) or arguments.keys() - _PROPERTIES.get(action, {}):
+        if web_jobs is not None and action == "statistics" and isinstance(arguments, dict):
+            # Older clients may still send the standard measures using the previous schema.
+            if arguments.get("questions") in (
+                {"building": ["pixels", "regions"]},
+                {"building": ["regions", "pixels"]},
+                {"pixel_measures": ["changed_pixels", "change_ratio"], "region_measures": ["region_count"]},
+            ):
+                arguments = {k: v for k, v in arguments.items() if k != "questions"}
+            if set(arguments) != {"job_id"}:
+                return _error("statistics_requires_job_id_only")
+        if not isinstance(arguments, dict) or arguments.keys() - properties[action]:
             return _error("invalid_action_parameters")
         try:
-            reply = await session.act(action, **arguments)
-            return _result(_visible(reply))
+            if web_jobs is None:
+                return _result(_visible(await session.act(action, **arguments)))
+            if action == "start":
+                return _result(await web_jobs.start(**{"attachments": None, **arguments}))
+            job_id = arguments.get("job_id")
+            reply = await web_jobs.act(job_id, action, {k: v for k, v in arguments.items() if k != "job_id"})
+            result = _visible(reply)
+            if result.get("public_delivery") is True:
+                run = f"outputs/scene-c/{job_id}/run"
+                result.update(job_id=job_id, delivery_dir=f"{run}/job/customer-delivery",
+                              result_path=f"{run}/result.json")
+            return _result(result)
         except Exception:
             return _error("tool_error")
 
@@ -173,14 +217,30 @@ async def _serve(job, expected_sha256):
             await server.run(receive, send, server.create_initialization_options())
 
 
+async def _serve_web(config, expected_sha256):
+    web_jobs = WebJobs(config, expected_sha256)
+    _preload_native_dependencies()
+    server = create_server(web_jobs=web_jobs)
+    try:
+        async with stdio_server() as (receive, send):
+            await server.run(receive, send, server.create_initialization_options())
+    finally:
+        await web_jobs.close()
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--job", type=Path, required=True)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--job", type=Path)
+    mode.add_argument("--web-config", type=Path)
     parser.add_argument("--sha256", required=True)
     args = parser.parse_args(argv)
     os.environ.pop("DEEPSEEK_API_KEY", None)
     try:
-        asyncio.run(_serve(args.job, args.sha256))
+        if args.job is not None:
+            asyncio.run(_serve(args.job, args.sha256))
+        else:
+            asyncio.run(_serve_web(args.web_config, args.sha256))
     except Exception:
         print("Scene C MCP stopped during startup or transport", file=sys.stderr)
         return 1

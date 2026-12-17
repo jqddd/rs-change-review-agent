@@ -260,7 +260,7 @@ class _RuntimeSession:
 
 
 @asynccontextmanager
-async def open_job(job_path, expected_sha256):
+async def open_job(job_path, expected_sha256, *, web_mode=None):
     """Open exactly one trusted job. Actions cannot override its file paths."""
     job = _load_job(job_path, expected_sha256)
     work = _path(job["work"], must_exist=False)
@@ -277,6 +277,7 @@ async def open_job(job_path, expected_sha256):
             session = SceneSession(
                 invoke, request=job["request"], registration=job["registration"], backends=job["backends"],
                 work=session_work, attempt=job["attempt"], assist_statistics=job["assist_statistics"],
+                **({"web_mode": web_mode} if web_mode is not None else {}),
             )
             runtime.attach(session)
             stage = "journal_write_failed"

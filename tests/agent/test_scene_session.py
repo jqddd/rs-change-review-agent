@@ -8,6 +8,7 @@ from unittest.mock import patch
 from PIL import Image
 
 from agent_framework.scene_geometry import GeometryCheck, GeometryStatus, bind_file
+from agent_framework.scene_overlay import render_change_overlay
 from agent_framework.scene_probe import inspect_inputs
 from agent_framework.scene_session import SceneSession, evaluate_scene_status
 
@@ -194,6 +195,13 @@ class SceneSessionTest(IsolatedAsyncioTestCase):
         report = json.loads(Path(result["report_json"]).read_text(encoding="utf-8"))
         self.assertEqual(report["mask"]["sha256"], bind_file(result["mask"]).sha256)
         self.assertEqual(report["support"]["sha256"], bind_file(result["support"]).sha256)
+        self.assertEqual(report["overlay"]["sha256"], bind_file(result["overlay"]).sha256)
+        self.assertTrue(report["overlay"]["display_only"])
+        self.assertEqual(report["change_ratio"], 1 / 16)
+        self.assertEqual(result["change_ratio"], 1 / 16)
+        with Image.open(result["overlay"]) as overlay:
+            self.assertEqual(overlay.getpixel((0, 0)), (140, 0, 115))
+            self.assertEqual(overlay.getpixel((1, 0)), (0, 0, 255))
         self.assertEqual(report["target_pixels"], 16)
         self.assertEqual(report["valid_pixels"], 16)
         self.assertEqual(report["changed_pixels"], 1)
@@ -213,7 +221,19 @@ class SceneSessionTest(IsolatedAsyncioTestCase):
         self.assertIn("发现 1 个少于 16 像素的连通斑，共 1 个像素", report_md)
         self.assertIn("连通区域的数量不能换算为建筑数量", report_md)
         self.assertEqual(set(path.name for path in Path(result["report"]).parent.iterdir()),
-                         {"mask.png", "support.png", "report.json", "report.md"})
+                         {"mask.png", "support.png", "overlay.png", "report.json", "report.md"})
+
+    def test_overlay_distinguishes_unsupported_from_supported_change(self):
+        output = self.root / "overlay.png"
+        mask = bytes([1, 1, *([0] * 14)])
+        support = bytes([0, *([1] * 15)])
+        render_change_overlay(self.request["after"], mask, support, output)
+        with Image.open(output) as overlay:
+            self.assertEqual(overlay.getpixel((0, 0)), (83, 83, 148))
+            self.assertEqual(overlay.getpixel((1, 0)), (140, 0, 115))
+            self.assertEqual(overlay.getpixel((2, 0)), (0, 0, 255))
+        with self.assertRaisesRegex(ValueError, "overlay_grid_mismatch"):
+            render_change_overlay(self.request["after"], mask, support[:-1], output)
 
     async def test_unknown_or_swapped_registration_stops_before_tools(self):
         unknown = await self.session(registered=False).act("inspect")
@@ -326,7 +346,7 @@ class SceneSessionTest(IsolatedAsyncioTestCase):
         self.assertEqual(self.called, ["M1", "M2", "M3"])
         self.assert_not_published(session, "diagnosis")
 
-    async def test_assistance_only_supplies_missing_or_malformed_questions(self):
+    async def test_assistance_only_supplies_omitted_questions(self):
         session = self.session()
         await self.through_review(session)
         self.assertEqual((await session.act("statistics"))["reason"], "statistics_questions_required")
@@ -337,9 +357,14 @@ class SceneSessionTest(IsolatedAsyncioTestCase):
         await self.through_review(assisted)
         self.assertEqual((await assisted.act("statistics", questions={"building": ["pixels"]}))["reason"],
                          "unsupported_statistics_questions")
-        self.assertEqual((await assisted.act("statistics", questions=[]))["outcome"], "strict_full")
+        for malformed in ([], {}, None, {"road": []}):
+            with self.subTest(malformed=malformed):
+                self.assertEqual((await assisted.act("statistics", questions=malformed))["reason"],
+                                 "statistics_questions_required")
+        self.assertEqual(self.called.count("M7"), 1)
+        self.assertEqual((await assisted.act("statistics"))["outcome"], "strict_full")
         self.assertTrue(assisted.result()["actions"][-1]["statistics_assisted"])
-        self.assertEqual(assisted.result()["actions"][-1]["arguments"], {"questions": []})
+        self.assertEqual(assisted.result()["actions"][-1]["arguments"], {})
 
     async def test_both_arms_accept_reversed_questions_without_assistance(self):
         requested = {"building": ["regions", "pixels"]}
