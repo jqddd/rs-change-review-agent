@@ -1,3 +1,9 @@
+# [第三周 M3 实验版 · 代码、框架图与逐例验收](docs/week3-m3/README.md)
+
+供配准排查参考。下方是原始基线说明。
+
+---
+
 <div align="center">
     
 <h1><a href="https://ieeexplore.ieee.org/document/10591792">Change-Agent: Toward Interactive Comprehensive Remote Sensing Change Interpretation and Analysis</a></h1>

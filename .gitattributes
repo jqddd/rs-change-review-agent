@@ -19,3 +19,8 @@ algorithms/sccd_monitor/** -text whitespace=cr-at-eol
 algorithms/**/vendor/** whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
 algorithms/**/upstream/** whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
 algorithms/**/reference/** whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
+
+# Keep byte-verified Week 3 geometry and research sources intact.
+week3/** -text whitespace=cr-at-eol
+agent_framework/target_*.py -text whitespace=cr-at-eol
+agent_framework/offline_auto.py -text whitespace=cr-at-eol

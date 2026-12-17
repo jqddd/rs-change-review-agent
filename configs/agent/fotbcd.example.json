@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "fotbcd_hybridsiam": {
+      "command": "/absolute/path/to/fotbcd-env/python",
+      "args": ["/absolute/path/to/mcp_services/fotbcd/server.py"],
+      "env": {
+        "FOTBCD_SOURCE": "/absolute/path/to/FOTBCD-datasets",
+        "FOTBCD_WEIGHTS": "/absolute/path/to/checkpoints/fotbcd/best.pth",
+        "FOTBCD_OUTPUT": "/absolute/path/to/predictions"
+      }
+    }
+  }
+}
