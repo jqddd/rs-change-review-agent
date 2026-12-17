@@ -20,11 +20,11 @@ def _write_pinned_json(path, value):
 
 class _Scene:
     def __init__(self, _invoke, *, request, registration, backends, work, attempt, assist_statistics, web_mode):
+        assert web_mode == {"approved-1": "quick", "approved-2": "strict"}[request["id"]]
         self.request = request
         self.work = work
         assert registration["manifest_sha256"] == request["manifest_sha256"]
         assert assist_statistics is True
-        assert web_mode == "quick"
         self.reply = {"outcome": "incomplete", "reason": "inputs_inspected"}
 
     def result(self):
@@ -114,7 +114,8 @@ class SceneWebJobsTest(unittest.IsolatedAsyncioTestCase):
             async with create_connected_server_and_client_session(server) as client:
                 for index in (1, 2):
                     attachments = [f"inputs/{index}-{role}.png" for role in ("before", "after")]
-                    opened = await client.call_tool("start", {"attachments": attachments})
+                    opened = await client.call_tool("start", {"attachments": attachments,
+                                                              "mode": "quick" if index == 1 else "strict"})
                     job_id = opened.structuredContent["job_id"]
                     receipt = (await client.call_tool("review", {"job_id": job_id})).structuredContent
                     self.assertTrue(receipt["public_delivery"])

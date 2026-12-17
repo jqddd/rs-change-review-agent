@@ -238,6 +238,7 @@ async def inspect_inputs(invoke, *, before: Path, after: Path, target: tuple, wo
     (work / "target_binding.json").write_text(json.dumps(binding, indent=2), encoding="utf-8")
     assessment = assess_pair_quality(flags, total_pixels=w * h, joint_valid_pixels=valid_pixels)
     reason = _quality_issue(flags) if full else assessment["reasons"][0]
-    return dict(before=before_target, after=after_target, support=support, quality=assessment["classification"],
+    return dict(before=before_target, after=after_target, support=support, pixel_grid_checked=same_grid,
+                quality=assessment["classification"],
                 quality_usable=full and reason in (None, "quality_advisory"), flags=flags or [],
                 reason=reason, valid_pixels=valid_pixels)

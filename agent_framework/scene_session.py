@@ -14,7 +14,7 @@ from PIL import Image
 
 from .scene_delivery import validate_label_image
 from .scene_geometry import (
-    Candidate, Correspondence, GeometryCheck, GeometryRoute, GeometryStatus,
+    Candidate, Correspondence, GeometryCheck, GeometryDecision, GeometryRoute, GeometryStatus,
     GridStatus, InputSupport, SourceEvidence, adjudicate_geometry, bind_file, bind_pair,
 )
 from .scene_overlay import OVERLAY_LEGEND, render_change_overlay
@@ -34,6 +34,7 @@ _NEXT = {
     "detected": ("review", "statistics"), "reviewed": ("statistics",), "measured": ("review",),
 }
 _HELP = {
+    "layout_unconfirmed": "没有足够的同位置影像结构支持初筛，未执行变化检测。",
     "source_registration_missing": "请部署方登记本次有序双期原图和目标范围。",
     "source_registration_mismatch": "请部署方核对原图顺序、目标范围、来源声明和授权。",
     "source_conflict": "请核对已登记来源并纠正来源声明。",
@@ -139,10 +140,14 @@ class SceneSession:
 
     def __init__(self, invoke, *, request: dict, registration: dict | None,
                  backends: dict, work: Path, attempt: int = 1,
-                 assist_statistics: bool = False, web_mode=None):
+                 assist_statistics: bool = False, references=None, web_mode=None):
         if web_mode not in (None, "quick", "strict"):
             raise ValueError("invalid_web_mode")
         self._web_mode = web_mode
+        self._quick = web_mode == "quick" and request.get("intent") == "estimate_allowed"
+        self._references = references
+        self._screen = (references is not None and registration is None
+                        and request.get("intent") == "estimate_allowed")
         self._invoke_tool = invoke
         self._request = deepcopy(request)
         self._registration = deepcopy(registration)
@@ -169,6 +174,7 @@ class SceneSession:
         self._review_scope = None
         self._small_regions = {"small_region_count": None, "small_region_pixels": None}
         self._available = []
+        self._proposed = None
         self._fixed = False
         self._backend = None
         self._checkpoint_sha256 = None
@@ -283,14 +289,21 @@ class SceneSession:
         expected = _NEXT[self._stage]
         if action not in expected:
             return self._response("step_out_of_order", next_action=expected[0], available_actions=list(expected))
-        allowed = {"detect": {"backend"}, "statistics": {"questions"}}.get(action, set())
+        allowed = {"detect": {"backend", "selection_reason"}, "statistics": {"questions"},
+                   "geometry": {"backend", "selection_reason"} if self._screen else set()}.get(action, set())
         if kwargs.keys() - allowed:
             return self._response("invalid_action_parameters", next_action=action)
-        if action == "detect":
+        if action == "detect" or (action == "geometry" and self._screen):
+            if "selection_reason" in kwargs:
+                reason = kwargs.pop("selection_reason")
+                if self._references is None or not isinstance(reason, str) or not 1 <= len(reason.strip()) <= 400:
+                    return self._response("invalid_action_parameters", next_action=action)
             backend = kwargs.get("backend")
             if not isinstance(backend, str) or backend not in self._available:
                 return self._response("backend_unavailable", next_action=action,
                                       backends=list(self._available))
+            if action == "geometry":
+                self._proposed = kwargs.pop("backend")
         if action == "statistics":
             questions = kwargs.get("questions")
             if "questions" not in kwargs and self._assist_statistics:
@@ -357,7 +370,7 @@ class SceneSession:
         from .scene_probe import inspect_inputs
 
         reason = self._validate_registration()
-        if reason:
+        if reason and not (reason == "source_registration_missing" and self._screen and not self._fixed):
             return self._diagnosis(reason)
         originals = work / "originals"
         originals.mkdir()
@@ -378,6 +391,14 @@ class SceneSession:
             copies.append(pinned)
         self._originals = tuple(copies)
         self._source = deepcopy(self._registration)
+        if self._screen:
+            # No original source attestation. Never inherit the deployment example's identity.
+            for file in copies:
+                with Image.open(file.path) as image:
+                    if image.size != (256, 256):
+                        return self._diagnosis("requires_rgb256_target")
+            self._source = dict(source=None, published_grid_comparable=False,
+                                adaptive_backends=list(self._backends), unregistered=True)
         self._source["snapshots"] = [str(file.path) for file in copies]
         self._source_receipt = bind_file(_json(work / "source.json", self._source))
         self._available = sorted(name for name, config in self._backends.items()
@@ -400,8 +421,19 @@ class SceneSession:
         usable, quality = inspected["quality_usable"], inspected["quality"]
         if type(usable) is not bool or quality not in ("normal", "risk", "unusable"):
             raise ValueError("invalid_quality_receipt")
+        self._pixel_grid_checked = inspected.get("pixel_grid_checked") is True and self._m1_checked()
         self._quality = {key: inspected[key] for key in ("quality_usable", "quality", "flags", "reason",
                                                          "valid_pixels")}
+        if self._web_mode:
+            self._quality["mode"] = self._web_mode
+        if (self._quick and self._pixel_grid_checked and quality != "unusable"
+                and inspected["valid_pixels"] == 65536 and self._target[2:] == (256, 256)):
+            from .scene_screening import informative
+            if not all(informative(_inside(inspected[k], work)) for k in ("before", "after")):
+                return self._diagnosis("insufficient_texture")
+            if inspected["reason"] in ("suspected_sharpness_loss", "insufficient_texture"):
+                self._quality["screening_warning"] = inspected["reason"]
+                usable = True
         _json(work / "quality.json", self._quality)
         if not usable or quality == "unusable":
             expected = inspected["valid_pixels"]
@@ -436,9 +468,26 @@ class SceneSession:
         if pixels == 0:
             reason = "no_supported_target_pixels" if self._input_valid_pixels == 0 else "explicit_support_unverified"
             return self._diagnosis(reason)
+        details = {}
+        if self._screen:
+            with Image.open(self._pair.before.path) as first, Image.open(self._pair.after.path) as second:
+                if first.convert("RGB").tobytes() == second.convert("RGB").tobytes():
+                    return self._diagnosis("not_temporal_pair")
+            from .scene_candidates import building_candidates
+            details = building_candidates(self._pair, "", self._backends, self._available,
+                                          None, preview=True)
+            self._available = sorted(details["candidates"])
+            if not self._available:
+                return self._diagnosis("no_adaptive_backend")
+        if self._references is not None:
+            self._check_inputs()
+            details["model_advice"] = await asyncio.to_thread(
+                self._references.describe, self._request, self._pair, self._source["source"],
+                {key: self._backends[key] for key in self._available})
+            self._check_inputs()
         self._stage, self._reason = "inspected", "inputs_inspected"
         return self._response(self._reason, next_action="geometry", quality=quality,
-                              valid_pixels=pixels, backends=list(self._available))
+                              valid_pixels=pixels, backends=list(self._available), **details)
 
     def _check_inputs(self):
         _pinned(*self._originals, *_pair_files(self._pair), self._source_receipt, self._input_support)
@@ -460,19 +509,40 @@ class SceneSession:
         _pinned(*evidence)
         self._geometry_files = tuple(evidence)
         comparable = self._source["published_grid_comparable"] is True
-        grid = GridStatus.COMPARABLE if comparable else GridStatus.UNKNOWN
-        estimate = self._web_mode != "strict" and self._request["intent"] == "estimate_allowed"
+        # M1 checks the native pixel grid; it cannot establish temporal correspondence.
+        grid = GridStatus.COMPARABLE if comparable or (self._screen and self._pixel_grid_checked) else GridStatus.UNKNOWN
+        relation = Correspondence.UNKNOWN if self._screen else Correspondence.TRUSTED
+        estimate = not self._screen and self._web_mode != "strict" and self._request["intent"] == "estimate_allowed"
         decision = adjudicate_geometry(
-            self._pair, SourceEvidence(self._pair, Correspondence.TRUSTED, self._source_receipt),
+            self._pair, SourceEvidence(self._pair, relation, self._source_receipt),
             Candidate(InputSupport(self._pair, grid, True, self._input_support), measured),
             estimate_authorized=estimate, strict_measurement=not estimate,
         )
+        if self._quick and self._quality.get("screening_warning") and decision.route == GeometryRoute.STRICT_FULL:
+            decision = GeometryDecision(GeometryRoute.AUTHORIZED_ESTIMATE, "quick_quality_estimate",
+                                        decision.pair, decision.support)
+        layout = None
+        if (self._quick and self._screen and decision.reason == "geometry_unknown"
+                and measured.status == GeometryStatus.UNKNOWN
+                and json.loads(measured.receipt.path.read_bytes()).get("reason") == "insufficient_independent_target_evidence"
+                and self._pixel_grid_checked and self._input_valid_pixels == 65536):
+            from .scene_screening import compare_native_layout
+            layout = compare_native_layout(self._pair)
+            self._check_inputs()
+            support = _png(self._input_support, self._size, {0, 1})
+            if layout["passed"] and support.count(1) == 65536:
+                decision = GeometryDecision(GeometryRoute.AUTHORIZED_ESTIMATE,
+                                            "quick_layout_estimate", self._pair, support)
+            else:
+                decision = GeometryDecision(GeometryRoute.DIAGNOSIS, "layout_unconfirmed")
         self._geometry_evidence = {
             "status": measured.status.value, "reason": decision.reason, "route": decision.route.value,
             "receipt": str(measured.receipt.path), "receipt_sha256": measured.receipt.sha256,
             "before_sha256": self._pair.before.sha256, "after_sha256": self._pair.after.sha256,
             "target": list(self._target), "covered_pixels": decision.covered_pixels,
         }
+        if layout is not None:
+            self._geometry_evidence["layout"] = layout
         _json(work / "decision.json", self._geometry_evidence)
         if decision.route is GeometryRoute.DIAGNOSIS:
             return self._diagnosis(decision.reason)
@@ -488,10 +558,14 @@ class SceneSession:
         context = {}
         if not self._fixed and "adaptive_backends" in self._source:
             from .scene_candidates import building_candidates
-            context = building_candidates(self._pair, self._source["source"], self._backends,
+            context = building_candidates(self._pair, self._source["source"] or "", self._backends,
                                           self._available, self._route)
             self._check_geometry()
             self._available = sorted(context["candidates"])
+            if self._proposed is not None:
+                if self._proposed not in self._available:
+                    return self._diagnosis("no_adaptive_backend")
+                self._available = [self._proposed]
             if not self._available:
                 return self._diagnosis("no_adaptive_backend")
         self._stage, self._reason = "eligible", "target_eligible"
@@ -506,7 +580,7 @@ class SceneSession:
         _pinned(self._support, *self._geometry_files)
 
     async def _detect(self, work, *, backend):
-        from .scene_detector import detect_buildings
+        from .scene_detector import EXPERT_TOOLS, detect_buildings
 
         self._check_geometry()
         config = self._backends[backend]
@@ -519,7 +593,7 @@ class SceneSession:
             return await self._invoke(service, tool, arguments)
 
         options = {}
-        if backend in {"schanger", "fotbcd_hybridsiam"}:
+        if backend in EXPERT_TOOLS or backend in {"schanger", "fotbcd_hybridsiam"}:
             options["output_root"] = self._work.parent / "artifacts" / backend
         found = await detect_buildings(
             invoke_detector, backend=backend, before=self._pair.before.path, after=self._pair.after.path,
@@ -670,6 +744,12 @@ class SceneSession:
         qualification = {"strict_full": "目标窗几何已独立核验",
                          "strict_partial": "发布仅覆盖独立核验区域",
                          "estimate": "刊发网格估计，目标区内容几何尚未独立核验"}[kind]
+        if self._geometry_evidence["reason"] == "quick_quality_estimate":
+            qualification = "几何已独立核验，因影像质量风险仅供初筛"
+        elif self._screen and kind == "estimate":
+            qualification = "原图快速初筛估计，仅有局部结构相符，几何未经独立确认"
+        if self._quality.get("screening_warning"):
+            qualification += "。清晰度或纹理存在风险，可能误报或漏报"
         totals = {"outcome": kind, "target": list(self._target), "changed_pixels": changed,
                   "valid_pixels": valid, "target_pixels": len(support), "region_count": regions,
                   "region_min_pixels": _REGION_MIN_PIXELS, "change_ratio": changed / valid,
@@ -680,10 +760,18 @@ class SceneSession:
                   "support": {"path": "support.png", "sha256": support_binding.sha256},
                   "overlay": {"path": overlay.path.name, "sha256": overlay.sha256,
                               "display_only": True, "legend": OVERLAY_LEGEND}}
+        if self._web_mode:
+            totals["mode"] = self._web_mode
+            totals["geometry_verified"] = self._geometry_evidence["status"] == "verified"
+            totals["quality_warning"] = bool(self._quality.get("screening_warning"))
+            totals["unregistered"] = self._screen
         if not self._fixed and "adaptive_backends" in self._source:
             totals["adaptive_selection"] = True
             totals["same_domain"] = self._backends[self._backend]["domain"] == self._source["source"]
-            if not totals["same_domain"]:
+            if self._screen:
+                qualification += "。来源和拍摄时相未经登记，未验证模型在该来源上的检测精度"
+                totals["coverage"] = qualification
+            elif not totals["same_domain"]:
                 qualification += "。本次为跨域模型检测，未验证该来源上的检测精度"
                 totals["coverage"] = qualification
         _json(staged / "report.json", totals)

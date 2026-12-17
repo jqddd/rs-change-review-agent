@@ -12,6 +12,23 @@ from mcp_services.scene_c.server import _visible
 
 
 class CandidateTest(TestCase):
+    def test_unknown_source_experts_need_exact_weight_and_survive_geometry(self):
+        from agent_framework.scene_history import _EXTERNAL
+        from agent_framework.scene_detector import _TOOLS
+        with TemporaryDirectory() as temp:
+            image = Path(temp).resolve() / "tile.png"
+            Image.new("RGB", (256, 256), "red").save(image)
+            pair = bind_pair(image, image, target=(0, 0, 256, 256))
+            backends = {key: dict(domain=domain, checkpoint_sha256=digest, tool=_TOOLS[key])
+                        for key, (domain, digest) in _EXTERNAL.items()}
+            for route in (None, GeometryRoute.AUTHORIZED_ESTIMATE, GeometryRoute.STRICT_FULL):
+                choices = building_candidates(pair, "", backends, list(backends), route, preview=route is None)
+                self.assertEqual(set(choices["candidates"]), set(backends))
+                self.assertTrue(all(not v["same_domain"] for v in choices["candidates"].values()))
+            backends["schanger"]["checkpoint_sha256"] = "0" * 64
+            choices = building_candidates(pair, "", backends, ["schanger"], None, preview=True)
+            self.assertFalse(choices["candidates"])
+
     def test_registry_and_visibility(self):
         with TemporaryDirectory() as temp:
             root = Path(temp).resolve()

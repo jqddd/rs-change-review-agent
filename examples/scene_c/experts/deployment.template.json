@@ -1,0 +1,265 @@
+{
+  "services": {
+    "scene_review": {
+      "command": "<scene_review_python>",
+      "args": [
+        "-I",
+        "-B",
+        "-X",
+        "utf8",
+        "<scene_review_entry.py>"
+      ],
+      "cwd": "<scene_review_cwd>",
+      "env": {
+        "RS_DEVICE": "cpu",
+        "RS_NUM_THREADS": "1",
+        "PYTHONIOENCODING": "utf-8",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUNBUFFERED": "1",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "tools": [
+        "rs_inspect_pair_grid",
+        "rs_check_image_quality",
+        "rs_review_change_mask",
+        "rs_summarize_change_statistics"
+      ],
+      "entry_sha256": "e96c7f543ca35fe56a45ad43014da39327832f0d517e60338ed7eb42137e1d17",
+      "command_sha256": "<approved_python_sha256>"
+    },
+    "quality_registration": {
+      "command": "<quality_registration_python>",
+      "args": [
+        "<quality_registration_entry.py>"
+      ],
+      "env": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PYTHONIOENCODING": "utf-8"
+      },
+      "cwd": "<quality_registration_cwd>",
+      "tools": [
+        "alignment_inspect_with_local_motion",
+        "alignment_verify_rigid"
+      ],
+      "entry_sha256": "4a7b0d99879cb3e9344d2ec0ee1de0acaf41a3fe69986a03e172e81ba0522b0c",
+      "command_sha256": "<approved_python_sha256>"
+    },
+    "tinycd": {
+      "command": "<tinycd_python>",
+      "args": [
+        "-I",
+        "-B",
+        "-X",
+        "utf8",
+        "<tinycd_entry.py>"
+      ],
+      "cwd": "<tinycd_cwd>",
+      "env": {
+        "RS_DEVICE": "cpu",
+        "RS_NUM_THREADS": "1",
+        "PYTHONIOENCODING": "utf-8",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUNBUFFERED": "1",
+        "RS_WEIGHT_PATH": "<RS_WEIGHT_PATH>",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "tools": [
+        "rs_tinycd_detect_buildings"
+      ],
+      "entry_sha256": "fc617ffd35b6c3f23bd988f4c8289ea627ea1e93da88ef031defeafa62672f65",
+      "command_sha256": "<approved_python_sha256>"
+    },
+    "schanger": {
+      "command": "<schanger_python>",
+      "args": [
+        "<schanger_entry.py>"
+      ],
+      "env": {
+        "SCHANGER_HOME": "<SCHANGER_HOME>",
+        "SCHANGER_OUTPUT": "<SCHANGER_OUTPUT>",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PYTHONIOENCODING": "utf-8"
+      },
+      "cwd": "<schanger_cwd>",
+      "tools": [
+        "schanger_detect_building_change"
+      ],
+      "entry_sha256": "84b232b32177b857c6a2bc8beb35fa5e4df89df58a27003304df1b32fbe74c2f",
+      "command_sha256": "<approved_python_sha256>"
+    },
+    "fotbcd_hybridsiam": {
+      "command": "<fotbcd_hybridsiam_python>",
+      "args": [
+        "<fotbcd_hybridsiam_entry.py>"
+      ],
+      "env": {
+        "FOTBCD_SOURCE": "<FOTBCD_SOURCE>",
+        "FOTBCD_WEIGHTS": "<FOTBCD_WEIGHTS>",
+        "FOTBCD_OUTPUT": "<FOTBCD_OUTPUT>",
+        "PYTHONPATH": "<PYTHONPATH>",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PYTHONIOENCODING": "utf-8"
+      },
+      "cwd": "<fotbcd_hybridsiam_cwd>",
+      "tools": [
+        "fotbcd_detect_building_change"
+      ],
+      "entry_sha256": "85ef040c4aa26d3dc00a2f867ac637dc13e018a0ae5d56f0ca54755e00dea144",
+      "command_sha256": "<approved_python_sha256>"
+    },
+    "schanger_plus": {
+      "command": "<schanger_plus_python>",
+      "args": [
+        "-I",
+        "-B",
+        "-X",
+        "utf8",
+        "-X",
+        "scene_expert=schanger_plus",
+        "<assets>/week4/local-verification/reference-1217/seven/services/server.py"
+      ],
+      "cwd": "<schanger_plus_cwd>",
+      "env": {
+        "SCENE_EXPERT_WEIGHTS": "<assets>/week2/交付复验/盲验/batches/v2-f0db028-static/detectors/schanger/schanger_small_levir_plus.pth",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "tools": [
+        "schanger_plus_detect_building_change"
+      ],
+      "entry_sha256": "971c9c72e37bfce3433f2d6fbf14d89e415e9878ff604fc41740cac94031eaee",
+      "command_sha256": "<approved_python_sha256>"
+    },
+    "bandon_tinycd": {
+      "command": "<bandon_tinycd_python>",
+      "args": [
+        "-I",
+        "-B",
+        "-X",
+        "utf8",
+        "-X",
+        "scene_expert=bandon_tinycd",
+        "<assets>/week4/local-verification/reference-1217/seven/services/server.py"
+      ],
+      "cwd": "<bandon_tinycd_cwd>",
+      "env": {
+        "SCENE_EXPERT_WEIGHTS": "<assets>/week3/M3M5联合实测/BANDON模型备选/bandon-tinycd.pth.tar",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "tools": [
+        "bandon_tinycd_detect_building_change"
+      ],
+      "entry_sha256": "971c9c72e37bfce3433f2d6fbf14d89e415e9878ff604fc41740cac94031eaee",
+      "command_sha256": "<approved_python_sha256>"
+    },
+    "gz_dminet": {
+      "command": "<gz_dminet_python>",
+      "args": [
+        "-I",
+        "-B",
+        "-X",
+        "utf8",
+        "-X",
+        "scene_expert=gz_dminet",
+        "<assets>/week4/local-verification/reference-1217/seven/services/server.py"
+      ],
+      "cwd": "<gz_dminet_cwd>",
+      "env": {
+        "SCENE_EXPERT_WEIGHTS": "<assets>/week4/数据域匹配1215/dev/F/incoming/BANDON/checkpoints/DMINet-GZ/best_ckpt.pt",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "tools": [
+        "gz_dminet_detect_building_change"
+      ],
+      "entry_sha256": "971c9c72e37bfce3433f2d6fbf14d89e415e9878ff604fc41740cac94031eaee",
+      "command_sha256": "<approved_python_sha256>"
+    },
+    "mci": {
+      "command": "<mci_python>",
+      "args": [
+        "-I",
+        "-B",
+        "-X",
+        "utf8",
+        "-X",
+        "scene_expert=mci",
+        "<assets>/week4/local-verification/reference-1217/seven/services/server.py"
+      ],
+      "cwd": "<mci_cwd>",
+      "env": {
+        "SCENE_EXPERT_WEIGHTS": "<assets>/mcp-guide/Multi_change/models_ckpt/MCI_model.pth",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "RS_NUM_THREADS": "1"
+      },
+      "tools": [
+        "mci_detect_building_change"
+      ],
+      "entry_sha256": "971c9c72e37bfce3433f2d6fbf14d89e415e9878ff604fc41740cac94031eaee",
+      "command_sha256": "<approved_python_sha256>"
+    }
+  },
+  "backends": {
+    "tinycd": {
+      "domain": "levir",
+      "checkpoint": "<assets>/week4/peer-eval-1214/src/RS-Weight/tinycd/levir_best.pth",
+      "checkpoint_sha256": "743645b87199c96bd0c3271ae5df6f0918b3f1d84618dfb9396843ca08ee4a3e",
+      "tool": "rs_tinycd_detect_buildings"
+    },
+    "schanger": {
+      "domain": "s2looking",
+      "checkpoint": "<assets>/week2/交付复验/盲验/batches/v2-f0db028-static/detectors/schanger/schanger_small_s2looking.pth",
+      "checkpoint_sha256": "70fe41a9c0c58ac447cd69dfd863c48ae5902186bffc39ab96f99093057b184c",
+      "tool": "schanger_detect_building_change"
+    },
+    "fotbcd_hybridsiam": {
+      "domain": "fotbcd",
+      "checkpoint": "<assets>/week2/交付复验/盲验/batches/v2-f0db028-static/detectors/french/best.pth",
+      "checkpoint_sha256": "01fde316902691e7c97dfb468570611870f916de6e1e70aaf671caea10610eed",
+      "tool": "fotbcd_detect_building_change"
+    },
+    "schanger_plus": {
+      "domain": "levirplus",
+      "checkpoint": "<assets>/week2/交付复验/盲验/batches/v2-f0db028-static/detectors/schanger/schanger_small_levir_plus.pth",
+      "checkpoint_sha256": "5a8e7bfa3222354d12a55e1f205c86f2e4199384be7e7b91aefbc07ca8408530",
+      "tool": "schanger_plus_detect_building_change"
+    },
+    "bandon_tinycd": {
+      "domain": "bandon",
+      "checkpoint": "<assets>/week3/M3M5联合实测/BANDON模型备选/bandon-tinycd.pth.tar",
+      "checkpoint_sha256": "bc9aadb02b165fa842b2e98f30ea6684ef924529ddd2557eaf8677c15ff1cea0",
+      "tool": "bandon_tinycd_detect_building_change"
+    },
+    "gz_dminet": {
+      "domain": "gz",
+      "checkpoint": "<assets>/week4/数据域匹配1215/dev/F/incoming/BANDON/checkpoints/DMINet-GZ/best_ckpt.pt",
+      "checkpoint_sha256": "bd66ea4ab8a1c733b4598721128ceeb2c567299fda302d87984f91ec0ca222f8",
+      "tool": "gz_dminet_detect_building_change"
+    },
+    "mci": {
+      "domain": "levir-mci",
+      "checkpoint": "<assets>/mcp-guide/Multi_change/models_ckpt/MCI_model.pth",
+      "checkpoint_sha256": "34c6926342c40fdd6d50b43d50257cb46cb6b61763448de9ee551828a64b3eb9",
+      "tool": "mci_detect_building_change"
+    }
+  }
+}

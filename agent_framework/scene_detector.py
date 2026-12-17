@@ -14,7 +14,10 @@ _TINYCD = {
     "tinycd": "rs_tinycd_detect_buildings",
     "tinycd_whu": "rs_tinycd_whu_detect_buildings",
 }
+EXPERT_TOOLS = {name: f"{name}_detect_building_change"
+                for name in ("schanger_plus", "bandon_tinycd", "gz_dminet", "mci")}
 _TOOLS = {
+    **EXPERT_TOOLS,
     **_TINYCD,
     "schanger": "schanger_detect_building_change",
     "fotbcd_hybridsiam": "fotbcd_detect_building_change",
@@ -90,6 +93,8 @@ async def detect_buildings(invoke, *, backend: str, before: Path, after: Path, w
     if tinycd:
         arguments["output_dir"] = str(raw_root)
     payload = _payload(await invoke(backend, _TOOLS[backend], arguments))
+    if backend in EXPERT_TOOLS and payload.get("weight_sha256") != checkpoint_sha256:
+        raise ValueError("Expert receipt does not match the active checkpoint")
     if any(_sha256(path) != hashes[key] for key, path in paths.items()):
         raise ValueError("M5 input or checkpoint changed during inference")
     raw, reported_changed = _receipt_path(payload, tinycd=tinycd, arguments=arguments,
@@ -116,6 +121,6 @@ async def detect_buildings(invoke, *, backend: str, before: Path, after: Path, w
     (work / "detector-receipt.json").write_text(json.dumps({
         "backend": backend, "tool": _TOOLS[backend], **hashes, "raw_mask": str(raw),
         "raw_mask_sha256": _sha256(raw), "changed_pixels": changed,
-        "checkpoint_binding": "tool_receipt" if tinycd else "host_deployment",
+        "checkpoint_binding": "tool_receipt" if tinycd or backend in EXPERT_TOOLS else "host_deployment",
     }, indent=2) + "\n", encoding="utf-8")
     return {"mask": mask, "mask_sha256": _sha256(mask), "backend": backend, **hashes}

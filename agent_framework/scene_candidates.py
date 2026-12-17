@@ -8,8 +8,8 @@ from .scene_geometry import GeometryRoute
 from .tool_selection import select_candidates
 
 
-def building_candidates(pair, source, backends, approved, route):
-    if route not in (GeometryRoute.STRICT_FULL, GeometryRoute.AUTHORIZED_ESTIMATE):
+def building_candidates(pair, source, backends, approved, route, *, preview=False):
+    if not preview and route not in (GeometryRoute.STRICT_FULL, GeometryRoute.AUTHORIZED_ESTIMATE):
         return {"candidates": {}}
     profile = profile_pair(str(pair.before.path), str(pair.after.path), check_alignment=False)
     if (profile["before"]["sha256"], profile["after"]["sha256"]) != (pair.before.sha256, pair.after.sha256):
@@ -21,7 +21,7 @@ def building_candidates(pair, source, backends, approved, route):
     tools, aliases, candidates = {}, {}, {}
     for name in approved:
         config = backends[name]
-        if route == GeometryRoute.AUTHORIZED_ESTIMATE and config["domain"] != source:
+        if route == GeometryRoute.AUTHORIZED_ESTIMATE and source and config["domain"] != source:
             continue
         tool = _TOOLS[name]
         if tool != config["tool"]:
@@ -36,10 +36,14 @@ def building_candidates(pair, source, backends, approved, route):
             # Resolve the same pinned weight from the Job, even outside the repository.
             files[0]["path"] = config["checkpoint"]
         else:
-            # External Scene C adapters retain their existing same-domain approval.
-            domains = {"schanger": "s2looking", "fotbcd_hybridsiam": "fotbcd"}
-            if domains.get(name) == config["domain"] == source:
-                candidates[name] = {"same_domain": True, "reference": []}
+            from .scene_history import _EXTERNAL
+            # Unknown-source previews use only explicitly deployed, pinned experts.
+            # A visual match never supplies registration or changes same_domain.
+            expected = _EXTERNAL.get(name)
+            if expected and expected[0] == config["domain"] and (
+                source == config["domain"] or (not source and expected[1] == config.get("checkpoint_sha256"))
+            ):
+                candidates[name] = {"same_domain": bool(source), "reference": []}
             continue
         aliases[tool] = name
         tools[tool] = {"description": name}

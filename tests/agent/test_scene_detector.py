@@ -62,6 +62,23 @@ class SceneDetectorTests(unittest.IsolatedAsyncioTestCase):
             **options,
         )
 
+    async def test_expert_receipts_require_deployed_weight(self):
+        for name in ("schanger_plus", "gz_dminet", "bandon_tinycd", "mci"):
+            for valid in (True, False):
+                work = self.new_work()
+                async def invoke(service, tool, arguments):
+                    self.assertEqual((service, tool), (name, name + "_detect_building_change"))
+                    mask = work / "raw" / "label.png"
+                    Image.new("L", GRID, 0).save(mask)
+                    return response({"mask_path": str(mask), "changed_pixels": 0,
+                                     "weight_sha256": self.checkpoint_hash if valid else "0" * 64},
+                                    structured=False)
+                if valid:
+                    self.assertEqual((await self.detect(invoke, work=work, backend=name))["backend"], name)
+                else:
+                    with self.assertRaisesRegex(ValueError, "Expert receipt"):
+                        await self.detect(invoke, work=work, backend=name)
+
     def make_payload(self, artifact, backend, size):
         if backend in {"schanger", "fotbcd_hybridsiam"}:
             return {"mask_path": str(artifact), "changed_pixels": 1}

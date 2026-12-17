@@ -13,8 +13,11 @@ from time import perf_counter
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
+from .scene_detector import EXPERT_TOOLS
+
 
 SERVICE_TOOLS = {
+    **{name: frozenset({tool}) for name, tool in EXPERT_TOOLS.items()},
     "scene_review": frozenset({
         "rs_inspect_pair_grid", "rs_check_image_quality", "rs_check_image_alignment",
         "rs_correct_image_registration", "rs_prepare_pair_tiles", "rs_restore_change_mask",
@@ -30,7 +33,9 @@ SERVICE_TOOLS = {
     "fotbcd_hybridsiam": frozenset({"fotbcd_detect_building_change"}),
 }
 _OUTPUT_ENV = {"schanger": "SCHANGER_OUTPUT", "fotbcd_hybridsiam": "FOTBCD_OUTPUT"}
+_OUTPUT_ENV.update(dict.fromkeys(EXPERT_TOOLS, "SCENE_EXPERT_OUTPUT"))
 _DEPLOYMENT_ENV = frozenset({
+    "SCENE_EXPERT_WEIGHTS",
     "PYTHONPATH", "PYTHONIOENCODING", "PYTHONDONTWRITEBYTECODE", "PYTHONUNBUFFERED",
     "RS_DEVICE", "RS_NUM_THREADS", "RS_WEIGHT_PATH", "OMP_NUM_THREADS",
     "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "SCHANGER_HOME", "FOTBCD_SOURCE",

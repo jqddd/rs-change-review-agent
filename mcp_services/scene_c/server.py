@@ -41,7 +41,7 @@ _REASONS = {
     "unknown_action", "invalid_action_parameters", "step_out_of_order", "backend_unavailable",
     "statistics_questions_required", "unsupported_statistics_questions", "step_failed",
     "source_registration_missing", "source_registration_mismatch", "source_conflict", "source_pair_mismatch",
-    "web_job_inactive", "grid_unverified", "requires_rgb256_target",
+    "web_job_inactive", "grid_unverified", "requires_rgb256_target", "layout_unconfirmed",
     "not_temporal_pair", "source_not_verified", "unregistered_raster_sidecar", "input_sha_mismatch",
     "ambiguous_source_frames", "ambiguous_source_orientation", "unsupported_source_format",
     "grid_metadata_disagree", "invalid_target", "target_out_of_bounds", "requires_rgb256_target", "requires_rgb8_source",
@@ -89,6 +89,9 @@ def _visible(reply):
     backends = reply.get("backends")
     if isinstance(backends, list):
         result["backends"] = [item for item in backends if isinstance(item, str) and item in DETECTORS]
+        if result["reason"] == "inputs_inspected" and "model_advice" in reply:
+            from agent_framework.scene_advice import public_advice
+            result["model_advice"] = public_advice(reply["model_advice"], result["backends"])
         if result["reason"] in {"inputs_inspected", "target_eligible"} and "candidates" in reply:
             result["features"] = {
                 role: {key: value for key, value in reply["features"][role].items()
@@ -126,6 +129,23 @@ def create_server(session=None, *, web_jobs=None):
     descriptions = dict(_DESCRIPTIONS)
     properties = {action: dict(_PROPERTIES.get(action, {})) for action in descriptions}
     if web_jobs is not None:
+        if getattr(web_jobs, "references", None) is not None:
+            descriptions["inspect"] += (
+                " model_advice is optional evidence, never permission. Smaller distance within each "
+                "ranking means closer appearance, not provenance or predicted accuracy. "
+                "If registered=false, choose from the returned backends and pass your choice to geometry. "
+                "Compare both similarity rankings, training_domains, references and historical_benchmarks. "
+                "Benchmarks are cross-domain observations, not scores for this pair. Match your reason to the backend."
+            )
+            properties["detect"]["selection_reason"] = {
+                "type": "string", "minLength": 1, "maxLength": 400,
+                "description": "Brief evidence for the chosen eligible backend, no paths or secrets.",
+            }
+            descriptions["geometry"] += (
+                " Only if inspect.model_advice.registered is false, pass backend and selection_reason "
+                "to propose a candidate before the check. Never detect unless target_eligible."
+            )
+            properties["geometry"] = dict(properties["detect"])
         # Web jobs enable SceneSession's standard building statistics.
         properties["statistics"] = {}
         descriptions["statistics"] = (
@@ -141,7 +161,7 @@ def create_server(session=None, *, web_jobs=None):
         )
         properties["start"] = {"attachments": {"type": "array", "items": {"type": "string"}}}
         properties["start"]["mode"] = {"type": "string", "enum": ["quick", "strict"], "default": "quick",
-                "description": "Default quick screening permits labelled estimates. Use strict for verified geometry only."}
+            "description": "Default quick screening permits labelled estimates. Use strict for verified geometry only."}
 
     @server.list_tools()
     async def list_tools():

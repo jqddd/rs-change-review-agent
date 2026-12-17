@@ -9,7 +9,7 @@ from pathlib import Path
 import re
 from time import monotonic, sleep
 
-from agent_framework.scene_detector import _TOOLS as DETECTOR_TOOLS
+from agent_framework.scene_detector import EXPERT_TOOLS, _TOOLS as DETECTOR_TOOLS
 from agent_framework.scene_session import SceneSession, _request_target
 from agent_framework.scene_transport import SERVICE_TOOLS, SceneTransport, verify_service_pins
 
@@ -118,6 +118,12 @@ def _validate_job(job):
         env = services[alias].setdefault("env", {})
         if not isinstance(env, dict):
             raise ValueError("Invalid backend service environment")
+        if alias in EXPERT_TOOLS:
+            from agent_framework.scene_history import _EXTERNAL
+            if (_EXTERNAL[alias] != (backend["domain"], backend["checkpoint_sha256"])
+                    or f"scene_expert={alias}" not in services[alias].get("args", [])
+                    or checkpoint != _path(env.get("SCENE_EXPERT_WEIGHTS"))):
+                raise ValueError("Expert domain or checkpoint mismatch")
         if alias in {"tinycd", "tinycd_whu"}:
             selected = env.get("RS_WEIGHT_PATH")
             if selected is not None and _path(selected) != checkpoint:
@@ -260,7 +266,7 @@ class _RuntimeSession:
 
 
 @asynccontextmanager
-async def open_job(job_path, expected_sha256, *, web_mode=None):
+async def open_job(job_path, expected_sha256, *, references=None, web_mode=None):
     """Open exactly one trusted job. Actions cannot override its file paths."""
     job = _load_job(job_path, expected_sha256)
     work = _path(job["work"], must_exist=False)
@@ -277,6 +283,7 @@ async def open_job(job_path, expected_sha256, *, web_mode=None):
             session = SceneSession(
                 invoke, request=job["request"], registration=job["registration"], backends=job["backends"],
                 work=session_work, attempt=job["attempt"], assist_statistics=job["assist_statistics"],
+                **({"references": references} if references is not None else {}),
                 **({"web_mode": web_mode} if web_mode is not None else {}),
             )
             runtime.attach(session)
