@@ -1,5 +1,7 @@
 # [第三周 M3 实验版 · 代码、框架图与逐例验收](docs/week3-m3/README.md)
 
+[安装与运行 M3](docs/week3-m3/setup.md) · [源码与权重下载](docs/week3-m3/weights.md)
+
 供配准排查参考。下方是原始基线说明。
 
 ---

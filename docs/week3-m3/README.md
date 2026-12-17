@@ -68,21 +68,12 @@ flowchart TD
 
 ## 四、复验与边界
 
-运行真实匹配前，请先看 [M3 上游仓库、权重下载与校验清单](weights.md)。
-
-从仓库根目录执行。下方两个 Python 环境分别用于几何和编排测试，可替换成本机等效环境。几何需要 NumPy、Pillow、OpenCV，编排依赖见 [环境文件](../../agent_runtime/pyproject.toml)。检查输出是否有 skipped。
-
-```powershell
-$env:RS_M3_STUDY_ROOT = (Get-Location).Path
-$env:RS_M3_PYTHON = (Resolve-Path '.\work\scene-c-quickstart\quality_registration\Scripts\python.exe').Path
-$agent = '.\work\scene-c-quickstart\agent_runtime\Scripts\python.exe'
-& $env:RS_M3_PYTHON -B -X utf8 -m unittest discover -s tests/agent -p 'test_target*.py' -v
-& $agent -B -X utf8 -m unittest discover -s tests/agent -p 'test_offline_auto.py' -v
-& $env:RS_M3_PYTHON -B -m agent_framework.target_geometry --t1 T1.png --t2 T2.png --target 0 0 256 256 --output-dir out-m3
-```
+先按 [M3 环境配置与独立运行步骤](setup.md) 创建 Python 3.12 环境，安装 [requirements.txt](../../requirements.txt)，再用合成图自检。真实匹配所需的仓库、文件位置和校验值见[权重清单](weights.md)。
 
 [几何测试 8 项](target-tests.txt) · [编排测试 12 项](auto-tests.txt) · [源码 SHA256](SHA256SUMS.txt)
 
-最后一条是自备双期图片的调用示例，目标框按左上角 x、y、宽、高。分支包含五个锁定的研究适配脚本，未附外部仓库、模型权重、影像、运行环境和部署方登记。稠密工具依赖须按 target_matcher.py 及 week3 下对应脚本准备。完整链路还需要本地 MCP 服务、同域权重和 RS_BUILDING_DATASET_CATALOG 有序双期登记。不要用更改登记或伪造支持罩来让样例通过。
+编排测试另用 [Python 3.11 Agent 环境](../../agent_runtime/pyproject.toml)。在仓库根目录用该环境的解释器执行 `python -B -X utf8 -m unittest discover -s tests/agent -p 'test_offline_auto.py' -v`，保留独立运行步骤中设置的 M3 环境变量。
+
+分支包含五个锁定的研究适配脚本，未附外部仓库、模型权重、影像、运行环境和部署方登记。完整链路还需要本地 MCP 服务、同域权重和 RS_BUILDING_DATASET_CATALOG 有序双期登记。不要用更改登记或伪造支持罩来让样例通过。
 
 1419 证据包括 [提议](1419-proposal.json)、[几何回执](1419-geometry.redacted.json) 和 [回执校验对照](1419-recheck.json)。几何回执已隐去本机路径，校验对照中原件为 true，十个篡改样例均为 false。发布前仅重跑轻量回归，历史模型实验没有重跑。
