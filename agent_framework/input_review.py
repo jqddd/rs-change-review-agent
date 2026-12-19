@@ -5,6 +5,7 @@ from pathlib import Path
 from requests import RequestException
 from agent_framework.adaptive import Stop, plan_goal, run_adaptive, sha, steps
 from agent_framework.uniform_review import run_reviewed
+from agent_framework.m3_window import prepare_window
 
 GRID='rs_inspect_pair_grid'
 QUALITY='rs_check_image_quality'
@@ -32,7 +33,7 @@ def file_from(row,kind):
 
 
 def run_checked(bridge,llm,question,*,before,after,confirm_alignment=False,dataset_id='',
-                max_calls=10,review_uniform=False,intent=None):
+                max_calls=10,review_uniform=False,intent=None,m3_window=None,allow_m3_repair=False):
     """Run one planner, share the budget, and never send partial coverage to RGB tools."""
     stages=[]
     info={'caller_confirmed_alignment':confirm_alignment}
@@ -50,7 +51,7 @@ def run_checked(bridge,llm,question,*,before,after,confirm_alignment=False,datas
         if tool not in bridge.tools:
             raise Stop('unsupported','missing_tool: '+tool)
         check_files()
-        row=bridge.invoke(tool,dict(**images,output_dir=str(out)))
+        row=bridge.invoke(tool,{**images, "output_dir": str(out)})
         stages.append(dict(tool=tool,ok=row['ok'],seconds=row.get('elapsed_seconds'),error=row.get('error')))
         if not row['ok'] or row['tool']!=tool:
             raise Stop('failed','input_tool_failed: '+tool)
@@ -94,7 +95,20 @@ def run_checked(bridge,llm,question,*,before,after,confirm_alignment=False,datas
         steps(plan)
         if plan['task'] not in TASKS:
             raise Stop('unsupported','input_review_rgb256_tasks_only')
+        if m3_window is not None:
+            if confirm_alignment:
+                raise Stop('needs_input','m3_window_requires_independent_verification')
+            images, info['geometry'] = prepare_window(call, images, m3_window, out,
+                                                      allow_repair=allow_m3_repair)
+            if images is None:
+                raise Stop('needs_review',info['geometry']['reason'])
+            source.update(dict(zip((images['image_before'], images['image_after']),
+                                   info['geometry']['verified_sha256'], strict=True)))
+            source[info['geometry']['receipt']] = info['geometry']['receipt_sha256']
+            check_files()
         status=inspect(images,'initial')
+        if m3_window is not None and status != 'aligned':
+            raise Stop('needs_review','geometry_profile_disagreement')
         if status=='misaligned':
             row=call(REGISTER,images)
             reg=row['result']['diagnostics']

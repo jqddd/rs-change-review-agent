@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 
 from agent_framework.building_review import run_building_review
+from agent_framework.m3_window import prepare_window, digest
 
 
 def artifact_path(result, kind):
@@ -13,7 +14,8 @@ class ReviewStopped(Exception):
     """A stop with no accepted change mask."""
 
 
-def run_scene_review(bridge, before, after, dataset_id="", *, max_calls=14, confirm_alignment=False):
+def run_scene_review(bridge, before, after, dataset_id="", *, max_calls=14, confirm_alignment=False,
+                     m3_window=None, allow_m3_repair=False, routing_evidence_path=""):
     if max_calls < 1:
         raise ValueError("max_calls must be positive")
     before, after = (str(Path(path).resolve()) for path in (before, after))
@@ -23,6 +25,11 @@ def run_scene_review(bridge, before, after, dataset_id="", *, max_calls=14, conf
              "input": {**images, "dataset_id": dataset_id, "caller_confirmed_alignment": confirm_alignment},
              "max_calls": max_calls, "stages": [], "mask": None, "valid_region": None}
     budget_exhausted = False
+    pinned = {}
+
+    def check_scope():
+        if any(digest(path) != expected for path, expected in pinned.items()):
+            raise ReviewStopped("m3_artifact_changed")
 
     def invoke(tool, arguments):
         nonlocal budget_exhausted
@@ -31,7 +38,9 @@ def run_scene_review(bridge, before, after, dataset_id="", *, max_calls=14, conf
             return {"ok": False, "error": "call_budget_exhausted"}
         if tool not in bridge.tools:
             raise ReviewStopped(f"tool_unavailable: {tool}")
+        check_scope()
         record = bridge.invoke(tool, arguments)
+        check_scope()
         trace["stages"].append({"tool": tool, "ok": record["ok"],
                                 "elapsed_seconds": record.get("elapsed_seconds"),
                                 "error": record.get("error")})
@@ -46,6 +55,22 @@ def run_scene_review(bridge, before, after, dataset_id="", *, max_calls=14, conf
         return result["result"]
 
     try:
+        if routing_evidence_path:
+            reference = str(Path(routing_evidence_path).resolve(strict=True))
+            pinned[reference] = digest(reference)
+            trace["experimental_reference"] = {"path": reference, "sha256": pinned[reference]}
+        if m3_window is not None:
+            if confirm_alignment:
+                raise ReviewStopped("m3_window_requires_independent_verification")
+            verified, evidence = prepare_window(invoke, images, m3_window, output, allow_repair=allow_m3_repair)
+            trace["geometry"] = evidence
+            if verified is None:
+                raise ReviewStopped(evidence["reason"])
+            pinned.update({before: evidence["source_sha256"][0], after: evidence["source_sha256"][1],
+                           evidence["receipt"]: evidence["receipt_sha256"]})
+            images = verified
+            before, after = images["image_before"], images["image_after"]
+            pinned.update({before: evidence["verified_sha256"][0], after: evidence["verified_sha256"][1]})
         grid = call("rs_inspect_pair_grid", **images)["diagnostics"]
         trace["grid"] = grid
         for meta in (grid["before"], grid["after"]):
@@ -61,7 +86,8 @@ def run_scene_review(bridge, before, after, dataset_id="", *, max_calls=14, conf
         trace["quality_flags"] = flags
         if any(flag.endswith(".low_texture_or_constant") for flag in flags):
             raise ReviewStopped("insufficient_texture")
-        alignment = call("rs_check_image_alignment", **images)["diagnostics"]
+        alignment = (trace["geometry"] if m3_window is not None else
+                     call("rs_check_image_alignment", **images)["diagnostics"])
         trace["alignment"] = alignment
         if alignment["status"] == "refused":
             raise ReviewStopped("alignment_refused")
@@ -87,6 +113,7 @@ def run_scene_review(bridge, before, after, dataset_id="", *, max_calls=14, conf
         trace["valid_region"] = {"bbox": [0, 0, 256, 256], "reference": before,
                                  "source": "fully_valid_native_input_contract"}
         building = run_building_review(bridge, before, after, dataset_id, invoke=invoke, inspect_regions=True,
+                                       routing_evidence_path=routing_evidence_path,
                                        confirm_alignment=confirm_alignment)
         trace["building_review"] = building
         trace["selected_tool"] = building["selected_tool"]
@@ -106,6 +133,6 @@ def run_scene_review(bridge, before, after, dataset_id="", *, max_calls=14, conf
         trace["statistics_record"] = artifact_path(stats, "change_statistics")
         trace["status"] = "candidate_ready"
         trace["mask"] = building["mask"]
-    except ReviewStopped as stop:
+    except (ReviewStopped, ValueError, OSError, KeyError, TypeError) as stop:
         trace["reason"] = str(stop)
     return trace

@@ -82,15 +82,16 @@ def main():
         catalog = json.loads((args.resume / "discovery/catalog.json").read_text(encoding="utf-8"))
         if catalog["discovery_errors"]:
             raise ValueError("Cannot resume an incomplete discovery")
-        discovery.tools = catalog["tools"]
-        (discovery.run_dir / "catalog.json").write_text(json.dumps(catalog, ensure_ascii=False, indent=2), encoding="utf-8")
+        discovery.discover()
+        if catalog["tools"] != discovery.tools:
+            raise ValueError("Tool catalog changed. Start a new run instead of resuming.")
         previous = {(item["iteration"], item["case"]): item for item in saved["cases"]}
         print("恢复已发现的工具目录；仅跳过校验通过的已有记录。", flush=True)
     else:
         discovery.discover()
-    expected_count = len(services) if args.suite in ("basic", "expanded") else 20
-    if discovery.discovery_errors or len(discovery.tools) != expected_count:
-        raise RuntimeError("All suite tools must be available; inspect discovery/catalog.json")
+    # Require the named tools below. Unrelated services may add operations.
+    if discovery.discovery_errors:
+        print("部分服务不可用，检查本次用例依赖的工具。", flush=True)
     needed = {name for case in tests if case["expected_tool"] for name in case.get("expected_tools", [case["expected_tool"]])}
     if not needed.issubset(discovery.tools):
         raise RuntimeError(f"Suite tool names missing from catalog: {sorted(needed - discovery.tools.keys())}")

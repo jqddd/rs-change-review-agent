@@ -99,7 +99,12 @@ def assess(case, result):
     expected_tools = case.get("expected_tools", [expected])
     completed = result.get("status") == "completed" and bool(result.get("response", "").strip())
     if expected is None:
-        execution_passed = completed and not invocations and not events
+        # A silent controller is not evidence that it explained the missing input.
+        refusal = result.get("task_status") in {"unsupported","needs_input","needs_review"}
+        if "task_status" not in result:
+            refusal = any(word in result.get("response","") for word in
+                          ("缺少","无法","不能","不足","不支持","不具备","请提供","请补充","待人工核查","不满足"))
+        execution_passed = completed and not invocations and not events and refusal
     else:
         execution_passed = completed and successful == expected_tools and all(
             item["tool"] in expected_tools for item in invocations)

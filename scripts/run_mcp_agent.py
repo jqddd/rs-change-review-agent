@@ -24,6 +24,10 @@ def main():
     parser.add_argument("--list-tools", action="store_true", help="Real MCP discovery; no LLM or API key")
     parser.add_argument("--image-before", type=Path)
     parser.add_argument("--image-after", type=Path)
+    parser.add_argument("--m3-window", type=int, nargs=2, metavar=("X", "Y"),
+                        help="Verify the 256x256 T1 window at these pixel offsets")
+    parser.add_argument("--allow-m3-repair", action="store_true",
+                        help="Permit one full-coverage translation of T2 followed by fresh geometry and quality checks")
     parser.add_argument("--analysis-manifest", type=Path)
     parser.add_argument("--bundle",type=Path,help="Named local input groups for --multi-task")
     parser.add_argument("--update-manifest", type=Path, help="New observations for --adaptive S-CCD")
@@ -47,11 +51,24 @@ def main():
     workflow.add_argument("--review-scene", action="store_true", help="Run the managed Scene C RGB256 building workflow")
     workflow.add_argument("--review-goal", action="store_true", help="Use PNG/JPEG images and an explicit goal to propose a tool, verify its contract and execute")
     parser.add_argument("--dataset-id", default="", help="Declared dataset ID for the managed building workflow")
-    parser.add_argument("--routing-evidence", type=Path, help="Explicit experimental reference JSON for --review-building")
+    parser.add_argument("--routing-evidence", type=Path, help="Experimental reference JSON for --review-building or --review-scene")
+    parser.add_argument("--balanced-reference", action="store_true",
+                        help="Experimental local RGB256 building selection, one detector, no dataset hint")
+    parser.add_argument("--agent-reference", action="store_true",
+                        help="DeepSeek chooses a native RGB256 detector using reference cards and anonymous features")
+    parser.add_argument("--send-images", action="store_true",
+                        help="Also send both original images to DeepSeek in --agent-reference mode")
     parser.add_argument("--confirm-alignment", action="store_true",
                         help="Managed workflows: caller confirms pixel alignment if automatic verification is inconclusive")
     parser.add_argument("--allow-trial", action="store_true", help="Allow a compatible provisional model without local accuracy evidence")
     args = parser.parse_args()
+    if args.allow_m3_repair and args.m3_window is None:
+        parser.error("--allow-m3-repair requires --m3-window X Y")
+    if args.m3_window is not None:
+        if not (args.review_scene or (args.adaptive and args.check_inputs)):
+            parser.error("--m3-window needs --review-scene or --adaptive --check-inputs")
+        if min(args.m3_window) < 0 or args.confirm_alignment:
+            parser.error("Use nonnegative M3 offsets without --confirm-alignment")
     if args.bundle and not args.multi_task:
         parser.error("--bundle requires --multi-task")
     if args.multi_task:
@@ -88,13 +105,24 @@ def main():
         parser.error("--review-goal requires a budget of at least3 calls for profiling, precheck and detection")
     if args.max_calls is not None and args.max_calls < 1:
         parser.error("--max-calls must be positive")
-    if args.routing_evidence and not args.review_building:
-        parser.error("--routing-evidence requires --review-building")
+    if args.routing_evidence and not (args.review_building or args.review_scene):
+        parser.error("--routing-evidence requires --review-building or --review-scene")
+    if args.send_images and not args.agent_reference:
+        parser.error("--send-images requires --agent-reference")
+    if args.agent_reference and args.balanced_reference:
+        parser.error("Choose one of --agent-reference and --balanced-reference")
+    if args.balanced_reference or args.agent_reference:
+        if not args.review_building or args.dataset_id or args.allow_trial or args.routing_evidence or args.analysis_manifest:
+            parser.error("Reference selection requires --review-building and direct images without dataset or routing overrides")
+        if args.max_calls is not None and args.max_calls<4:
+            parser.error("Reference selection requires a budget of four MCP calls")
     max_calls = args.max_calls or (12 if args.multi_task else 14 if args.review_scene else 10 if args.check_inputs else 8 if args.review_building else 6)
     run_dir = args.output_dir.resolve() / (datetime.now().strftime("%Y%m%d-%H%M%S-") + uuid4().hex[:8])
     default_services = "all"
     if args.review_building:
         default_services = "domain_review,tinycd,tinycd_whu,changer_s2looking,snunet,bit,changeformer_levir,ddpm_cd,mci_road"
+    if args.balanced_reference or args.agent_reference:
+        default_services = "domain_review,tinycd,tinycd_whu"
     if args.review_scene:
         default_services = "scene_review,domain_review,tinycd,tinycd_whu"
     selection = args.services or default_services
@@ -125,7 +153,8 @@ def main():
         if args.check_inputs:
             from agent_framework.input_review import run_checked
             runner=run_checked
-            extra=dict(review_uniform=args.review_uniform)
+            extra=dict(review_uniform=args.review_uniform, m3_window=args.m3_window,
+                       allow_m3_repair=args.allow_m3_repair)
         else:
             runner = run_reviewed if args.review_uniform else run_adaptive
             extra=dict(manifest=args.analysis_manifest,update=args.update_manifest,state=args.state_path)
@@ -147,7 +176,9 @@ def main():
     if args.review_scene:
         from agent_framework.scene_review import run_scene_review
         review = run_scene_review(bridge, args.image_before, args.image_after, args.dataset_id,
-                                  max_calls=max_calls, confirm_alignment=args.confirm_alignment)
+                                  max_calls=max_calls, confirm_alignment=args.confirm_alignment,
+                                  m3_window=args.m3_window, allow_m3_repair=args.allow_m3_repair,
+                                  routing_evidence_path=args.routing_evidence or "")
         record = run_dir / "scene_review.json"
         record.write_text(json.dumps(review, ensure_ascii=False, indent=2), encoding="utf-8")
         print(f"复核状态 {review['status']}｜模型 {review['selected_tool']}｜原因 {review['reason']}｜记录 {record}")
@@ -156,7 +187,9 @@ def main():
         from agent_framework.building_review import run_building_review
         review = run_building_review(bridge, args.image_before, args.image_after, args.dataset_id, args.allow_trial,
                                      routing_evidence_path=args.routing_evidence or "",
-                                     confirm_alignment=args.confirm_alignment, max_calls=max_calls)
+                                     balanced_reference=args.balanced_reference,confirm_alignment=args.confirm_alignment,
+                                     choice_llm=DeepSeekChat(get_deepseek_key(),model=args.model) if args.agent_reference else None,
+                                     send_images=args.send_images,max_calls=max_calls)
         record = run_dir / "building_review.json"
         record.write_text(json.dumps(review, ensure_ascii=False, indent=2), encoding="utf-8")
         print(f"复核状态 {review['status']}｜模型 {review['selected_tool']}｜记录 {record}")

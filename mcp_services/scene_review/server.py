@@ -22,6 +22,8 @@ from algorithms.image_quality import ImageQualityInspector
 from algorithms.pair_grid.pair_grid import inspect_pair, restore_mask, tile_pair
 from algorithms.preprocess.inference import deblur, denoise, histogram_match
 from algorithms.registration import AlignmentInspector, PairRegistrar
+from algorithms.registration.target import evaluate, load_rgb, windows
+from agent_framework.m3_schedule import needs_grid
 from mcp_services.common import (InferenceResult, absolute_path, operation_directory,
                                  operation_result, sha256, validate_image)
 
@@ -60,11 +62,87 @@ def quality(image_before: str, image_after: str, output_dir: str) -> InferenceRe
                             artifacts=[artifact("quality_measurements", metrics)], warnings=report["limitations"])
 
 
+def _quality_gate(paths):
+    flags = ImageQualityInspector().inspect(*map(str, paths))["heuristic_flags"]
+    blocked = ("pair.insufficient_texture_for_sharpness_interpretation" in flags
+               or any(flag.endswith(".low_texture_or_constant") for flag in flags)
+               or any(f"pair.{phase}_has_lower_gradient_metrics" in flags and
+                      f"{phase}.low_laplacian_variance_screening" in flags
+                      for phase in ("before", "after")))
+    return flags, blocked
+
+
+def _target_alignment(a, b, x, y, allow_repair, output_dir, started):
+    grid = inspect_pair(a, b)
+    if (not grid["same_grid_metadata"] or any(
+            grid[key]["crs"] or any(value is not None for value in grid[key]["nodata"])
+            for key in ("before", "after"))):
+        raise ValueError("M3 window requires comparable, fully valid RGB pixel grids")
+    first, a_hash = load_rgb(a)
+    second, b_hash = load_rgb(b)
+    directory = operation_directory(output_dir, "target_alignment")
+    crop = windows(first, second, x, y)
+    originals = [directory / name for name in ("before.png", "after.png")]
+    for image, path in zip(crop, originals):
+        Image.fromarray(image).save(path)
+    flags, poor_quality = _quality_gate(originals)
+    if poor_quality:
+        result = dict(status="unknown", reason="quality_gate_failed", accepted=False, repaired=False,
+                      target=[x, y, 256, 256])
+        pair = None
+    else:
+        result, pair = evaluate(first, second, x, y, allow_repair=allow_repair)
+        if needs_grid(result["initial"]):
+            from algorithms.registration.estimate import estimate_grid
+            from algorithms.registration.structural import gray
+            result["initial"]["rigid"]["estimate_grid"] = estimate_grid(gray(crop[0]), gray(crop[1]))
+            result["grid_schedule"] = "measured"
+        elif result["initial"]["status"] == "unknown":
+            result["grid_schedule"] = "skipped_unchangeable_decision"
+    result.update(source_sha256=[a_hash, b_hash], quality_flags=flags, allow_repair=allow_repair)
+    artifacts = []
+    if pair is not None:
+        path_a, path_b = originals
+        if result["repaired"]:
+            path_b = directory / "corrected.png"
+            Image.fromarray(pair[1]).save(path_b)
+            flags, blocked = _quality_gate([path_a, path_b])
+            result["recheck_quality_flags"] = flags
+            if blocked:
+                result.update(accepted=False, repaired=False, status="unknown",
+                              reason="repair_quality_gate_failed")
+                pair = None
+    if pair is not None:
+        result["verified_sha256"] = [sha256(path_a), sha256(path_b)]
+        artifacts.extend([artifact("verified_before", path_a), artifact("verified_after", path_b)])
+    warnings = ["Geometry only. Verify provenance and task suitability independently."]
+    if result["repaired"]:
+        result.update(reference_grid="T1", detection_gain_verified=False)
+        warnings.append("T2 was resampled onto the T1 grid. Boundaries may move. "
+                        "Geometric verification does not establish a gain in detection accuracy.")
+    if [sha256(a), sha256(b)] != result["source_sha256"]:
+        raise ValueError("Parent image changed while measuring geometry")
+    evidence = directory / "geometry.json"
+    evidence.write_text(json.dumps(result, allow_nan=False, indent=2), encoding="utf-8")
+    artifacts.append(artifact("geometry_evidence", evidence))
+    summary = {k: v for k, v in result.items() if k not in ("initial", "recheck")}
+    return operation_result(directory, "target_alignment", summary, started, artifacts=artifacts, warnings=warnings)
+
+
 @mcp.tool(name="rs_check_image_alignment", annotations=ARTIFACTS)
-def alignment(image_before: str, image_after: str, output_dir: str) -> InferenceResult:
-    """Inspect overall pixel translation in near-aligned RGB256 PNG/JPEG using phase correlation."""
+def alignment(image_before: str, image_after: str, output_dir: str,
+              target_x: int | None = None, target_y: int | None = None,
+              allow_repair: bool = False) -> InferenceResult:
+    """Inspect RGB256 translation. With both T1 window offsets, verify a native 256x256 RGB PNG/JPEG
+    target. Only set allow_repair when a single full-support T2 translation is permitted. Inspect
+    diagnostics.accepted before using verified_before/verified_after. Never infers source identity.
+    """
     started = perf_counter()
     a, b = local(image_before, "image_before"), local(image_after, "image_after")
+    if target_x is not None or target_y is not None or allow_repair:
+        if target_x is None or target_y is None:
+            raise ValueError("M3 requires both target_x and target_y")
+        return _target_alignment(a, b, target_x, target_y, allow_repair, output_dir, started)
     result = AlignmentInspector().inspect(a, b)
     return emit("image_alignment", output_dir, result, started)
 

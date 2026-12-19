@@ -8,6 +8,7 @@ from unittest.mock import Mock
 from agent_framework.adaptive import (run_adaptive,sha,SELECT,INIT,UPDATE,POINT,AUTO,
                                       M3C2,shortlist,steps,Stop)
 from agent_framework.tool_selection import manifest_checks
+from agent_framework.routing_evaluation import assess
 
 
 def intent(task='T01',operation='detect',requirement='standard'):
@@ -133,3 +134,8 @@ class AdaptiveTests(unittest.TestCase):
     def test_null_point(self):
         _,missing,_=manifest_checks({'point':None},{'signature':{}},self.data,'point')
         self.assertIn('point.x',missing)
+
+    def test_guard_legacy_refusal(self):
+        result=assess(dict(id='missing_after',expected_tool=None),dict(status='completed',
+                      response='成功检测出了23处变化。',events=[],invocations=[]))
+        self.assertFalse(result['strict_passed'])

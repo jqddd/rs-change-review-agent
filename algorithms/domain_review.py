@@ -9,6 +9,8 @@ from rasterio.enums import Resampling
 
 from algorithms.registration.inference import AlignmentInspector
 from algorithms.registration.feature_translation import inspect_feature_translation
+from algorithms.registration.structural import gray, inspect as inspect_geometry
+from algorithms.registration.target import load_rgb
 from evaluation.core import counts, metrics, semantic_metrics, sha256_file
 
 FEATURES = ("brightness", "contrast", "entropy", "texture")
@@ -96,6 +98,22 @@ def profile_pair(before, after, check_alignment=True):
             alignment = {**alignment, "feature_check": fallback}
             if fallback["status"] in {"misaligned", "refused"}:
                 alignment.update(status=fallback["status"], reason=fallback["reason"], method=fallback["method"])
+            if alignment["status"] == "unknown":
+                # Re-measure the actual pixels. A window flag or user assertion
+                # must never turn an inconclusive geometric result into success.
+                try:
+                    planes = [gray(load_rgb(Path(s["path"]), s["sha256"])[0]) for s in (a, b)]
+                except ValueError:
+                    alignment["structural_check"] = {"status": "unknown", "reason": "unsupported_rgb_grid"}
+                else:
+                    geometry = inspect_geometry(*planes)
+                    details = {k: geometry[k] for k in ("status", "reason", "method", "alignment_verified")}
+                    alignment["structural_check"] = dict(
+                        details, landmarks=geometry["rigid"]["landmark_source"],
+                        anchors=len(geometry["rigid"]["anchors"]),
+                        phase_status=geometry["phase"]["status"], rigid_status=geometry["rigid"]["status"])
+                    if geometry["status"] != "unknown":
+                        alignment.update(details)
     grid_matches = None
     if a["crs"] and b["crs"]:
         grid_matches = a["crs"] == b["crs"] and a["size"] == b["size"] and a["transform"] == b["transform"]
