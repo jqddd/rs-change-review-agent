@@ -20,8 +20,9 @@
 服务端部署目录须位于上传目录之外，仅由部署方写入。将服务参数 --web-config 和 --sha256 一起更新，在新会话中加载。回退时同时去掉 references 和 screening_deployment，重新核对配置摘要并重启服务。筛查模板只提供检查服务及候选后端资料。未登记请求生成独立 ID，原模板的登记、图像与授权不会转给新图。
 
 - root/fingerprints.sqlite 保存有序 T1、T2 文件哈希及数据域提示。运行 `python -m scripts.build_fingerprints <inventory.csv> <root>/fingerprints.sqlite` 建库或增量更新。未核原件、冲突或查不到时仍检索图像特征。
-- root/features 保存 manifest.json、stats.npz、dino.npz。用 `python -m scripts.build_domain_features --help` 查看构建参数。清单引用本机统计解释器、可信特征源码和 DINO 权重，搬机需重新绑定并批准新摘要。两层进程各自验证清单，单项不可用时保留另一项。当前实验配置为八域各十对，扩域需要更新域列表、数量检查及别名后重建。
-- 模型历史来自现有注册表。只返回工具、权重、参考用途核对一致的记录。历史分数是局部样本变化类 F1，地理与训练重叠未确认，空列表表示没有合格记录。
+- root/features 保存 manifest.json、stats.npz、dino.npz。按[参考库迁移说明](../examples/scene_c/references/README.md)选择 v1 八域或 v2 九域，每域各十对。原始八域清单的重建仍用 `scripts.build_domain_features`。扩展版保留旧 80 行，核对父模板、增量顺序、分域计数、特征源码和两份矩阵的摘要。机器或部署目录变动后重新绑定并批准本地清单。检索时两个进程各自检查清单，单项失败保留另一项。
+- 模型历史包含注册表中的合格参考和原有固定子集成绩。v2 还从受信任的清单读取 ValaisCD 验证成绩，仅投影给本次已部署、工具和权重及训练域一致的后端。登记来源或唯一已核命中确定查询域，其他情形用 stats 和 dino 各自前两名的并集。固定子集仍单列在 historical_benchmarks。空列表表示没有合格证据。分数是局部样本变化类 F1，不能外推到新图，完整训练重叠情况未知。
+- 精确匹配使用原件字节。TIFF 无损转 PNG 也会改变文件摘要。图像特征只看解码后按时序排列的双期 RGB。版本变更会改变统计归一化尺度，请在同版本同方法内比较距离。指纹、相似度及历史成绩均不授予执行权限，也不能绕过 geometry。
 
 ## Agent 使用规则
 

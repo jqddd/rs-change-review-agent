@@ -1,0 +1,253 @@
+{
+  "template_sha256": "e17adbdc9dd3c0b1245f7bba4f401d75b34b4fefdd72ba914e38d6c52362a023",
+  "pilot_files_rechecked": 96,
+  "test_sha256": "c1631eaef3495a88139a62f36453633f81c1f7591d9cc79663a9fe4f8213dae4",
+  "exclusions": {
+    "historical_test": 128
+  },
+  "overlap_reference": 0,
+  "retrieval_all": {
+    "n": 3106,
+    "same_top1": 1966,
+    "both_top1": 1937,
+    "either_top1": 2876,
+    "any_top2": 3077,
+    "stats_top1": 2604,
+    "stats_top2": 2899,
+    "dino_top1": 2209,
+    "dino_top2": 2843
+  },
+  "retrieval_after_pilot": {
+    "n": 3074,
+    "same_top1": 1948,
+    "both_top1": 1919,
+    "either_top1": 2845,
+    "any_top2": 3045,
+    "stats_top1": 2575,
+    "stats_top2": 2869,
+    "dino_top1": 2189,
+    "dino_top2": 2814
+  },
+  "query_ids_sha256": "f68d8990010482d89f4a805ce77e868a8dc1b8dc84f49feb8da0fa25146bfaa7",
+  "detector_query_ids_sha256": "0b9937d060bec7d58a1c4dcbf29d2d59d59c8ca7f7a5df738f11ac3f8ddb5ba7",
+  "evaluation_only": {
+    "overall": {
+      "tinycd": {
+        "n": 3074,
+        "tool": "rs_tinycd_detect_buildings",
+        "training_domain": "levir",
+        "checkpoint_sha256": "743645b87199c96bd0c3271ae5df6f0918b3f1d84618dfb9396843ca08ee4a3e",
+        "valid_pixels": 201457664,
+        "tp": 23955,
+        "fp": 80789,
+        "fn": 340501,
+        "tn": 201012419,
+        "change_f1": 0.10210997442455243
+      },
+      "tinycd_whu": {
+        "n": 3074,
+        "tool": "rs_tinycd_whu_detect_buildings",
+        "training_domain": "whu",
+        "checkpoint_sha256": "13759cd8ccaa1397ad086a848f6d306ccc51df1ae468aecdfc2a7722fc5a8fb4",
+        "valid_pixels": 201457664,
+        "tp": 43154,
+        "fp": 427013,
+        "fn": 321302,
+        "tn": 200666195,
+        "change_f1": 0.10340956335974447
+      },
+      "mci": {
+        "n": 3074,
+        "tool": "mci_detect_building_change",
+        "training_domain": "levir-mci",
+        "checkpoint_sha256": "34c6926342c40fdd6d50b43d50257cb46cb6b61763448de9ee551828a64b3eb9",
+        "valid_pixels": 201457664,
+        "tp": 44858,
+        "fp": 144265,
+        "fn": 319598,
+        "tn": 200948943,
+        "change_f1": 0.16206539626683816
+      }
+    },
+    "both_top1": {
+      "tinycd": {
+        "n": 1919,
+        "tool": "rs_tinycd_detect_buildings",
+        "training_domain": "levir",
+        "checkpoint_sha256": "743645b87199c96bd0c3271ae5df6f0918b3f1d84618dfb9396843ca08ee4a3e",
+        "valid_pixels": 125763584,
+        "tp": 10449,
+        "fp": 29643,
+        "fn": 190873,
+        "tn": 125532619,
+        "change_f1": 0.08656498794601804
+      },
+      "tinycd_whu": {
+        "n": 1919,
+        "tool": "rs_tinycd_whu_detect_buildings",
+        "training_domain": "whu",
+        "checkpoint_sha256": "13759cd8ccaa1397ad086a848f6d306ccc51df1ae468aecdfc2a7722fc5a8fb4",
+        "valid_pixels": 125763584,
+        "tp": 21903,
+        "fp": 276055,
+        "fn": 179419,
+        "tn": 125286207,
+        "change_f1": 0.08773834321422849
+      },
+      "mci": {
+        "n": 1919,
+        "tool": "mci_detect_building_change",
+        "training_domain": "levir-mci",
+        "checkpoint_sha256": "34c6926342c40fdd6d50b43d50257cb46cb6b61763448de9ee551828a64b3eb9",
+        "valid_pixels": 125763584,
+        "tp": 21398,
+        "fp": 66359,
+        "fn": 179924,
+        "tn": 125495903,
+        "change_f1": 0.14804257659670886
+      }
+    },
+    "any_top2": {
+      "tinycd": {
+        "n": 3045,
+        "tool": "rs_tinycd_detect_buildings",
+        "training_domain": "levir",
+        "checkpoint_sha256": "743645b87199c96bd0c3271ae5df6f0918b3f1d84618dfb9396843ca08ee4a3e",
+        "valid_pixels": 199557120,
+        "tp": 23955,
+        "fp": 80639,
+        "fn": 340501,
+        "tn": 199112025,
+        "change_f1": 0.10214262871762073
+      },
+      "tinycd_whu": {
+        "n": 3045,
+        "tool": "rs_tinycd_whu_detect_buildings",
+        "training_domain": "whu",
+        "checkpoint_sha256": "13759cd8ccaa1397ad086a848f6d306ccc51df1ae468aecdfc2a7722fc5a8fb4",
+        "valid_pixels": 199557120,
+        "tp": 43154,
+        "fp": 426631,
+        "fn": 321302,
+        "tn": 198766033,
+        "change_f1": 0.10345691472847775
+      },
+      "mci": {
+        "n": 3045,
+        "tool": "mci_detect_building_change",
+        "training_domain": "levir-mci",
+        "checkpoint_sha256": "34c6926342c40fdd6d50b43d50257cb46cb6b61763448de9ee551828a64b3eb9",
+        "valid_pixels": 199557120,
+        "tp": 44858,
+        "fp": 138098,
+        "fn": 319598,
+        "tn": 199054566,
+        "change_f1": 0.1638911825097002
+      }
+    }
+  },
+  "original_validation_sha256": "709546544035a7c6158e9fe742e588a434839445b348e4cea09fadea6e10871e",
+  "levir_control": {
+    "stats": {
+      "n": 57,
+      "query_order_sha256": "507e4e40061011a9c64d26d5eeb2f3ae0a020e5f731c6f5498249f3fce2abcc6",
+      "before": {
+        "n": 57,
+        "top1": 21,
+        "top2": 36,
+        "median_rank": 2.0
+      },
+      "after": {
+        "n": 57,
+        "top1": 20,
+        "top2": 34,
+        "median_rank": 2.0
+      },
+      "valaiscd_top1": 2,
+      "valaiscd_top2": 5,
+      "changed_top1": 2,
+      "excluded": {
+        "encoded_png_match": 65,
+        "repeated_pixels": 5,
+        "registered_demo": 1
+      }
+    },
+    "dino": {
+      "n": 57,
+      "query_order_sha256": "507e4e40061011a9c64d26d5eeb2f3ae0a020e5f731c6f5498249f3fce2abcc6",
+      "before": {
+        "n": 57,
+        "top1": 13,
+        "top2": 30,
+        "median_rank": 2.0
+      },
+      "after": {
+        "n": 57,
+        "top1": 13,
+        "top2": 26,
+        "median_rank": 3.0
+      },
+      "valaiscd_top1": 1,
+      "valaiscd_top2": 6,
+      "changed_top1": 1,
+      "excluded": {
+        "encoded_png_match": 65,
+        "repeated_pixels": 5,
+        "registered_demo": 1
+      }
+    },
+    "joint": {
+      "n": 57,
+      "both_top1": 0,
+      "either_top1": 3,
+      "any_top2": 11
+    }
+  },
+  "legacy_leave_one_out": {
+    "stats": {
+      "v1": {
+        "n": 80,
+        "top1": 45,
+        "top2": 65,
+        "median_rank": 1.0
+      },
+      "v2": {
+        "n": 80,
+        "top1": 45,
+        "top2": 63,
+        "median_rank": 1.0
+      },
+      "changed_top1": 1
+    },
+    "dino": {
+      "v1": {
+        "n": 80,
+        "top1": 42,
+        "top2": 57,
+        "median_rank": 1.0
+      },
+      "v2": {
+        "n": 80,
+        "top1": 41,
+        "top2": 56,
+        "median_rank": 1.0
+      },
+      "changed_top1": 3
+    }
+  },
+  "test_group": "Martigny",
+  "source_revision": "dbf58176968d17c964cfda960a314b243f73ca8b",
+  "task": "building_change",
+  "window": [
+    0,
+    0,
+    256,
+    256
+  ],
+  "labels": {
+    "unchanged": 0,
+    "change": 1,
+    "ignore": 255
+  },
+  "use": "offline_evaluation_only_no_routing_no_delivery"
+}

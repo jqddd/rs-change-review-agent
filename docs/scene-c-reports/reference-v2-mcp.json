@@ -1,0 +1,2172 @@
+{
+  "transport": "Scene C MCP stdio --web-config",
+  "llm_called": false,
+  "tools": [
+    "start",
+    "inspect",
+    "geometry",
+    "detect",
+    "review",
+    "statistics",
+    "diagnose"
+  ],
+  "registered_source": "public LEVIR-CD test_7 256x256 crop",
+  "fixture_policy": "separate temporary databases",
+  "cases": {
+    "registered_estimate": {
+      "steps": [
+        {
+          "tool": "start",
+          "reason": "web_job_started",
+          "outcome": "incomplete"
+        },
+        {
+          "tool": "inspect",
+          "reason": "inputs_inspected",
+          "outcome": "incomplete",
+          "quality": "normal",
+          "valid_pixels": 65536,
+          "backends": [
+            "tinycd"
+          ]
+        },
+        {
+          "tool": "geometry",
+          "reason": "target_eligible",
+          "outcome": "incomplete",
+          "backends": [
+            "tinycd"
+          ],
+          "delivery_kind": "estimate",
+          "coverage": 65536
+        },
+        {
+          "tool": "detect",
+          "reason": "candidate_detected",
+          "outcome": "incomplete",
+          "selected_backend": "tinycd"
+        },
+        {
+          "tool": "review",
+          "reason": "mask_reviewed",
+          "outcome": "incomplete"
+        },
+        {
+          "tool": "statistics",
+          "reason": "delivered",
+          "outcome": "estimate",
+          "valid_pixels": 65536,
+          "changed_pixels": 9106,
+          "region_count": 10,
+          "public_delivery": true
+        }
+      ],
+      "rspi_local_report": true,
+      "matches_v1_decision_and_mask_if_issued": true,
+      "fingerprint": "miss",
+      "registered": true
+    },
+    "registered_strict": {
+      "steps": [
+        {
+          "tool": "start",
+          "reason": "web_job_started",
+          "outcome": "incomplete"
+        },
+        {
+          "tool": "inspect",
+          "reason": "inputs_inspected",
+          "outcome": "incomplete",
+          "quality": "normal",
+          "valid_pixels": 65536,
+          "backends": [
+            "tinycd"
+          ]
+        },
+        {
+          "tool": "geometry",
+          "reason": "geometry_unknown",
+          "outcome": "diagnosis",
+          "public_delivery": false
+        }
+      ],
+      "rspi_local_report": false,
+      "matches_v1_decision_and_mask_if_issued": true,
+      "fingerprint": "miss",
+      "registered": true
+    },
+    "registered_reversed": {
+      "steps": [
+        {
+          "tool": "start",
+          "reason": "not_temporal_pair",
+          "outcome": "diagnosis",
+          "public_delivery": false
+        }
+      ],
+      "rspi_local_report": false,
+      "matches_v1_decision_and_mask_if_issued": true
+    },
+    "miss_conflicting_geometry": {
+      "steps": [
+        {
+          "tool": "start",
+          "reason": "web_job_started",
+          "outcome": "incomplete"
+        },
+        {
+          "tool": "inspect",
+          "reason": "inputs_inspected",
+          "outcome": "incomplete",
+          "quality": "normal",
+          "valid_pixels": 65536,
+          "backends": [
+            "mci",
+            "tinycd",
+            "tinycd_whu"
+          ]
+        },
+        {
+          "tool": "geometry",
+          "reason": "geometry_conflict",
+          "outcome": "diagnosis",
+          "public_delivery": false,
+          "selected_backend": "mci"
+        }
+      ],
+      "rspi_local_report": false,
+      "matches_v1_decision_and_mask_if_issued": true,
+      "fingerprint": "miss",
+      "registered": false
+    },
+    "miss_disagreement": {
+      "steps": [
+        {
+          "tool": "start",
+          "reason": "web_job_started",
+          "outcome": "incomplete"
+        },
+        {
+          "tool": "inspect",
+          "reason": "inputs_inspected",
+          "outcome": "incomplete",
+          "quality": "normal",
+          "valid_pixels": 65536,
+          "backends": [
+            "mci",
+            "tinycd",
+            "tinycd_whu"
+          ]
+        },
+        {
+          "tool": "geometry",
+          "reason": "target_eligible",
+          "outcome": "incomplete",
+          "backends": [
+            "tinycd_whu"
+          ],
+          "delivery_kind": "estimate",
+          "coverage": 65536,
+          "selected_backend": "tinycd_whu"
+        },
+        {
+          "tool": "detect",
+          "reason": "candidate_detected",
+          "outcome": "incomplete",
+          "selected_backend": "tinycd_whu"
+        },
+        {
+          "tool": "review",
+          "reason": "mask_reviewed",
+          "outcome": "incomplete"
+        },
+        {
+          "tool": "statistics",
+          "reason": "delivered",
+          "outcome": "estimate",
+          "valid_pixels": 65536,
+          "changed_pixels": 0,
+          "region_count": 0,
+          "public_delivery": true
+        }
+      ],
+      "rspi_local_report": true,
+      "matches_v1_decision_and_mask_if_issued": true,
+      "fingerprint": "miss",
+      "registered": false
+    },
+    "miss_agreement": {
+      "steps": [
+        {
+          "tool": "start",
+          "reason": "web_job_started",
+          "outcome": "incomplete"
+        },
+        {
+          "tool": "inspect",
+          "reason": "inputs_inspected",
+          "outcome": "incomplete",
+          "quality": "normal",
+          "valid_pixels": 65536,
+          "backends": [
+            "mci",
+            "tinycd",
+            "tinycd_whu"
+          ]
+        },
+        {
+          "tool": "geometry",
+          "reason": "target_eligible",
+          "outcome": "incomplete",
+          "backends": [
+            "mci"
+          ],
+          "delivery_kind": "estimate",
+          "coverage": 65536,
+          "selected_backend": "mci"
+        },
+        {
+          "tool": "detect",
+          "reason": "candidate_detected",
+          "outcome": "incomplete",
+          "selected_backend": "mci"
+        },
+        {
+          "tool": "review",
+          "reason": "mask_reviewed",
+          "outcome": "incomplete"
+        },
+        {
+          "tool": "statistics",
+          "reason": "delivered",
+          "outcome": "estimate",
+          "valid_pixels": 65536,
+          "changed_pixels": 0,
+          "region_count": 0,
+          "public_delivery": true
+        }
+      ],
+      "rspi_local_report": true,
+      "fingerprint": "miss",
+      "registered": false
+    },
+    "verified": {
+      "steps": [
+        {
+          "tool": "start",
+          "reason": "web_job_started",
+          "outcome": "incomplete"
+        },
+        {
+          "tool": "inspect",
+          "reason": "inputs_inspected",
+          "outcome": "incomplete",
+          "quality": "normal",
+          "valid_pixels": 65536,
+          "backends": [
+            "mci",
+            "tinycd",
+            "tinycd_whu"
+          ]
+        },
+        {
+          "tool": "geometry",
+          "reason": "target_eligible",
+          "outcome": "incomplete",
+          "backends": [
+            "mci"
+          ],
+          "delivery_kind": "estimate",
+          "coverage": 65536,
+          "selected_backend": "mci"
+        },
+        {
+          "tool": "detect",
+          "reason": "candidate_detected",
+          "outcome": "incomplete",
+          "selected_backend": "mci"
+        },
+        {
+          "tool": "review",
+          "reason": "mask_reviewed",
+          "outcome": "incomplete"
+        },
+        {
+          "tool": "statistics",
+          "reason": "delivered",
+          "outcome": "estimate",
+          "valid_pixels": 65536,
+          "changed_pixels": 0,
+          "region_count": 0,
+          "public_delivery": true
+        }
+      ],
+      "rspi_local_report": true,
+      "fingerprint": "verified_files",
+      "registered": false
+    },
+    "verified_inspection": {
+      "steps": [
+        {
+          "tool": "start",
+          "reason": "web_job_started",
+          "outcome": "incomplete"
+        },
+        {
+          "tool": "inspect",
+          "reason": "inputs_inspected",
+          "outcome": "incomplete",
+          "quality": "normal",
+          "valid_pixels": 65536,
+          "backends": [
+            "mci",
+            "tinycd",
+            "tinycd_whu"
+          ]
+        },
+        {
+          "tool": "diagnose",
+          "reason": "diagnosis_requested",
+          "outcome": "diagnosis",
+          "public_delivery": false
+        }
+      ],
+      "rspi_local_report": false,
+      "fingerprint": "verified_files",
+      "registered": false
+    },
+    "original_reversed": {
+      "steps": [
+        {
+          "tool": "start",
+          "reason": "web_job_started",
+          "outcome": "incomplete"
+        },
+        {
+          "tool": "inspect",
+          "reason": "inputs_inspected",
+          "outcome": "incomplete",
+          "quality": "normal",
+          "valid_pixels": 65536,
+          "backends": [
+            "mci",
+            "tinycd",
+            "tinycd_whu"
+          ]
+        },
+        {
+          "tool": "diagnose",
+          "reason": "diagnosis_requested",
+          "outcome": "diagnosis",
+          "public_delivery": false
+        }
+      ],
+      "rspi_local_report": false,
+      "fingerprint": "miss",
+      "registered": false
+    },
+    "reencoded_png": {
+      "steps": [
+        {
+          "tool": "start",
+          "reason": "web_job_started",
+          "outcome": "incomplete"
+        },
+        {
+          "tool": "inspect",
+          "reason": "inputs_inspected",
+          "outcome": "incomplete",
+          "quality": "normal",
+          "valid_pixels": 65536,
+          "backends": [
+            "mci",
+            "tinycd",
+            "tinycd_whu"
+          ]
+        },
+        {
+          "tool": "diagnose",
+          "reason": "diagnosis_requested",
+          "outcome": "diagnosis",
+          "public_delivery": false
+        }
+      ],
+      "rspi_local_report": false,
+      "fingerprint": "miss",
+      "registered": false
+    },
+    "index_fixture": {
+      "steps": [
+        {
+          "tool": "start",
+          "reason": "web_job_started",
+          "outcome": "incomplete"
+        },
+        {
+          "tool": "inspect",
+          "reason": "inputs_inspected",
+          "outcome": "incomplete",
+          "quality": "normal",
+          "valid_pixels": 65536,
+          "backends": [
+            "mci",
+            "tinycd",
+            "tinycd_whu"
+          ]
+        },
+        {
+          "tool": "diagnose",
+          "reason": "diagnosis_requested",
+          "outcome": "diagnosis",
+          "public_delivery": false
+        }
+      ],
+      "rspi_local_report": false,
+      "fingerprint": "index_only",
+      "registered": false
+    },
+    "conflicting_fixture": {
+      "steps": [
+        {
+          "tool": "start",
+          "reason": "web_job_started",
+          "outcome": "incomplete"
+        },
+        {
+          "tool": "inspect",
+          "reason": "inputs_inspected",
+          "outcome": "incomplete",
+          "quality": "normal",
+          "valid_pixels": 65536,
+          "backends": [
+            "mci",
+            "tinycd",
+            "tinycd_whu"
+          ]
+        },
+        {
+          "tool": "diagnose",
+          "reason": "diagnosis_requested",
+          "outcome": "diagnosis",
+          "public_delivery": false
+        }
+      ],
+      "rspi_local_report": false,
+      "fingerprint": "ambiguous",
+      "registered": false
+    },
+    "verified_nonempty_probe_1": {
+      "steps": [
+        {
+          "tool": "start",
+          "reason": "web_job_started",
+          "outcome": "incomplete"
+        },
+        {
+          "tool": "inspect",
+          "reason": "inputs_inspected",
+          "outcome": "incomplete",
+          "quality": "normal",
+          "valid_pixels": 65536,
+          "backends": [
+            "mci",
+            "tinycd",
+            "tinycd_whu"
+          ]
+        },
+        {
+          "tool": "geometry",
+          "reason": "geometry_conflict",
+          "outcome": "diagnosis",
+          "public_delivery": false,
+          "selected_backend": "mci"
+        }
+      ],
+      "fingerprint": "verified_files",
+      "registered": false,
+      "rspi_local_report": false,
+      "model_advice_same_as": "verified",
+      "mask_matches_direct_detector_if_issued": null
+    },
+    "verified_nonempty_probe_2": {
+      "steps": [
+        {
+          "tool": "start",
+          "reason": "web_job_started",
+          "outcome": "incomplete"
+        },
+        {
+          "tool": "inspect",
+          "reason": "inputs_inspected",
+          "outcome": "incomplete",
+          "quality": "normal",
+          "valid_pixels": 65536,
+          "backends": [
+            "mci",
+            "tinycd",
+            "tinycd_whu"
+          ]
+        },
+        {
+          "tool": "geometry",
+          "reason": "geometry_conflict",
+          "outcome": "diagnosis",
+          "public_delivery": false,
+          "selected_backend": "mci"
+        }
+      ],
+      "fingerprint": "verified_files",
+      "registered": false,
+      "rspi_local_report": false,
+      "model_advice_same_as": "verified",
+      "mask_matches_direct_detector_if_issued": null
+    },
+    "verified_nonempty_probe_3": {
+      "steps": [
+        {
+          "tool": "start",
+          "reason": "web_job_started",
+          "outcome": "incomplete"
+        },
+        {
+          "tool": "inspect",
+          "reason": "inputs_inspected",
+          "outcome": "incomplete",
+          "quality": "normal",
+          "valid_pixels": 65536,
+          "backends": [
+            "mci",
+            "tinycd",
+            "tinycd_whu"
+          ]
+        },
+        {
+          "tool": "geometry",
+          "reason": "geometry_misaligned",
+          "outcome": "diagnosis",
+          "public_delivery": false,
+          "selected_backend": "mci"
+        }
+      ],
+      "fingerprint": "verified_files",
+      "registered": false,
+      "rspi_local_report": false,
+      "model_advice_same_as": "verified",
+      "mask_matches_direct_detector_if_issued": null
+    },
+    "verified_nonempty_probe_4": {
+      "steps": [
+        {
+          "tool": "start",
+          "reason": "web_job_started",
+          "outcome": "incomplete"
+        },
+        {
+          "tool": "inspect",
+          "reason": "inputs_inspected",
+          "outcome": "incomplete",
+          "quality": "normal",
+          "valid_pixels": 65536,
+          "backends": [
+            "mci",
+            "tinycd",
+            "tinycd_whu"
+          ]
+        },
+        {
+          "tool": "geometry",
+          "reason": "layout_unconfirmed",
+          "outcome": "diagnosis",
+          "public_delivery": false,
+          "selected_backend": "mci"
+        }
+      ],
+      "fingerprint": "verified_files",
+      "registered": false,
+      "rspi_local_report": false,
+      "model_advice_same_as": "verified",
+      "mask_matches_direct_detector_if_issued": null
+    },
+    "verified_nonempty_probe_5": {
+      "steps": [
+        {
+          "tool": "start",
+          "reason": "web_job_started",
+          "outcome": "incomplete"
+        },
+        {
+          "tool": "inspect",
+          "reason": "inputs_inspected",
+          "outcome": "incomplete",
+          "quality": "normal",
+          "valid_pixels": 65536,
+          "backends": [
+            "mci",
+            "tinycd",
+            "tinycd_whu"
+          ]
+        },
+        {
+          "tool": "geometry",
+          "reason": "target_eligible",
+          "outcome": "incomplete",
+          "backends": [
+            "mci"
+          ],
+          "delivery_kind": "estimate",
+          "coverage": 65536,
+          "selected_backend": "mci"
+        },
+        {
+          "tool": "detect",
+          "reason": "candidate_detected",
+          "outcome": "incomplete",
+          "selected_backend": "mci"
+        },
+        {
+          "tool": "review",
+          "reason": "mask_reviewed",
+          "outcome": "incomplete"
+        },
+        {
+          "tool": "statistics",
+          "reason": "delivered",
+          "outcome": "estimate",
+          "valid_pixels": 65536,
+          "changed_pixels": 93,
+          "region_count": 2,
+          "public_delivery": true
+        }
+      ],
+      "fingerprint": "verified_files",
+      "registered": false,
+      "rspi_local_report": true,
+      "model_advice_same_as": "verified",
+      "mask_matches_direct_detector_if_issued": true
+    },
+    "verified_nonempty_probe_6": {
+      "steps": [
+        {
+          "tool": "start",
+          "reason": "web_job_started",
+          "outcome": "incomplete"
+        },
+        {
+          "tool": "inspect",
+          "reason": "inputs_inspected",
+          "outcome": "incomplete",
+          "quality": "risk",
+          "valid_pixels": 65536,
+          "backends": [
+            "mci",
+            "tinycd",
+            "tinycd_whu"
+          ]
+        },
+        {
+          "tool": "geometry",
+          "reason": "layout_unconfirmed",
+          "outcome": "diagnosis",
+          "public_delivery": false,
+          "selected_backend": "mci"
+        }
+      ],
+      "fingerprint": "verified_files",
+      "registered": false,
+      "rspi_local_report": false,
+      "model_advice_same_as": "verified",
+      "mask_matches_direct_detector_if_issued": null
+    },
+    "verified_nonempty_probe_7": {
+      "steps": [
+        {
+          "tool": "start",
+          "reason": "web_job_started",
+          "outcome": "incomplete"
+        },
+        {
+          "tool": "inspect",
+          "reason": "inputs_inspected",
+          "outcome": "incomplete",
+          "quality": "normal",
+          "valid_pixels": 65536,
+          "backends": [
+            "mci",
+            "tinycd",
+            "tinycd_whu"
+          ]
+        },
+        {
+          "tool": "geometry",
+          "reason": "geometry_conflict",
+          "outcome": "diagnosis",
+          "public_delivery": false,
+          "selected_backend": "mci"
+        }
+      ],
+      "fingerprint": "verified_files",
+      "registered": false,
+      "rspi_local_report": false,
+      "model_advice_same_as": "verified",
+      "mask_matches_direct_detector_if_issued": null
+    },
+    "verified_nonempty_probe_8": {
+      "steps": [
+        {
+          "tool": "start",
+          "reason": "web_job_started",
+          "outcome": "incomplete"
+        },
+        {
+          "tool": "inspect",
+          "reason": "inputs_inspected",
+          "outcome": "incomplete",
+          "quality": "normal",
+          "valid_pixels": 65536,
+          "backends": [
+            "mci",
+            "tinycd",
+            "tinycd_whu"
+          ]
+        },
+        {
+          "tool": "geometry",
+          "reason": "target_eligible",
+          "outcome": "incomplete",
+          "backends": [
+            "mci"
+          ],
+          "delivery_kind": "estimate",
+          "coverage": 65536,
+          "selected_backend": "mci"
+        },
+        {
+          "tool": "detect",
+          "reason": "candidate_detected",
+          "outcome": "incomplete",
+          "selected_backend": "mci"
+        },
+        {
+          "tool": "review",
+          "reason": "mask_reviewed",
+          "outcome": "incomplete"
+        },
+        {
+          "tool": "statistics",
+          "reason": "delivered",
+          "outcome": "estimate",
+          "valid_pixels": 65536,
+          "changed_pixels": 7,
+          "region_count": 1,
+          "public_delivery": true
+        }
+      ],
+      "fingerprint": "verified_files",
+      "registered": false,
+      "rspi_local_report": true,
+      "model_advice_same_as": "verified",
+      "mask_matches_direct_detector_if_issued": true
+    }
+  },
+  "inspect_model_advice": {
+    "registered_estimate": {
+      "registered": true,
+      "matches": [],
+      "unavailable": [],
+      "similarity": {
+        "stats": [],
+        "dino": []
+      },
+      "history": {
+        "tinycd": {
+          "training_domains": [
+            "levir"
+          ],
+          "references": [],
+          "historical_benchmarks": [
+            {
+              "domain": "whu",
+              "sample_count": 30,
+              "change_f1": 0.7418992054501975,
+              "evaluation_id": "dev16-fixed-excluding-quick-panel-whu",
+              "scope": "local_subset_only_overlap_unverified"
+            },
+            {
+              "domain": "egy-bcd",
+              "sample_count": 26,
+              "change_f1": 0.023204085627346657,
+              "evaluation_id": "dev16-fixed-excluding-quick-panel-egy",
+              "scope": "local_subset_only_overlap_unverified"
+            }
+          ]
+        }
+      },
+      "fingerprint": "miss"
+    },
+    "v1_miss_before_expansion": {
+      "registered": false,
+      "matches": [],
+      "unavailable": [],
+      "similarity": {
+        "stats": [
+          {
+            "dataset": "levir-mci",
+            "distance": 0.661345529697566
+          },
+          {
+            "dataset": "levirplus",
+            "distance": 0.6924730076675838
+          },
+          {
+            "dataset": "levir",
+            "distance": 0.7432586208804925
+          },
+          {
+            "dataset": "gz",
+            "distance": 1.4210278185644143
+          },
+          {
+            "dataset": "second",
+            "distance": 1.5446498889890128
+          },
+          {
+            "dataset": "s2looking",
+            "distance": 1.6392336374378282
+          },
+          {
+            "dataset": "fotbcd",
+            "distance": 1.7282561599240214
+          },
+          {
+            "dataset": "bandon",
+            "distance": 1.7551843007151633
+          }
+        ],
+        "dino": [
+          {
+            "dataset": "levir-mci",
+            "distance": 0.4132212928315847
+          },
+          {
+            "dataset": "levir",
+            "distance": 0.4585434876454497
+          },
+          {
+            "dataset": "levirplus",
+            "distance": 0.47169401807962674
+          },
+          {
+            "dataset": "fotbcd",
+            "distance": 0.5387378094615612
+          },
+          {
+            "dataset": "gz",
+            "distance": 0.549854945582118
+          },
+          {
+            "dataset": "s2looking",
+            "distance": 0.5562782092358611
+          },
+          {
+            "dataset": "bandon",
+            "distance": 0.5983185035876115
+          },
+          {
+            "dataset": "second",
+            "distance": 0.6127162345822752
+          }
+        ]
+      },
+      "history": {
+        "mci": {
+          "training_domains": [
+            "levir-mci"
+          ],
+          "references": [],
+          "historical_benchmarks": [
+            {
+              "domain": "whu",
+              "sample_count": 30,
+              "change_f1": 0.6696646081882726,
+              "evaluation_id": "dev16-fixed-excluding-quick-panel-whu",
+              "scope": "local_subset_only_overlap_unverified"
+            },
+            {
+              "domain": "egy-bcd",
+              "sample_count": 26,
+              "change_f1": 0.21072250849687535,
+              "evaluation_id": "dev16-fixed-excluding-quick-panel-egy",
+              "scope": "local_subset_only_overlap_unverified"
+            }
+          ]
+        },
+        "tinycd": {
+          "training_domains": [
+            "levir"
+          ],
+          "references": [
+            {
+              "domain": "levir-mci",
+              "sample_count": 24,
+              "change_f1": 0.9335125393285885,
+              "evaluation_id": "existing-entries-0",
+              "scope": "local_subset_only_overlap_unverified"
+            }
+          ],
+          "historical_benchmarks": [
+            {
+              "domain": "whu",
+              "sample_count": 30,
+              "change_f1": 0.7418992054501975,
+              "evaluation_id": "dev16-fixed-excluding-quick-panel-whu",
+              "scope": "local_subset_only_overlap_unverified"
+            },
+            {
+              "domain": "egy-bcd",
+              "sample_count": 26,
+              "change_f1": 0.023204085627346657,
+              "evaluation_id": "dev16-fixed-excluding-quick-panel-egy",
+              "scope": "local_subset_only_overlap_unverified"
+            }
+          ]
+        },
+        "tinycd_whu": {
+          "training_domains": [
+            "whu"
+          ],
+          "references": [
+            {
+              "domain": "levir-mci",
+              "sample_count": 24,
+              "change_f1": 0.6187562037406114,
+              "evaluation_id": "existing-entries-2",
+              "scope": "local_subset_only_overlap_unverified"
+            }
+          ]
+        }
+      },
+      "fingerprint": "miss"
+    },
+    "miss_conflicting_geometry": {
+      "registered": false,
+      "matches": [],
+      "unavailable": [],
+      "similarity": {
+        "stats": [
+          {
+            "dataset": "levir-mci",
+            "distance": 0.6668727718730398
+          },
+          {
+            "dataset": "levirplus",
+            "distance": 0.698122989320868
+          },
+          {
+            "dataset": "valaiscd",
+            "distance": 0.7389885844993948
+          },
+          {
+            "dataset": "levir",
+            "distance": 0.7475035922825068
+          },
+          {
+            "dataset": "gz",
+            "distance": 1.4157220845085046
+          },
+          {
+            "dataset": "second",
+            "distance": 1.5519268118604965
+          },
+          {
+            "dataset": "s2looking",
+            "distance": 1.6441479823952978
+          },
+          {
+            "dataset": "fotbcd",
+            "distance": 1.7279910905323699
+          },
+          {
+            "dataset": "bandon",
+            "distance": 1.7458507292759764
+          }
+        ],
+        "dino": [
+          {
+            "dataset": "valaiscd",
+            "distance": 0.3227463741672614
+          },
+          {
+            "dataset": "levir-mci",
+            "distance": 0.4132212928315847
+          },
+          {
+            "dataset": "levir",
+            "distance": 0.4585434876454497
+          },
+          {
+            "dataset": "levirplus",
+            "distance": 0.47169401807962674
+          },
+          {
+            "dataset": "fotbcd",
+            "distance": 0.5387378094615612
+          },
+          {
+            "dataset": "gz",
+            "distance": 0.549854945582118
+          },
+          {
+            "dataset": "s2looking",
+            "distance": 0.5562782092358611
+          },
+          {
+            "dataset": "bandon",
+            "distance": 0.5983185035876115
+          },
+          {
+            "dataset": "second",
+            "distance": 0.6127162345822752
+          }
+        ]
+      },
+      "history": {
+        "mci": {
+          "training_domains": [
+            "levir-mci"
+          ],
+          "references": [
+            {
+              "domain": "valaiscd",
+              "sample_count": 1681,
+              "change_f1": 0.16820759679755565,
+              "evaluation_id": "scene-c-v2-valaiscd-val-mci",
+              "scope": "local_subset_only_overlap_unverified"
+            }
+          ],
+          "historical_benchmarks": [
+            {
+              "domain": "whu",
+              "sample_count": 30,
+              "change_f1": 0.6696646081882726,
+              "evaluation_id": "dev16-fixed-excluding-quick-panel-whu",
+              "scope": "local_subset_only_overlap_unverified"
+            },
+            {
+              "domain": "egy-bcd",
+              "sample_count": 26,
+              "change_f1": 0.21072250849687535,
+              "evaluation_id": "dev16-fixed-excluding-quick-panel-egy",
+              "scope": "local_subset_only_overlap_unverified"
+            }
+          ]
+        },
+        "tinycd": {
+          "training_domains": [
+            "levir"
+          ],
+          "references": [
+            {
+              "domain": "levir-mci",
+              "sample_count": 24,
+              "change_f1": 0.9335125393285885,
+              "evaluation_id": "existing-entries-0",
+              "scope": "local_subset_only_overlap_unverified"
+            },
+            {
+              "domain": "valaiscd",
+              "sample_count": 24,
+              "change_f1": 0.038503634271602166,
+              "evaluation_id": "existing-entries-1",
+              "scope": "local_subset_only_overlap_unverified"
+            },
+            {
+              "domain": "valaiscd",
+              "sample_count": 1681,
+              "change_f1": 0.058476720852790015,
+              "evaluation_id": "scene-c-v2-valaiscd-val-tinycd",
+              "scope": "local_subset_only_overlap_unverified"
+            }
+          ],
+          "historical_benchmarks": [
+            {
+              "domain": "whu",
+              "sample_count": 30,
+              "change_f1": 0.7418992054501975,
+              "evaluation_id": "dev16-fixed-excluding-quick-panel-whu",
+              "scope": "local_subset_only_overlap_unverified"
+            },
+            {
+              "domain": "egy-bcd",
+              "sample_count": 26,
+              "change_f1": 0.023204085627346657,
+              "evaluation_id": "dev16-fixed-excluding-quick-panel-egy",
+              "scope": "local_subset_only_overlap_unverified"
+            }
+          ]
+        },
+        "tinycd_whu": {
+          "training_domains": [
+            "whu"
+          ],
+          "references": [
+            {
+              "domain": "levir-mci",
+              "sample_count": 24,
+              "change_f1": 0.6187562037406114,
+              "evaluation_id": "existing-entries-2",
+              "scope": "local_subset_only_overlap_unverified"
+            },
+            {
+              "domain": "valaiscd",
+              "sample_count": 24,
+              "change_f1": 0.14912542534774043,
+              "evaluation_id": "existing-entries-3",
+              "scope": "local_subset_only_overlap_unverified"
+            },
+            {
+              "domain": "valaiscd",
+              "sample_count": 1681,
+              "change_f1": 0.12419960486690364,
+              "evaluation_id": "scene-c-v2-valaiscd-val-tinycd_whu",
+              "scope": "local_subset_only_overlap_unverified"
+            }
+          ]
+        }
+      },
+      "fingerprint": "miss"
+    },
+    "miss_disagreement": {
+      "registered": false,
+      "matches": [],
+      "unavailable": [],
+      "similarity": {
+        "stats": [
+          {
+            "dataset": "valaiscd",
+            "distance": 0.5075420730661748
+          },
+          {
+            "dataset": "levir-mci",
+            "distance": 0.5510032379280912
+          },
+          {
+            "dataset": "levirplus",
+            "distance": 0.5534872467119694
+          },
+          {
+            "dataset": "levir",
+            "distance": 0.6420703031678788
+          },
+          {
+            "dataset": "second",
+            "distance": 1.013368469520763
+          },
+          {
+            "dataset": "gz",
+            "distance": 1.129742739095247
+          },
+          {
+            "dataset": "fotbcd",
+            "distance": 1.2270118812310689
+          },
+          {
+            "dataset": "bandon",
+            "distance": 1.4462131425857077
+          },
+          {
+            "dataset": "s2looking",
+            "distance": 1.9100152273771864
+          }
+        ],
+        "dino": [
+          {
+            "dataset": "levir-mci",
+            "distance": 0.26444708034285647
+          },
+          {
+            "dataset": "levir",
+            "distance": 0.26470577054504596
+          },
+          {
+            "dataset": "s2looking",
+            "distance": 0.28685967720866556
+          },
+          {
+            "dataset": "second",
+            "distance": 0.29000862419303775
+          },
+          {
+            "dataset": "valaiscd",
+            "distance": 0.29184447271430525
+          },
+          {
+            "dataset": "levirplus",
+            "distance": 0.32142333288400193
+          },
+          {
+            "dataset": "bandon",
+            "distance": 0.3290281366402614
+          },
+          {
+            "dataset": "gz",
+            "distance": 0.3294733255737353
+          },
+          {
+            "dataset": "fotbcd",
+            "distance": 0.393166613638797
+          }
+        ]
+      },
+      "history": {
+        "mci": {
+          "training_domains": [
+            "levir-mci"
+          ],
+          "references": [
+            {
+              "domain": "valaiscd",
+              "sample_count": 1681,
+              "change_f1": 0.16820759679755565,
+              "evaluation_id": "scene-c-v2-valaiscd-val-mci",
+              "scope": "local_subset_only_overlap_unverified"
+            }
+          ],
+          "historical_benchmarks": [
+            {
+              "domain": "whu",
+              "sample_count": 30,
+              "change_f1": 0.6696646081882726,
+              "evaluation_id": "dev16-fixed-excluding-quick-panel-whu",
+              "scope": "local_subset_only_overlap_unverified"
+            },
+            {
+              "domain": "egy-bcd",
+              "sample_count": 26,
+              "change_f1": 0.21072250849687535,
+              "evaluation_id": "dev16-fixed-excluding-quick-panel-egy",
+              "scope": "local_subset_only_overlap_unverified"
+            }
+          ]
+        },
+        "tinycd": {
+          "training_domains": [
+            "levir"
+          ],
+          "references": [
+            {
+              "domain": "levir-mci",
+              "sample_count": 24,
+              "change_f1": 0.9335125393285885,
+              "evaluation_id": "existing-entries-0",
+              "scope": "local_subset_only_overlap_unverified"
+            },
+            {
+              "domain": "valaiscd",
+              "sample_count": 24,
+              "change_f1": 0.038503634271602166,
+              "evaluation_id": "existing-entries-1",
+              "scope": "local_subset_only_overlap_unverified"
+            },
+            {
+              "domain": "valaiscd",
+              "sample_count": 1681,
+              "change_f1": 0.058476720852790015,
+              "evaluation_id": "scene-c-v2-valaiscd-val-tinycd",
+              "scope": "local_subset_only_overlap_unverified"
+            }
+          ],
+          "historical_benchmarks": [
+            {
+              "domain": "whu",
+              "sample_count": 30,
+              "change_f1": 0.7418992054501975,
+              "evaluation_id": "dev16-fixed-excluding-quick-panel-whu",
+              "scope": "local_subset_only_overlap_unverified"
+            },
+            {
+              "domain": "egy-bcd",
+              "sample_count": 26,
+              "change_f1": 0.023204085627346657,
+              "evaluation_id": "dev16-fixed-excluding-quick-panel-egy",
+              "scope": "local_subset_only_overlap_unverified"
+            }
+          ]
+        },
+        "tinycd_whu": {
+          "training_domains": [
+            "whu"
+          ],
+          "references": [
+            {
+              "domain": "levir-mci",
+              "sample_count": 24,
+              "change_f1": 0.6187562037406114,
+              "evaluation_id": "existing-entries-2",
+              "scope": "local_subset_only_overlap_unverified"
+            },
+            {
+              "domain": "valaiscd",
+              "sample_count": 24,
+              "change_f1": 0.14912542534774043,
+              "evaluation_id": "existing-entries-3",
+              "scope": "local_subset_only_overlap_unverified"
+            },
+            {
+              "domain": "valaiscd",
+              "sample_count": 1681,
+              "change_f1": 0.12419960486690364,
+              "evaluation_id": "scene-c-v2-valaiscd-val-tinycd_whu",
+              "scope": "local_subset_only_overlap_unverified"
+            }
+          ]
+        }
+      },
+      "fingerprint": "miss"
+    },
+    "miss_agreement": {
+      "registered": false,
+      "matches": [],
+      "unavailable": [],
+      "similarity": {
+        "stats": [
+          {
+            "dataset": "valaiscd",
+            "distance": 0.5569339666176533
+          },
+          {
+            "dataset": "levir",
+            "distance": 0.7974709096695786
+          },
+          {
+            "dataset": "levir-mci",
+            "distance": 0.816575074850241
+          },
+          {
+            "dataset": "levirplus",
+            "distance": 0.900009001429632
+          },
+          {
+            "dataset": "second",
+            "distance": 1.4112851265492148
+          },
+          {
+            "dataset": "gz",
+            "distance": 1.5155916854273008
+          },
+          {
+            "dataset": "fotbcd",
+            "distance": 1.601256231818843
+          },
+          {
+            "dataset": "bandon",
+            "distance": 1.7922625535993557
+          },
+          {
+            "dataset": "s2looking",
+            "distance": 2.202795257367385
+          }
+        ],
+        "dino": [
+          {
+            "dataset": "valaiscd",
+            "distance": 0.30142186564812357
+          },
+          {
+            "dataset": "s2looking",
+            "distance": 0.34267202394075524
+          },
+          {
+            "dataset": "levir-mci",
+            "distance": 0.34550156820302713
+          },
+          {
+            "dataset": "gz",
+            "distance": 0.3860600630812432
+          },
+          {
+            "dataset": "levir",
+            "distance": 0.3992490677746705
+          },
+          {
+            "dataset": "second",
+            "distance": 0.4095208540906169
+          },
+          {
+            "dataset": "levirplus",
+            "distance": 0.43608413299389903
+          },
+          {
+            "dataset": "bandon",
+            "distance": 0.4588424535663196
+          },
+          {
+            "dataset": "fotbcd",
+            "distance": 0.4994453515776026
+          }
+        ]
+      },
+      "history": {
+        "mci": {
+          "training_domains": [
+            "levir-mci"
+          ],
+          "references": [
+            {
+              "domain": "valaiscd",
+              "sample_count": 1681,
+              "change_f1": 0.16820759679755565,
+              "evaluation_id": "scene-c-v2-valaiscd-val-mci",
+              "scope": "local_subset_only_overlap_unverified"
+            }
+          ],
+          "historical_benchmarks": [
+            {
+              "domain": "whu",
+              "sample_count": 30,
+              "change_f1": 0.6696646081882726,
+              "evaluation_id": "dev16-fixed-excluding-quick-panel-whu",
+              "scope": "local_subset_only_overlap_unverified"
+            },
+            {
+              "domain": "egy-bcd",
+              "sample_count": 26,
+              "change_f1": 0.21072250849687535,
+              "evaluation_id": "dev16-fixed-excluding-quick-panel-egy",
+              "scope": "local_subset_only_overlap_unverified"
+            }
+          ]
+        },
+        "tinycd": {
+          "training_domains": [
+            "levir"
+          ],
+          "references": [
+            {
+              "domain": "valaiscd",
+              "sample_count": 24,
+              "change_f1": 0.038503634271602166,
+              "evaluation_id": "existing-entries-1",
+              "scope": "local_subset_only_overlap_unverified"
+            },
+            {
+              "domain": "valaiscd",
+              "sample_count": 1681,
+              "change_f1": 0.058476720852790015,
+              "evaluation_id": "scene-c-v2-valaiscd-val-tinycd",
+              "scope": "local_subset_only_overlap_unverified"
+            }
+          ],
+          "historical_benchmarks": [
+            {
+              "domain": "whu",
+              "sample_count": 30,
+              "change_f1": 0.7418992054501975,
+              "evaluation_id": "dev16-fixed-excluding-quick-panel-whu",
+              "scope": "local_subset_only_overlap_unverified"
+            },
+            {
+              "domain": "egy-bcd",
+              "sample_count": 26,
+              "change_f1": 0.023204085627346657,
+              "evaluation_id": "dev16-fixed-excluding-quick-panel-egy",
+              "scope": "local_subset_only_overlap_unverified"
+            }
+          ]
+        },
+        "tinycd_whu": {
+          "training_domains": [
+            "whu"
+          ],
+          "references": [
+            {
+              "domain": "valaiscd",
+              "sample_count": 24,
+              "change_f1": 0.14912542534774043,
+              "evaluation_id": "existing-entries-3",
+              "scope": "local_subset_only_overlap_unverified"
+            },
+            {
+              "domain": "valaiscd",
+              "sample_count": 1681,
+              "change_f1": 0.12419960486690364,
+              "evaluation_id": "scene-c-v2-valaiscd-val-tinycd_whu",
+              "scope": "local_subset_only_overlap_unverified"
+            }
+          ]
+        }
+      },
+      "fingerprint": "miss"
+    },
+    "verified": {
+      "registered": false,
+      "matches": [
+        "valaiscd"
+      ],
+      "unavailable": [],
+      "similarity": {
+        "stats": [],
+        "dino": []
+      },
+      "history": {
+        "mci": {
+          "training_domains": [
+            "levir-mci"
+          ],
+          "references": [
+            {
+              "domain": "valaiscd",
+              "sample_count": 1681,
+              "change_f1": 0.16820759679755565,
+              "evaluation_id": "scene-c-v2-valaiscd-val-mci",
+              "scope": "local_subset_only_overlap_unverified"
+            }
+          ],
+          "historical_benchmarks": [
+            {
+              "domain": "whu",
+              "sample_count": 30,
+              "change_f1": 0.6696646081882726,
+              "evaluation_id": "dev16-fixed-excluding-quick-panel-whu",
+              "scope": "local_subset_only_overlap_unverified"
+            },
+            {
+              "domain": "egy-bcd",
+              "sample_count": 26,
+              "change_f1": 0.21072250849687535,
+              "evaluation_id": "dev16-fixed-excluding-quick-panel-egy",
+              "scope": "local_subset_only_overlap_unverified"
+            }
+          ]
+        },
+        "tinycd": {
+          "training_domains": [
+            "levir"
+          ],
+          "references": [
+            {
+              "domain": "valaiscd",
+              "sample_count": 24,
+              "change_f1": 0.038503634271602166,
+              "evaluation_id": "existing-entries-1",
+              "scope": "local_subset_only_overlap_unverified"
+            },
+            {
+              "domain": "valaiscd",
+              "sample_count": 1681,
+              "change_f1": 0.058476720852790015,
+              "evaluation_id": "scene-c-v2-valaiscd-val-tinycd",
+              "scope": "local_subset_only_overlap_unverified"
+            }
+          ],
+          "historical_benchmarks": [
+            {
+              "domain": "whu",
+              "sample_count": 30,
+              "change_f1": 0.7418992054501975,
+              "evaluation_id": "dev16-fixed-excluding-quick-panel-whu",
+              "scope": "local_subset_only_overlap_unverified"
+            },
+            {
+              "domain": "egy-bcd",
+              "sample_count": 26,
+              "change_f1": 0.023204085627346657,
+              "evaluation_id": "dev16-fixed-excluding-quick-panel-egy",
+              "scope": "local_subset_only_overlap_unverified"
+            }
+          ]
+        },
+        "tinycd_whu": {
+          "training_domains": [
+            "whu"
+          ],
+          "references": [
+            {
+              "domain": "valaiscd",
+              "sample_count": 24,
+              "change_f1": 0.14912542534774043,
+              "evaluation_id": "existing-entries-3",
+              "scope": "local_subset_only_overlap_unverified"
+            },
+            {
+              "domain": "valaiscd",
+              "sample_count": 1681,
+              "change_f1": 0.12419960486690364,
+              "evaluation_id": "scene-c-v2-valaiscd-val-tinycd_whu",
+              "scope": "local_subset_only_overlap_unverified"
+            }
+          ]
+        }
+      },
+      "fingerprint": "verified_files"
+    },
+    "reencoded_png": {
+      "registered": false,
+      "matches": [],
+      "unavailable": [],
+      "similarity": {
+        "stats": [
+          {
+            "dataset": "valaiscd",
+            "distance": 0.0
+          },
+          {
+            "dataset": "levir",
+            "distance": 0.9329885350503422
+          },
+          {
+            "dataset": "levirplus",
+            "distance": 1.2084059206492284
+          },
+          {
+            "dataset": "levir-mci",
+            "distance": 1.315351064233552
+          },
+          {
+            "dataset": "second",
+            "distance": 1.6341147005182006
+          },
+          {
+            "dataset": "gz",
+            "distance": 1.9894337970645346
+          },
+          {
+            "dataset": "fotbcd",
+            "distance": 2.0153109550577275
+          },
+          {
+            "dataset": "bandon",
+            "distance": 2.152708705611738
+          },
+          {
+            "dataset": "s2looking",
+            "distance": 2.389266805469429
+          }
+        ],
+        "dino": [
+          {
+            "dataset": "valaiscd",
+            "distance": 0.0
+          },
+          {
+            "dataset": "levir-mci",
+            "distance": 0.31675132850039867
+          },
+          {
+            "dataset": "levir",
+            "distance": 0.33839686455722406
+          },
+          {
+            "dataset": "s2looking",
+            "distance": 0.347322560448176
+          },
+          {
+            "dataset": "gz",
+            "distance": 0.38883960848497234
+          },
+          {
+            "dataset": "levirplus",
+            "distance": 0.39731066525155057
+          },
+          {
+            "dataset": "second",
+            "distance": 0.41721227520771986
+          },
+          {
+            "dataset": "fotbcd",
+            "distance": 0.4317631822753154
+          },
+          {
+            "dataset": "bandon",
+            "distance": 0.4651373770085452
+          }
+        ]
+      },
+      "history": {
+        "mci": {
+          "training_domains": [
+            "levir-mci"
+          ],
+          "references": [
+            {
+              "domain": "valaiscd",
+              "sample_count": 1681,
+              "change_f1": 0.16820759679755565,
+              "evaluation_id": "scene-c-v2-valaiscd-val-mci",
+              "scope": "local_subset_only_overlap_unverified"
+            }
+          ],
+          "historical_benchmarks": [
+            {
+              "domain": "whu",
+              "sample_count": 30,
+              "change_f1": 0.6696646081882726,
+              "evaluation_id": "dev16-fixed-excluding-quick-panel-whu",
+              "scope": "local_subset_only_overlap_unverified"
+            },
+            {
+              "domain": "egy-bcd",
+              "sample_count": 26,
+              "change_f1": 0.21072250849687535,
+              "evaluation_id": "dev16-fixed-excluding-quick-panel-egy",
+              "scope": "local_subset_only_overlap_unverified"
+            }
+          ]
+        },
+        "tinycd": {
+          "training_domains": [
+            "levir"
+          ],
+          "references": [
+            {
+              "domain": "levir-mci",
+              "sample_count": 24,
+              "change_f1": 0.9335125393285885,
+              "evaluation_id": "existing-entries-0",
+              "scope": "local_subset_only_overlap_unverified"
+            },
+            {
+              "domain": "valaiscd",
+              "sample_count": 24,
+              "change_f1": 0.038503634271602166,
+              "evaluation_id": "existing-entries-1",
+              "scope": "local_subset_only_overlap_unverified"
+            },
+            {
+              "domain": "valaiscd",
+              "sample_count": 1681,
+              "change_f1": 0.058476720852790015,
+              "evaluation_id": "scene-c-v2-valaiscd-val-tinycd",
+              "scope": "local_subset_only_overlap_unverified"
+            }
+          ],
+          "historical_benchmarks": [
+            {
+              "domain": "whu",
+              "sample_count": 30,
+              "change_f1": 0.7418992054501975,
+              "evaluation_id": "dev16-fixed-excluding-quick-panel-whu",
+              "scope": "local_subset_only_overlap_unverified"
+            },
+            {
+              "domain": "egy-bcd",
+              "sample_count": 26,
+              "change_f1": 0.023204085627346657,
+              "evaluation_id": "dev16-fixed-excluding-quick-panel-egy",
+              "scope": "local_subset_only_overlap_unverified"
+            }
+          ]
+        },
+        "tinycd_whu": {
+          "training_domains": [
+            "whu"
+          ],
+          "references": [
+            {
+              "domain": "levir-mci",
+              "sample_count": 24,
+              "change_f1": 0.6187562037406114,
+              "evaluation_id": "existing-entries-2",
+              "scope": "local_subset_only_overlap_unverified"
+            },
+            {
+              "domain": "valaiscd",
+              "sample_count": 24,
+              "change_f1": 0.14912542534774043,
+              "evaluation_id": "existing-entries-3",
+              "scope": "local_subset_only_overlap_unverified"
+            },
+            {
+              "domain": "valaiscd",
+              "sample_count": 1681,
+              "change_f1": 0.12419960486690364,
+              "evaluation_id": "scene-c-v2-valaiscd-val-tinycd_whu",
+              "scope": "local_subset_only_overlap_unverified"
+            }
+          ]
+        }
+      },
+      "fingerprint": "miss"
+    },
+    "index_fixture": {
+      "registered": false,
+      "matches": [
+        "valaiscd"
+      ],
+      "unavailable": [],
+      "similarity": {
+        "stats": [
+          {
+            "dataset": "valaiscd",
+            "distance": 0.0
+          },
+          {
+            "dataset": "levir",
+            "distance": 0.9329885350503422
+          },
+          {
+            "dataset": "levirplus",
+            "distance": 1.2084059206492284
+          },
+          {
+            "dataset": "levir-mci",
+            "distance": 1.315351064233552
+          },
+          {
+            "dataset": "second",
+            "distance": 1.6341147005182006
+          },
+          {
+            "dataset": "gz",
+            "distance": 1.9894337970645346
+          },
+          {
+            "dataset": "fotbcd",
+            "distance": 2.0153109550577275
+          },
+          {
+            "dataset": "bandon",
+            "distance": 2.152708705611738
+          },
+          {
+            "dataset": "s2looking",
+            "distance": 2.389266805469429
+          }
+        ],
+        "dino": [
+          {
+            "dataset": "valaiscd",
+            "distance": 0.0
+          },
+          {
+            "dataset": "levir-mci",
+            "distance": 0.31675132850039867
+          },
+          {
+            "dataset": "levir",
+            "distance": 0.33839686455722406
+          },
+          {
+            "dataset": "s2looking",
+            "distance": 0.347322560448176
+          },
+          {
+            "dataset": "gz",
+            "distance": 0.38883960848497234
+          },
+          {
+            "dataset": "levirplus",
+            "distance": 0.39731066525155057
+          },
+          {
+            "dataset": "second",
+            "distance": 0.41721227520771986
+          },
+          {
+            "dataset": "fotbcd",
+            "distance": 0.4317631822753154
+          },
+          {
+            "dataset": "bandon",
+            "distance": 0.4651373770085452
+          }
+        ]
+      },
+      "history": {
+        "mci": {
+          "training_domains": [
+            "levir-mci"
+          ],
+          "references": [
+            {
+              "domain": "valaiscd",
+              "sample_count": 1681,
+              "change_f1": 0.16820759679755565,
+              "evaluation_id": "scene-c-v2-valaiscd-val-mci",
+              "scope": "local_subset_only_overlap_unverified"
+            }
+          ],
+          "historical_benchmarks": [
+            {
+              "domain": "whu",
+              "sample_count": 30,
+              "change_f1": 0.6696646081882726,
+              "evaluation_id": "dev16-fixed-excluding-quick-panel-whu",
+              "scope": "local_subset_only_overlap_unverified"
+            },
+            {
+              "domain": "egy-bcd",
+              "sample_count": 26,
+              "change_f1": 0.21072250849687535,
+              "evaluation_id": "dev16-fixed-excluding-quick-panel-egy",
+              "scope": "local_subset_only_overlap_unverified"
+            }
+          ]
+        },
+        "tinycd": {
+          "training_domains": [
+            "levir"
+          ],
+          "references": [
+            {
+              "domain": "levir-mci",
+              "sample_count": 24,
+              "change_f1": 0.9335125393285885,
+              "evaluation_id": "existing-entries-0",
+              "scope": "local_subset_only_overlap_unverified"
+            },
+            {
+              "domain": "valaiscd",
+              "sample_count": 24,
+              "change_f1": 0.038503634271602166,
+              "evaluation_id": "existing-entries-1",
+              "scope": "local_subset_only_overlap_unverified"
+            },
+            {
+              "domain": "valaiscd",
+              "sample_count": 1681,
+              "change_f1": 0.058476720852790015,
+              "evaluation_id": "scene-c-v2-valaiscd-val-tinycd",
+              "scope": "local_subset_only_overlap_unverified"
+            }
+          ],
+          "historical_benchmarks": [
+            {
+              "domain": "whu",
+              "sample_count": 30,
+              "change_f1": 0.7418992054501975,
+              "evaluation_id": "dev16-fixed-excluding-quick-panel-whu",
+              "scope": "local_subset_only_overlap_unverified"
+            },
+            {
+              "domain": "egy-bcd",
+              "sample_count": 26,
+              "change_f1": 0.023204085627346657,
+              "evaluation_id": "dev16-fixed-excluding-quick-panel-egy",
+              "scope": "local_subset_only_overlap_unverified"
+            }
+          ]
+        },
+        "tinycd_whu": {
+          "training_domains": [
+            "whu"
+          ],
+          "references": [
+            {
+              "domain": "levir-mci",
+              "sample_count": 24,
+              "change_f1": 0.6187562037406114,
+              "evaluation_id": "existing-entries-2",
+              "scope": "local_subset_only_overlap_unverified"
+            },
+            {
+              "domain": "valaiscd",
+              "sample_count": 24,
+              "change_f1": 0.14912542534774043,
+              "evaluation_id": "existing-entries-3",
+              "scope": "local_subset_only_overlap_unverified"
+            },
+            {
+              "domain": "valaiscd",
+              "sample_count": 1681,
+              "change_f1": 0.12419960486690364,
+              "evaluation_id": "scene-c-v2-valaiscd-val-tinycd_whu",
+              "scope": "local_subset_only_overlap_unverified"
+            }
+          ]
+        }
+      },
+      "fingerprint": "index_only"
+    },
+    "conflicting_fixture": {
+      "registered": false,
+      "matches": [
+        "levir",
+        "valaiscd"
+      ],
+      "unavailable": [],
+      "similarity": {
+        "stats": [
+          {
+            "dataset": "valaiscd",
+            "distance": 0.0
+          },
+          {
+            "dataset": "levir",
+            "distance": 0.9329885350503422
+          },
+          {
+            "dataset": "levirplus",
+            "distance": 1.2084059206492284
+          },
+          {
+            "dataset": "levir-mci",
+            "distance": 1.315351064233552
+          },
+          {
+            "dataset": "second",
+            "distance": 1.6341147005182006
+          },
+          {
+            "dataset": "gz",
+            "distance": 1.9894337970645346
+          },
+          {
+            "dataset": "fotbcd",
+            "distance": 2.0153109550577275
+          },
+          {
+            "dataset": "bandon",
+            "distance": 2.152708705611738
+          },
+          {
+            "dataset": "s2looking",
+            "distance": 2.389266805469429
+          }
+        ],
+        "dino": [
+          {
+            "dataset": "valaiscd",
+            "distance": 0.0
+          },
+          {
+            "dataset": "levir-mci",
+            "distance": 0.31675132850039867
+          },
+          {
+            "dataset": "levir",
+            "distance": 0.33839686455722406
+          },
+          {
+            "dataset": "s2looking",
+            "distance": 0.347322560448176
+          },
+          {
+            "dataset": "gz",
+            "distance": 0.38883960848497234
+          },
+          {
+            "dataset": "levirplus",
+            "distance": 0.39731066525155057
+          },
+          {
+            "dataset": "second",
+            "distance": 0.41721227520771986
+          },
+          {
+            "dataset": "fotbcd",
+            "distance": 0.4317631822753154
+          },
+          {
+            "dataset": "bandon",
+            "distance": 0.4651373770085452
+          }
+        ]
+      },
+      "history": {
+        "mci": {
+          "training_domains": [
+            "levir-mci"
+          ],
+          "references": [
+            {
+              "domain": "valaiscd",
+              "sample_count": 1681,
+              "change_f1": 0.16820759679755565,
+              "evaluation_id": "scene-c-v2-valaiscd-val-mci",
+              "scope": "local_subset_only_overlap_unverified"
+            }
+          ],
+          "historical_benchmarks": [
+            {
+              "domain": "whu",
+              "sample_count": 30,
+              "change_f1": 0.6696646081882726,
+              "evaluation_id": "dev16-fixed-excluding-quick-panel-whu",
+              "scope": "local_subset_only_overlap_unverified"
+            },
+            {
+              "domain": "egy-bcd",
+              "sample_count": 26,
+              "change_f1": 0.21072250849687535,
+              "evaluation_id": "dev16-fixed-excluding-quick-panel-egy",
+              "scope": "local_subset_only_overlap_unverified"
+            }
+          ]
+        },
+        "tinycd": {
+          "training_domains": [
+            "levir"
+          ],
+          "references": [
+            {
+              "domain": "levir-mci",
+              "sample_count": 24,
+              "change_f1": 0.9335125393285885,
+              "evaluation_id": "existing-entries-0",
+              "scope": "local_subset_only_overlap_unverified"
+            },
+            {
+              "domain": "valaiscd",
+              "sample_count": 24,
+              "change_f1": 0.038503634271602166,
+              "evaluation_id": "existing-entries-1",
+              "scope": "local_subset_only_overlap_unverified"
+            },
+            {
+              "domain": "valaiscd",
+              "sample_count": 1681,
+              "change_f1": 0.058476720852790015,
+              "evaluation_id": "scene-c-v2-valaiscd-val-tinycd",
+              "scope": "local_subset_only_overlap_unverified"
+            }
+          ],
+          "historical_benchmarks": [
+            {
+              "domain": "whu",
+              "sample_count": 30,
+              "change_f1": 0.7418992054501975,
+              "evaluation_id": "dev16-fixed-excluding-quick-panel-whu",
+              "scope": "local_subset_only_overlap_unverified"
+            },
+            {
+              "domain": "egy-bcd",
+              "sample_count": 26,
+              "change_f1": 0.023204085627346657,
+              "evaluation_id": "dev16-fixed-excluding-quick-panel-egy",
+              "scope": "local_subset_only_overlap_unverified"
+            }
+          ]
+        },
+        "tinycd_whu": {
+          "training_domains": [
+            "whu"
+          ],
+          "references": [
+            {
+              "domain": "levir-mci",
+              "sample_count": 24,
+              "change_f1": 0.6187562037406114,
+              "evaluation_id": "existing-entries-2",
+              "scope": "local_subset_only_overlap_unverified"
+            },
+            {
+              "domain": "valaiscd",
+              "sample_count": 24,
+              "change_f1": 0.14912542534774043,
+              "evaluation_id": "existing-entries-3",
+              "scope": "local_subset_only_overlap_unverified"
+            },
+            {
+              "domain": "valaiscd",
+              "sample_count": 1681,
+              "change_f1": 0.12419960486690364,
+              "evaluation_id": "scene-c-v2-valaiscd-val-tinycd_whu",
+              "scope": "local_subset_only_overlap_unverified"
+            }
+          ]
+        }
+      },
+      "fingerprint": "ambiguous"
+    }
+  }
+}

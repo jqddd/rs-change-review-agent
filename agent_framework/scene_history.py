@@ -12,6 +12,7 @@ _DOMAIN_ALIASES = {
     "levir+": "levirplus",
     "mci": "levir-mci",
     "whu-cd": "whu",
+    "valais-cd": "valaiscd",
 }
 
 # These Scene C deployments have approved weights but no routing references in the registry.
@@ -43,7 +44,43 @@ def _domain_id(name: str) -> str:
     return _DOMAIN_ALIASES.get(key, key)
 
 
-def history_for(backends: dict, domains: list[str]) -> dict:
+MEASURED_TOOLS = {_TOOLS[name]: name for name in ("tinycd", "tinycd_whu", "mci")}
+# Fixed by ordered validation rows, including file hashes, support, and roles.
+VALAIS_PANEL_SHA256 = "a3d5efcd5a4002ee55bd9b751b52b51f6f02e066f43544adffd0713171d26468"
+MEASUREMENT_FIELDS = frozenset("""
+    evaluation_id tool checkpoint_sha256 training_domain domain task subset_role split
+    source_group source_sha256 cohort_sha256 window labels sample_count valid_pixels
+    tp fp fn tn change_f1
+""".split())
+
+
+def measurement_reference(row, tool, deployed, requested):
+    """Project an audited validation aggregate only. Never add it to the routing registry."""
+    if (tool not in MEASURED_TOOLS or not isinstance(row, dict) or row.keys() != MEASUREMENT_FIELDS
+            or row.get("tool") != tool
+            or (row.get("training_domain"), row.get("checkpoint_sha256")) != deployed
+            or row.get("domain") != "valaiscd" or "valaiscd" not in requested
+            or row.get("task") != "building_change" or row.get("subset_role") != "advisory_validation"
+            or row.get("source_sha256") != "709546544035a7c6158e9fe742e588a434839445b348e4cea09fadea6e10871e"
+            or row.get("source_group") != "Sierre" or row.get("split") != "val"
+            or row.get("window") != [0, 0, 256, 256] or row.get("labels") != {"change": 1, "unchanged": 0, "ignore": 255}
+            or row.get("evaluation_id") != "scene-c-v2-valaiscd-val-" + MEASURED_TOOLS[tool]
+            or row.get("cohort_sha256") != VALAIS_PANEL_SHA256):
+        return None
+    counts = [row.get(k) for k in ("sample_count", "valid_pixels", "tp", "fp", "fn", "tn")]
+    if not all(type(n) is int and n >= 0 for n in counts):
+        return None
+    size, valid, tp, fp, fn, tn = counts
+    if ((size, valid, tp + fn) != (1681, 110166016, 289410)
+            or tp + fp + fn + tn != valid):
+        return None
+    f1 = 2 * tp / (2 * tp + fp + fn)
+    if type(row.get("change_f1")) not in (int, float) or row["change_f1"] != f1:
+        return None
+    return dict(evaluation_id=row["evaluation_id"], domain=row["domain"], sample_count=size, change_f1=f1)
+
+
+def history_for(backends: dict, domains: list[str], *, measurements=None) -> dict:
     """Use the host's validated Job metadata and treat domains only as search hints."""
     if not backends:
         return {}
@@ -101,6 +138,12 @@ def history_for(backends: dict, domains: list[str]) -> dict:
                 references.append(reference)
         result[backend] = {"training_domains": [deployed[0]], "references": references}
     for backend, entry in result.items():
+        if isinstance(measurements, list):
+            deployed = (backends[backend]["domain"], backends[backend]["checkpoint_sha256"])
+            for row in measurements:
+                reference = measurement_reference(row, _TOOLS[backend], deployed, requested)
+                if reference and not any(r["evaluation_id"] == reference["evaluation_id"] for r in entry["references"]):
+                    entry["references"].append(reference)
         if backend in _DEV16_F1 and (
             backend != "tinycd" or backends[backend].get("checkpoint_sha256") == _DEV16_TINYCD_SHA256
         ):

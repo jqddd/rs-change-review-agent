@@ -1,18 +1,58 @@
 """Rank an RGB pair against the frozen local domain reference features."""
 
 import argparse
+from collections import Counter
 from hashlib import sha256
 import importlib.util
 from io import BytesIO
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 
 
 DOMAINS = {"levircd", "levirplus", "mci", "s2looking", "fotbcd", "bandon", "gz", "second"}
+APPROVED_DOMAINS = DOMAINS | {"valaiscd"}
+BASE_ROWS_SHA256 = "0229cef505d4b3d79125d70965e605a7ae6e888bb4d0d7b7fa5ab72962a28e39"
+BASE_TEMPLATE = "d38e756e0edf1695d75b529913df097675e1eebf5f041a5747439cd46c3ae379"
 FEATURE_SIZES = {"stats": {"color": 48, "texture": 28}, "dino": {"vector": 768}}
+
+
+def row_digest(rows):
+    return sha256(json.dumps(rows, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
+def library_domains(config):
+    """Validate the approved ordered reference list before accepting any ranking."""
+    version = config["format"]
+    if type(version) is not int or version not in (1, 2):
+        raise ValueError("unsupported domain feature library format")
+    rows = config["references"]
+    counts = {domain: 10 for domain in DOMAINS} if version == 1 else config["domain_counts"]
+    if (not isinstance(rows, list) or not isinstance(counts, dict)
+            or not DOMAINS <= counts.keys() <= APPROVED_DOMAINS
+            or any(type(n) is not int or n <= 0 for n in counts.values())
+            or Counter(row["domain"] for row in rows) != counts):
+        raise ValueError("unexpected reference domains or counts")
+    if version == 2:
+        if (set(counts) != APPROVED_DOMAINS or config["parent_manifest_sha256"] != BASE_TEMPLATE
+                or len(rows) <= 80 or row_digest(rows[:80]) != BASE_ROWS_SHA256
+                or row_digest(rows[80:]) != config["increment_sha256"]):
+            raise ValueError("ordered reference digest mismatch")
+        ids, pixels = set(), set()
+        for row in rows:
+            pair = row["rgb_sha256"]
+            if (set(row) != {"id", "domain", "rgb_sha256"} or not isinstance(row["id"], str)
+                    or not re.fullmatch("[0-9a-f]{24}", row["id"]) or row["id"] in ids
+                    or not isinstance(pair, list) or len(pair) != 2
+                    or any(not isinstance(h, str) or not re.fullmatch("[0-9a-f]{64}", h) for h in pair)
+                    or pair[0] == pair[1] or pixels.intersection(pair)):
+                raise ValueError("invalid or duplicate reference identity")
+            ids.add(row["id"])
+            pixels.update(pair)
+    return frozenset(counts)
 
 
 def single_thread():
@@ -81,22 +121,36 @@ def rank_features(family, module, query, references, domains):
             for domain, distance in sorted(distances.items(), key=lambda item: (item[1], item[0]))]
 
 
-def query_family(root, config, family, before, after):
+def read_matrices(root, config, family):
     import numpy as np
 
-    domains = [row["domain"] for row in config["references"]]
-    if set(domains) != DOMAINS or len(domains) != 80 or any(domains.count(domain) != 10 for domain in DOMAINS):
-        raise ValueError("expected 10 references in each of eight domains")
+    library_domains(config)
     blob = (root / f"{family}.npz").read_bytes()
     if sha256(blob).hexdigest() != config["files"][f"{family}.npz"]:
         raise ValueError(f"{family} library SHA-256 mismatch")
     with np.load(BytesIO(blob), allow_pickle=False) as archive:
+        if sorted(archive.files) != sorted(FEATURE_SIZES[family]):
+            raise ValueError("unexpected feature matrices")
         references = {key: archive[key] for key in FEATURE_SIZES[family]}
     for key, width in FEATURE_SIZES[family].items():
         matrix = references[key]
-        if (matrix.dtype != np.float64 or matrix.shape != (len(domains), width)
+        if (matrix.dtype != np.float64 or matrix.shape != (len(config["references"]), width)
                 or not np.isfinite(matrix).all()):
             raise ValueError(f"invalid {family} {key} reference matrix")
+        if family == "stats":
+            bins = (16, 16, 16) if key == "color" else (10, 18)
+            parts = np.split(matrix, np.cumsum(bins)[:-1], axis=1)
+            if (matrix < 0).any() or any(not np.allclose(p.sum(axis=1), 1, rtol=0, atol=1e-10) for p in parts):
+                raise ValueError("invalid histogram normalization")
+        elif not np.allclose(np.linalg.norm(matrix.reshape(-1, 384), axis=1),
+                             1 / np.sqrt(2), rtol=0, atol=1e-10):
+            raise ValueError("invalid DINO pair normalization")
+    return references
+
+
+def query_family(root, config, family, before, after):
+    references = read_matrices(root, config, family)
+    domains = [row["domain"] for row in config["references"]]
     module, encode = load_encoder(config, family)
     return rank_features(family, module, encode(before, after), references, domains)
 
@@ -115,8 +169,7 @@ def main():
     if args.manifest_sha256 is not None and args.manifest_sha256 != digest:
         parser.error("feature manifest changed")
     config = json.loads(raw)
-    if config["format"] != 1:
-        parser.error("unsupported domain feature library format")
+    library_domains(config)
     if args.stats_only:
         images = read_rgb(args.before), read_rgb(args.after)
         print(json.dumps(query_family(args.root, config, "stats", *images), allow_nan=False))
