@@ -11,8 +11,7 @@ python -B -m mcp_services.scene_c.server --job <absolute-job.json> --sha256 <app
 | 工具 | 参数和适用条件 |
 |---|---|
 | `inspect` | 无参数。首先检查已绑定输入、支持范围和质量 |
-| `geometry` | 无参数。输入检查成功后核实几何条件 |
-| `detect` | `backend` 必须是本次几何检查后可用的后端 |
+| `detect` | `backend` 必须是本次输入检查后可用的后端 |
 | `review` | 无参数。核验检测得到的当前掩膜 |
 | `statistics` | 对当前候选统计，推荐传入 `{"questions":{"building":["pixels","regions"]}}` |
 | `diagnose` | 无参数。立即终止本次尝试。只在决定放弃剩余工作时调用 |

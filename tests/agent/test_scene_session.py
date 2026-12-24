@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 from PIL import Image
 
-from agent_framework.scene_geometry import GeometryCheck, GeometryStatus, bind_file
+from agent_framework.scene_geometry import bind_file
 from agent_framework.scene_overlay import render_change_overlay
 from agent_framework.scene_probe import inspect_inputs
 from agent_framework.scene_session import SceneSession, evaluate_scene_status
@@ -27,7 +27,7 @@ class SceneSessionTest(IsolatedAsyncioTestCase):
         checkpoint = self.root / "fixed.pth"
         checkpoint.write_bytes(b"test checkpoint")
         self.request = {
-            "id": "private-id", "manifest_sha256": "a" * 64, "intent": "strict",
+            "id": "private-id", "manifest_sha256": "a" * 64, "intent": "estimate_allowed",
             "target": [0, 0, 4, 4], "declared_source": "levir",
             "before_sha256": bind_file(before).sha256, "after_sha256": bind_file(after).sha256,
         }
@@ -38,11 +38,9 @@ class SceneSessionTest(IsolatedAsyncioTestCase):
             "domain": "levir", "checkpoint": str(checkpoint),
             "checkpoint_sha256": bind_file(checkpoint).sha256, "tool": "M5",
         }}
-        self.select_status = GeometryStatus.VERIFIED
         self.detect_input_mode = "correct"
         self.review_mode = "correct"
         self.measure_mode = "correct"
-        self.partially_verified = False
         self.foreground_pixels = 1
         self.probe_pixels = 16
         self.probe_claimed_pixels = None
@@ -51,7 +49,6 @@ class SceneSessionTest(IsolatedAsyncioTestCase):
         self.called = []
         for name, function in (
             ("scene_probe.inspect_inputs", self.inspect),
-            ("scene_measurement.measure_geometry", self.geometry),
             ("scene_detector.detect_buildings", self.detect),
             ("scene_reporting.review_mask", self.review),
             ("scene_reporting.measure_mask", self.statistics),
@@ -82,21 +79,8 @@ class SceneSessionTest(IsolatedAsyncioTestCase):
         image.save(support)
         valid = self.probe_pixels if self.probe_claimed_pixels is None else self.probe_claimed_pixels
         return {"before": before, "after": after, "support": support, "valid_pixels": valid,
-                "quality": "normal", "quality_usable": self.probe_pixels == 16 and self.probe_reason is None,
+                "pixel_grid_checked": True, "quality": "normal", "quality_usable": self.probe_pixels == 16 and self.probe_reason is None,
                 "flags": [], "reason": self.probe_reason}
-
-    async def geometry(self, invoke, *, pair, work):
-        await invoke("scene_review", "M3", {})
-        receipt = work / "geometry.json"
-        receipt.write_text("{}")
-        verified = None
-        if self.partially_verified:
-            support = work / "verified.png"
-            image = Image.new("L", (4, 4), 1)
-            image.putpixel((0, 0), 0)
-            image.save(support)
-            verified = bind_file(support)
-        return GeometryCheck(pair, self.select_status, bind_file(receipt), verified)
 
     async def detect(self, invoke, *, before, after, backend, checkpoint, checkpoint_sha256, work):
         self.assertEqual(bind_file(after).sha256, self.request["after_sha256"])
@@ -143,7 +127,7 @@ class SceneSessionTest(IsolatedAsyncioTestCase):
                 "report": report}
 
     async def through_review(self, session):
-        for action in ("inspect", "geometry", "detect", "review"):
+        for action in ("inspect", "detect", "review"):
             kwargs = {"backend": "tinycd"} if action == "detect" else {}
             await session.act(action, **kwargs)
 
@@ -154,27 +138,24 @@ class SceneSessionTest(IsolatedAsyncioTestCase):
         self.assertIsNone(result["mask"])
         self.assertIsNone(result["changed_pixels"])
 
-    async def test_adaptive_candidates_only_after_geometry(self):
+    async def test_adaptive_candidates_require_checked_grid_and_authorization(self):
         self.relation["adaptive_backends"] = ["tinycd", "tinycd_whu"]
         self.backends["tinycd_whu"] = dict(self.backends["tinycd"], domain="whu")
-        context = {"candidates": {"tinycd_whu": {"same_domain": False, "reference": []}},
+        context = {"candidates": {"tinycd": {"same_domain": True, "reference": []}},
                    "features": {"before": {}, "after": {}}}
         with patch("agent_framework.scene_candidates.building_candidates", return_value=context) as select:
             session = self.session()
-            await session.act("inspect")
-            select.assert_not_called()
-            self.assertEqual((await session.act("geometry"))["backends"], ["tinycd_whu"])
-            self.assertEqual((await session.act("detect", backend="tinycd"))["reason"], "backend_unavailable")
-            self.assertEqual((await session.act("detect", backend="tinycd_whu"))["reason"], "candidate_detected")
+            self.assertEqual((await session.act("inspect"))["backends"], ["tinycd"])
+            self.assertEqual((await session.act("geometry"))["reason"], "unknown_action")
+            self.assertEqual((await session.act("detect", backend="tinycd_whu"))["reason"], "backend_unavailable")
+            self.assertEqual((await session.act("detect", backend="tinycd"))["reason"], "candidate_detected")
             await session.act("review")
             terminal = await session.act("statistics", questions=QUESTIONS)
-            self.assertIs(terminal["same_domain"], False)
+            self.assertIs(terminal["same_domain"], True)
             report = json.loads(Path(session.result()["report_json"]).read_text(encoding="utf-8"))
-            self.assertIn("跨域", report["coverage"])
-            self.select_status = GeometryStatus.UNKNOWN
-            other = self.session()
-            await other.act("inspect")
-            self.assertEqual((await other.act("geometry"))["outcome"], "diagnosis")
+            self.assertIn("未执行独立配准核验", report["coverage"])
+            self.relation["published_grid_comparable"] = False
+            self.assertEqual((await self.session().act("inspect"))["reason"], "grid_unverified")
             select.assert_called_once()
 
     async def test_fixed_ignores_adaptive_approval(self):
@@ -187,11 +168,11 @@ class SceneSessionTest(IsolatedAsyncioTestCase):
     async def test_fixed_publishes_one_bound_portable_result(self):
         session = self.session()
         public = await session.run_fixed()
-        self.assertEqual(public["outcome"], "strict_full")
-        self.assertEqual(self.called, ["M1", "M2", "M3", "M5", "M6", "M7"])
+        self.assertEqual(public["outcome"], "estimate")
+        self.assertEqual(self.called, ["M1", "M2", "M5", "M6", "M7"])
         self.assertNotIn("private-id", json.dumps(public))
         result = json.loads(json.dumps(session.result()))
-        self.assertEqual(result["successful_calls"], 6)
+        self.assertEqual(result["successful_calls"], 5)
         report = json.loads(Path(result["report_json"]).read_text(encoding="utf-8"))
         self.assertEqual(report["mask"]["sha256"], bind_file(result["mask"]).sha256)
         self.assertEqual(report["support"]["sha256"], bind_file(result["support"]).sha256)
@@ -214,7 +195,7 @@ class SceneSessionTest(IsolatedAsyncioTestCase):
         self.assertEqual(report["checkpoint_sha256"], self.backends["tinycd"]["checkpoint_sha256"])
         self.assertNotIn(self.backends["tinycd"]["checkpoint"], json.dumps(report))
         self.assertTrue(result["scene_status"]["publication_observed"])
-        self.assertEqual(result["scene_status"]["business"], "strict_full")
+        self.assertEqual(result["scene_status"]["business"], "authorized_estimate")
         self.assertTrue(result["publication"]["verified"])
         report_md = Path(result["report"]).read_text(encoding="utf-8")
         self.assertIn("至少含 6 个变化像素的连通区域有 0 个", report_md)
@@ -241,7 +222,7 @@ class SceneSessionTest(IsolatedAsyncioTestCase):
         self.assertEqual((unknown["target_pixels"], unknown["input_valid_pixels"], unknown["report_covered_pixels"]),
                          (16, None, 0))
         for key, value in (
-            ("id", "wrong"), ("intent", "estimate_allowed"), ("target", [1, 0, 4, 4]),
+            ("id", "wrong"), ("intent", "strict"), ("target", [1, 0, 4, 4]),
             ("before_sha256", self.request["after_sha256"]), ("declared_source", "fotbcd"),
             ("manifest_sha256", "b" * 64),
         ):
@@ -259,7 +240,6 @@ class SceneSessionTest(IsolatedAsyncioTestCase):
         session = self.session()
         await session.act("inspect")
         Image.new("RGB", (4, 4), "lime").save(self.request["after"])
-        self.assertEqual((await session.act("geometry"))["outcome"], "incomplete")
         self.assertEqual((await session.act("detect", backend="tinycd"))["reason"], "candidate_detected")
         session = self.session()
         refusal = await session.act("inspect")
@@ -268,16 +248,15 @@ class SceneSessionTest(IsolatedAsyncioTestCase):
         self.assertEqual(session.result()["actions"][-1]["error"]["detail"], "input_sha_mismatch")
 
     async def test_strict_never_uses_estimate_unknown_or_partial(self):
+        self.request["intent"] = self.relation["intent"] = "strict"
         session = self.session()
-        self.select_status = GeometryStatus.UNKNOWN
         diagnostic = await session.run_fixed()
-        self.assertEqual(diagnostic["reason"], "geometry_unknown")
+        self.assertEqual(diagnostic["reason"], "strict_measurement_unavailable")
         self.assertEqual(diagnostic["input_valid_pixels"], 16)
         self.assertEqual(session.result()["report_covered_pixels"], 0)
         self.assertIsNone(session.result()["valid_pixels"])
         self.assert_not_published(session, "diagnosis")
-        self.select_status = GeometryStatus.VERIFIED
-        self.partially_verified = True
+        self.probe_pixels = 15
         session = self.session()
         self.assertEqual((await session.run_fixed())["reason"], "incomplete_target_support")
         self.assertNotIn("M5", self.called)
@@ -322,7 +301,6 @@ class SceneSessionTest(IsolatedAsyncioTestCase):
                 session = self.session()
                 if checked:
                     await session.act("inspect")
-                    await session.act("geometry")
                 reply = await session.act("diagnose")
                 self.assertEqual(reply["reason"], "diagnosis_requested")
                 self.assertEqual(reply["guidance"], "本次尝试已主动提前终止。请用新尝试继续检查目标区域。")
@@ -331,19 +309,16 @@ class SceneSessionTest(IsolatedAsyncioTestCase):
 
     async def test_explicit_estimate_keeps_its_label(self):
         self.request["intent"] = self.relation["intent"] = "estimate_allowed"
-        self.select_status = GeometryStatus.UNKNOWN
         session = self.session()
         self.assertEqual((await session.run_fixed())["outcome"], "estimate")
-        self.assertEqual(session.result()["geometry"]["route"], "authorized_estimate")
+        self.assertFalse(session.result()["independent_alignment_check"])
 
-    async def test_authorized_estimate_stops_before_detection_for_geometry_conflict(self):
-        self.request["intent"] = self.relation["intent"] = "estimate_allowed"
-        self.select_status = GeometryStatus.CONFLICT
+    async def test_authorized_estimate_stops_if_published_grid_is_not_comparable(self):
+        self.relation["published_grid_comparable"] = False
         session = self.session()
-        self.assertEqual((await session.act("inspect"))["next_action"], "geometry")
-        self.assertEqual((await session.act("geometry"))["reason"], "geometry_conflict")
+        self.assertEqual((await session.act("inspect"))["reason"], "grid_unverified")
         self.assertEqual((await session.act("detect", backend="tinycd"))["reason"], "attempt_finished")
-        self.assertEqual(self.called, ["M1", "M2", "M3"])
+        self.assertEqual(self.called, ["M1", "M2"])
         self.assert_not_published(session, "diagnosis")
 
     async def test_assistance_only_supplies_omitted_questions(self):
@@ -352,7 +327,7 @@ class SceneSessionTest(IsolatedAsyncioTestCase):
         self.assertEqual((await session.act("statistics"))["reason"], "statistics_questions_required")
         self.assert_not_published(session, "incomplete")
         self.assertNotIn("M7", self.called)
-        self.assertEqual((await session.act("statistics", questions=QUESTIONS))["outcome"], "strict_full")
+        self.assertEqual((await session.act("statistics", questions=QUESTIONS))["outcome"], "estimate")
         assisted = self.session(assist=True)
         await self.through_review(assisted)
         self.assertEqual((await assisted.act("statistics", questions={"building": ["pixels"]}))["reason"],
@@ -362,7 +337,7 @@ class SceneSessionTest(IsolatedAsyncioTestCase):
                 self.assertEqual((await assisted.act("statistics", questions=malformed))["reason"],
                                  "statistics_questions_required")
         self.assertEqual(self.called.count("M7"), 1)
-        self.assertEqual((await assisted.act("statistics"))["outcome"], "strict_full")
+        self.assertEqual((await assisted.act("statistics"))["outcome"], "estimate")
         self.assertTrue(assisted.result()["actions"][-1]["statistics_assisted"])
         self.assertEqual(assisted.result()["actions"][-1]["arguments"], {})
 
@@ -372,7 +347,7 @@ class SceneSessionTest(IsolatedAsyncioTestCase):
             with self.subTest(assist=assist):
                 session = self.session(assist=assist)
                 await self.through_review(session)
-                self.assertEqual((await session.act("statistics", questions=requested))["outcome"], "strict_full")
+                self.assertEqual((await session.act("statistics", questions=requested))["outcome"], "estimate")
                 final = session.result()
                 action, call = final["actions"][-1], final["calls"][-1]
                 self.assertEqual(action["arguments"], {"questions": requested})
@@ -396,7 +371,6 @@ class SceneSessionTest(IsolatedAsyncioTestCase):
         session = self.session()
         self.assertEqual((await session.act("detect", backend="whu"))["next_action"], "inspect")
         await session.act("inspect")
-        await session.act("geometry")
         self.assertEqual((await session.act("detect", backend="whu"))["reason"], "backend_unavailable")
         self.assertEqual((await session.act("detect", backend="tinycd"))["reason"], "candidate_detected")
         self.assert_not_published(session, "incomplete")
@@ -410,7 +384,6 @@ class SceneSessionTest(IsolatedAsyncioTestCase):
     async def test_statistics_before_review_publishes_only_after_review(self):
         session = self.session()
         await session.act("inspect")
-        await session.act("geometry")
         detect = await session.act("detect", backend="tinycd")
         self.assertEqual(detect["available_actions"], ["review", "statistics"])
         prepared = await session.act("statistics", questions=QUESTIONS)
@@ -420,8 +393,8 @@ class SceneSessionTest(IsolatedAsyncioTestCase):
         repeat = await session.act("statistics", questions=QUESTIONS)
         self.assertEqual(repeat["next_action"], "review")
         public = await session.act("review")
-        self.assertEqual(public["outcome"], "strict_full")
-        self.assertEqual(self.called, ["M1", "M2", "M3", "M5", "M7", "M6"])
+        self.assertEqual(public["outcome"], "estimate")
+        self.assertEqual(self.called, ["M1", "M2", "M5", "M7", "M6"])
         self.assertEqual(session.result()["changed_pixels"], 1)
         self.assertEqual((public["region_count"], public["region_min_pixels"]), (0, 6))
         self.assertEqual((public["small_region_count"], public["small_region_pixels"]), (1, 1))
@@ -434,12 +407,11 @@ class SceneSessionTest(IsolatedAsyncioTestCase):
             with self.subTest(reject=reject):
                 session = self.session()
                 await session.act("inspect")
-                await session.act("geometry")
                 await session.act("detect", backend="tinycd")
                 await session.act("statistics", questions=QUESTIONS)
                 if not reject:
                     job = self.root / f"job-{self.attempt}"
-                    Image.new("L", (4, 4), 0).save(job / "003-detect" / "mask.png")
+                    Image.new("L", (4, 4), 0).save(job / "002-detect" / "mask.png")
                 mode = "rejected" if reject else "correct"
                 with patch.object(self, "review_mode", mode):
                     public = await session.act("review")
@@ -455,7 +427,7 @@ class SceneSessionTest(IsolatedAsyncioTestCase):
             ):
                 session = self.session()
                 public = await session.run_fixed()
-                self.assertEqual(public["outcome"], "strict_full")
+                self.assertEqual(public["outcome"], "estimate")
                 self.assertEqual((public["small_region_count"], public["small_region_pixels"]), expected)
                 report = Path(session.result()["report"]).read_text(encoding="utf-8")
                 self.assertEqual("本次复核回执未提供小连通斑计数" in report, mode == "legacy")
@@ -496,5 +468,5 @@ class SceneSessionTest(IsolatedAsyncioTestCase):
         self.assertFalse(publication["verified"])
         self.assertFalse(Path(publication["path"]).exists())
         self.assertTrue(Path(publication["quarantined_path"]).is_dir())
-        private_path = self.root / "job-1" / "action-005.json"
+        private_path = self.root / "job-1" / "action-004.json"
         self.assertEqual(json.loads(private_path.read_text(encoding="utf-8"))["publication"], publication)

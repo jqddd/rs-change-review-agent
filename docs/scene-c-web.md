@@ -52,7 +52,7 @@ export default async (pi) => registerSceneCPublisher(pi, "D:/RSPi/packages/core"
 
 将以下场景指引追加到项目 .pi/APPEND_SYSTEM.md，保留其他场景内容。
 
-> 建筑变化检测只用本轮依次上传的 T1、T2。缺图请补齐，已启用 references 时默认快速初筛，用户要求严格检测或禁止估计时 start 传 mode=strict。未登记图按 inspect 返回的候选先选模，调用 geometry 时附 backend 和 selection_reason。通过 tool_search 找到 scene_c，按顺序调用 start、inspect、geometry、detect、review、statistics，每步等待回执。start 的 attachments 使用本轮原样路径数组，后续只用本轮 job_id，detect 只选 geometry 允许的 backend，statistics 仅需 job_id。诊断时停止。仅当 public_delivery 为 true 才用 asset_publish_scene_c_evidence 归档，随后将 reportArgs 原样交给 report_write。成功后说明估计限制和报告编号，不猜测面积。
+> 建筑变化检测只用本轮依次上传的 T1、T2。缺图请补齐，已启用 references 时默认快速初筛，用户要求严格检测或禁止估计时 start 传 mode=strict。未登记图按 inspect 返回的候选先选模，调用 detect 时附 backend 和 selection_reason。通过 tool_search 找到 scene_c，按顺序调用 start、inspect、detect、review、statistics，每步等待回执。start 的 attachments 使用本轮原样路径数组，后续只用本轮 job_id，detect 只选 inspect 允许的 backend，statistics 仅需 job_id。诊断时停止。仅当 public_delivery 为 true 才用 asset_publish_scene_c_evidence 归档，随后将 reportArgs 原样交给 report_write。成功后说明估计限制和报告编号，不猜测面积。
 
 ## 3. 运行与更新
 
@@ -69,3 +69,5 @@ export default async (pi) => registerSceneCPublisher(pi, "D:/RSPi/packages/core"
 5. 运行定向测试时将 SCENE_C_RSPI_CORE_DIR 指向 packages/core，将 SCENE_C_TEST_1596_DELIVERY 指向包含 overlay.png 的已验证 1596 交付目录。运行 `node --test extensions/scene-c/publish-evidence.test.mjs`，检查没有跳过。另用上述 Python 运行 `-B -m unittest tests.agent.test_scene_web_jobs tests.agent.test_scene_mcp tests.agent.test_scene_session`。
 
 已在上述 Windows 环境用 DeepSeek Flash 验证 LEVIR test_7_1 双图。单图提示后在同一会话补齐两图，TinyCD 生成掩膜，统计一次完成，结果为原网格估计，9,106 / 65,536 个变化像素、13.89%、10 个区域。刷新后重新选择报告，图像解码为 256×256。切回待补图状态时无交付图。上述数字仅用于该样例的回归核验，不应提供给模型作为提示。
+
+更新旧部署时，移除 `quality_registration` 服务和 `scene_review` 中的 `rs_check_image_alignment`、`rs_correct_image_registration`。重新生成并核准作业及其索引摘要。检测结果仅为原网格估计，未验证几何对齐。

@@ -73,10 +73,10 @@ class ScenePrepareTests(unittest.IsolatedAsyncioTestCase):
         mcp = json.loads((job_path.parent / "mcp.json").read_bytes())
         self.assertEqual(set(mcp["mcpServers"]), {"scene_c"})
         self.assertEqual(mcp["mcpServers"]["scene_c"]["args"][-4:], ["--job", str(job_path), "--sha256", pin])
-        self.assertEqual(tuple(_DESCRIPTIONS), ("inspect", "geometry", "detect", "review", "statistics", "diagnose"))
+        self.assertEqual(tuple(_DESCRIPTIONS), ("inspect", "detect", "review", "statistics", "diagnose"))
 
         async with open_job(job_path, pin) as runtime:
-            self.assertEqual((await runtime.act("geometry"))["reason"], "step_out_of_order")
+            self.assertEqual((await runtime.act("geometry"))["reason"], "unknown_action")
             self.assertEqual((await runtime.act("inspect", before=str(self.after)))["reason"], "invalid_action_parameters")
             self.assertEqual((await runtime.act("invoke"))["reason"], "unknown_action")
             reply = await runtime.run_fixed()

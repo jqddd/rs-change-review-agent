@@ -149,7 +149,7 @@ class WebJobs:
             template = dict(request=request, registration=None,
                             backends={k: b for k, b in self._screening["backends"].items() if k in names},
                             services={k: s for k, s in self._screening["services"].items()
-                                      if k in names | {"scene_review", "quality_registration"}})
+                                      if k in names | {"scene_review"}})
 
         output = self._root / "outputs" / "scene-c"
         if output.resolve() != output:

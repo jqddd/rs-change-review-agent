@@ -83,7 +83,7 @@ class RouterTests(unittest.IsolatedAsyncioTestCase):
             "agent_framework.scene_legacy": SimpleNamespace(run_legacy=existing),
         }):
             route = await router.call("route", {"task_id": "T02"})
-            building = await router.call("geometry", {})
+            building = await router.call("review", {})
             for arguments in ({"path": "arbitrary"}, {"operation": "automatic"}, {"operation": None},
                               {"requirement": "dnbr"}, {"requirement": None}, {"task_id": "T18"},
                               {"priority": "unsupported"}, {"priority": ["balanced"]}):
@@ -304,7 +304,7 @@ class RouterTests(unittest.IsolatedAsyncioTestCase):
                     conflict = await client.call_tool("route", {"task_id": "T01"})
                     retry = await client.call_tool("route", {"task_id": "T02"})
         self.assertEqual({tool.name for tool in listing.tools},
-                         {"route", "inspect", "geometry", "detect", "review", "statistics", "diagnose", "run_legacy"})
+                         {"route", "inspect", "detect", "review", "statistics", "diagnose", "run_legacy"})
         route = next(tool for tool in listing.tools if tool.name == "route")
         self.assertIn("Do not drop any goal", route.description)
         self.assertEqual(set(route.inputSchema["properties"]["task_id"]["enum"]),

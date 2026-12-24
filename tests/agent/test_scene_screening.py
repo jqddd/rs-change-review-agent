@@ -6,7 +6,7 @@ from unittest.mock import Mock, patch
 import numpy as np
 from PIL import Image
 
-from agent_framework.scene_geometry import GeometryCheck, GeometryStatus, bind_file, bind_pair
+from agent_framework.scene_geometry import bind_file, bind_pair
 from agent_framework.scene_screening import compare_native_layout, informative
 from agent_framework.scene_session import SceneSession
 
@@ -61,30 +61,24 @@ class ScreeningTests(IsolatedAsyncioTestCase):
                         quality="risk" if warning else "normal", quality_usable=not warning, flags=[],
                         reason="suspected_sharpness_loss" if warning else None)
 
-        async def measure(call, *, pair, work):
-            f = work / "geometry.json"
-            f.write_text('{"reason":"insufficient_independent_target_evidence"}')
-            return GeometryCheck(pair, status, bind_file(f))
-
         session = SceneSession(invoke, request=request, registration=reg,
                                work=self.root / f"{mode}-{status}-{warning}-{registered}", web_mode=mode,
                                references=Mock(**{"describe.return_value": {}}), backends={"tinycd": {"domain": "levir"}})
         with patch("agent_framework.scene_probe.inspect_inputs", inspect), patch(
                 "agent_framework.scene_candidates.building_candidates", return_value={"candidates": {"tinycd": {}}}), patch(
-                "agent_framework.scene_measurement.measure_geometry", measure):
+                "agent_framework.scene_measurement.measure_geometry", side_effect=AssertionError) as obsolete:
             reply = await session.act("inspect")
-            if reply["outcome"] == "diagnosis":
-                return reply
-            return await session.act("geometry", **({} if registered else {"backend": "tinycd"}))
+            obsolete.assert_not_called()
+            return reply
 
-    async def test_quick_estimates_but_cannot_override_conflict(self):
-        for status in (GeometryStatus.UNKNOWN, GeometryStatus.VERIFIED):
-            self.assertEqual((await self.run_case("quick", status))["delivery_kind"], "estimate")
-        for status in (GeometryStatus.MISALIGNED, GeometryStatus.CONFLICT, GeometryStatus.MISMATCH):
-            self.assertEqual((await self.run_case("quick", status))["outcome"], "diagnosis")
+    async def test_quick_estimates_require_no_alignment_service(self):
+        for registered in (True, False):
+            result = await self.run_case("quick", "none", registered=registered)
+            self.assertEqual(result["delivery_kind"], "estimate")
+            self.assertEqual(result["next_action"], "detect")
 
     async def test_strict_rejects_warning_and_unknown_even_if_registered(self):
         for registered in (True, False):
             for warning in (True, False):
-                result = await self.run_case("strict", GeometryStatus.UNKNOWN, warning, registered)
-                self.assertEqual(result["reason"], "suspected_sharpness_loss" if warning else "geometry_unknown")
+                result = await self.run_case("strict", "none", warning, registered)
+                self.assertEqual(result["reason"], "suspected_sharpness_loss" if warning else "strict_measurement_unavailable")

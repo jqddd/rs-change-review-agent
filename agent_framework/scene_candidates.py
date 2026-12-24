@@ -48,8 +48,7 @@ def building_candidates(pair, source, backends, approved, route, *, preview=Fals
         aliases[tool] = name
         tools[tool] = {"description": name}
     selection = select_candidates("T01", list(tools), profile=profile, dataset_id=source, registry=registry)
-    # M3 already decided eligibility. Estimates stay same-domain and retain
-    # their estimate status through publication, without a second alignment test.
+    # Registered estimates stay within the declared domain.
     choices = shortlist({"task": "T01", "requirement": "standard"}, "detect", selection, tools,
                         confirmed=True)
     for tool, choice in choices.items():

@@ -256,9 +256,9 @@ export async function registerSceneCPublisher(pi, coreDir) {
         title: `建筑变化检测 · ${jobId.slice(0, 8)}`,
         summary: `![T2 建筑变化叠加图](scene-c/${jobId}/overlay.png)\n\n${statistics}\n\n红色表示有效区内的变化像素。灰色表示未覆盖区域。${estimate ? "当前结果为估计。" : ""}`,
         findings: [{ text: `变化比例 ${ratio}%，符合统计条件的变化区域 ${report.region_count} 个`, status: estimate ? "inferred" : "observed", assets: Object.values(assets) }],
-        methods: ["Scene C 双期影像检查、几何检查、变化检测、掩膜复核和统计。"],
+        methods: ["Scene C 双期网格与质量检查、变化检测、掩膜复核和统计。"],
         verification: "本轮交付的原始掩膜、有效支持罩、叠加图及统计均已核对交付指纹。",
-        limitations: [estimate && !report.geometry_verified ? "目标区内容几何尚未独立核验，结果仅供估计。" : "比例与区域数仅针对有效支持范围。",
+        limitations: [estimate && !report.geometry_verified ? "未执行独立配准核验，结果仅为原网格估计。" : "比例与区域数仅针对有效支持范围。",
           ...(report.quality_warning ? ["清晰度或纹理存在风险，可能误报或漏报。"] : []),
           ...(report.unregistered ? ["数据来源和拍摄时间未登记，无法确认该来源上的检测精度。"] : [])],
       };

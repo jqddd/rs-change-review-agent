@@ -19,8 +19,7 @@ from mcp_services.scene_c.web_jobs import WebJobs
 
 _DESCRIPTIONS = {
     "inspect": "Inspect the bound inputs and usable support at the start of an open attempt. A successful inspection records input and support evidence.",
-    "geometry": "Assess geometric evidence for the bound target after a successful inspect. A successful result establishes eligibility and lists available backends.",
-    "detect": "After geometry, choose one of its eligible backends using task priority, features and reference metrics when provided. Without accuracy evidence do not claim optimality. Create one candidate mask.",
+    "detect": "After inspect, choose one of its eligible backends using task priority, features and reference metrics when provided. Without accuracy evidence do not claim optimality. Create one candidate mask.",
     "review": "Review a detected candidate without changing its mask. Review and statistics may run in either order. If statistics have already succeeded, an accepted review can complete delivery.",
     "statistics": "Measure building change pixels and regions on the supported part of a detected candidate using valid statistics questions. Review and statistics may run in either order. If review has already succeeded, successful statistics can complete delivery.",
     "diagnose": "Immediately end the open attempt with a diagnosis and abandon all remaining work, including detection. Calling this tool to check status also ends the attempt.",
@@ -46,8 +45,8 @@ _REASONS = {
     "ambiguous_source_frames", "ambiguous_source_orientation", "unsupported_source_format",
     "grid_metadata_disagree", "invalid_target", "target_out_of_bounds", "requires_rgb256_target", "requires_rgb8_source",
     "quality_unusable_or_unknown", "insufficient_texture", "suspected_sharpness_loss",
-    "no_supported_target_pixels", "explicit_support_unverified", "geometry_unknown", "grid_unverified",
-    "geometry_conflict", "geometry_mismatch", "geometry_misaligned", "incomplete_target_support",
+    "no_supported_target_pixels", "explicit_support_unverified", "strict_measurement_unavailable", "grid_unverified",
+    "incomplete_target_support",
     "no_same_domain_backend", "no_adaptive_backend", "no_unique_fixed_backend", "mask_review_rejected",
 }
 _PIXEL_FIELDS = ("changed_pixels", "valid_pixels", "region_count", "region_min_pixels",
@@ -133,7 +132,7 @@ def create_server(session=None, *, web_jobs=None):
             descriptions["inspect"] += (
                 " model_advice is optional evidence, never permission. Smaller distance within each "
                 "ranking means closer appearance, not provenance or predicted accuracy. "
-                "If registered=false, choose from the returned backends and pass your choice to geometry. "
+                "If registered=false, choose from the returned backends and pass your choice to detect. "
                 "Compare both similarity rankings, training_domains, references and historical_benchmarks. "
                 "Benchmarks are cross-domain observations, not scores for this pair. Match your reason to the backend."
             )
@@ -141,11 +140,6 @@ def create_server(session=None, *, web_jobs=None):
                 "type": "string", "minLength": 1, "maxLength": 400,
                 "description": "Brief evidence for the chosen eligible backend, no paths or secrets.",
             }
-            descriptions["geometry"] += (
-                " Only if inspect.model_advice.registered is false, pass backend and selection_reason "
-                "to propose a candidate before the check. Never detect unless target_eligible."
-            )
-            properties["geometry"] = dict(properties["detect"])
         # Web jobs enable SceneSession's standard building statistics.
         properties["statistics"] = {}
         descriptions["statistics"] = (
@@ -161,7 +155,7 @@ def create_server(session=None, *, web_jobs=None):
         )
         properties["start"] = {"attachments": {"type": "array", "items": {"type": "string"}}}
         properties["start"]["mode"] = {"type": "string", "enum": ["quick", "strict"], "default": "quick",
-            "description": "Default quick screening permits labelled estimates. Use strict for verified geometry only."}
+            "description": "Quick returns labelled native-grid estimates. Strict requests stop without an estimate."}
 
     @server.list_tools()
     async def list_tools():
