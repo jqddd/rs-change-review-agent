@@ -11,7 +11,6 @@ import zlib
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from PIL import Image
-import requests
 from evaluation.core import digest_json, sha256_file, write_json
 
 REVISION = "dbf58176968d17c964cfda960a314b243f73ca8b"
@@ -24,6 +23,8 @@ MEMBER = re.compile(r"(val|test)/(2017|2023|labels)/(\d+)\.tif")
 
 
 def remote_bytes(url, start, end, size, proxy):
+    import requests
+
     proxies = {"https": proxy} if proxy else None
     with requests.get(url, headers={"Range": f"bytes={start}-{end}"}, proxies=proxies,
                       timeout=(15, 35), stream=True) as response:

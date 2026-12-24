@@ -9,20 +9,20 @@ import sqlite3
 import subprocess
 
 from .fingerprint_lookup import lookup_fingerprints
-from .domain_similarity import DOMAINS
+from .domain_similarity import DOMAINS, library_domains
 from .scene_history import history_for, _domain_id
 
 
-def _ranking(rows):
-    if not isinstance(rows, list) or len(rows) != len(DOMAINS):
+def _ranking(rows, domains=DOMAINS):
+    if not isinstance(rows, list) or len(rows) != len(domains):
         return []
     clean = []
     for row in rows:
         name, distance = row["dataset"], row["distance"]
-        if name not in DOMAINS or type(distance) not in (int, float) or not math.isfinite(distance):
+        if name not in domains or type(distance) not in (int, float) or not math.isfinite(distance):
             return []
         clean.append({"dataset": _domain_id(name), "distance": distance})
-    if len({row["dataset"] for row in clean}) != len(DOMAINS):
+    if len({row["dataset"] for row in clean}) != len(domains):
         return []
     return sorted(clean, key=lambda row: row["distance"])
 
@@ -71,10 +71,15 @@ class ModelAdvice:
         if not self.root.is_absolute() or not self.python.is_absolute():
             raise ValueError("Absolute reference paths required")
 
+    def _manifest(self):
+        raw = (self.root / "features" / "manifest.json").read_bytes()
+        if sha256(raw).hexdigest() != self.manifest_sha:
+            raise ValueError("Feature manifest changed")
+        return json.loads(raw)
+
     def _similarity(self, pair):
         folder = self.root / "features"
-        if sha256((folder / "manifest.json").read_bytes()).hexdigest() != self.manifest_sha:
-            raise ValueError("Feature manifest changed")
+        domains = library_domains(self._manifest())
         env = {k: v for k, v in os.environ.items()
                if k.upper() in {"PATH", "SYSTEMROOT", "TEMP", "TMP", "USERPROFILE", "APPDATA",
                                 "LOCALAPPDATA", "WINDIR", "HOMEDRIVE", "HOMEPATH", "COMSPEC"}}
@@ -90,7 +95,7 @@ class ModelAdvice:
         ranked = {}
         for name in ("stats", "dino"):
             try:
-                ranked[name] = _ranking(data.get(name))
+                ranked[name] = _ranking(data.get(name), domains)
             except (TypeError, KeyError, ValueError, OverflowError):
                 ranked[name] = []
         return ranked
@@ -122,8 +127,17 @@ class ModelAdvice:
                     domains.extend(row["dataset"] for row in rows[:2])
                 else:
                     output["unavailable"].append(method)
+        # An absent or broken feature deployment must not hide existing registry evidence.
+        measurements = []
         try:
-            output["history"] = history_for(backends, domains)
+            config = self._manifest()
+            if config.get("format") == 2:
+                library_domains(config)
+                measurements = config.get("measurements", [])
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            pass
+        try:
+            output["history"] = history_for(backends, domains, measurements=measurements)
         except (OSError, KeyError, TypeError, ValueError):
             output["history"] = {}
             output["unavailable"].append("history")
