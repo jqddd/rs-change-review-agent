@@ -13,6 +13,8 @@ class SceneDiagnosisTest(unittest.TestCase):
         help_map = next(node.value for node in tree.body if isinstance(node, ast.Assign)
                         and getattr(node.targets[0], "id", None) == "_HELP")
         expected = set(ast.literal_eval(help_map)) | {"diagnosis_requested"}
+        # Historical jobs can still be opened from the workbench.
+        expected |= {"geometry_unknown", "geometry_misaligned", "geometry_conflict", "geometry_mismatch"}
         self.assertEqual(set(_MESSAGES), expected)
         for reason in expected:
             with self.subTest(reason=reason):

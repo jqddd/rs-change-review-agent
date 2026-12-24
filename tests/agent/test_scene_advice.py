@@ -49,8 +49,8 @@ class AdviceTest(IsolatedAsyncioTestCase):
         self.assertEqual(out["unavailable"], ["stats", "dino"])
         self.assertNotIn("secret", out)
 
-    async def test_unregistered_selects_then_requires_strict_geometry(self):
-        from agent_framework.scene_geometry import GeometryCheck, GeometryStatus, bind_file
+    async def test_unregistered_estimates_require_screening_and_allowed_backend(self):
+        from agent_framework.scene_geometry import bind_file
         req = dict(id="new", intent="estimate_allowed", target=[0, 0, 256, 256],
                    manifest_sha256="e"*64, declared_source=None)
         for key, color in (("before", "red"), ("after", "green")):
@@ -69,11 +69,6 @@ class AdviceTest(IsolatedAsyncioTestCase):
         async def invoke(*args):
             return {"isError": False}
 
-        async def measure(invoke, *, pair, work):
-            receipt = work / "receipt.json"
-            receipt.write_text("{}")
-            return GeometryCheck(pair, GeometryStatus.UNKNOWN, bind_file(receipt))
-
         session = SceneSession(invoke, request=req, registration=None, work=self.root / "job",
                                references=self.advice, backends={"tinycd": {"domain": "levir"}})
         with patch("agent_framework.scene_probe.inspect_inputs", inspect), patch(
@@ -82,32 +77,19 @@ class AdviceTest(IsolatedAsyncioTestCase):
             reply = await session.act("inspect")
         self.assertEqual(reply["reason"], "inputs_inspected")
         self.assertFalse(reply["model_advice"]["registered"])
-        self.assertEqual((await session.act("detect", backend="tinycd"))["reason"], "step_out_of_order")
-        self.assertEqual((await session.act("geometry"))["reason"], "backend_unavailable")
-        with patch("agent_framework.scene_measurement.measure_geometry", measure):
-            decision = await session.act("geometry", backend="tinycd", selection_reason="test")
-        self.assertEqual(decision["reason"], "geometry_unknown")
-        self.assertFalse(decision["public_delivery"])
-        for name in ("geometry", "detect", "review", "statistics"):
-            self.assertEqual((await session.act(name))["reason"], "attempt_finished")
-
-        async def verified(invoke, *, pair, work):
-            receipt = work / "receipt.json"
-            receipt.write_text("{}")
-            return GeometryCheck(pair, GeometryStatus.VERIFIED, bind_file(receipt))
-
+        self.assertEqual(reply["next_action"], "detect")
+        self.assertEqual(reply["delivery_kind"], "estimate")
+        self.assertEqual((await session.act("geometry"))["reason"], "unknown_action")
+        self.assertEqual((await session.act("detect", backend="tinycd_whu"))["reason"], "backend_unavailable")
         both = {"tinycd": {"domain": "levir"}, "tinycd_whu": {"domain": "whu"}}
         session = SceneSession(invoke, request=req, registration=None, work=self.root / "strict",
-                               references=self.advice, backends=both)
+                               references=self.advice, backends=both, web_mode="strict")
         with patch("agent_framework.scene_probe.inspect_inputs", inspect), patch(
-                "agent_framework.scene_candidates.building_candidates",
-                return_value={"candidates": both}), patch(
-                "agent_framework.scene_measurement.measure_geometry", verified):
-            await session.act("inspect")
-            result = await session.act("geometry", backend="tinycd_whu")
-            self.assertEqual(result["backends"], ["tinycd_whu"])
-            self.assertEqual(result["delivery_kind"], "strict_full")
-            self.assertEqual((await session.act("detect", backend="tinycd"))["reason"], "backend_unavailable")
+                "agent_framework.scene_candidates.building_candidates", return_value={"candidates": both}):
+            rejected = await session.act("inspect")
+            self.assertEqual(rejected["reason"], "strict_measurement_unavailable")
+            self.assertFalse(rejected["public_delivery"])
+            self.assertEqual((await session.act("detect", backend="tinycd"))["reason"], "attempt_finished")
 
         with Image.open(req["before"]) as image:
             image.save(req["after"], compress_level=1)

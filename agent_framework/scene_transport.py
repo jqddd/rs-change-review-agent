@@ -19,16 +19,13 @@ from .scene_detector import EXPERT_TOOLS
 SERVICE_TOOLS = {
     **{name: frozenset({tool}) for name, tool in EXPERT_TOOLS.items()},
     "scene_review": frozenset({
-        "rs_inspect_pair_grid", "rs_check_image_quality", "rs_check_image_alignment",
-        "rs_correct_image_registration", "rs_prepare_pair_tiles", "rs_restore_change_mask",
+        "rs_inspect_pair_grid", "rs_check_image_quality", "rs_prepare_pair_tiles", "rs_restore_change_mask",
         "rs_review_change_mask", "rs_summarize_change_statistics",
-    }),
-    "quality_registration": frozenset({
-        "quality_inspect", "alignment_inspect_with_local_motion", "alignment_verify_rigid",
     }),
     "change_review": frozenset({"review_candidates"}),
     "tinycd": frozenset({"rs_tinycd_detect_buildings", "rs_tinycd_detect_tiles"}),
     "tinycd_whu": frozenset({"rs_tinycd_whu_detect_buildings"}),
+    "snunet": frozenset({"rs_snunet_c16_detect_buildings"}),
     "schanger": frozenset({"schanger_detect_building_change"}),
     "fotbcd_hybridsiam": frozenset({"fotbcd_detect_building_change"}),
 }

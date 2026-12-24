@@ -4,6 +4,7 @@ from collections.abc import Sequence
 
 
 _MESSAGES = {
+    "strict_measurement_unavailable": "当前只支持原网格估计，本次严格请求未执行检测。",
     "layout_unconfirmed": "两期图像在相同位置缺少足够的共同结构，无法确认适合初筛。请核对拍摄区域或提供对齐图像。",
     "source_pair_mismatch": "两张影像来自不同母景，请提供同一地点的先后两张原图。",
     "not_temporal_pair": "这两张影像并非真实的前后两期图对，请提供实际拍摄的先后两张原图。",

@@ -80,7 +80,7 @@ class SceneMcpTests(unittest.IsolatedAsyncioTestCase):
         create.assert_called_once_with(session)
         server.run.assert_awaited_once_with("read", "write", server.create_initialization_options.return_value)
 
-    async def test_lists_six_actions_and_preserves_public_estimate_metrics(self):
+    async def test_lists_five_actions_and_preserves_public_estimate_metrics(self):
         session = AsyncMock()
         session.act.return_value = {
             "outcome": "estimate", "reason": "delivered", "delivery_kind": "authorized_estimate",
@@ -92,7 +92,7 @@ class SceneMcpTests(unittest.IsolatedAsyncioTestCase):
         async with create_connected_server_and_client_session(create_server(session)) as client:
             result = await client.list_tools()
             self.assertEqual([t.name for t in result.tools],
-                             ["inspect", "geometry", "detect", "review", "statistics", "diagnose"])
+                             ["inspect", "detect", "review", "statistics", "diagnose"])
             reply = await client.call_tool("review")
         self.assertFalse(reply.isError)
         self.assertEqual(reply.structuredContent, {

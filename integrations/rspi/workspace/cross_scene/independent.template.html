@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';object-src 'none';connect-src 'none';base-uri 'none';form-action 'none'">
+<title>变化监测 · 混合任务独立复验</title>
+<style>
+:root{color-scheme:light dark;--paper:#fff;--text:#172f3c;--muted:#516574;--line:#d4e0e4;--wash:#f3f7f7;--teal:#006e65;--ref:#9d491a;--focus:#2d60bb;--path:#bfced0}
+@media(prefers-color-scheme:dark){:root{--paper:#111c23;--text:#e6eef2;--muted:#aeC2ce;--line:#344952;--wash:#1c2d37;--teal:#63dbc5;--ref:#ffb78d;--focus:#98bfff;--path:#516370}}
+*{box-sizing:border-box}
+body{font:16px/1.66 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--paper);color:var(--text);margin:0;font-variant-numeric:tabular-nums}
+main{max-width:1110px;margin:auto;padding:26px 38px 48px}
+header,.row,.head,.lead,.legend,.nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header,.head,.row{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:17px}
+.logo{font-size:.89rem;color:var(--teal);font-weight:650;letter-spacing:.06em}
+h1{font-size:clamp(25px,3.4vw,39px);line-height:1.3;margin:24px 0 6px;font-weight:650;letter-spacing:-.025em}
+h2{font-size:1.34rem;line-height:1.5;margin:0 0 6px}
+p{margin:6px 0 12px}a{color:var(--teal);text-underline-offset:4px}
+.note,small,th,footer{font-size:.89rem;color:var(--muted)}
+.nav{gap:3px;padding:4px;background:var(--wash);border-radius:8px}
+button,select{min-height:42px;padding:8px 13px;border:1px solid var(--line);border-radius:6px;color:var(--text);font:inherit;font-size:.91rem;background:var(--paper);max-width:100%;cursor:pointer}
+button{background:transparent;border-color:transparent}
+button[aria-pressed=true]{background:var(--paper);border-color:var(--line);font-weight:650;color:var(--teal)}
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+label{display:flex;gap:10px;align-items:center;max-width:100%;flex-wrap:wrap}
+label span{font-size:.9rem;color:var(--muted)}
+section{margin-top:30px;border-top:1px solid var(--line);padding-top:27px}
+.intro{padding:8px 0}
+.lead{border-bottom:1px solid var(--line);display:grid;grid-template-columns:.95fr 1.12fr 1fr 1.5fr;padding:16px 0 17px;gap:16px}
+.lead output{display:block;font-size:clamp(23px,3vw,34px);font-weight:600;line-height:1.3}
+.positive,.agent{color:var(--teal)}.negative,.baseline{color:var(--ref)}
+#basis,#verdict{font-weight:600}
+.legend{font-size:.89rem;gap:21px}
+.legend b{font-weight:600}
+.legend b:before{content:"";display:inline-block;background:currentColor;width:11px;height:11px;margin-right:6px}
+.legend .agent:before{border-radius:50%}
+.graph{margin:16px 0 10px}
+.values{display:grid;grid-template-columns:100px 65px minmax(140px,1fr) 95px 95px 94px;align-items:center;gap:10px;padding:8px 0}
+.values>*:not(:first-child){text-align:right}
+.values strong{font-weight:580}
+.scale{display:flex;justify-content:space-between;color:var(--muted);font-size:.8rem}
+.track{height:28px;position:relative;background:repeating-linear-gradient(to right,var(--line) 0 1px,transparent 1px 25%);border-right:1px solid var(--line)}
+.track span{position:absolute;top:11px;left:var(--x);width:var(--w);height:6px;background:var(--path)}
+.track i,.track b{position:absolute;left:var(--a);top:var(--at,14px);border-radius:50%;background:var(--teal);width:13px;height:13px;transform:translate(-50%,-50%)}
+.track b{left:var(--b);top:var(--bt,14px);background:var(--ref);border-radius:0;width:11px;height:11px}
+.hint{background:var(--wash);padding:13px 17px;border-radius:8px;font-size:.94rem;margin:14px 0}
+details{border-top:1px solid var(--line);margin-top:20px}
+summary{font-size:1rem;font-weight:580;padding:14px 0;cursor:pointer}
+.wrap{overflow-x:auto;max-width:100%}table{width:100%;border-collapse:collapse;white-space:nowrap}
+th,td{padding:8px 12px;text-align:right;border-bottom:1px solid var(--line);font-weight:400}
+th:first-child,td:first-child{text-align:left;padding-left:0}td:last-child,th:last-child{padding-right:0}
+td:first-child{font-weight:540}
+#words td:first-child,#words th:first-child{white-space:normal;min-width:215px;max-width:460px}
+#words small{display:block;font-size:.8rem;margin:2px 0}
+#sheets table,#words{font-size:.91rem}
+#scope{margin-bottom:10px;color:var(--muted)}#metric{text-align:right}
+#movement{font-weight:540}
+footer{margin-top:34px;padding:18px 0;border-top:1px solid var(--line)}
+#receipts{overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:810px){main{padding:18px 20px 40px}.lead{grid-template-columns:1fr 1fr}.values{grid-template-columns:86px 50px minmax(70px,1fr) 70px 70px 66px;gap:8px;font-size:.9rem}.track{margin:0 6px}}
+@media(max-width:620px){main{padding:13px 16px}.nav{width:100%;justify-content:space-around;gap:1px}button{padding:8px;font-size:.85rem}h2{font-size:1.15rem}.lead{gap:10px}.lead output{font-size:1.35rem}.lead small{font-size:.82rem}.values{grid-template-columns:1fr 32px 60px 60px 53px;gap:4px;font-size:.8rem;border-bottom:1px solid var(--line)}.track{grid-column:1/-1;grid-row:2;margin:3px 7px 0}.scale{display:none}.values strong{font-size:.85rem}#metric{font-size:.8rem}select{width:100%;min-width:0}label{display:block;width:100%}label span{display:block;margin-bottom:5px}section{margin-top:20px;padding-top:20px}th,td{padding:7px 9px}.legend{gap:10px}.hint{padding:12px 13px}body{font-size:15px}}
+@media(max-width:390px){.lead output{font-size:1.16rem}.lead small{font-size:.78rem}.values{font-size:.75rem;grid-template-columns:1fr 28px 55px 55px 48px}.values strong{font-size:.77rem}}
+@media print{body{background:white;color:#152e3b;font-size:11pt}main{max-width:none;margin:0;padding:0}.nav,footer a{display:none}section,table,.graph,details{break-inside:avoid}.wrap{overflow:visible}details:not([open]){display:none}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="logo">RSPi　/　变化监测复验</div>
+<div class="nav" role="group" aria-label="选择实验"><button type="button" id="fresh" aria-pressed="true">新样本 · 966 对</button><button type="button" id="development" aria-pressed="false">九类回测 · 1,087 条</button></div>
+</header>
+<h1>混合变化监测中，按需求选模有多大作用？</h1>
+<p id="scope"></p>
+<p class="note">初判目标时，模型只收到中文需求和输入字段名。工作台预检后，若有多个候选，模型可参考工具能力和无标签影像特征，再选工具、执行检测并核验文件。没有用数据集名称或测试标签派发模型。</p>
+<section id="jointPanel" hidden>
+<h2>三套流程按完全相同的顺序执行</h2>
+<p id="jointStatement"></p><div class="wrap" id="jointTable"></div>
+<p class="note" id="repeat"></p>
+<p class="note">上述同序回测分别运行三遍。后面的原方案表格保留原调度与关键词在首轮两组分开执行的记录。开发回测复用了历史样本，不能代替新图复验。</p>
+</section>
+<div class="intro">
+<div class="head"><h2>变化范围精度</h2>
+<label><span>切换对照</span><select id="compare" style="width:min(100%,365px)"></select></label></div>
+<div role="status" aria-live="polite">
+<div class="lead">
+<div><small>参考调度宏 F1</small><output id="a" class="agent"></output></div>
+<div><small>对照宏 F1</small><output id="b" class="baseline"></output></div>
+<div><small>差值 · 百分点</small><output id="gap"></output></div>
+<div><small>95% 区间 · 百分点</small><output id="ci"></output></div>
+</div>
+<p id="basis"></p><p class="note" id="caption"></p>
+</div>
+<div id="details">
+<div class="row"><div class="legend"><b class="agent">参考调度</b><b class="baseline">当前对照</b></div><small id="metric">变化类 F1 · 差值单位为百分点</small></div>
+<div id="graph" class="graph"></div>
+<p class="note" id="trade"></p></div>
+<p class="hint" id="verdict"></p>
+<p class="note">每个来源先合并像素计数。综合地物的两组数据等权，新样本中的两组森林数据也等权。最后道路、综合地物、地类语义、森林和耕地各占 20%。误选任务但有同网格掩膜时照常计分。地类语义只比较发生变化的区域。</p>
+</div>
+<details id="sheets"><summary>查看主比较的来源、分组与敏感性</summary>
+<p id="primary" class="note"></p><div class="wrap" id="sources"></div><br>
+<div class="wrap" id="sensitivity"></div>
+<p class="note">每个敏感性条件都重新挑选最强尺寸固定组合。配对重抽在各来源内以原母图为单位进行 5,000 次，同一母图的窗口一起抽取。</p></details>
+<section>
+<h2>从用户请求到实际交付</h2>
+<p class="note">要求任务、操作、所需产物相符，且工具确实交出经过核验的文件。需要人工复核的交付也计入，自动完成单列。这里保留每一条请求。</p>
+<div id="services" class="wrap"></div>
+<div class="row"><label><span>比较对象</span><select id="peer"><option value="rules">固定关键词流程</option><option value="original">原版 Agent</option></select></label><label><span>统计口径</span><select id="rate"><option value="correct_delivery">按目标交付</option><option value="automatic">自动完成</option></select></label></div>
+<div aria-live="polite"><p id="movement" class="hint"></p><div class="wrap" id="bytask"></div></div>
+<details><summary id="wordCaption">逐条查看问法</summary>
+<label><span>目标任务</span><select id="filter"></select></label>
+<div class="wrap" id="phrases"></div></details>
+</section>
+<section><h2>改动发生在哪一步</h2>
+<p>在原流程上补充产物要求的说明。仅在两款通用模型均符合输入条件时，额外给出首轮 12 对历史图的汇总成绩。语言模型作最终决定，检测器与阈值保持原样。</p>
+<p id="choices" class="hint"></p>
+<div id="factorPanel" hidden>
+<h3>四种配置的完整实测</h3>
+<p id="factorStatement"></p>
+<div class="wrap" id="factorTable"></div>
+<details><summary>查看单项改动和交互项的区间</summary><div class="wrap" id="effects"></div>
+<p class="note">交互项衡量补充产物说明后，历史成绩带来的变化与未加说明时相差多少。附加分析按母图重抽 5,000 次，未对多项比较同时校正。</p></details>
+<p class="note">交付和自动完成以全部 966 条为分母。宏 F1 只计四组均有掩膜的图。下界按所有缺失像素计错。</p>
+<h3>新旧两组共同样本上的离线拆分</h3>
+</div>
+<p id="change"></p>
+<p class="note">下表只在新旧调度共同交付掩膜的样本上重算，按顺序替换选择。中间两步使用独立固定模型的实际预测，未单独重跑语言模型。此拆分依赖顺序，不能证明单独改提示的因果效果。</p><div id="steps" class="wrap"></div>
+<div id="sensorBlock" hidden><h2>四类扩展任务</h2><p class="note">不同传感器的标签和有效区域不同。每项按可评估输出分别计算，分母变化会影响 F1。</p><div id="sensors" class="wrap"></div></div>
+</section>
+<footer><p>首轮结果已经用于设计复验。新图与首轮没有重复的解码帧，但训练集和地理位置仍可能重叠。重复问法不代表独立用户。未单独做配准检查。</p>
+<p id="receipts"></p><a href="变化监测实测.html">查看首轮报告与 18 类功能验收</a>　<a href="组会摘要.md">组会摘要</a></footer>
+<noscript>请启用本地 JavaScript，或直接阅读同目录的组会摘要。</noscript>
+</main>
+<script type="application/json" id="verified">{{VERIFIED}}</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),data=JSON.parse($("verified").textContent),modes=data.panels;
+let current,phase;
+const words={urban:"OSCD 城市",flood:"Kuro Siwo 洪水",burn:"HLS 火烧迹地",slide:"GBMT-SLID 滑坡"};
+const fmt=n=>n==null?"—":(100*n).toFixed(2)+"%", pp=n=>n==null?"—":Math.abs(n)<0.00005?"0.00":(n>0?"+":"")+(100*n).toFixed(2);
+const int=n=>new Intl.NumberFormat("zh-CN").format(n);
+const count=r=>r.n+"/"+r.requests;
+const write=(id,t)=>{$(id).textContent=t};
+const node=(tag,t="",cls="")=>{const v=document.createElement(tag);v.textContent=t;v.className=cls;return v};
+const cls=x=>x>0?"positive":x<0?"negative":"";
+const describe=(id,x)=>{write(id,pp(x));$(id).className=cls(x)};
+const choice=(label,id)=>{const v=node("option",label);v.value=id;return v};
+function drawTable(root,labels,rows,id=""){
+ const table=node("table");if(id)table.id=id;
+ const top=table.createTHead().insertRow();for(const s of labels){const h=node("th",s);h.scope="col";top.append(h)}
+ const body=table.createTBody();for(const cells of rows){
+  const tr=body.insertRow();for(const v of cells){const td=tr.insertCell();if(v instanceof Node)td.append(v);else td.textContent=v}
+ }
+ $(root).replaceChildren(table);
+}
+function compare(){
+ const r=current.comparison[Number($("compare").value)],ci=r.interval;
+ write("a",fmt(r.agent));write("b",fmt(r.fixed));describe("gap",r.gap);
+ write("ci",ci?.included?"["+pp(ci.low)+", "+pp(ci.high)+"]":"—");
+ $("details").hidden=!!r.missing;
+ write("basis",r.name+"　·　"+r.samples+" / "+current.n+" 对 RGB 图像　·　"+(r.reference||"有来源缺少共同输出"));
+ write("caption",r.notes+(r.missing?" 无法覆盖五类目标。":""));
+ const best=current.comparison[0];
+ write("verdict","主比较始终取最强尺寸固定组合。"+(phase==="development"?"本页为开发回测。":"在独立复验中，")+ "参考调度相差 "+pp(best.gap)+" 个百分点，"+current.statement+"。");
+ if(r.missing){$("graph").replaceChildren();return}
+ const graph=$("graph"),header=node("div","","values note");
+ const axis=node("div","","scale");["0","25","50","75","100%"].forEach(t=>axis.append(node("span",t)));
+ header.append(node("span","目标"),node("span","图对"),axis,node("span","参考"),node("span","对照"),node("span","差值"));graph.replaceChildren(header);
+ for(const v of r.breakdown){
+  const row=node("div","","values"),track=node("div","","track");track.setAttribute("aria-hidden","true");
+  track.style.setProperty("--x",100*Math.min(v.a,v.b)+"%");track.style.setProperty("--w",100*Math.abs(v.a-v.b)+"%");
+  track.style.setProperty("--a",100*v.a+"%");track.style.setProperty("--b",100*v.b+"%");
+  if(Math.abs(v.a-v.b)<0.10){track.style.setProperty("--at","7px");track.style.setProperty("--bt","21px")}
+  track.append(node("span"),node("b"),node("i"));
+  row.append(node("strong",v.goal),node("span",v.n),track,node("span",fmt(v.a),"agent"),node("span",fmt(v.b),"baseline"),node("span",pp(v.a-v.b),cls(v.a-v.b)));
+  graph.append(row);
+ }
+ const [a,b]=r.pooled;
+ write("trade","合并像素后，参考调度与当前对照的 F1 为 "+fmt(a.f1)+" 和 "+fmt(b.f1)+"。误报 "+int(a.fp)+" 与 "+int(b.fp)+" 像素，漏报 "+int(a.fn)+" 与 "+int(b.fn)+" 像素。大图在此口径中权重更高。");
+}
+function delivery(){
+ const peer=$("peer").value,metric=$("rate").value,rate=metric==="automatic"?"自动完成":"按目标交付";
+ const stats=current.coverage,ref=stats[peer],a=stats.agent,summary=current.wins[peer][metric],q=summary.phrases;
+ const group=Object.keys(a.tasks).sort();
+ const match=(tag,left,right)=>[tag,left.requests,count(left),count(right),node("span",pp(left.raw-right.raw),cls(left.raw-right.raw))];
+ const rows=group.map(key=>match(data.tasks[key],a.tasks[key][metric],ref.tasks[key][metric]));
+ rows.push(match("全体请求",a.overall[metric],ref.overall[metric]));
+ drawTable("bytask",["任务","请求数","参考调度",data.methods[peer],"差值 · 百分点"],rows);
+ const d=summary.different;
+ write("movement",rate+"相较"+data.methods[peer]+"，增加 "+summary.gain+" 条，失去 "+summary.loss+" 条，净变化 "+(d>0?"+":"")+d+" 条。按不同问题比较，参考调度 "+q.win+" 种更好、"+q.loss+" 种更差、"+q.tie+" 种持平。");
+ write("wordCaption","检查 "+current.questions.length+" 种问法的"+rate+"情况");
+ phrases();
+}
+function phrases(){
+ const list=current.questions.filter(v=>!$("filter").value||v.task===$("filter").value);
+ const field=$("rate").value==="automatic"?"auto":"hit";
+ drawTable("phrases",["任务与问题","参考调度","原调度","关键词"],list.map(r=>{
+  const q=node("span",data.tasks[r.task]+"　"+r.q);q.append(node("small","参考调度 · "+Object.entries(r.agent.tools).map(([k,n])=>k+" × "+n).join("，")));
+  return [q,...["agent","original","rules"].map(k=>r[k][field]+"/"+r.n)]
+ }),"words");
+}
+function matched(id){
+ const r=data.paired;
+ $("jointPanel").hidden=!r||id!=="development";
+ $("factorPanel").hidden=!r||id!=="fresh";
+ if(!r)return;
+ write("jointStatement",r.caption);write("repeat",r.repeat);
+ drawTable("jointTable",["同序实测","按目标交付","按请求","九类等权","问法等权","自动完成"],r.full.map(v=>[v.name,v.delivered+"/1087",fmt(v.raw),fmt(v.bytask),fmt(v.byq),v.auto]));
+ write("factorStatement",r.description);
+ drawTable("factorTable",["调度","交付","自动完成","历史调用","共同宏 F1","下界"],r.groups.map(v=>[v.name,v.delivered,v.auto,v.history,fmt(v.f1),fmt(v.bound)]));
+ drawTable("effects",["比较","交付数差","宏 F1 差 · 百分点","95% 区间 · 百分点"],r.effects.map(v=>[v.title,v.n,pp(v.d),v.ci]));
+}
+function show(id){
+ phase=id;current=modes[id];const f=id==="fresh",c=current;matched(id);
+ for(const k in modes)$(k).setAttribute("aria-pressed",String(k===id));
+ write("scope",f?"7 个公开来源 · 5 类目标 · 966 对新图 · 50 种新问法 · 713 次任务切换":"9 类目标统一交织 · 1,087 条请求 · 882 次任务切换。原方案对照分两批执行，另有三套流程完全同序的对照。五类 RGB 精度仅在其中 593 对图上评估，包含 12 对历史参考图。");
+ const options=$("compare");options.replaceChildren();
+ let group;
+ c.comparison.forEach((r,i)=>{if(!group||group.label!==r.kind){group=node("optgroup");group.label=r.kind;options.append(group)}group.append(choice(r.name,String(i)))});
+ options.value="0";compare();
+ write("primary","最强尺寸组合为 "+c.comparison[0].reference+"。可比样本覆盖 "+c.units+" 幅母图或独立图对。");
+ drawTable("sources",["来源","目标","共同图对","抽样单位","参考调度 F1","固定 F1"],c.by_source.map(r=>[r.name,r.goal,r.a.n,r.units,fmt(r.a.f1),fmt(r.b.f1)]));
+ drawTable("sensitivity",["权重或范围","参考调度 F1","固定 F1","差值 · 百分点","最强尺寸组合"],c.checks.map(r=>[r.label,fmt(r.agent),fmt(r.fixed),pp(r.gap),r.model]));
+ const tags=Object.keys(c.coverage.agent.tasks).sort();
+ $("filter").replaceChildren(choice("全部任务",""),...tags.map(t=>choice(data.tasks[t],t)));$("filter").value="";
+ drawTable("services",["流程","按目标交付","任务等权","问法等权","自动完成","无产物","目标不符"],["agent","original","rules"].map(k=>{
+  const v=c.coverage[k].overall,m=v.correct_delivery;
+  return [data.methods[k],count(m),fmt(m.by_task),fmt(m.by_phrase),count(v.automatic),c.profiles[k].missing,c.profiles[k].off_goal]
+ }));
+ delivery();
+ const s=c.selection.agent,h=c.profiles.agent,k=c.components;
+ write("choices","共 "+c.total+" 条请求。预检后 "+s.single+" 条只有一个候选，"+s.multi+" 条有多个候选，"+s.none+" 条没有候选。实际提供历史成绩 "+h.history+" 次。");
+ $("steps").hidden=!!k.undefined;
+ if(!k.undefined){
+  write("change","新旧调度共同可评 "+k.n+" 对。五类宏 F1 相差 "+pp(k.net)+" 个百分点。");
+  const v=k.f1,f=k.deltas;
+  drawTable("steps",["计算步骤","宏 F1","较上一步 · 百分点"],[["原调度实测",fmt(v.original),"—"],["原候选统一按历史优先",fmt(v.prior_bifa),pp(f.historical_preference)],["换用新任务判断，仍按历史优先",fmt(v.updated_bifa),pp(f.updated_routing)],["参考调度实测",fmt(v.agent),pp(f.actual_choice)]]);
+ }else write("change","共同输出没有覆盖全部目标，无法计算完整拆分。");
+ $("sensorBlock").hidden=id!=="development";
+ if(id==="development"){
+  const label=v=>v.scored+"/"+v.n+" · "+fmt(v.f1);
+  drawTable("sensors",["来源与目标","参考调度","原调度","关键词"],Object.keys(words).map(o=>[words[o],...["agent","original","rules"].map(k=>label(c.sensors[k][o]))]));
+ }
+ write("receipts","工作台任务号　"+Object.values(c.ids).join("　·　"));
+}
+$("compare").addEventListener("change",compare);$("peer").addEventListener("change",delivery);$("rate").addEventListener("change",delivery);$("filter").addEventListener("change",phrases);
+for(const k in modes)$(k).addEventListener("click",()=>show(k));
+show("fresh");
+</script>
+</body></html>
