@@ -2,6 +2,18 @@
 
 v1 保留原 393 条已核指纹和八域 80 对向量。v2 追加 1,715 条 ValaisCD 原始 TIFF 有序指纹与 10 对向量，共 2,108 条、九域 90 对。新增成绩只供 inspect 查询。原路由注册表、固定历史成绩、M3 和候选授权保持原样。[验收报告](../../../docs/scene-c-reports/reference-v2.md)列出了来源、评测边界、实测成绩及缺项。
 
+## 补充 111 对训练影像指纹
+
+先按下节部署 v2，再向同一部署目录的 fingerprints.sqlite 导入以下增量。已有 v2 部署可直接执行。该文件独立于签封的 v2 模板，重新部署时需再次导入。
+
+```sh
+"$STATS_PY" -B -m scripts.build_fingerprints examples/scene_c/references/inventory.train-111.csv "$DEST/fingerprints.sqlite"
+```
+
+增量 CSV 的 SHA-256 为 `c1e09751015996784318758d4f11340034eaf941ec89910c284adffcd0b8a87d`。在原 2,108 条上重复导入两次，实测共 2,219 条，全部正序唯一命中、反序无命中。九域参考向量仍为 90 对。
+
+数据来自作者训练集原文件，含 LEVIR-CD+ 63 对、S2Looking 10 对（均为 1024×1024）、BANDON 38 对（2048×2048）。已按清单核对双图及标签文件摘要、解码尺寸和标签取值。排除三组已知重叠的 LEVIR-CD+ 母景。部分历史索引将其中 8 对归为未核验 LEVIR-CD，混用时按多来源冲突处理。指纹匹配依赖上传文件字节及顺序，裁窗或重编码需另行核验。原图命中只提供来源提示，陌生输入的 256×256 限制仍适用。
+
 ## 使用已打包的 v2
 
 从仓库根目录运行。无需下载遥感数据或找回旧 80 对原图。使用 Python 3.11。统计环境需 NumPy、Pillow、OpenCV 和 scikit-image。DINO 环境需 NumPy、Pillow、torch、transformers 和 safetensors。两个环境都从当前仓库读取已固定的特征源码。请将 [DINOv2-S 官方固定版本](https://huggingface.co/facebook/dinov2-small/tree/ed25f3a31f01632728cabb09d1542f84ab7b0056) 的 config.json 和 model.safetensors 放在同一目录。部署命令会逐个核验。
