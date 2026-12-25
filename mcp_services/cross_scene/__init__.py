@@ -1,1 +1,1 @@
-"""Local multi-task workbench integration for the registered public benchmark."""
+"""Native-grid input checks for the RSPi cross-scene router."""

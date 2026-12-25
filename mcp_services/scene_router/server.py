@@ -13,6 +13,8 @@ from mcp.server import Server
 from mcp.server.stdio import stdio_server
 from mcp.types import Tool
 
+from agent_framework.scene_guidance import TASK_GUIDE
+from agent_framework.scene_intent import requires_crop_probabilities
 from agent_framework.scene_runtime import _load_job
 from agent_framework.vision_scene import TASKS
 from mcp_services.scene_c.server import (
@@ -86,7 +88,8 @@ def _tools():
               "has multiple goals, has no clear task, or asks for an unsupported capability. Do not drop any goal. "
               "Continue only if status is routed. Stop if it is unavailable or needs_clarification. "
               "Never suggest another task as a substitute for an unavailable one. "
-              f"Tasks: {catalog}. The selection is checked against the approved request.",
+              f"Tasks: {catalog}. The selection is checked against the approved request."
+              + TASK_GUIDE + "这里只提交 task_id。操作和产品要求由宿主核对，无法确定时选择 unknown。",
               {"task_id": {"type": "string", "enum": list(TASKS)}}, ("task_id",)),
         *[_tool(action, f"Only when route returns status routed and task T01. {description}",
                 _DISCOVERY_PROPERTIES.get(action, {}),
@@ -156,6 +159,10 @@ class Router:
         if selected.route == "legacy" and self.legacy is None:
             self.finished = True
             return _result({**receipt, "status": "unavailable", "reason": "legacy_configuration_unavailable"})
+        if selected.task_id in {"T02", "T03", "T04", "T05", "T06"} and (
+                _STRICT_REQUEST.search(self.question) or _estimate_topic_conflicts(self.question)):
+            self.finished = True
+            return _result({**receipt, "status": "unavailable", "reason": "estimate_permission_conflict"})
         if selected.route == "scene_c":
             try:
                 job_sha256 = self._bound_job_sha256()
@@ -211,9 +218,12 @@ class Router:
         try:
             from agent_framework.scene_legacy import run_legacy
 
+            requirement = None
+            if self.selection.task_id == "T06" and requires_crop_probabilities(self.question):
+                requirement = "crop_transition"
             reply = await asyncio.to_thread(
                 run_legacy, *self.legacy, self.selection.task_id,
-                None, None, arguments.get("priority", "balanced"),
+                None, requirement, arguments.get("priority", "balanced"),
                 question_sha256=self.question_sha256, cancel_event=self._legacy_cancel,
             )
             if isinstance(reply, dict):

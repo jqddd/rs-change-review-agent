@@ -6,9 +6,9 @@
 
 在独立核准的来源登记 JSON 中加入 `"adaptive_backends": ["tinycd", "tinycd_whu"]`，重新核准登记摘要并生成新 Job。示例要求两套服务和对应的 LEVIR、WHU 权重都已部署。不能从用户提示、文件名或模型参数补写登记。省略该字段沿用同域选择。固定对照入口始终使用原有同域规则。
 
-通过 RSPi 的 Scene C 或场景路由 MCP 调用时，先执行 inspect 和 geometry。以 geometry 回执的 backends 为最终可选列表。严格整窗核验通过后，可在批准范围内选择跨域 TinyCD。授权估计只允许同域模型。SChanger 和 HybridSiam-CD 沿用同域适配。若没有合格候选，系统返回诊断。
+通过 RSPi 的 Scene C 或场景路由 MCP 调用时，先执行 inspect。以回执的 backends 为可选列表。当前版本只提供原网格估计，严格测量请求会返回诊断。
 
-队友的 T01 筛选器核对 TinyCD 注册表和部署权重。Agent 根据两期特征、同域标记和可用的历史评价选择一个 backend 调用 detect。reference 为空表示缺少符合条件的历史评价。中继若自行过滤字段，须保留 geometry 的 features 和 candidates。跨域交付标记 same_domain=false，检测精度未经该来源验证。每次尝试只检测一次，复核和统计仍绑定同一掩膜。此入口不启动第二个 Lagent 会话。
+队友的 T01 筛选器核对 TinyCD 注册表和部署权重。Agent 根据两期特征、同域标记和可用的历史评价选择一个 backend 调用 detect。reference 为空表示缺少符合条件的历史评价。中继若自行过滤字段，须保留 inspect 的 features 和 candidates。跨域交付标记 same_domain=false，检测精度未经该来源验证。每次尝试只检测一次，复核和统计仍绑定同一掩膜。此入口不启动第二个 Lagent 会话。
 
 ## 准备锁定环境
 
@@ -37,7 +37,7 @@ $LASTEXITCODE
 
 预期业务结果为 `diagnosis`，原因为 `source_registration_missing`，运行器退出码为 **1**，`job/run/mcp-calls` 为空。退出 **0** 表示已交付，**2** 表示技术故障或运行未完成。固定入口和 MCP 入口各需要一份新 Job，因为运行目录只创建一次。
 
-## 框架接包时复验六个动作
+## 框架接包时复验五个动作
 
 完成上面的固定入口演示后，从同一发行树根目录粘贴下面这段命令。它复用两张自造 PNG、空部署配置和同一锁定解释器，为 MCP 入口另外准备一个新 Job。固定入口和 MCP 入口各用自己的作业目录，运行器会独占创建 `run`。
 
@@ -81,7 +81,7 @@ async def inspect():
         async with ClientSession(read_stream, write_stream) as session:
             await session.initialize()
             names = sorted(tool.name for tool in (await session.list_tools()).tools)
-            require(names == ['detect', 'diagnose', 'geometry', 'inspect', 'review', 'statistics'],
+            require(names == ['detect', 'diagnose', 'inspect', 'review', 'statistics'],
                     'Unexpected Scene C actions')
             reply = await session.call_tool('inspect', {})
             data = reply.structuredContent or {}
@@ -99,11 +99,11 @@ asyncio.run(asyncio.wait_for(inspect(), timeout=60))
 if ($LASTEXITCODE -ne 0) { throw 'Scene C MCP discovery or diagnosis failed' }
 ```
 
-成功时会列出六个动作，`inspect` 返回 `source_registration_missing`，下游服务调用为 0，且无掩膜、建筑统计或发布。RSPi/Pi 的已验入口使用同一个本机 `scene_c` 门面和批准的 Job。框架宿主保管模板、真实路径与摘要，API 密钥留在框架的凭据配置中。模型侧只接收动作与业务参数。
+成功时会列出五个动作，`inspect` 返回 `source_registration_missing`，下游服务调用为 0，且无掩膜、建筑统计或发布。RSPi/Pi 的已验入口使用同一个本机 `scene_c` 门面和批准的 Job。框架宿主保管模板、真实路径与摘要，API 密钥留在框架的凭据配置中。模型侧只接收动作与业务参数。
 
 ## 配置真实本地 Job
 
-在相同命令中提供本地部署文件及其**独立已批准**的 SHA-256，并替换真实图像和目标。 `--target X Y W H` 使用左上角为原点的零基像素坐标。真实 M5 后端接收有序双期的 256×256 原生 RGB 目标窗。 `--intent` 取 `strict` 或已获批准的 `estimate_allowed`，估计仍受运行态的来源、几何及支持范围门控。 `--before` 和 `--after` 对应时序，运行器再次核验字节。
+在相同命令中提供本地部署文件及其**独立已批准**的 SHA-256，并替换真实图像和目标。 `--target X Y W H` 使用左上角为原点的零基像素坐标。真实 M5 后端接收有序双期的 256×256 原生 RGB 目标窗。 `--intent` 取 `strict` 或已获批准的 `estimate_allowed`，估计仍受运行态的来源、质量及支持范围门控。 `--before` 和 `--after` 对应时序，运行器再次核验字节。
 
 部署文件的顶层字段为 `services` 和 `backends`。服务使用已有本机 MCP stdio 入口。
 
@@ -113,25 +113,23 @@ if ($LASTEXITCODE -ne 0) { throw 'Scene C MCP discovery or diagnosis failed' }
 | `services[alias]` 可选 | `cwd` 为已存在的绝对本机目录，`tools` 为该别名允许的工具名数组，`env` 为运行器允许的字符串环境配置 |
 | `backends[alias]` 必填 | `domain`、`checkpoint`、`checkpoint_sha256`、`tool`。别名和工具须与同名 `services` 项及程序内允许列表一致。 `checkpoint` 为已部署权重的绝对本机路径，必须与服务加载的文件一致 |
 
-可用的服务别名为 `scene_review`、`quality_registration`、`change_review`、`tinycd`、`tinycd_whu`、`schanger`、`fotbcd_hybridsiam`。部署者按实际链路批准工具，固定入口要求来源域有唯一合格后端。TinyCD 可显式配置 `RS_WEIGHT_PATH`，FOTBCD 使用 `FOTBCD_WEIGHTS`，SChanger 以 `SCHANGER_HOME` 和该域的固定权重文件名定位。
+可用的服务别名为 `scene_review`、`change_review`、`tinycd`、`tinycd_whu`、`schanger`、`fotbcd_hybridsiam`。部署者按实际链路批准工具，固定入口要求来源域有唯一合格后端。TinyCD 可显式配置 `RS_WEIGHT_PATH`，FOTBCD 使用 `FOTBCD_WEIGHTS`，SChanger 以 `SCHANGER_HOME` 和该域的固定权重文件名定位。
 
 ### S2Looking 最小部署的工具合同
 
-已核验的 S2Looking 授权估计链路需要以下三个服务和七个工具。部署时可将这些精确名称填入对应服务的 `tools` 数组，并将检测工具填入 `backends.schanger.tool`。请求在前置阶段停止时，后续工具可能不会被调用。
+已核验的 S2Looking 授权估计链路需要以下两个服务和五个工具。部署时可将这些精确名称填入对应服务的 `tools` 数组，并将检测工具填入 `backends.schanger.tool`。请求在前置阶段停止时，后续工具可能不会被调用。
 
 | 服务别名 | 工具名 | 调用职责 |
 | --- | --- | --- |
 | `scene_review` | `rs_inspect_pair_grid` | M1 读取双期影像的网格与元数据，供输入检查核对 |
 | `scene_review` | `rs_check_image_quality` | M2 测量全支持目标窗的影像质量 |
-| `quality_registration` | `alignment_inspect_with_local_motion` | M3 提供局部运动与相位几何证据 |
-| `quality_registration` | `alignment_verify_rigid` | M3 提供独立的刚性配准核验 |
 | `schanger` | `schanger_detect_building_change` | M5 生成 S2Looking 的二值建筑变化候选掩膜 |
 | `scene_review` | `rs_review_change_mask` | M6 按支持范围复核候选掩膜 |
 | `scene_review` | `rs_summarize_change_statistics` | M7 统计支持范围内的变化像素与连通区域 |
 
 这套链路固定使用表中的别名和工具名。更换服务实现时，要保持工具名称、输入参数和回执语义相容，并重新核验和批准部署。更换 M5 后端时须有同域部署证据。当前 S2Looking 配置已核验的 M5 是 `schanger`，其他域按对应后端合同选配。
 
-部署者可从发行树核对白名单与适配器调用，三个 stdio 工具服务的可执行入口由部署方从已批准的外置实现提供。`scene_review` 的锁定环境定义在发行树内。 [服务白名单](../agent_framework/scene_transport.py) · [M1/M2](../agent_framework/scene_probe.py) · [M3](../agent_framework/scene_measurement.py) · [M5](../agent_framework/scene_detector.py) · [M6/M7](../agent_framework/scene_reporting.py) · [锁定环境](../mcp_services/scene_review/uv.lock)
+部署者可从发行树核对白名单与适配器调用，两个 stdio 工具服务的可执行入口由部署方从已批准的外置实现提供。`scene_review` 的锁定环境定义在发行树内。 [服务白名单](../agent_framework/scene_transport.py) · [M1/M2](../agent_framework/scene_probe.py) · [M5](../agent_framework/scene_detector.py) · [M6/M7](../agent_framework/scene_reporting.py) · [锁定环境](../mcp_services/scene_review/uv.lock)
 
 | 后端别名 | 对应域 | 批准的检测工具 |
 | --- | --- | --- |
@@ -152,7 +150,7 @@ SChanger 旧服务在 `SCHANGER_HOME` 下使用 `schanger_small_s2looking.pth` �
 
 记录绑定 `id`、`target`、`intent`、`declared_source`、`before_sha256`、`after_sha256` 和请求清单文件的 `manifest_sha256`。记录还包含审查方给出的 `source`、`source_conflict`、`same_parent`、`temporal_pair`、`published_grid_comparable`。准备器原样带入记录，文件哈希用于绑定已审证据。 `--declared-source` 是请求方声明，运行器使用独立记录来核实来源。缺记录时 `registration` 为 `null`。同时未提供清单时，`manifest_sha256` 是作业 `request` 去除本字段后按 Python `json.dumps(ensure_ascii=False, sort_keys=True)` 格式序列化、追加换行并以 UTF-8 编码所得的 SHA-256。该值只是本地有序请求标识。
 
-来源登记在上述七个绑定字段之外，还须有审核方填写的非空 `source` 字符串，以及 `source_conflict`、`same_parent`、`temporal_pair`、`published_grid_comparable` 四个 JSON 布尔值。通过来源检查要求 `source_conflict=false`、`same_parent=true`、`temporal_pair=true`，且请求的 `declared_source` 为 `null` 或与 `source` 相同。`published_grid_comparable` 参与几何裁决，值为 `true` 仍需通过几何测量和意图授权等门槛。接口没有更多必填字段，其他已审元数据可原样保留。`snapshots` 由运行器生成。 [准备器](../scripts/scene_c_prepare.py) · [请求绑定](../agent_framework/scene_runtime.py) · [来源及几何门控](../agent_framework/scene_session.py)
+来源登记在上述七个绑定字段之外，还须有审核方填写的非空 `source` 字符串，以及 `source_conflict`、`same_parent`、`temporal_pair`、`published_grid_comparable` 四个 JSON 布尔值。通过来源检查要求 `source_conflict=false`、`same_parent=true`、`temporal_pair=true`，且请求的 `declared_source` 为 `null` 或与 `source` 相同。`published_grid_comparable` 须为 `true`，且仅在授权估计时可继续检测。接口没有更多必填字段，其他已审元数据可原样保留。`snapshots` 由运行器生成。 [准备器](../scripts/scene_c_prepare.py) · [请求绑定](../agent_framework/scene_runtime.py) · [来源及授权检查](../agent_framework/scene_session.py)
 
 ## MCP 入口
 
@@ -163,7 +161,6 @@ SChanger 旧服务在 `SCHANGER_HOME` 下使用 `schanger_small_s2looking.pth` �
 | 动作 | 参数 |
 | --- | --- |
 | `inspect` | `{}` |
-| `geometry` | `{}` |
 | `detect` | `{"backend":"tinycd"}`，别名须来自本次返回的可用后端 |
 | `review` | `{}` |
 | `statistics` | `{"questions":{"building":["pixels","regions"]}}` |

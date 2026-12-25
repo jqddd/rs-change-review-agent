@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 from jsonschema import Draft202012Validator, ValidationError
+from agent_framework import scene_guidance
 from agent_framework.vision_scene import TASKS
 
 SELECT = 'rs_select_change_tools'
@@ -49,7 +50,7 @@ def ask(llm,system,data):
     return value
 
 
-def plan_goal(llm,question,metadata):
+def plan_goal(llm,question,metadata,*,guided=False):
     """Never supply input file paths, reference answers or raw image bytes."""
     prompt = """把遥感需求规范为单个任务。只输出 JSON，字段 task、operation、requirement、priority、reason。
 priority 仅选 balanced（默认）、recall（少漏检）、precision（少误报）、speed（优先速度）。
@@ -60,6 +61,8 @@ crop_transition（耕地概率产品转换）、cva（高光谱向量）、new_f
 明确要求树种识别、按栋体积、从二值图判断新增方向或其他无支持输出，或多项独立任务，使用 unsupported。
 不要因缺数据而改变任务。按意图选择，忽略被否定的要求。reason 为简短中文依据。不选算法、不生成代码。
 任务表 """+json.dumps(TASKS,ensure_ascii=False)
+    if guided:
+        prompt += scene_guidance.GUIDE
     return ask(llm,prompt,dict(question=question,inputs=metadata))
 
 
@@ -143,9 +146,8 @@ def verify(record,plan,tool,previous_state=None):
 
 
 def run_adaptive(bridge,llm,question,*,before=None,after=None,manifest=None,update=None,state=None,
-                 confirm_alignment=False,max_calls=6,dataset_id='',intent=None):
-    """One task with bounded fallback. Explicit intent is for local integration tests."""
-    from requests import RequestException
+                 confirm_alignment=False,max_calls=6,dataset_id='',intent=None,guided=False):
+    """Run one task. Supply either a planner or a trusted, already authorized intent."""
     trace=dict(status='failed',max_calls=max_calls,stages=[],decisions=[],deliveries=[],
                planner='explicit' if intent is not None else 'llm',question=question,
                alignment_confirmed=confirm_alignment)
@@ -181,7 +183,10 @@ def run_adaptive(bridge,llm,question,*,before=None,after=None,manifest=None,upda
                     raise Stop('needs_input','invalid_manifest')
                 metadata[k]=sorted(set(obj)&{'before','after','point','registration','series_path',
                                              'event_date','observations','as_of','sensor','bands'})
-        plan=intent if intent is not None else plan_goal(llm,question,metadata)
+        plan=intent if intent is not None else plan_goal(llm,question,metadata,guided=guided)
+        if guided:
+            trace['guidance'] = {'goal': 'bound' if intent is not None else 'product_guide',
+                                 'selection': 'standard'}
         trace['intent']=plan
         operations=steps(plan)
         trace['plan']=operations
@@ -209,6 +214,8 @@ def run_adaptive(bridge,llm,question,*,before=None,after=None,manifest=None,upda
                                         available_tools=sorted(bridge.tools),**args))
             selection=checked['result']['diagnostics']
             candidates=shortlist(plan,op,selection,bridge.tools,confirm_alignment)
+            if guided and before and selection.get('alignment_check_performed') is False:
+                trace.update(geometry_verified=False, estimate_only=True)
             trace.setdefault('prechecks',[]).append(dict(operation=op,candidates=list(candidates),
                 checks=[{k:c.get(k) for k in ('tool','status','reasons','missing_conditions','remaining_checks')}
                         for c in selection['candidates']]))
@@ -230,13 +237,27 @@ def run_adaptive(bridge,llm,question,*,before=None,after=None,manifest=None,upda
                     features[phase]={k:v for k,v in source.get('features',{}).items()
                                      if isinstance(v,(int,float))}
             for attempt in range(2):
+                scores = None
                 if len(candidates)==1:
                     choice=dict(tool=next(iter(candidates)),reason='only_eligible_candidate')
                 else:
-                    choice=ask(llm,'从合法候选中选一个工具。只输出JSON对象，字段tool和reason。无精度证据不得宣称最优。',
-                               dict(task=plan['task'],requirement=plan['requirement'],candidates=candidates,
-                                    priority=plan.get('priority','balanced'),features=features,
-                                    previous_failed=attempt>0))
+                    if guided and before and not attempt:
+                        try:
+                            scores = scene_guidance.reference_scores(plan, candidates, selection)
+                        except (OSError, ValueError, KeyError, TypeError):
+                            raise Stop('needs_review', 'invalid_selection_reference')
+                    prompt = '从合法候选中选一个工具。只输出JSON对象，字段tool和reason。无精度证据不得宣称最优。'
+                    if scores:
+                        trace['guidance'].update(selection='prior_prompt' if llm is not None else 'prior_rank',
+                                                 reference_sha256=scene_guidance.REFERENCE_SHA256)
+                        prompt += scene_guidance.history_prompt(scores)
+                    if scores and llm is None:
+                        # The stdio router has an approved intent, but no model credentials.
+                        choice = dict(tool=max(scores, key=scores.get), reason='matched_historical_f1')
+                    else:
+                        choice=ask(llm,prompt,dict(task=plan['task'],requirement=plan['requirement'],
+                                   candidates=candidates,priority=plan.get('priority','balanced'),
+                                   features=features,previous_failed=attempt>0))
                 tool=choice.get('tool')
                 if not isinstance(tool,str) or tool not in candidates:
                     raise Stop('needs_review','invalid_candidate_choice')
@@ -245,6 +266,12 @@ def run_adaptive(bridge,llm,question,*,before=None,after=None,manifest=None,upda
                     raise Stop('failed','inputs_changed_after_precheck')
                 try:
                     record=invoke(tool,args)
+                    if scores:
+                        expected = next(c['checkpoint_id'] for c in selection['candidates']
+                                        if c['tool'] == tool and c['status'] == 'precheck_passed')
+                        actual = record['result'].get('provenance', {}).get('weight_sha256')
+                        if actual != expected.split(':', 1)[1]:
+                            raise Stop('needs_review', 'reference_checkpoint_mismatch')
                     files=verify(record,plan,tool,current if op=='update' else None)
                 except Stop as exc:
                     if exc.status!='failed' or len(candidates)==1 or attempt:
@@ -265,7 +292,7 @@ def run_adaptive(bridge,llm,question,*,before=None,after=None,manifest=None,upda
         execute()
     except Stop as exc:
         trace.update(status=exc.status,reason=str(exc))
-    except (OSError,ValueError,KeyError,TypeError,RuntimeError,ValidationError,RequestException) as exc:
+    except (OSError,ValueError,KeyError,TypeError,RuntimeError,ValidationError) as exc:
         trace.update(status='failed',reason=type(exc).__name__)
     trace['calls']=len(trace['stages'])
     (bridge.run_dir/'adaptive_result.json').write_text(json.dumps(trace,ensure_ascii=False,indent=2),encoding='utf8')

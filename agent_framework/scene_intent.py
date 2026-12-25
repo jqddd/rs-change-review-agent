@@ -27,18 +27,22 @@ _TASK_BY_GOAL = {
 }
 
 _BUILDINGS = r"(?:建筑物?|楼房|楼宇|房屋|房子|民房|厂房|\b(?:buildings?|houses?|housing)\b)"
-_ROADS = r"(?:公路|道路|路面|路网|\b(?:roads?|highways?)\b)"
-_FOREST = r"(?:森林|林地|林区|林木|树木|\b(?:forests?|woodland)\b)"
+_ROADS = r"(?:公路|道路|路面|路网|路段|\b(?:roads?|highways?)\b)"
+_FOREST = r"(?:森林|林地|林区|林木|树木|树林|树冠|\b(?:forests?|woodland)\b)"
 _DAMAGE = r"(?:受损|毁损|损毁|倒塌|坍塌|损坏|\b(?:damage|damaged|collapsed|collapse)\b)"
 
 # The model handles paraphrase. These cues require positive evidence for what it proposes.
 _TOPIC = {key: re.compile(pattern) for key, pattern in {
     "T01": _BUILDINGS,
     "T02": _ROADS,
-    "T03": r"混合地物|(?:多种|多类)地物.{0,10}二值|整体二值变化|mixed (?:land cover|binary)",
-    "T04": r"语义(?:地类)?(?:变化|转换)|地类(?:转换|图)|semantic (?:land cover|change)",
+    "T03": (r"(?:混合|综合)地物|(?:全部|所有|全)地物(?:的)?变化|"
+            r"(?:全|所有|各种|各类|多种|多类)(?:地物|地表要素|地类).{0,15}(?:二值|合并|一起|合在|纳入)|"
+            r"整体二值变化|只分变化和无变化|mixed (?:land cover|binary)"),
+    "T04": (r"语义(?:级|地类)?(?:变化|转换|标签)|地类(?:转换|图|分类)|(?:地物)?类别(?:转换|转移)|"
+            r"(?:原|前后)类别.{0,12}(?:新类别|目标类别|转移)|两期分类图|semantic (?:land cover|change)"),
     "T05": rf"{_FOREST}|毁林|\bdeforestation\b",
-    "T06": r"耕地.{0,12}(?:转换|转建设|占用)|(?:地表|土地)覆盖转换|cropland conversion|land cover conversion",
+    "T06": (r"(?:农田|耕地|农业用地|耕作田块|农业田块|可耕作田地).{0,12}(?:变化|变动|改动|增减|转变|转换|转建设|占用|不一样)|"
+            r"(?:转变|转换).{0,5}耕地|(?:地表|土地)覆盖转换|cropland conversion|land cover conversion"),
     "T07": r"在线.{0,6}(?:监测|递推)|递推更新|online .{0,25}monitoring",
     "T08": r"洪水|水体变化|淹没|\b(?:floods?|flooding)\b|water body changes",
     "T09": r"火烧迹地|燃烧指数|烧毁区|\bburn(?:ed areas| scars?)\b",
@@ -63,7 +67,7 @@ _ACTION = re.compile(
     r"loss|deforestation|breakpoints?|measure|calculate|built|newly built)\b"
 )
 _CHANGE = re.compile(
-    r"变化|变动|增减|新增|新建|改建|盖了|修了|拆除|消失|损失|扩建|砍伐|砍掉|毁林|"
+    r"变化|变动|变过|变了|改变|转变|改动|差异|不一样|不同了|增减|新增|新建|改建|盖了|修了|拆除|消失|损失|扩建|砍伐|砍掉|毁林|"
     r"\b(?:changes?|additions?|removals?|demolished|built|loss|deforestation|cleared)\b"
 )
 _OTHER_GOAL = re.compile(
@@ -92,7 +96,7 @@ _BACKGROUND = re.compile(
 )
 _LOCATIVE = re.compile(
     rf"(?:在)?(?:{_BUILDINGS}|{_ROADS}|{_FOREST})(?:区)?"
-    r"(?:旁边?|附近|周边|边缘|沿线|里|中|内)(?:的|(?=\s*(?:仅|只|请|检测|提取|分析|发生|出现)))"
+    r"(?:旁边?|附近|周边|边缘|沿线|里|中|内)(?:的|(?=\s*(?:仅|只|请|检测|提取|分析|发生|出现|地物|气象|气候|气温)))"
     r"|\b(?:in the|(?:near|within|beside|next to|alongside)(?: the)?) "
     rf"(?:{_BUILDINGS}|{_ROADS}|{_FOREST}|building areas?)\b"
 )
@@ -134,15 +138,47 @@ _TASK_INFO = re.compile(
 )
 
 
+_EXPLANATION = re.compile(
+    r"^(?:请问|请解释|我想知道)?(?:为什么|为何|如何|怎样|怎么)(?:要|需要|才能|做|进行|检测|识别|判断|使用|对比|分析|提取)"
+)
+
+
+def requires_crop_probabilities(question: str) -> bool:
+    """An explicit request for a probability product cannot become a binary RGB job."""
+    return any(re.search(r"(?:逐类|各类|类别|土地覆盖|地表覆盖|作物|耕地|农田).{0,8}概率|概率.{0,12}(?:转换|转移)", part)
+               for part in _CLAUSE.split(_normalize(question)) if not _NEGATIVE_CLAUSE.match(part))
+
+
+def _product_context(clauses):
+    """Check explicit products split across affirmative clauses, never a bare 'change'."""
+    text = " ".join(clauses)
+    tasks = set()
+    if re.search(r"地类分类|前后类别|(?:原来|之前|前期|原有)的?类别.{0,25}(?:现在|之后|后期|目标)的?类别|"
+                 r"(?:地物|地表|地类).{0,16}(?:类型|类别).{0,15}转移图", text):
+        if re.search(r"变化|变动|转换|转移|转成", text):
+            tasks.add("T04")
+    if _CHANGE.search(text):
+        if re.search(r"(?:所有|全部|各类|各种)(?:的)?(?:像素|类型|地物|地类).{0,15}(?:合并|合在|一起|统一)|"
+                     r"(?:所有|全部|一切)(?:的)?变化.{0,18}(?:合并|二值|统一)|"
+                     r"(?:不限(?:定)?对象|全图|整幅影像).{0,20}(?:合并|统一|二值)|"
+                     r"地物.{0,20}变化类型(?:不用|不必|无需)", text):
+            tasks.add("T03")
+        for task, pattern in (("T02", _ROADS), ("T05", _FOREST), ("T06", r"农田|耕地|农业田块")):
+            if re.search(r"(?:关注|只看|对比|比较|对照).{0,12}(?:" + pattern + r")", text):
+                tasks.add(task)
+    return tasks
+
+
 def _question_tasks(question: str) -> tuple[set[str], str | None]:
     text = _normalize(question).strip(" .!?。！？")
     if text in _TASK_BY_GOAL:
         return {_TASK_BY_GOAL[text]}, None
-    if _NO_EXECUTION.search(text) or (_TASK_ID.search(text) and _TASK_INFO.search(text)):
+    if _NO_EXECUTION.search(text) or _EXPLANATION.match(text) or (_TASK_ID.search(text) and _TASK_INFO.search(text)):
         return set(), "execution_not_requested"
     if _UNCLEAR_GOAL.search(text):
         return set(), "single_supported_task_unclear"
     tasks = set()
+    positive = []
     burn_index_excluded = False
     for clause in _CLAUSE.split(text):
         if _NEGATIVE_CLAUSE.match(clause):
@@ -153,13 +189,14 @@ def _question_tasks(question: str) -> tuple[set[str], str | None]:
         if _SEPARATE_TARGETS.search(clause):
             return set(), "multiple_task_targets"
         clause = _LOCATIVE.sub("", clause)
+        positive.append(clause)
         if _UNSUPPORTED.search(clause) or _OTHER_GOAL.search(clause):
             return set(), "requested_output_unavailable"
         codes = {match.group().upper() for match in _TASK_ID.finditer(clause)}
         if not codes <= TASKS.keys():
             return set(), "invalid_task_reference"
         tasks.update(codes)
-        if not _ACTION.search(clause):
+        if not _ACTION.search(clause) and not _CHANGE.search(clause):
             continue
         topics = {task for task, pattern in _TOPIC.items() if pattern.search(clause)}
         # T07 initialization and update are two operations of a single monitoring task.
@@ -172,6 +209,9 @@ def _question_tasks(question: str) -> tuple[set[str], str | None]:
         tasks.update(topics)
     if burn_index_excluded and "T09" in tasks:
         return set(), "requested_output_unavailable"
+    context = _product_context(positive)
+    if not tasks or "T04" in context:
+        tasks.update(context)
     return tasks, None
 
 

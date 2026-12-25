@@ -29,26 +29,6 @@
       "entry_sha256": "e96c7f543ca35fe56a45ad43014da39327832f0d517e60338ed7eb42137e1d17",
       "command_sha256": "<approved_python_sha256>"
     },
-    "quality_registration": {
-      "command": "<quality_registration_python>",
-      "args": [
-        "<quality_registration_entry.py>"
-      ],
-      "env": {
-        "PYTHONDONTWRITEBYTECODE": "1",
-        "OMP_NUM_THREADS": "1",
-        "MKL_NUM_THREADS": "1",
-        "OPENBLAS_NUM_THREADS": "1",
-        "PYTHONIOENCODING": "utf-8"
-      },
-      "cwd": "<quality_registration_cwd>",
-      "tools": [
-        "alignment_inspect_with_local_motion",
-        "alignment_verify_rigid"
-      ],
-      "entry_sha256": "4a7b0d99879cb3e9344d2ec0ee1de0acaf41a3fe69986a03e172e81ba0522b0c",
-      "command_sha256": "<approved_python_sha256>"
-    },
     "tinycd": {
       "command": "<tinycd_python>",
       "args": [

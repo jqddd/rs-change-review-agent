@@ -25,7 +25,6 @@ SERVICE_TOOLS = {
     "change_review": frozenset({"review_candidates"}),
     "tinycd": frozenset({"rs_tinycd_detect_buildings", "rs_tinycd_detect_tiles"}),
     "tinycd_whu": frozenset({"rs_tinycd_whu_detect_buildings"}),
-    "snunet": frozenset({"rs_snunet_c16_detect_buildings"}),
     "schanger": frozenset({"schanger_detect_building_change"}),
     "fotbcd_hybridsiam": frozenset({"fotbcd_detect_building_change"}),
 }

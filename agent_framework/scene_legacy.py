@@ -185,6 +185,8 @@ def _bound_services(config, target, allowed_tools):
 
 def _public_result(result, trace, allowed_names, invocations):
     result["tool_calls"] = trace["calls"]
+    if trace.get("estimate_only") is True:
+        result.update(estimate_only=True, geometry_verified=False)
     status, reason = trace["status"], trace["reason"]
     if status == "completed":
         result.update(status="delivered", reason_code="required_artifacts_verified",
@@ -211,7 +213,8 @@ def _public_result(result, trace, allowed_names, invocations):
             "unsupported": "requested_output_unavailable",
             "budget_exhausted": "call_budget_exhausted",
         }[status]
-        if reason in {"planner_required", "uniform_prediction", "no_valid_pixels_or_monitor_not_ready"}:
+        if reason in {"planner_required", "uniform_prediction", "no_valid_pixels_or_monitor_not_ready",
+                      "reference_checkpoint_mismatch", "invalid_selection_reference"}:
             code = reason
         result.update(status=status, reason_code=code)
     return result
@@ -305,7 +308,7 @@ def run_legacy(config_path, config_sha256, task_id, operation, requirement, prio
                         if name in allowed.get(tool["server"], set()) and tool["server"] in services}
         if "rs_select_change_tools" not in bridge.tools or not (bridge.tools.keys() - _SELECTOR_TOOLS):
             return dict(public, status="unavailable", reason_code="services_unavailable")
-        trace = run_adaptive(bridge, None, "", **inputs, intent=plan,
+        trace = run_adaptive(bridge, None, "", **inputs, intent=plan, guided=True,
                              dataset_id=target.get("dataset_id", ""),
                              confirm_alignment=target.get("confirm_alignment", False))
         public["tool_calls"] = trace["calls"]

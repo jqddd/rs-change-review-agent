@@ -1,6 +1,6 @@
 # Scene C 网页选模参考
 
-仅在本地批准的网页配置中启用。保持原有场景选择、已登记任务的候选权限和各模式的质量及几何裁决。固定 CLI 及未配置 references 的网页沿用原路径。模型权重和参考图均无需放进 RSPi 仓库。
+仅在本地批准的网页配置中启用。保持原有场景选择、已登记任务的候选权限和各模式的质量检查。固定 CLI 及未配置 references 的网页沿用原路径。模型权重和参考图均无需放进 RSPi 仓库。
 
 ## 配置
 
@@ -25,9 +25,9 @@
 
 ## Agent 使用规则
 
-建筑变化请求中读取 inspect.model_advice。登记任务优先原登记，以 geometry 实际返回的候选为准，自主选择一个后端，selection_reason 用于提交选模依据，宿主不持久保存这段自由文本。相似度只在各自方法内按距离从小到大比较，不能换算成置信概率。两法不一致要说明分歧。没有可核验信息时不声称最优。
+建筑变化请求中读取 inspect.model_advice。登记任务优先原登记，以 inspect 实际返回的候选为准，自主选择一个后端，selection_reason 用于提交选模依据，宿主不持久保存这段自由文本。相似度只在各自方法内按距离从小到大比较，不能换算成置信概率。两法不一致要说明分歧。没有可核验信息时不声称最优。
 
-未登记请求仅支持原生 256×256 双期输入。M1 核对像素网格，M2 检查质量。两期目标 RGB 完全相同则拒绝。inspect 返回 model_advice.registered=false 时，从本次 backends 中自主选一项，调用 geometry 时提交 job_id、backend 和简短 selection_reason。只有通过后才能按原选择调用 detect。
+未登记请求仅支持原生 256×256 双期输入。M1 核对像素网格，M2 检查质量。两期目标 RGB 完全相同则拒绝。inspect 返回 model_advice.registered=false 时，从本次 backends 中自主选一项，调用 detect 时提交 job_id、backend 和简短 selection_reason。
 
 可在网页配置的顶层添加 screening_deployment，含部署 JSON 的绝对 path 和 sha256。部署文件只含 services 和 backends，按 Job 的相同规范填写，且仅供陌生请求使用。保留 references 指向原模板及已登记任务。接入示例采用以下七套权重。
 
@@ -43,11 +43,11 @@
 
 四个新增服务使用各自后端名拼接 _detect_building_change，服务参数包含 -X scene_expert=后端名，SCENE_EXPERT_WEIGHTS 指向固定权重。宿主按作业注入 SCENE_EXPERT_OUTPUT。服务、权重和实际推理依赖均由部署方另行提供。
 
-Agent 比较两套独立的相似度排序、训练域、匹配来源的 references 和 historical_benchmarks。后者是排除开发面板同图后的 WHU 30 窗与 EGY 26 窗变化类微 F1，按各自来源分别统计。禁止将其解释成当前输入精度。相似度不改变来源资格。实际调用后端与几何裁决分开核验。
+Agent 比较两套独立的相似度排序、训练域、匹配来源的 references 和 historical_benchmarks。后者是排除开发面板同图后的 WHU 30 窗与 EGY 26 窗变化类微 F1，按各自来源分别统计。禁止将其解释成当前输入精度。相似度不改变来源资格。实际调用后端与输入检查分开核验。
 
-网页启用 references 时，start 默认 mode=quick。需要严格检测或禁止估计时传 mode=strict。严格模式保留原质量限制并拒绝几何未知。几何确认仅限像素位置，不能证明两期拍摄日期。原任务只批准严格检测时不能扩权。登记任务在 geometry 后选模。geometry 返回 target_eligible 后执行 detect、review、statistics。
+网页启用 references 时，start 默认 mode=quick。需要严格检测或禁止估计时传 mode=strict。当前版本不执行 M3 配准核验。严格请求返回诊断，禁止自动降级。允许估计时按 inspect、detect、review、statistics 执行。
 
-快速初筛只在完整有效的原生 256 网格放宽清晰度与纹理提示。近乎常量图仍拒绝。未登记图的时相关系保持未知。M3 明确错位、局部冲突或证据无效均不放行。仅独立地标不足且无反证时，用 16 个同坐标分块比较两期灰度带通结构。每块两期标准差均至少 2、相关系数至少 0.40 才计入，至少两个象限各有一块即可，不再限制行列。通过后只能给原图初筛估计。阈值属于开发试验，不能作为真实配对或几何合格的证明。
+快速初筛只在完整有效的原生 256 网格放宽清晰度与纹理提示。近乎常量图仍拒绝。未登记图的时相关系保持未知。输出仅为原图初筛估计，未经几何核验。
 
 ## 交接入口
 
