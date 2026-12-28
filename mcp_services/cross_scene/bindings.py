@@ -54,7 +54,7 @@ def rgb_services(config, selector_python, checkpoint_root):
 
 
 def bind_pair(question_file, before, after, *, work_root, config, selector_python,
-              checkpoint_root, confirm_alignment=False):
+              checkpoint_root, confirm_alignment=False, forest_review=False, forest_context=None):
     """Call only after the host authorizes the original text and both uploaded files."""
     if confirm_alignment is not True:
         raise ValueError("The host must confirm aligned inputs and permit native-grid estimates")
@@ -71,6 +71,18 @@ def bind_pair(question_file, before, after, *, work_root, config, selector_pytho
          "confirm_alignment": True}
         for task, names in RGB_SERVICES.items() if any(n in services for n in names)
     ]
+    if type(forest_review) is not bool or (forest_context is not None and not forest_review):
+        raise ValueError("An optional parent pair requires host-enabled forest review")
+    if forest_review:
+        context = {}
+        if forest_context is not None:
+            if not isinstance(forest_context, (list, tuple)) or len(forest_context) != 2:
+                raise ValueError("Provide both authorized parent images in time order")
+            context = {key: _pin(path) for key, path in zip(("before", "after"), forest_context)}
+        for target in targets:
+            if target["task_id"] == "T05":
+                # Only the host can authorize this secondary service and its input scope.
+                target["forest_review"] = {"context": context, "mode": "advisory"}
     work = Path(mkdtemp(prefix="scene-", dir=Path(work_root).resolve(strict=True)))
     binding = _write(work / "request.json", {
         "question_sha256": question["sha256"], "work_root": str(work),
@@ -85,6 +97,10 @@ def bind_pair(question_file, before, after, *, work_root, config, selector_pytho
                  "--legacy-config", binding["path"], "--legacy-sha256", binding["sha256"]],
         "env": {"PYTHONNOUSERSITE": "1", "PYTHONIOENCODING": "utf-8", "DEEPSEEK_API_KEY": ""},
     }
+    if forest_review:
+        server["description"] += (
+            "林地任务中，速度或召回优先分别传 speed 或 recall。forest_review 仅作提示，"
+            "flagged_windows 需人工核对。保留全部原告警，不能判为无变化。")
     result = _write(work / "mcp.json", {"autoEnableCodemode": False,
                                         "mcpServers": {"scene_router": server}})
     return Path(result["path"])
@@ -97,6 +113,9 @@ def main():
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--confirm-alignment", action="store_true", required=True,
                         help="Only for approved pre-aligned images and estimates")
+    parser.add_argument("--forest-review", action="store_true", help="Enable advisory-only T05 review")
+    parser.add_argument("--forest-context", type=Path, nargs=2, metavar=("BEFORE", "AFTER"),
+                        help="Optional authorized native 512 RGB parents of a 256 forest pair")
     print(bind_pair(**vars(parser.parse_args())))
 
 

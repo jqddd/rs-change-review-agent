@@ -74,6 +74,19 @@ def _target(config, task_id):
         raise _Refusal("unavailable", "backend_unavailable")
     target = matches[0]
     allowed = {"task_id", "operation", "requirement", "inputs", "services", "dataset_id", "confirm_alignment", "assets"}
+    if "forest_review" in target:
+        review = target["forest_review"]
+        if (task_id != "T05" or target.get("operation") != "detect"
+                or target.get("requirement") != "standard" or target.get("confirm_alignment") is not True
+                or target.get("dataset_id") or not isinstance(target.get("inputs"), dict)
+                or set(target["inputs"]) != {"before", "after"} or not isinstance(review, dict)
+                or set(review) != {"mode", "context"} or review["mode"] != "advisory"
+                or not isinstance(review["context"], dict)
+                or set(review["context"]) not in (set(), {"before", "after"})):
+            raise ValueError("Invalid forest review binding")
+        for entry in review["context"].values():
+            _input_pin(entry)
+        allowed.add("forest_review")
     if set(target) - allowed or not isinstance(target.get("dataset_id", ""), str) or \
             type(target.get("confirm_alignment", False)) is not bool or \
             not _is_enum(target.get("operation"), _OPERATIONS) or not _is_enum(target.get("requirement"), _REQUIREMENTS):
@@ -300,6 +313,15 @@ def run_legacy(config_path, config_sha256, task_id, operation, requirement, prio
             copyfile(source, snapshot)
             _verify_inputs({role: (snapshot, digest)})
             inputs[role] = snapshot
+        if "forest_review" in target:
+            from mcp_services.cross_scene.forest_review.workflow import run_review
+
+            outcome = run_review(run, plan, bound, inputs, target["forest_review"], services,
+                                 config["services"].get("mambascd_second"), LockedBridge,
+                                 public, invocations, check_cancelled)
+            check_cancelled()
+            verify_protected()
+            return outcome
         bridge = LockedBridge(services, run, device="cpu", quiet=True)
         invocations = bridge.invocations
         check_cancelled()

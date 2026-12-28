@@ -2,6 +2,8 @@
 
 本分支从 `feat/rspi-cross-scene-agent` 的 `f752253` 整理。普通请求使用 [scene_router](../../mcp_services/scene_router/README.md)，不加载实验扩展，不依赖样本编号、标签、批次清单、计分脚本或本机实验目录。宿主负责用户会话、上传授权、凭据和最终报告。本仓库提供路由、输入检查、推理与产物核验。
 
+[林地变化辅助复核](forest-review.md) 可选接入，默认关闭。仅在 T05 显示疑点，保留所有原候选和告警。开启方法、所需权重、整图与小窗输入、回执字段和关闭方法见接入说明。
+
 ## 框架组需要接的地方
 
 1. 用户发来原始问题和有序的双期影像。宿主只把当前用户有权读取的两份文件绑定到本次请求。在用户许可按原网格估计、部署方已确认输入对齐的情况下调用下方的 `bind_pair`。不要把路径、服务配置、授权或摘要的决定权交给模型。
@@ -41,7 +43,7 @@ mcp_path = bind_pair(
 | T03 综合地物二值变化 | 256×256 | `multidomain`、`changeformer_dsifn` | BiFA-SYSU、ChangeFormer-DSIFN |
 | T03 综合地物二值变化 | 512×512 | `multidomain` | BiFA-DSIFN |
 | T04 语义地类变化 | 512×512 | `mambascd_second` | MambaSCD-SECOND |
-| T05 森林变化 | 256×256 | `forest_change` | ForestChat |
+| T05 森林变化 | 256×256，启用复核后也支持 512×512 分窗 | `forest_change`，可选 `mambascd_second` 复核 | ForestChat |
 | T06 耕地变化范围 | 512×512 | `multidomain` | BiFA-CLCD |
 
 上述绑定器针对五类标准双图任务。T01 建筑仍走[原 Scene C 作业](../../docs/scene-c-job.md)。概率转换、时序、点云等专用输入继续使用[通用场景路由的已批准任务配置](../../mcp_services/scene_router/README.md)。18 类任务表用于解释意图，各类仍需满足自己的输入与部署条件。仅启用建筑网页服务不会自动加载跨场景入口。
