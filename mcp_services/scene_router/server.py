@@ -24,6 +24,10 @@ from mcp_services.scene_c.server import (
 
 
 _LEGACY_PRIORITIES = ("balanced", "recall", "precision", "speed")
+_MISALIGNED = re.compile(
+    r"(?:未经|尚未|还没|没有|未|没|无法|不能|未能)(?:做过|完成|确认|进行|经过)?(?:配准|对齐)|"
+    r"(?:配准|对齐)(?:失败|不准|有误|未确认)|(?:存在|明显|严重)(?:错位|偏移)|"
+    r"\b(?:unregistered|misaligned|unaligned|not (?:co[- ]?)?registered|not aligned)\b", re.I)
 _DISCOVERY_PROPERTIES = _PROPERTIES | {"statistics": {"questions": {
     "type": ["object", "null"],
     "required": ["building"],
@@ -153,6 +157,12 @@ class Router:
         if selected.status == "needs_clarification":
             self.finished = True
             return _result(receipt)
+        if selected.task_id == "T13":
+            self.finished = True
+            return _result({**receipt, "status": "unavailable", "reason": "task_not_released"})
+        if selected.task_id not in ("T07", "T16") and _MISALIGNED.search(self.question):
+            self.finished = True
+            return _result({**receipt, "status": "needs_clarification", "reason": "alignment_confirmation_conflict"})
         if selected.route == "scene_c" and self.job is None:
             self.finished = True
             return _result({**receipt, "status": "unavailable", "reason": "scene_c_job_unavailable"})

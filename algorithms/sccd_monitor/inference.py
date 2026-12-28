@@ -17,8 +17,6 @@ from uuid import uuid4
 import zipfile
 
 import numpy as np
-import pyxccd
-from pyxccd.common import SccdOutput, sccd_dt, nrtmodel_dt, nrtqueue_dt
 
 BANDS = ["blue", "green", "red", "nir", "swir1", "swir2"]
 VERSION = "1.1.1"
@@ -177,6 +175,8 @@ def save_state(pack, directory, context, *, previous=None):
 
 
 def load_state(state_path):
+    from pyxccd.common import SccdOutput, sccd_dt, nrtmodel_dt, nrtqueue_dt
+
     path = absolute_file(state_path, 'state_path')
     state = read_json(path)
     if state.get('schema_version') != '0.1' or state.get('algorithm') != 'official_pyxccd_sccd' or state.get('pyxccd_version') != VERSION:
@@ -231,6 +231,8 @@ def summarize(pack):
 
 
 def process(analysis_manifest: str, output_dir: str, state_path: str | None = None):
+    import pyxccd
+
     if pyxccd.__version__ != VERSION:
         raise RuntimeError(f'This profile requires pyxccd {VERSION}')
     start = time.perf_counter()

@@ -9,19 +9,27 @@ from PIL import Image
 from .scene_delivery import validate_label_image
 
 
-_TILE = (256, 256)
-_TINYCD = {
+REGISTERED_TOOLS = {
     "tinycd": "rs_tinycd_detect_buildings",
     "tinycd_whu": "rs_tinycd_whu_detect_buildings",
+    "bit": "rs_bit_detect_buildings",
+    "changeformer_levir": "rs_changeformer_levir_detect_buildings",
+    "snunet": "rs_snunet_c16_detect_buildings",
+    "ddpm_cd": "rs_ddpm_cd_detect_buildings",
+    "changer_s2looking": "rs_changer_s2looking_detect_buildings",
 }
 EXPERT_TOOLS = {name: f"{name}_detect_building_change"
                 for name in ("schanger_plus", "bandon_tinycd", "gz_dminet", "mci")}
 _TOOLS = {
     **EXPERT_TOOLS,
-    **_TINYCD,
+    **REGISTERED_TOOLS,
     "schanger": "schanger_detect_building_change",
     "fotbcd_hybridsiam": "fotbcd_detect_building_change",
 }
+
+
+def native_size(backend):
+    return (1024, 1024) if backend == "changer_s2looking" else (256, 256)
 
 
 def _sha256(path: Path) -> str:
@@ -74,38 +82,45 @@ async def detect_buildings(invoke, *, backend: str, before: Path, after: Path, w
     work = work.resolve(strict=True)
     if not work.is_dir() or any(work.iterdir()):
         raise ValueError("M5 requires an empty private working directory")
+    size = native_size(backend)
     for path in (before, after):
         with Image.open(path) as image:
-            if image.size != _TILE or image.mode != "RGB":
-                raise ValueError("M5 backend requires a 256x256 RGB tile for each date")
+            if image.size != size or image.mode != "RGB":
+                raise ValueError(f"M5 backend requires a {size[0]}x{size[1]} RGB tile for each date")
     paths = {"before_sha256": before, "after_sha256": after, "checkpoint_sha256": checkpoint}
     hashes = {key: _sha256(path) for key, path in paths.items()}
     if hashes["checkpoint_sha256"] != checkpoint_sha256:
         raise ValueError("M5 checkpoint file does not match its registered SHA-256")
-    tinycd = backend in _TINYCD
-    raw_root = (work / "raw") if tinycd or output_root is None else output_root.resolve()
+    standard = backend in REGISTERED_TOOLS
+    raw_root = (work / "raw") if standard or output_root is None else output_root.resolve()
     if raw_root == work:
         raise ValueError("M5 raw output must be separate from its working directory")
     raw_root.mkdir(exist_ok=True)
     if any(raw_root.iterdir()):
         raise ValueError("M5 requires an empty raw output directory for this session")
     arguments = {"image_before": str(before), "image_after": str(after)}
-    if tinycd:
+    if standard:
         arguments["output_dir"] = str(raw_root)
     payload = _payload(await invoke(backend, _TOOLS[backend], arguments))
+    if backend == "ddpm_cd":
+        from .domain_registry import building_specs
+        diffusion = building_specs()[_TOOLS[backend]]["components"][0]
+        details = payload.get("provenance", {}).get("algorithm_details", {})
+        if details.get("diffusion_weight_sha256") != diffusion["sha256"]:
+            raise ValueError("DDPM-CD diffusion receipt mismatch")
     if backend in EXPERT_TOOLS and payload.get("weight_sha256") != checkpoint_sha256:
         raise ValueError("Expert receipt does not match the active checkpoint")
     if any(_sha256(path) != hashes[key] for key, path in paths.items()):
         raise ValueError("M5 input or checkpoint changed during inference")
-    raw, reported_changed = _receipt_path(payload, tinycd=tinycd, arguments=arguments,
+    raw, reported_changed = _receipt_path(payload, tinycd=standard, arguments=arguments,
                                           checkpoint_sha256=checkpoint_sha256)
     if not raw.is_relative_to(raw_root):
         raise ValueError("M5 mask is outside the current private output directory")
     mask = work / "mask.png"
     with Image.open(raw) as image:
-        if image.format != "PNG" or image.mode != "L" or image.size != _TILE:
+        if image.format != "PNG" or image.mode != "L" or image.size != size:
             raise ValueError("M5 output must be a matching single-channel PNG tile")
-        validate_label_image(image, _TILE)
+        validate_label_image(image, size)
         histogram = image.histogram()
         labels = {label for label, count in enumerate(histogram) if count}
         if labels <= {0, 1}:
@@ -121,6 +136,6 @@ async def detect_buildings(invoke, *, backend: str, before: Path, after: Path, w
     (work / "detector-receipt.json").write_text(json.dumps({
         "backend": backend, "tool": _TOOLS[backend], **hashes, "raw_mask": str(raw),
         "raw_mask_sha256": _sha256(raw), "changed_pixels": changed,
-        "checkpoint_binding": "tool_receipt" if tinycd or backend in EXPERT_TOOLS else "host_deployment",
+        "checkpoint_binding": "tool_receipt" if standard or backend in EXPERT_TOOLS else "host_deployment",
     }, indent=2) + "\n", encoding="utf-8")
     return {"mask": mask, "mask_sha256": _sha256(mask), "backend": backend, **hashes}

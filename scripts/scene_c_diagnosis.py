@@ -4,6 +4,7 @@ from collections.abc import Sequence
 
 
 _MESSAGES = {
+    "requested_products_incomplete": "选区没有有效像素或找不到对应变化区域，未完整交付。请核对选区、分区边界或变化区域编号。",
     "strict_measurement_unavailable": "当前只支持原网格估计，本次严格请求未执行检测。",
     "layout_unconfirmed": "两期图像在相同位置缺少足够的共同结构，无法确认适合初筛。请核对拍摄区域或提供对齐图像。",
     "source_pair_mismatch": "两张影像来自不同母景，请提供同一地点的先后两张原图。",

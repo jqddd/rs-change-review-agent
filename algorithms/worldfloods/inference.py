@@ -3,7 +3,6 @@ from datetime import date
 import json, os, time
 from pathlib import Path
 import numpy as np
-import torch
 from algorithms.multidomain_common import *
 
 ROOT=Path(__file__).resolve().parents[2]
@@ -30,6 +29,7 @@ def prepare_inputs(value):
     return p,m,files,grid,prepared,policy
 
 def run_manifest(analysis_manifest,output_dir):
+    import torch
     started=time.perf_counter();p,m,files,grid,prepared,policy=prepare_inputs(analysis_manifest)
     weight=ROOT/'RS-Weight/worldfloods/model.pt';expected='f2ffb06e3d2ed71501267492e2b253548ddc113e95f40f19367e97734689f5b8'
     if not weight.is_file() or sha256(weight)!=expected:raise ValueError('Pinned official WorldFloods BGRI model.pt missing or checksum mismatch')

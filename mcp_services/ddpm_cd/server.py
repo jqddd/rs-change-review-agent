@@ -13,7 +13,8 @@ CHECKPOINTS = ROOT / "algorithms/ddpm_cd/checkpoints"
 DIFFUSION_FILE = "diffusion-model-I190000_E97_gen.pth"
 CHANGE_FILE = "cd-levir-50-100-400-best_cd_model_gen.pth"
 central = Path(os.environ.get("RS_WEIGHTS_ROOT", ROOT / "RS-Weight")) / "ddpm_cd" / DIFFUSION_FILE
-diffusion = (central if central.is_file() else CHECKPOINTS / DIFFUSION_FILE).resolve()
+diffusion = Path(os.environ.get("RS_DIFFUSION_PATH",
+                                central if central.is_file() else CHECKPOINTS / DIFFUSION_FILE)).resolve()
 
 
 def load(weight, device):

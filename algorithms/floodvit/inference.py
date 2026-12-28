@@ -3,7 +3,6 @@ from datetime import date
 import json,os,time
 from pathlib import Path
 import numpy as np
-import torch
 from algorithms.multidomain_common import *
 
 ROOT=Path(__file__).resolve().parents[2]
@@ -44,6 +43,7 @@ def build_model():
     return FinetunerSegmentation(encoder,configs={'mlp':False,'decoder':True,'num_classes':3,'image_size':224,'finetuning_patch_size':16},pool=False)
 
 def run_manifest(analysis_manifest,output_dir):
+    import torch
     started=time.perf_counter();p,m,files,grid,a,valid=prepare_inputs(analysis_manifest)
     weight=ROOT/'RS-Weight/floodvit/floodvit_state_dict.pt';metadata=read_json(HERE/'checkpoint.json')
     if not weight.is_file() or sha256(weight)!=metadata['tensor_checkpoint_sha256']:raise ValueError('Verified tensor-only FloodViT checkpoint missing or mismatch; run prepare_floodvit_checkpoint.py')

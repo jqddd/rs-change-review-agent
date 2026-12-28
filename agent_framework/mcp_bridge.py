@@ -1,14 +1,16 @@
 """Synchronous Lagent bridge to real stdio MCP services.
 
-Each async context opens and closes in the same task. Calls are deliberately
-cold-started and serialized so large model weights do not accumulate on GPU.
+Each async context opens and closes in the same task. Default calls are
+cold-started. A native-grid batch can reuse a selector and one detector.
 No generated Python, shell command, or LLM-provided service configuration runs.
 """
 from __future__ import annotations
 
 import asyncio
+from contextlib import ExitStack, asynccontextmanager, contextmanager
 from copy import deepcopy
 from datetime import timedelta
+from functools import partial
 import hashlib
 import json
 import os
@@ -119,6 +121,7 @@ class MCPBridge:
         self.tools: dict[str, dict[str, Any]] = {}
         self.discovery_errors: dict[str, str] = {}
         self.invocations: list[dict] = []
+        self._batch_call = None
 
     def _params(self, name):
         return server_parameters(name, self.services[name], self.device)
@@ -183,20 +186,56 @@ class MCPBridge:
             "discovery_errors": self.discovery_errors}, ensure_ascii=False, indent=2), encoding="utf-8")
         return self.tools
 
-    async def _call(self, server: str, tool: str, arguments: dict):
+    @asynccontextmanager
+    async def _connected(self, server):
         with (self.run_dir / f"{server}.stderr.log").open("a", encoding="utf-8") as log:
             async with stdio_client(self._params(server), errlog=log) as (read, write):
                 async with ClientSession(read, write, read_timeout_seconds=timedelta(seconds=self.tool_timeout)) as session:
                     await session.initialize()
-                    return await session.call_tool(tool, arguments=arguments,
-                        read_timeout_seconds=timedelta(seconds=self.tool_timeout))
+                    yield session
+
+    async def _call(self, server: str, tool: str, arguments: dict):
+        async with self._connected(server) as session:
+            return await session.call_tool(tool, arguments=arguments,
+                                           read_timeout_seconds=timedelta(seconds=self.tool_timeout))
+
+    @contextmanager
+    def serial_windows(self):
+        """One request only. Keep one selector and at most one detector resident, with SDK task ownership."""
+        from anyio.from_thread import start_blocking_portal
+
+        if self._batch_call is not None:
+            raise RuntimeError("Nested MCP window batch")
+        with start_blocking_portal() as portal, ExitStack() as selector, ExitStack() as detector:
+            sessions = {}
+
+            def call(server, tool, arguments):
+                if server not in sessions:
+                    stack = selector if server == "domain_review" else detector
+                    if stack is detector:
+                        detector.close()
+                        for previous in set(sessions) - {"domain_review"}:
+                            del sessions[previous]
+                    context = portal.wrap_async_context_manager(self._connected(server))
+                    sessions[server] = stack.enter_context(context)
+                return portal.call(partial(sessions[server].call_tool, tool, arguments=arguments,
+                                           read_timeout_seconds=timedelta(seconds=self.tool_timeout)))
+
+            self._batch_call = call
+            try:
+                yield
+            finally:
+                self._batch_call = None
 
     def invoke(self, tool: str, arguments: dict) -> dict:
         started = time.monotonic()
         record = {"tool": tool, "arguments": deepcopy(arguments)}
         try:
             entry = self.tools[tool]
-            result = asyncio.run(self._call(entry["server"], tool, arguments))
+            if self._batch_call is not None:
+                result = self._batch_call(entry["server"], tool, arguments)
+            else:
+                result = asyncio.run(self._call(entry["server"], tool, arguments))
             payload = result.structuredContent
             text = "\n".join(block.text for block in result.content if getattr(block, "type", "") == "text")
             if result.isError:

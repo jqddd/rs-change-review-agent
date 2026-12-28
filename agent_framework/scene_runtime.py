@@ -9,7 +9,7 @@ from pathlib import Path
 import re
 from time import monotonic, sleep
 
-from agent_framework.scene_detector import EXPERT_TOOLS, _TOOLS as DETECTOR_TOOLS
+from agent_framework.scene_detector import EXPERT_TOOLS, REGISTERED_TOOLS, _TOOLS as DETECTOR_TOOLS
 from agent_framework.scene_session import SceneSession, _request_target
 from agent_framework.scene_transport import SERVICE_TOOLS, SceneTransport, verify_service_pins
 
@@ -124,10 +124,23 @@ def _validate_job(job):
                     or f"scene_expert={alias}" not in services[alias].get("args", [])
                     or checkpoint != _path(env.get("SCENE_EXPERT_WEIGHTS"))):
                 raise ValueError("Expert domain or checkpoint mismatch")
-        if alias in {"tinycd", "tinycd_whu"}:
+        if alias in REGISTERED_TOOLS:
+            if alias not in {"tinycd", "tinycd_whu"}:
+                from .domain_registry import building_specs
+                spec = building_specs().get(backend["tool"])
+                if (not spec or spec["service"] != alias or backend["domain"] != spec["dataset"]
+                        or backend["checkpoint_sha256"] != spec["sha256"]):
+                    raise ValueError("Unapproved building model or checkpoint")
+                if alias == "ddpm_cd":
+                    component = spec["components"][0]
+                    diffusion = checkpoint.with_name(Path(component["path"]).name)
+                    if _path(env.get("RS_DIFFUSION_PATH", diffusion)) != diffusion.resolve(strict=True):
+                        raise ValueError("DDPM-CD diffusion path mismatch")
+                    _verify_file(diffusion, component["sha256"], "DDPM-CD diffusion")
+                    env["RS_DIFFUSION_PATH"] = str(diffusion)
             selected = env.get("RS_WEIGHT_PATH")
             if selected is not None and _path(selected) != checkpoint:
-                raise ValueError("TinyCD service uses a different checkpoint path")
+                raise ValueError("Building service uses a different checkpoint path")
             env["RS_WEIGHT_PATH"] = str(checkpoint)
         if alias == "fotbcd_hybridsiam" and backend["domain"] != "fotbcd":
             raise ValueError("FOTBCD service requires the fotbcd domain")
@@ -280,7 +293,11 @@ async def open_job(job_path, expected_sha256, *, references=None, web_mode=None)
             stage = "session_setup_failed"
             session_work = work / "job"
             session_work.mkdir()
-            session = SceneSession(
+            session_type = SceneSession
+            if job["registration"] and "spatial" in job["registration"]:
+                from .scene_windows import BuildingWindows
+                session_type = BuildingWindows
+            session = session_type(
                 invoke, request=job["request"], registration=job["registration"], backends=job["backends"],
                 work=session_work, attempt=job["attempt"], assist_statistics=job["assist_statistics"],
                 **({"references": references} if references is not None else {}),

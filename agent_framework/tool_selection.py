@@ -16,6 +16,10 @@ def field(document, dotted):
     return value
 
 
+ASSET_FIELDS = frozenset({"path", "policy_path", "policy_profile", "valid_mask", "series_path",
+                          "probabilities", "image_path", "arrays_path"})
+
+
 def referenced_files(value, parent):
     """Inspect file-valued contract fields, excluding descriptive source metadata."""
     if isinstance(value, list):
@@ -26,7 +30,7 @@ def referenced_files(value, parent):
     for key, item in value.items():
         if key in {"source", "source_preparation", "identity"}:
             continue
-        if key in {"path", "policy_path", "valid_mask", "series_path", "probabilities", "image_path"} and isinstance(item, str):
+        if key in ASSET_FIELDS and isinstance(item, str):
             paths.append(parent / item)
         elif isinstance(item, (dict, list)):
             paths.extend(referenced_files(item, parent))

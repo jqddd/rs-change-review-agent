@@ -13,7 +13,7 @@ from time import perf_counter
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
-from .scene_detector import EXPERT_TOOLS
+from .scene_detector import EXPERT_TOOLS, REGISTERED_TOOLS
 
 
 SERVICE_TOOLS = {
@@ -24,7 +24,7 @@ SERVICE_TOOLS = {
     }),
     "change_review": frozenset({"review_candidates"}),
     "tinycd": frozenset({"rs_tinycd_detect_buildings", "rs_tinycd_detect_tiles"}),
-    "tinycd_whu": frozenset({"rs_tinycd_whu_detect_buildings"}),
+    **{name: frozenset({tool}) for name, tool in REGISTERED_TOOLS.items() if name != "tinycd"},
     "schanger": frozenset({"schanger_detect_building_change"}),
     "fotbcd_hybridsiam": frozenset({"fotbcd_detect_building_change"}),
 }
@@ -35,7 +35,7 @@ _DEPLOYMENT_ENV = frozenset({
     "PYTHONPATH", "PYTHONIOENCODING", "PYTHONDONTWRITEBYTECODE", "PYTHONUNBUFFERED",
     "RS_DEVICE", "RS_NUM_THREADS", "RS_WEIGHT_PATH", "OMP_NUM_THREADS",
     "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "SCHANGER_HOME", "FOTBCD_SOURCE",
-    "FOTBCD_WEIGHTS",
+    "FOTBCD_WEIGHTS", "RS_DIFFUSION_PATH",
 })
 
 

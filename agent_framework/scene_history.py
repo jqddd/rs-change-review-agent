@@ -1,6 +1,9 @@
 """Expose checkpoint-bound routing references for already eligible Scene C backends."""
 
-from .domain_registry import BUILDING, load_registry
+import hashlib
+import json
+
+from .domain_registry import building_specs, load_registry
 from .scene_detector import _TOOLS
 
 
@@ -48,6 +51,7 @@ def history_for(backends: dict, domains: list[str]) -> dict:
     if not backends:
         return {}
     registry = load_registry()
+    specs = building_specs()
     requested = {_domain_id(domain) for domain in domains if isinstance(domain, str)}
     for dataset_id, dataset in registry["datasets"].items():
         if _domain_id(dataset.get("name") or dataset_id) in requested:
@@ -64,16 +68,20 @@ def history_for(backends: dict, domains: list[str]) -> dict:
                 result[backend] = {"training_domains": [deployed[0]], "references": []}
             continue
 
-        spec = BUILDING[tool]
+        spec = specs.get(tool)
+        if not spec:
+            continue
         model_id = spec["model_id"]
         model = registry["models"].get(model_id, {})
+        hashes = [item["sha256"] for item in spec.get("components", [spec])]
+        identity = hashes[0] if len(hashes) == 1 else hashlib.sha256(json.dumps(hashes).encode()).hexdigest()
         if (deployed != (spec["dataset"], spec["sha256"])
                 or model.get("canonical_model_id") != model_id
                 or model.get("operational_status") != "callable"
                 or model.get("tool_id") != tool
-                or model.get("checkpoint_id") != f"{model_id}:{deployed[1]}"
+                or model.get("checkpoint_id") != f"{model_id}:{identity}"
                 or model.get("trained_on", {}).get("dataset_id") != deployed[0]
-                or [file["sha256"] for file in model.get("checkpoint_files", [])] != [deployed[1]]):
+                or [file["sha256"] for file in model.get("checkpoint_files", [])] != hashes):
             continue
 
         references = []
@@ -87,7 +95,7 @@ def history_for(backends: dict, domains: list[str]) -> dict:
                     or row.get("evaluation_kind") != "routing_reference"
                     or row.get("weight_binding") != "exact_hash"
                     or row.get("checkpoint_id") != model["checkpoint_id"]
-                    or row.get("observed_checkpoint_sha256") != [deployed[1]]):
+                    or row.get("observed_checkpoint_sha256") != hashes):
                 continue
             size = row.get("sample_count")
             f1 = row.get("metrics", {}).get("f1")

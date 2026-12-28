@@ -40,6 +40,11 @@ def rgb_services(config, selector_python, checkpoint_root):
     services = {k: v for k, v in load_services(Path(config)).items() if k in names}
     if not services:
         raise ValueError("No RGB detector services configured")
+    return with_selector(services, selector_python, checkpoint_root)
+
+
+def with_selector(services, selector_python, checkpoint_root):
+    services = dict(services)
     checkpoint_root = Path(checkpoint_root).resolve(strict=True)
     interpreter = Path(selector_python).absolute()  # Preserve the venv executable symlink.
     if not interpreter.is_file() or not checkpoint_root.is_dir():
@@ -54,35 +59,48 @@ def rgb_services(config, selector_python, checkpoint_root):
 
 
 def bind_pair(question_file, before, after, *, work_root, config, selector_python,
-              checkpoint_root, confirm_alignment=False):
+              checkpoint_root, confirm_alignment=False, products=None):
     """Call only after the host authorizes the original text and both uploaded files."""
     if confirm_alignment is not True:
         raise ValueError("The host must confirm aligned inputs and permit native-grid estimates")
     question = _pin(question_file)
-    if not Path(question["path"]).read_text(encoding="utf-8-sig").strip():
+    text = Path(question["path"]).read_text(encoding="utf-8-sig")
+    if not text.strip():
         raise ValueError("Empty question")
     pair = {"before": _pin(before), "after": _pin(after)}
     if pair["before"]["path"] == pair["after"]["path"]:
         raise ValueError("Distinct ordered inputs required")
     services = rgb_services(config, selector_python, checkpoint_root)
+    from agent_framework.scene_spatial import requested_metrics
+    spatial = dict(products or {})
+    spatial["metrics"] = sorted(requested_metrics(text) | set(spatial.get("metrics", [])))
     targets = [
         {"task_id": task, "operation": "detect", "requirement": "standard",
          "inputs": pair, "services": ["domain_review", *[n for n in names if n in services]],
-         "confirm_alignment": True}
+         "confirm_alignment": True, "spatial": spatial}
         for task, names in RGB_SERVICES.items() if any(n in services for n in names)
     ]
     work = Path(mkdtemp(prefix="scene-", dir=Path(work_root).resolve(strict=True)))
+    return bind_targets(work, question, services, targets)
+
+
+def bind_targets(work, question, services, targets):
     binding = _write(work / "request.json", {
         "question_sha256": question["sha256"], "work_root": str(work),
         "services": services, "targets": targets,
     })
+    return bind_router(work, question, ["--legacy-config", binding["path"], "--legacy-sha256", binding["sha256"]])
+
+
+def bind_router(work, question, extra_args, *, building=False):
+    actions = ("inspect", "detect", "review", "statistics", "diagnose") if building else ("run_legacy",)
     server = {
         "command": sys.executable, "cwd": str(ROOT), "timeout": 900,
-        "description": "在这对已绑定的影像上执行变化检测。先用 route 核对用户任务，获准后调用 run_legacy。",
-        "exposure": "hidden", "toolExposure": {"route": "direct", "run_legacy": "direct"},
+        "description": "先用 route 核对已授权任务，再按返回结果执行 " + "、".join(actions) + "。",
+        "exposure": "hidden", "toolExposure": dict.fromkeys(("route", *actions), "direct"),
         "args": ["-B", "-m", "mcp_services.scene_router.server",
                  "--question-file", question["path"], "--question-sha256", question["sha256"],
-                 "--legacy-config", binding["path"], "--legacy-sha256", binding["sha256"]],
+                 *extra_args],
         "env": {"PYTHONNOUSERSITE": "1", "PYTHONIOENCODING": "utf-8", "DEEPSEEK_API_KEY": ""},
     }
     result = _write(work / "mcp.json", {"autoEnableCodemode": False,

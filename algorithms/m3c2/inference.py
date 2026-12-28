@@ -4,6 +4,7 @@ import csv
 import hashlib
 import json
 import os
+import platform
 from pathlib import Path
 import subprocess
 import time
@@ -50,8 +51,17 @@ def runtime_status():
     default=ROOT/package.get('executable_relative',str(DEFAULT_EXE))
     exe=Path(os.environ.get('RS_CLOUDCOMPARE_BIN',str(default)))
     if not exe.is_absolute():raise ValueError('RS_CLOUDCOMPARE_BIN must be an absolute path')
-    plugins=list(exe.parent.glob('plugins/*M3C2*.dll')) if exe.is_file() else []
-    audit_path=DIRECTORY/'runtime_verified.json';audit=_json(audit_path) if audit_path.is_file() else {}
+    if platform.system() == 'Darwin':
+        # An operator-approved local native smoke record is required for this exact app and plugin.
+        plugin = exe.parent.parent / 'PlugIns' / 'ccPlugins' / 'libQM3C2_PLUGIN.dylib'
+        plugins = [plugin] if plugin.is_file() and exe.parent.name == 'MacOS' else []
+        audit_path = Path(os.environ.get('RS_M3C2_MAC_VERIFICATION', ''))
+        audit = _json(audit_path) if audit_path.is_absolute() and audit_path.is_file() else {}
+        if audit.get('platform') != 'Darwin-' + platform.machine() or audit.get('native_smoke_passed') is not True:
+            audit = {}
+    else:
+        plugins=list(exe.parent.glob('plugins/*M3C2*.dll')) if exe.is_file() else []
+        audit_path=DIRECTORY/'runtime_verified.json';audit=_json(audit_path) if audit_path.is_file() else {}
     checked=bool(exe.is_file() and plugins and audit.get('native_smoke_passed') and sha256(exe)==audit.get('executable_sha256') and sha256(plugins[0])==audit.get('plugin_sha256'))
     return {'available':exe.is_file() and bool(plugins),'executable':str(exe.resolve()),
         'm3c2_plugin':str(plugins[0]) if plugins else None,'historically_verified_binary':checked,
@@ -129,6 +139,10 @@ def execute_native(prepared,directory,*,allow_verified_package_bootstrap=False):
     # Official Windows portable2.13.2 includes only qwindows.dll, no offscreen plugin.
     # -SILENT selects CLI mode; CREATE_NO_WINDOW suppresses the console window.
     if os.name=='nt':environment['QT_QPA_PLATFORM']='windows'
+    if platform.system() == 'Darwin':
+        for key in ('QT_PLUGIN_PATH', 'QT_QPA_PLATFORM_PLUGIN_PATH', 'DYLD_INSERT_LIBRARIES', 'DYLD_LIBRARY_PATH'):
+            environment.pop(key, None)
+        environment['QT_QPA_PLATFORM'] = 'cocoa'
     options={'creationflags':subprocess.CREATE_NO_WINDOW} if os.name=='nt' else {}
     with log.open('w',encoding='utf-8') as stream:
         try:completed=subprocess.run(command,cwd=directory,env=environment,stdout=stream,stderr=subprocess.STDOUT,timeout=300,check=False,**options)

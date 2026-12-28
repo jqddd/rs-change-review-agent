@@ -31,6 +31,7 @@ _NEXT = {
     "detected": ("review", "statistics"), "reviewed": ("statistics",), "measured": ("review",),
 }
 _HELP = {
+    "requested_products_incomplete": "所需区域为空或缺少合格斑块，未完整交付。请检查区域和编号。",
     "layout_unconfirmed": "没有足够的同位置影像结构支持初筛，未执行变化检测。",
     "source_registration_missing": "请部署方登记本次有序双期原图和目标范围。",
     "source_registration_mismatch": "请部署方核对原图顺序、目标范围、来源声明和授权。",
@@ -404,8 +405,12 @@ class SceneSession:
         probe = work / "probe"
         probe.mkdir()
         self._target = tuple(self._request["target"])
+        from .scene_detector import native_size
+        options = {"allow_1024": True} if "changer_s2looking" in self._available else {}
+        if self._target[2:] in {(256, 256), (1024, 1024)}:
+            self._available = [name for name in self._available if native_size(name) == self._target[2:]]
         inspected = await inspect_inputs(self._invoke, before=copies[0].path, after=copies[1].path,
-                                         target=self._target, work=probe)
+                                         target=self._target, work=probe, **options)
         _pinned(*self._originals, self._source_receipt)
         usable, quality = inspected["quality_usable"], inspected["quality"]
         if type(usable) is not bool or quality not in ("normal", "risk", "unusable"):
@@ -458,6 +463,8 @@ class SceneSession:
             reason = "no_supported_target_pixels" if self._input_valid_pixels == 0 else "explicit_support_unverified"
             return self._diagnosis(reason)
         details = {}
+        if not self._available:
+            return self._diagnosis("no_adaptive_backend")
         if self._screen:
             with Image.open(self._pair.before.path) as first, Image.open(self._pair.after.path) as second:
                 if first.convert("RGB").tobytes() == second.convert("RGB").tobytes():
@@ -487,7 +494,11 @@ class SceneSession:
         self._support = self._input_support
         if not self._fixed and "adaptive_backends" in self._source and not self._screen:
             from .scene_candidates import building_candidates
-            context = building_candidates(self._pair, self._source["source"], self._backends,
+            domain = self._source["source"]
+            if domain == "user_upload" and self._source.get("allow_cross_domain_estimate") is True:
+                # Host-approved transfer. Never present a new upload as training-domain evidence.
+                domain = ""
+            context = building_candidates(self._pair, domain, self._backends,
                                           self._available, self._route)
             self._check_inputs()
             self._available = sorted(context["candidates"])

@@ -12,8 +12,6 @@ from uuid import uuid4
 import zipfile
 
 import numpy as np
-import pyxccd
-from pyxccd.utils import getcategory_cold_flex, predict_ref
 
 BANDS=['blue','green','red','nir','swir1','swir2']
 VERSION='1.1.1'
@@ -120,6 +118,7 @@ def load_series(analysis_manifest):
 
 
 def native_detect(context):
+    import pyxccd
     p=context['policy']
     with redirect_stdout(sys.stderr):
         result=pyxccd.cold_detect_flex(context['dates'],context['values'],context['qa'],lam=p['lam'],p_cg=p['p_cg'],
@@ -134,6 +133,7 @@ def native_detect(context):
 
 
 def summarize_segments(native,context):
+    from pyxccd.utils import getcategory_cold_flex
     segments=[];breaks=[]
     for i,record in enumerate(native):
         category=int(record['category']);start=int(record['t_start']);end=int(record['t_end']);day=int(record['t_break'])
@@ -162,6 +162,7 @@ def summarize_segments(native,context):
 
 
 def trajectory_rows(native,context):
+    from pyxccd.utils import predict_ref
     days=np.arange(int(context['dates'][0]),int(context['dates'][-1])+1,context['policy']['trajectory_interval_days'])
     for day in days:
         index=next((i for i,r in enumerate(native) if int(r['t_start'])<=day<=int(r['t_end'])),None)
@@ -178,6 +179,7 @@ def trajectory_rows(native,context):
 
 
 def run_manifest(analysis_manifest,output_dir):
+    import pyxccd
     if pyxccd.__version__!=VERSION:raise RuntimeError('Pinned COLD profile requires official pyxccd1.1.1')
     started=time.perf_counter();out=_absolute(output_dir,'output_dir')
     if out.exists() and not out.is_dir():raise ValueError('output_dir must be a directory')

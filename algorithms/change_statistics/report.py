@@ -20,6 +20,7 @@ else:
 
 # Values describe the upstream label encoding, including background.
 SCHEMES = {"tinycd": {"background": 0, "building": 1},
+           "binary_change": {"background": 0, "change": 1},
            "mci": {"background": 0, "road": 1, "building": 2}}
 METRICS = {"pixels", "regions", "area_m2", "description", "roi", "comparison", "vectors", "zones"}
 

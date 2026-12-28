@@ -2,7 +2,7 @@
 import hashlib
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 import sys
 import threading
 import numpy as np
@@ -35,7 +35,13 @@ class AnyChangeBackend:
             raise ValueError('Pinned official SAM ViT-B file missing or SHA256 mismatched; no random-weight fallback')
         upstream=json.loads((DIRECTORY/'UPSTREAM.json').read_text(encoding='utf-8'))
         for item in upstream['files']:
-            if sha256(DIRECTORY/item['local'])!=item['local_sha256']:raise ValueError('Pinned AnyChange inference source hash mismatch')
+            # UPSTREAM.json records Windows paths, including on POSIX checkouts.
+            relative = PureWindowsPath(item['local'])
+            if relative.anchor or '..' in relative.parts:
+                raise ValueError('Invalid AnyChange source reference')
+            path = DIRECTORY.joinpath(*relative.parts).resolve(strict=True)
+            if not path.is_relative_to(DIRECTORY) or sha256(path) != item['local_sha256']:
+                raise ValueError('Pinned AnyChange inference source hash mismatch')
         sys.path.insert(0,str(VENDOR))
         from torchange.models.segment_any_change.anychange import AnyChange
         if self.device=='cpu' and threading.current_thread() is threading.main_thread():

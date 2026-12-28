@@ -156,8 +156,26 @@ def _quality_issue(flags):
     return "quality_advisory" if flags else None
 
 
-async def inspect_inputs(invoke, *, before: Path, after: Path, target: tuple, work: Path) -> dict:
-    """Prepare one RGB256 target and assess its quality on verified pixel support.
+async def _quality_flags(invoke, before_target, after_target, work):
+    output = work / "m2"
+    result = await _call(invoke, "rs_check_image_quality", before_target, after_target, output)
+    metrics_path = _artifact(result, "quality_measurements", "quality_metrics.json", output)
+    metrics = json.loads(metrics_path.read_text(encoding="utf-8"))
+    quality = result["diagnostics"]
+    if (not isinstance(metrics, dict) or set(quality) != {"assessment", "threshold_profile", "heuristic_flags", "pair"}
+            or any(metrics.get(k) != v for k, v in quality.items())
+            or quality["threshold_profile"] != "uncalibrated_v1"
+            or quality["assessment"] not in {"review", "metrics_only"}
+            or not isinstance(quality["heuristic_flags"], list)
+            or (quality["assessment"] == "review") != bool(quality["heuristic_flags"])):
+        raise ValueError("M2 measurements disagree with the legacy quality contract")
+    flags = quality["heuristic_flags"]
+    return flags
+
+
+async def inspect_inputs(invoke, *, before: Path, after: Path, target: tuple, work: Path,
+                         allow_1024=False) -> dict:
+    """Prepare one native target and assess its quality on verified pixel support.
 
     The caller locks both sources and selects the target. Grid metadata confirms
     coordinate compatibility. Scene alignment is a separate downstream check.
@@ -192,7 +210,7 @@ async def inspect_inputs(invoke, *, before: Path, after: Path, target: tuple, wo
             return _refuse("grid_metadata_disagree")
         if x + w > a.width or y + h > a.height:
             return _refuse("target_out_of_bounds")
-        if (w, h) != (256, 256):
+        if (w, h) != (256, 256) and not (allow_1024 and (w, h) == (1024, 1024)):
             return _refuse("requires_rgb256_target")
         if any(ds.colorinterp not in (_RGB, (*_RGB, ColorInterp.alpha))
                or set(ds.dtypes) != {"uint8"} for ds in (a, b)):
@@ -215,19 +233,22 @@ async def inspect_inputs(invoke, *, before: Path, after: Path, target: tuple, wo
     paths = (before_target, after_target, support)
     path_hashes = tuple(_sha(path) for path in paths)
     if full:
-        output = work / "m2"
-        result = await _call(invoke, "rs_check_image_quality", before_target, after_target, output)
-        metrics_path = _artifact(result, "quality_measurements", "quality_metrics.json", output)
-        metrics = json.loads(metrics_path.read_text(encoding="utf-8"))
-        quality = result["diagnostics"]
-        if (not isinstance(metrics, dict) or set(quality) != {"assessment", "threshold_profile", "heuristic_flags", "pair"}
-                or any(metrics.get(k) != v for k, v in quality.items())
-                or quality["threshold_profile"] != "uncalibrated_v1"
-                or quality["assessment"] not in {"review", "metrics_only"}
-                or not isinstance(quality["heuristic_flags"], list)
-                or (quality["assessment"] == "review") != bool(quality["heuristic_flags"])):
-            raise ValueError("M2 measurements disagree with the legacy quality contract")
-        flags = quality["heuristic_flags"]
+        if w == 256:
+            flags = await _quality_flags(invoke, before_target, after_target, work)
+        else:
+            # M2 accepts 256-pixel inputs only. Check every native
+            # subwindow and retain all flags, but send the untouched 1024 pair to M5.
+            flags = []
+            for row in range(0, h, 256):
+                for col in range(0, w, 256):
+                    part = work / f"quality-{row}-{col}"
+                    part.mkdir()
+                    paths256 = []
+                    for name, rgb in (("before", before_rgb), ("after", after_rgb)):
+                        path = part / f"{name}.png"
+                        Image.fromarray(rgb[row:row+256, col:col+256]).save(path)
+                        paths256.append(path)
+                    flags.extend(await _quality_flags(invoke, *paths256, part))
     else:
         flags = None
     if (_sha(before), _sha(after)) != source_hashes or tuple(_sha(path) for path in paths) != path_hashes:

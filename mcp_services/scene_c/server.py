@@ -34,6 +34,7 @@ _PROPERTIES = {
 _OUTCOMES = {"incomplete", "strict_full", "strict_partial", "estimate", "authorized_estimate",
              "diagnosis", "technical_failure"}
 _REASONS = {
+    "requested_products_incomplete", "incomplete_window_coverage",
     "inputs_inspected", "target_eligible", "candidate_detected", "mask_reviewed", "mask_measured",
     "statistics_measured", "statistics_recorded", "statistics_ready", "delivered", "attempt_finished",
     "diagnosis_requested",
@@ -46,7 +47,8 @@ _REASONS = {
     "grid_metadata_disagree", "invalid_target", "target_out_of_bounds", "requires_rgb256_target", "requires_rgb8_source",
     "quality_unusable_or_unknown", "insufficient_texture", "suspected_sharpness_loss",
     "no_supported_target_pixels", "explicit_support_unverified", "strict_measurement_unavailable", "grid_unverified",
-    "incomplete_target_support",
+    "incomplete_target_support", "requested_products_incomplete", "incomplete_window_coverage",
+    "no_supported_window", "uniform_prediction",
     "no_same_domain_backend", "no_adaptive_backend", "no_unique_fixed_backend", "mask_review_rejected",
 }
 _PIXEL_FIELDS = ("changed_pixels", "valid_pixels", "region_count", "region_min_pixels",
@@ -85,6 +87,10 @@ def _visible(reply):
         result["public_delivery"] = reply["public_delivery"]
     if reply.get("public_delivery") is True and isinstance(reply.get("same_domain"), bool):
         result["same_domain"] = reply["same_domain"]
+    if reply.get("public_delivery") is True and isinstance(reply.get("spatial"), dict):
+        from agent_framework.scene_spatial import EXTRA, visible_metrics
+        result.update(visible_metrics(reply["spatial"]))
+        result["products"] = [k for k in reply.get("products", []) if k in (*EXTRA, "pixels", "regions")]
     backends = reply.get("backends")
     if isinstance(backends, list):
         result["backends"] = [item for item in backends if isinstance(item, str) and item in DETECTORS]

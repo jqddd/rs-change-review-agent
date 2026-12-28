@@ -2,13 +2,17 @@
 
 本分支从 `feat/rspi-cross-scene-agent` 的 `f752253` 整理。普通请求使用 [scene_router](../../mcp_services/scene_router/README.md)，不加载实验扩展，不依赖样本编号、标签、批次清单、计分脚本或本机实验目录。宿主负责用户会话、上传授权、凭据和最终报告。本仓库提供路由、输入检查、推理与产物核验。
 
-## 框架组需要接的地方
+## 框架组接入入口
+
+新上传统一使用[上传和取件说明](UPLOADS.md)。宿主调用 [prepare_upload](../../mcp_services/cross_scene/uploads.py) 准备请求，RSPi 在日常会话中调用场景路由和获准动作，最后由 [collect_delivery](../../mcp_services/cross_scene/delivery.py) 复核交付文件。支持 T01 至 T12、T14 至 T18。T13 只保留意图识别。问题、文件、配置和回执都应由宿主保管。先前已有的建筑 Job 和五类双图接口继续可用。
+
+## 已在使用 bind_pair 的双图接入
 
 1. 用户发来原始问题和有序的双期影像。宿主只把当前用户有权读取的两份文件绑定到本次请求。在用户许可按原网格估计、部署方已确认输入对齐的情况下调用下方的 `bind_pair`。不要把路径、服务配置、授权或摘要的决定权交给模型。
 2. 把返回的私有 `mcp.json` 作为该请求的 MCP 配置加载，向 Pi 提交同一段原始问题。对每个请求使用独立会话、独立的 stdio 连接。不要覆盖共享的全局配置或在不同用户间复用连接。无需注册斜杠命令。
 3. 宿主模型读取 `mcp__scene_router__route` 的任务说明，提出一个 `task_id`。服务核对原问题和可执行范围。只有 `status=routed` 且 `route=legacy` 才调用 `mcp__scene_router__run_legacy`。用户没有提出偏好时传空对象。明确要求少漏检、少误报、速度优先时分别传 `recall`、`precision`、`speed`。
 4. 用回执的 `status` 和 `reason_code` 判断能否交付。只在 `delivered` 时自动交付。对 `needs_review`、`needs_input`、`unavailable`、`needs_clarification`、`unsupported`、`failed` 等状态保留原因并停止。没有交付不能解释为零变化。
-5. 本次私有目录下的 `legacy-*/adaptive_result.json` 包含 `decisions`、`guidance` 和 `deliveries`。宿主按 `invocations.json` 的 `verified_artifacts` 核对文件和摘要，再通过自己的资产与报告接口发布获准产物。模型只接收简短状态和允许公开的计数。禁止把私有目录或完整运行记录直接返回给模型。
+5. 单窗口运行的 `legacy-*/adaptive_result.json` 包含 `decisions`、`guidance` 和 `deliveries`。宿主按 `invocations.json` 的 `verified_artifacts` 核对文件和摘要。分块或派生统计时，只取最外层 `adaptive_result.json` 的 `verified_artifacts` 对应产物。再通过自己的资产与报告接口发布获准文件。模型只接收简短状态和允许公开的计数。禁止把私有目录或完整运行记录直接返回给模型。
 
 ## 用已有的运行环境绑定一对新图
 
@@ -44,7 +48,7 @@ mcp_path = bind_pair(
 | T05 森林变化 | 256×256 | `forest_change` | ForestChat |
 | T06 耕地变化范围 | 512×512 | `multidomain` | BiFA-CLCD |
 
-上述绑定器针对五类标准双图任务。T01 建筑仍走[原 Scene C 作业](../../docs/scene-c-job.md)。概率转换、时序、点云等专用输入继续使用[通用场景路由的已批准任务配置](../../mcp_services/scene_router/README.md)。18 类任务表用于解释意图，各类仍需满足自己的输入与部署条件。仅启用建筑网页服务不会自动加载跨场景入口。
+上述绑定器针对五类标准双图任务。上表尺寸指单个推理窗口。较大影像和附加统计的约束见[原网格处理](UPLOADS.md#原网格处理)。T01 可通过新入口创建专用作业，也支持[原 Scene C 作业](../../docs/scene-c-job.md)。专业任务可按获准文件和观测信息生成清单，或沿用[已批准的配置](../../mcp_services/scene_router/README.md)。仅启用建筑网页服务不会自动加载跨场景入口。
 
 ## 两种调用方式与历史成绩
 

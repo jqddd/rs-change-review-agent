@@ -73,7 +73,8 @@ def _target(config, task_id):
     if not matches:
         raise _Refusal("unavailable", "backend_unavailable")
     target = matches[0]
-    allowed = {"task_id", "operation", "requirement", "inputs", "services", "dataset_id", "confirm_alignment", "assets"}
+    allowed = {"task_id", "operation", "requirement", "inputs", "services", "dataset_id", "confirm_alignment",
+               "assets", "spatial", "candidate_products"}
     if set(target) - allowed or not isinstance(target.get("dataset_id", ""), str) or \
             type(target.get("confirm_alignment", False)) is not bool or \
             not _is_enum(target.get("operation"), _OPERATIONS) or not _is_enum(target.get("requirement"), _REQUIREMENTS):
@@ -188,17 +189,49 @@ def _public_result(result, trace, allowed_names, invocations):
     if trace.get("estimate_only") is True:
         result.update(estimate_only=True, geometry_verified=False)
     status, reason = trace["status"], trace["reason"]
+    if (status == "failed" and result.get("task_id") == "T18" and result.get("operation") == "point"
+            and invocations and invocations[-1].get("tool") == "rs_anychange_query_point"
+            and "SAM produced no usable point-query mask" in str(reason)):
+        return dict(result, status="needs_input", reason_code="point_not_resolved", fields=["point"])
     if status == "completed":
         result.update(status="delivered", reason_code="required_artifacts_verified",
                       delivery_count=len(trace["deliveries"]))
-        if len(trace["deliveries"]) == 1:
+        if trace["deliveries"] and invocations:
             diagnostics = invocations[-1]["result"]["diagnostics"]
+            # Expose counts in their original units. Do not mix flood, damage,
+            # trajectory and point products under a generic change count.
+            fields = {
+                "T06": ("before_observations", "after_observations"),
+                "T07": ("new_observations", "new_clear_observations", "consecutive_anomaly_observations"),
+                "T08": ("flood_pixels", "permanent_water_pixels", "new_flood_candidate_pixels"),
+                "T12": ("increase_pixels", "decrease_pixels"),
+                "T16": ("observations", "break_count", "segment_count"),
+                "T17": ("after_points", "candidate_points", "valid_points", "significant_points"),
+                "T18": ("candidate_count",),
+            }
+            for field in fields.get(result.get("task_id"), ()):
+                count = diagnostics.get(field)
+                if type(count) is int and 0 <= count < 10**15:
+                    result[field] = count
+            if result.get("task_id") == "T07" and type(diagnostics.get("monitoring_ready")) is bool:
+                result["monitoring_ready"] = diagnostics["monitoring_ready"]
             valid = diagnostics.get("valid_pixels")
-            if type(valid) is int and valid > 0:
+            if valid is None and trace.get("estimate_only") is True:
+                valid = diagnostics.get("total_pixels")
+            if valid is None and result.get("task_id") == "T08":
+                valid = diagnostics.get("jointly_clear_valid_pixels")
+            if type(valid) is int and 0 < valid < 10**15:
                 result["valid_pixels"] = valid
+                if result.get("task_id") == "T11":
+                    levels = diagnostics.get("damage_pixels")
+                    labels = ("no_damage", "minor_damage", "major_damage", "destroyed")
+                    if (isinstance(levels, dict) and all(type(levels.get(k)) is int and levels[k] >= 0 for k in labels)
+                            and sum(levels[k] for k in labels) <= valid):
+                        result["damage_pixels"] = {k: levels[k] for k in labels}
                 candidate = diagnostics.get("candidate_pixels", diagnostics.get("changed_pixels"))
                 if type(candidate) is int and 0 <= candidate <= valid:
                     result["candidate_pixels"] = candidate
+                    result["candidate_ratio"] = candidate / valid
     elif reason == "no_eligible_tool":
         checks = [check for item in trace.get("prechecks", []) for check in item["checks"]
                   if check["tool"] in allowed_names]
@@ -261,6 +294,29 @@ def run_legacy(config_path, config_sha256, task_id, operation, requirement, prio
         _verify_inputs(bound)
         protected = bound | _bound_assets(target, bound, referenced_files)
         _verify_inputs(protected)
+        if "candidate_products" in target:
+            from .scene_products import CANDIDATES, analyze_candidates
+            product = target["candidate_products"]
+            if ("manifest" not in bound or "spatial" in target or not isinstance(product, dict)
+                    or product.get("profile") not in CANDIDATES or not isinstance(product.get("options"), dict)):
+                raise _Refusal("rejected", "invalid_spatial_binding")
+            if "zones" in product["options"]:
+                protected["zones"] = _input_pin(product["options"]["zones"])
+                _verify_inputs(protected)
+        spatial = None
+        if "spatial" in target:
+            from .scene_spatial import InputNeeded, resolve_options
+            if (task_id not in {"T02", "T03", "T04", "T05", "T06"} or "before" not in bound
+                    or public["requirement"] != "standard" or target.get("confirm_alignment") is not True
+                    or not isinstance(target["spatial"], dict) or target.get("dataset_id")):
+                raise _Refusal("rejected", "invalid_spatial_binding")
+            try:
+                spatial = resolve_options(task_id, bound["before"][0], bound["after"][0], target["spatial"])
+                if spatial and "zones" in spatial:
+                    protected["zones"] = _input_pin(spatial["zones"])
+                    _verify_inputs(protected)
+            except InputNeeded as exc:
+                return dict(public, status="needs_input", reason_code=exc.code, fields=exc.fields)
         allowed = _allowed_tools(plan, operations, REQUIRE,
                                  contracts=read_json(CONTRACTS)["models"], models=read_json(PUBLISHED / "models.json"))
         services = _bound_services(config, target, allowed)
@@ -308,6 +364,14 @@ def run_legacy(config_path, config_sha256, task_id, operation, requirement, prio
                         if name in allowed.get(tool["server"], set()) and tool["server"] in services}
         if "rs_select_change_tools" not in bridge.tools or not (bridge.tools.keys() - _SELECTOR_TOOLS):
             return dict(public, status="unavailable", reason_code="services_unavailable")
+        if spatial:
+            from .scene_spatial import run_native
+            def check():
+                check_cancelled()
+                verify_protected()
+            result = run_native(bridge, inputs, plan, spatial, public, check)
+            check()
+            return result
         trace = run_adaptive(bridge, None, "", **inputs, intent=plan, guided=True,
                              dataset_id=target.get("dataset_id", ""),
                              confirm_alignment=target.get("confirm_alignment", False))
@@ -315,6 +379,17 @@ def run_legacy(config_path, config_sha256, task_id, operation, requirement, prio
         check_cancelled()
         verify_protected()
         check_cancelled()
+        if "candidate_products" in target and trace["status"] == "completed":
+            from .scene_spatial import visible_metrics
+            result = analyze_candidates(run, product, inputs["manifest"], trace, bridge.invocations)
+            check_cancelled()
+            verify_protected()
+            if result["status"] != "delivered":
+                return dict(public, **result)
+            with (run / "candidate-products.json").open("x", encoding="utf-8") as stream:
+                json.dump(result, stream)
+            public.update(visible_metrics(result["summary"]), candidate_only=True,
+                          products=product["options"]["metrics"])
         return _public_result(public, trace, bridge.tools.keys() - _SELECTOR_TOOLS, bridge.invocations)
     except _Refusal as exc:
         stopped = dict(public, status=exc.status, reason_code=exc.code, tool_calls=len(invocations))

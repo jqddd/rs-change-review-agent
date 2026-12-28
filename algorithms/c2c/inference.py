@@ -10,8 +10,8 @@ def distances(before,after):
     if any(x.ndim!=2 or x.shape[1]!=3 or not 1<=len(x)<=200000 or not np.isfinite(x).all() for x in (a,b)):raise ValueError('Expected finite Nx3 point arrays, up to200000 points each')
     return cKDTree(a).query(b,k=1,eps=0,workers=1)
 
-def run_manifest(analysis_manifest,output_dir):
-    started=time.perf_counter();p,m=manifest(analysis_manifest,'pointcloud_c2c');dated_pair(m);files={p};clouds=[];frames=[]
+def prepare_inputs(analysis_manifest):
+    p,m=manifest(analysis_manifest,'pointcloud_c2c');dated_pair(m);files={p};clouds=[];frames=[]
     for phase in ('before','after'):
         obs=m[phase];frame=obs.get('coordinate_system',{})
         if frame.get('unit')!='metre' or frame.get('type') not in ('local_cartesian','projected') or not all(isinstance(frame.get(k),str) and frame[k].strip() for k in ('id','vertical_reference')):raise ValueError('Explicit same-frame Cartesian metre coordinates and vertical reference required')
@@ -28,6 +28,13 @@ def run_manifest(analysis_manifest,output_dir):
     if policy.get('calibration_status')!='experimental':raise ValueError('Experimental policy required')
     threshold=finite(policy.get('distance_threshold_m'),'distance_threshold_m',1e-6,1000)
     if threshold<=error:raise ValueError('Distance threshold must exceed the declared registration error')
+    if any(x.ndim!=2 or x.shape[1]!=3 or not 1<=len(x)<=200000 or not np.isfinite(x).all() for x in clouds):
+        raise ValueError('Expected finite Nx3 point arrays, up to200000 points each')
+    return m,files,clouds,frames,error,policy,threshold
+
+def run_manifest(analysis_manifest,output_dir):
+    started=time.perf_counter()
+    m,files,clouds,frames,error,policy,threshold=prepare_inputs(analysis_manifest)
     distance,index=distances(*clouds);labels=(distance>threshold).astype(np.uint8)
     run_id,d=output_directory(output_dir,'c2c',files);path=d/'point_changes.csv'
     with path.open('w',encoding='utf-8',newline='') as stream:
