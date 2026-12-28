@@ -1,5 +1,7 @@
 # RSPi 多目标变化监测工作台
 
+[场景 C 核心实验代码索引](../../experiments/rspi_core/README.md)按报告页码列出各组实验、离线复算与交付核验入口。
+
 该目录和仓库内的 `mcp_services/cross_scene` 构成变化监测集成。基础版本为 [feat/scene-c-rspi 的 abe86ee](https://github.com/jqddd/rs-change-review-agent/tree/abe86ee746a1716b2ca20590ff0c91e9a8055063)。开发时使用 [RSPi 22e347e](https://github.com/hhhjuice/RSPi/tree/22e347ef7ac6862dd2b60470b88a6f34a03a8924) 和 [Mac 工具服务 413f8c5](https://github.com/jqddd/rs-change-review-agent/tree/413f8c5624bce3c766a50ffda2ae6b39d0b69d55)。两者需独立部署。
 
 - 工作台批次从命令进入 RSPi，通过 MCP 执行原项目的 `run_adaptive`，将中文需求、工具选择、运行产物及核验结果按同一编号关联。多任务评估的目标不包括建筑单项。

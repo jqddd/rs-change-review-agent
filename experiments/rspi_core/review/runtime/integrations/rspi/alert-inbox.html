@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'sha256-__RS_REVIEW_SCRIPT__'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>变化候选复核 · RSPi</title>
+<style>
+:root{color-scheme:light dark;--paper:#f1f4f2;--ink:#172a25;--sub:#4a6058;--line:#cbd6cf;--panel:#fff;--brand:#126456;--faint:#e5f3ed;--warn:#85440b;--warn-bg:#fff0d9;--err:#aa2e25;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+@media(prefers-color-scheme:dark){:root{--paper:#121c1a;--ink:#e0eeea;--sub:#a7bfb7;--line:#3a514b;--panel:#1a2925;--brand:#86e1ca;--faint:#21423a;--warn:#ffc886;--warn-bg:#463016;--err:#ffada0}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1280px,96%);margin:auto;padding:24px 8px 60px}
+h1,h2,p,figure{margin:0}
+h1{font-size:27px;line-height:1.35;letter-spacing:.02em}
+h2{font-size:20px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.spread{justify-content:space-between}
+.brand{color:var(--brand);font:600 13px var(--mono);letter-spacing:.08em}
+.muted,small{color:var(--sub);font-size:13px}
+small{display:block}
+button,select,input,.file{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);padding:8px 13px;border-radius:7px;max-width:100%;min-height:40px;line-height:1.4}
+button,select,.file{cursor:pointer}
+button:enabled:hover,.file:hover{border-color:var(--brand)}
+button:disabled{opacity:.42;cursor:default}
+button[aria-pressed=true],.strong{background:var(--brand);color:var(--panel);border-color:var(--brand)}
+#reject[aria-pressed=true]{background:var(--err);border-color:var(--err)}
+#reject:not([aria-pressed=true]){color:var(--err)}
+#position{width:80px;text-align:center;font-family:var(--mono)}
+#stats{padding:17px 0 10px;gap:16px;justify-content:flex-start}
+#stats b{font-size:20px;margin-right:6px;color:var(--ink)}
+.track{height:5px;background:var(--line)}
+#progress{height:100%;background:var(--brand);width:0}
+nav{padding:15px 0}
+.group{padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+#flag{color:var(--brand);background:var(--faint);font-size:13px;padding:4px 9px;border-radius:5px;font-weight:600}
+#flag.warn{color:var(--warn);background:var(--warn-bg)}
+#pictures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+figcaption{font-size:14px;display:flex;justify-content:space-between;gap:6px;align-items:center;flex-wrap:wrap;padding:0 0 6px}
+figcaption span{color:var(--sub);font-family:var(--mono);font-size:12px}
+.surface{position:relative;background:#121819;overflow:hidden;aspect-ratio:1;cursor:zoom-in}
+.surface img{display:block;position:absolute;inset:0;height:100%;width:100%;transform-origin:0 0;transform:translate(var(--dx,0%),var(--dy,0%)) scale(var(--zoom,1));pointer-events:none}
+.locator{position:absolute;display:block;z-index:1;pointer-events:none;outline:2px solid #ffd744;box-shadow:0 0 0 3px #181d22aa;left:var(--bx);top:var(--by);width:var(--bw);height:var(--bh)}
+#pictures:not(.marked) .locator{display:none}
+.zoomed .surface{cursor:zoom-out}
+.zoomed img{image-rendering:pixelated}
+img.mask{filter:brightness(255);image-rendering:pixelated}
+#overlay{mix-blend-mode:screen;opacity:.65}
+#pictures.hover .surface:before,#pictures.hover .surface:after{position:absolute;display:block;content:"";pointer-events:none;z-index:2;background:#fff;box-shadow:0 0 1px 1px #0007;opacity:.76}
+#pictures.hover .surface:before{width:1px;height:100%;left:var(--xx)}
+#pictures.hover .surface:after{height:1px;width:100%;top:var(--yy)}
+#detail,#value,#error,#importInfo{overflow-wrap:anywhere}
+#error{color:var(--err);font-weight:600}
+.notice{padding:10px 12px;border-radius:6px;color:var(--warn);background:var(--warn-bg)}
+.decide{padding:17px 0}
+#note{padding:12px 0 0}
+#run{font-family:var(--mono);overflow-wrap:anywhere}
+#value{font-weight:600;color:var(--brand)}
+#end{padding:18px 0}
+#confirmBox{padding:20px;max-width:min(460px,90vw);color:var(--ink);border-radius:14px;border:1px solid var(--line);background:var(--panel)}
+#confirmBox::backdrop{background:#081b19aa}
+#confirmBox p{margin:10px 0 16px}
+details{margin-top:14px;color:var(--sub);font-size:14px}
+summary{cursor:pointer}
+details p{margin:7px 0}
+a{color:var(--brand)}
+[hidden]{display:none!important}
+@media(max-width:880px){#pictures{gap:8px}main{width:99%;padding:16px 12px}.group{padding:12px}#stats{gap:12px}figcaption{font-size:13px}}
+@media(max-width:690px){#pictures{grid-template-columns:repeat(2,minmax(0,1fr))}#pictures figure:last-child{grid-column:1 / -1;width:50%;margin:auto}button,select,input{min-height:44px;font-size:15px;padding:8px 11px}.row{gap:8px}.group{padding:11px}h1{font-size:23px}h2{font-size:18px}#position{width:68px}#stats b{font-size:18px}#stats{gap:6px 13px}.decide button{flex:1 1 auto}figcaption span{display:none}}
+</style>
+</head>
+<body><main>
+<header class="row spread">
+<div><p class="brand">RSPi　/　REVIEW</p><h1>变化候选复核</h1></div>
+<div class="row"><label for="batch" class="muted">任务批次</label><select disabled id="batch" aria-label="选择任务批次"></select></div>
+</header>
+<div id="stats" class="row muted" aria-live="polite"></div>
+<div class="track"><div id="progress"></div></div>
+<nav class="row spread" aria-label="浏览待复核候选">
+<div class="row">
+<select id="scope" aria-label="查看范围"><option value="all">全部候选</option><option value="flag">只看疑点</option><option value="todo">尚未登记</option><option value="reject">判为误报</option><option value="unclear">需要更多证据</option><option value="keep">支持变化</option></select>
+<select id="task" aria-label="筛选任务"><option value="all">全部任务</option></select>
+</div>
+<div class="row"><button id="prev">上一项</button>
+<label><input id="position" aria-label="在当前列表跳到指定序号" type="number" min="1" value="1"> / <span id="length"></span></label>
+<button id="next">下一项</button></div>
+</nav>
+<p id="empty" hidden class="notice"></p>
+<section id="detail" class="group">
+<div class="row spread">
+<div class="row"><span id="flag"></span><h2 id="title"></h2><span id="run" class="muted"></span></div>
+<div id="pixels"></div>
+</div>
+<section id="pictures" aria-label="对照前后期和原始候选">
+<figure><figcaption>前期影像<span>A</span></figcaption><div class="surface"><img id="before" alt="前一期影像"></div></figure>
+<figure><figcaption>后期影像<span>B</span></figcaption><div class="surface"><img id="after" alt="后一期影像"><img id="overlay" class="mask" alt="" hidden></div></figure>
+<figure><figcaption>原始掩膜<span>白色为候选</span></figcaption><div class="surface"><img id="mask" class="mask" alt="原始候选位置，白色为候选"></div></figure>
+</section>
+<div class="row spread">
+<div class="row"><button id="showMask" aria-pressed="false">后期叠加候选</button><button id="locate" aria-pressed="false">定位范围</button><button id="zoom" aria-pressed="false">同步放大 3 倍</button></div>
+<span class="muted">点图可同步放大。黄框只指示位置。</span>
+</div>
+<p id="note"></p>
+<small id="limit"></small>
+<p id="error" role="alert"></p>
+<div class="row spread decide">
+<div class="row" aria-label="人工结论"><button id="keep" aria-pressed="false">支持变化</button><button id="unclear" aria-pressed="false">需要更多证据</button><button id="reject" aria-pressed="false">判为误报</button></div>
+<div class="row"><span id="value" aria-live="polite"></span><button id="undo">撤回本项</button></div>
+</div>
+<div class="row spread"><span class="muted">结论单独记录。所有原图、候选提示和检测结果始终保留。</span></div>
+</section>
+<section class="row spread" id="end">
+<div><p>本次意见仅保存在当前页面</p><small>导出意见后可在本机继续。清单另含任务、像素数和核实进度。文件均不含影像。</small></div>
+<div class="row"><button id="listing">导出当前批次清单</button><button id="restore">导入意见</button><input id="file" type="file" accept="application/json,.json" hidden><button id="download" class="strong">导出复核意见</button></div>
+</section>
+<p id="importInfo" role="status"></p>
+<details><summary>如何核实一处变化</summary>
+<p>先确认同一位置在两期都可见。比较道路连通、林冠轮廓或地物边界，再检查白色候选是否落在实际变化处。颜色差异、阴影、季节变化和轻微错位都可能造成干扰。</p>
+<p>疑点优先放在列表前面，同组中变化面积占比较小的先显示。这个顺序只安排额外人工核查。没有疑点标记的结果也可能误报。</p>
+<p>“判为误报”仅用于有足够证据说明候选没有对应目标变化的情况。即使只有很少像素，也可能有真变化。无法判断时选择“需要更多证据”。</p>
+<p>左右键切换候选。更换浏览器或关闭前请导出意见。导入时只合并与当前列表完全对应且没有冲突的结论。</p>
+</details>
+<dialog id="confirmBox"><h2>登记为人工判断的误报？</h2><p id="confirmNote"></p><div class="row spread"><button id="cancel" autofocus>暂不登记</button><button class="strong" id="confirm">确认本项</button></div></dialog>
+</main>
+<script type="application/json" id="rows">__RS_REVIEW_ROWS__</script>
+<script id="review-code">
+"use strict";
+(() => {
+  const $ = id => document.getElementById(id);
+  const groups = JSON.parse($("rows").textContent);
+  const ids = ["keep","unclear","reject"];
+  const names = {T02:"道路变化",T03:"综合地表变化",T04:"语义地类变化",T05:"森林覆盖变化",T06:"耕地变化"};
+  const batchNames = {local:"本机运行记录"};
+  let currentSet, active, list=[], pos=0, zoomed=false, ready=false, currentLoad=0;
+  let dirty=false, confirmation, records=new Map();
+  const lookup=new Map();
+  const all=Object.values(groups).flat();
+  const choice=caseId=>records.get(caseId)?.decision;
+  for(const [group,rows] of Object.entries(groups)){
+    $("batch").add(new Option(batchNames[group],group));
+    rows.forEach((r,i)=>{r.index=i+1;lookup.set(r.key,r);});
+  }
+  const setButton=(btn,state)=>{$(btn).setAttribute("aria-pressed",state?"true":"false");};
+  const formatted=new Intl.NumberFormat("zh-CN");
+  function refreshStats(){
+    const totals={reject:0,keep:0,unclear:0};
+    for(const c of currentSet)if(choice(c.key))totals[choice(c.key)]++;
+    const count=totals.reject+totals.keep+totals.unclear;
+    $("stats").replaceChildren();
+    for(const [n,label] of [
+      [currentSet.length,"条候选"],[currentSet.filter(r=>r.flag).length,"条疑点"],
+      [currentSet.length-count,"条未审"],[totals.reject,"条判为误报"],
+      [totals.keep,"条支持变化"],[totals.unclear,"条待核实"]
+    ]){
+      const p=document.createElement("span"), b=document.createElement("b");
+      b.textContent=formatted.format(n);p.append(b,label);$("stats").append(p);
+    }
+    $("progress").style.width=(currentSet.length?count*100/currentSet.length:0)+"%";
+    $("listing").disabled=currentSet.length===0;
+    $("download").disabled=records.size===0;
+    $("download").textContent="导出复核意见"+(records.size?" ("+records.size+")":"");
+  }
+  function showVerdict(){
+    const state=choice(active.key);
+    for(const label of ids){
+      setButton(label,label===state);
+      $(label).disabled=!ready;
+    }
+    $("value").textContent=state?("已登记 · "+$(state).textContent):"尚未登记";
+    $("undo").disabled=!state;
+    refreshStats();
+  }
+  function setZoom(state,x=50,y=50){
+    const pane=$("pictures");
+    zoomed=state;
+    pane.classList.toggle("zoomed",state);
+    pane.style.setProperty("--zoom",state?"3":"1");
+    const delta=p=>state?Math.min(0,Math.max(-200,50-p*3)):0;
+    const dx=delta(x),dy=delta(y),m=state?3:1;
+    pane.style.setProperty("--dx",dx+"%");
+    pane.style.setProperty("--dy",dy+"%");
+    const [x0,y0,x1,y1,w]=active.extent;
+    const length=(start,end)=>Math.max(4,(end-start)*m*100/w+1.8);
+    const w1=length(x0,x1),h1=length(y0,y1);
+    const left=(x0+x1)*m*50/w+dx-w1/2,top=(y0+y1)*m*50/w+dy-h1/2;
+    pane.style.setProperty("--bx",left+"%");
+    pane.style.setProperty("--by",top+"%");
+    pane.style.setProperty("--bw",w1+"%");
+    pane.style.setProperty("--bh",h1+"%");
+    $("zoom").textContent=state?"还原比例":"同步放大 3 倍";
+    setButton("zoom",state);
+  }
+  function paint(){
+    const count=list.length;
+    pos=Math.min(Math.max(pos,0),Math.max(count-1,0));
+    $("length").textContent=count;
+    $("position").value=count?pos+1:"";
+    $("position").max=Math.max(count,1);
+    $("position").disabled=!count;
+    $("prev").disabled=!count||pos===0;
+    $("next").disabled=!count||pos>=count-1;
+    $("empty").hidden=!!count;
+    $("detail").hidden=!count;
+    active=list[pos];
+    const generation=++currentLoad;
+    ready=false;
+    refreshStats();
+    if(!count){
+      $("empty").textContent=currentSet.length?"当前范围内没有候选，可以切换查看范围。":"当前没有已交付的候选。可用本机变化复核入口运行一组图像。";
+      return;
+    }
+    setZoom(false);
+    const [x0,y0,x1,y1,w]=active.extent;
+    const tiny=Math.max(x1-x0,y1-y0)/w<.12;
+    $("pictures").classList.toggle("marked",tiny);
+    setButton("locate",tiny);
+    $("flag").textContent=active.flag?"优先核实":"常规候选";
+    $("flag").classList.toggle("warn",active.flag);
+    $("title").textContent=names[active.task];
+    $("run").textContent="#"+active.index+" · "+(active.run.startsWith("demo_")?"公开样例 · ":"")+active.run;
+    $("pixels").textContent=formatted.format(active.n)+" 像素 · 占整幅图 "+(100*active.n/active.total).toFixed(100*active.n/active.total<.001?4:3)+"%";
+    $("note").textContent=active.flag?
+      (active.task==="T02"?"候选很小，主模型的证据也较弱。请先检查道路是否仍然连通。":"原模型圈出了变化，但两期影像提供的辅助证据较弱。请核对林冠和边界。"):
+      "模型圈出了候选区域。是否发生目标变化仍需核实。";
+    $("limit").textContent=active.task==="T05"?"当前林地工具主要适用于中等分辨率的森林覆盖损失。影像中的单株变化或复绿需要另行核实。":"";
+    $("error").textContent="";
+    showVerdict();
+    $("overlay").src=active.paths[2];
+    const sources=["before","after","mask"].map((k,i)=>{
+      const im=$(k);im.src=active.paths[i];return im;
+    });
+    Promise.all(sources.map(im=>im.decode())).then(()=>{
+      if(generation!==currentLoad)return;
+      if(!sources.every(im=>im.naturalWidth===im.naturalHeight && im.naturalWidth**2===active.total))
+        throw Error("wrong size");
+      ready=true;
+      for(const k of ids)$(k).disabled=false;
+    }).catch(()=>{
+      if(generation===currentLoad)$("error").textContent="未能读取本机原始影像或尺寸不一致，已暂停本项登记。请从原输出目录打开。";
+    });
+  }
+  function rebuild(reset=true){
+    const filter=$("scope").value, task=$("task").value;
+    list=currentSet.filter(c=>
+      (task==="all"||c.task===task) && (filter==="all"||(filter==="flag"&&c.flag)||
+        (filter==="todo"&&!choice(c.key))||filter===choice(c.key)));
+    if(reset)pos=0;
+    paint();
+  }
+  function selectSet(){
+    currentSet=groups[$("batch").value];
+    $("task").replaceChildren(new Option("全部任务","all"));
+    for(const k of [...new Set(currentSet.map(c=>c.task))].sort())$("task").add(new Option(names[k],k));
+    $("scope").value="all";
+    rebuild();
+  }
+  $("batch").onchange=selectSet;
+  $("task").onchange=$("scope").onchange=()=>rebuild();
+  $("prev").onclick=()=>{if(pos>0){pos--;paint();}};
+  $("next").onclick=()=>{if(pos+1<list.length){pos++;paint();}};
+  $("position").onchange=e=>{pos=Math.max(0,Math.floor(Number(e.target.value)||1)-1);paint();};
+  $("position").onkeydown=e=>{if(e.key==="Enter")e.target.blur();};
+  document.addEventListener("keydown",e=>{
+    if($("confirmBox").open||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||
+       e.metaKey||e.altKey||e.ctrlKey||e.shiftKey||e.repeat)return;
+    if(e.key==="ArrowRight")$("next").click();
+    if(e.key==="ArrowLeft")$("prev").click();
+  });
+  function save(verdict){
+    if(!active||(!ready&&verdict))return;
+    const key=active.key;
+    if(verdict)records.set(key,{key,run:active.run,decision:verdict});
+    else records.delete(key);
+    dirty=true;
+    $("importInfo").textContent="";
+    const transition=$("scope").value;
+    if(["todo",...ids].includes(transition)&&choice(key)!==transition)rebuild(false);
+    else showVerdict();
+  }
+  $("keep").onclick=()=>save("keep");
+  $("unclear").onclick=()=>save("unclear");
+  $("undo").onclick=()=>save(null);
+  $("reject").onclick=()=>{
+    confirmation=active.key;
+    $("confirmNote").textContent="只登记 "+active.run+"。确认目标没有发生变化，且候选只是干扰时使用。可撤回，原图不受影响。";
+    $("confirmBox").showModal();
+  };
+  $("cancel").onclick=()=>$("confirmBox").close();
+  $("confirm").onclick=()=>{
+    $("confirmBox").close();
+    if(active && active.key===confirmation)save("reject");
+  };
+  $("showMask").onclick=()=>{
+    $("overlay").hidden=!$("overlay").hidden;
+    setButton("showMask",!$("overlay").hidden);
+    $("showMask").textContent=$("overlay").hidden?"后期叠加候选":"隐藏叠加";
+  };
+  $("locate").onclick=()=>setButton("locate",$("pictures").classList.toggle("marked"));
+  $("zoom").onclick=()=>{
+    const [x0,y0,x1,y1,w]=active.extent;
+    setZoom(!zoomed,50*(x0+x1)/w,50*(y0+y1)/w);
+  };
+  for(const el of document.querySelectorAll(".surface")){
+    const mark=document.createElement("span");
+    mark.className="locator";
+    el.append(mark);
+    const at=e=>{
+      const r=el.getBoundingClientRect();
+      return [100*(e.clientX-r.left)/r.width,100*(e.clientY-r.top)/r.height];
+    };
+    el.addEventListener("click",e=>setZoom(!zoomed,...at(e)));
+    el.addEventListener("pointermove",e=>{
+      if(e.pointerType==="touch")return;
+      const [x,y]=at(e), bucket=$("pictures");
+      bucket.classList.add("hover");
+      bucket.style.setProperty("--xx",x+"%");
+      bucket.style.setProperty("--yy",y+"%");
+    });
+    el.addEventListener("pointerleave",()=>$("pictures").classList.remove("hover"));
+  }
+  const schema="rs-review-local-1";
+  $("listing").onclick=()=>{
+    const out=[["序号","编号","任务","候选像素","总像素","优先核实","人工结论","原始提示","后续处理"]];
+    for(const row of currentSet){
+      const d=choice(row.key);
+      const result=({keep:"支持变化",reject:"判为误报",unclear:"需要更多证据"})[d]||"尚未登记";
+      const next=d==="keep"?"保留候选":d==="reject"?"人工判误，单独归档":"留待人工核实";
+      out.push([row.index,row.run,names[row.task],row.n,row.total,row.flag?"是":"否",result,"已保留",next]);
+    }
+    const cell=a=>{
+      const s=String(a);
+      return '"'+(/^[=+@-]/.test(s)?"'":"")+s.replaceAll('"','""')+'"';
+    };
+    const csv=out.map(r=>r.map(cell).join(",")).join("\r\n");
+    const url=URL.createObjectURL(new Blob(["\ufeff",csv,"\r\n"],{type:"text/csv;charset=utf-8"}));
+    const button=document.createElement("a");
+    button.href=url;
+    button.download="复核清单-"+$("batch").value+"-"+Date.now()+".csv";
+    document.body.append(button);button.click();button.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),15000);
+    $("importInfo").textContent="已请求导出本批全部 "+currentSet.length+" 条候选和目前结论。如需恢复进度，请另行导出复核意见。";
+  };
+  $("download").onclick=()=>{
+    if(!records.size)return;
+    const contents=JSON.stringify({schema,opinions:[...records.values()]},null,2);
+    const ref=URL.createObjectURL(new Blob([contents+"\n"],{type:"application/json"}));
+    const anchor=document.createElement("a");
+    anchor.href=ref;anchor.download="复核意见-"+"本机"+"-"+Date.now()+".json";
+    document.body.append(anchor);anchor.click();anchor.remove();
+    setTimeout(()=>URL.revokeObjectURL(ref),15000);
+    $("importInfo").textContent="已请求导出 "+records.size+" 条意见，请在关闭前确认文件已保存。";
+    dirty=false;
+  };
+  $("restore").onclick=()=>$("file").click();
+  $("file").onchange=async e=>{
+    const file=e.target.files[0];
+    e.target.value="";
+    if(!file)return;
+    try{
+      if(file.size>4194304)throw Error();
+      const parsed=JSON.parse(await file.text());
+      if(parsed.schema!==schema||!Array.isArray(parsed.opinions)||!parsed.opinions.length||
+         parsed.opinions.length>lookup.size)throw Error();
+      const added=new Map();
+      for(const row of parsed.opinions){
+        if(!lookup.has(row.key)||row.run!==lookup.get(row.key).run||
+           !ids.includes(row.decision)||added.has(row.key)||
+           (records.has(row.key)&&choice(row.key)!==row.decision))throw Error();
+        added.set(row.key,{key:row.key,run:row.run,decision:row.decision});
+      }
+      records=new Map([...records,...added]);
+      $("importInfo").textContent="已核对并载入 "+added.size+" 条意见。原记录与影像不变。";
+      rebuild();
+    }catch{
+      $("importInfo").textContent="无法导入。文件内容、批次或结论存在冲突，当前意见保持不变。";
+    }
+  };
+  window.addEventListener("beforeunload",e=>{
+    if(dirty){e.preventDefault();e.returnValue=true;}
+  });
+  selectSet();
+})();
+
+</script>
+</body>
+</html>

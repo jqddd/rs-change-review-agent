@@ -1,0 +1,151 @@
+--- a/agent_framework/adaptive.py
++++ b/agent_framework/adaptive.py
+@@ -288,6 +288,16 @@
+                     raise Stop('needs_review','uniform_prediction')
+                 break
+         trace.update(status='completed',reason='required_artifacts_verified')
++        # Keep the original deliveries and all routing decisions intact. This is a
++        # separate downstream action, available to planner and stdio hosts alike.
++        if len(trace['deliveries']) == 1 and 'alert_policy' in d:
++            from agent_framework.alert_evidence import public_alert_fields
++            receipt = dict(task_id=plan['task'], operation=plan['operation'],
++                           requirement=plan['requirement'], priority=plan.get('priority'),
++                           status='delivered', delivery_count=1)
++            advice = public_alert_fields(receipt, trace['deliveries'][0], record)
++            if advice:
++                trace['alert_advice'] = advice
+     try:
+         execute()
+     except Stop as exc:
+--- a/agent_framework/scene_legacy.py
++++ b/agent_framework/scene_legacy.py
+@@ -193,6 +193,9 @@
+                       delivery_count=len(trace["deliveries"]))
+         if len(trace["deliveries"]) == 1:
+             diagnostics = invocations[-1]["result"]["diagnostics"]
++            if "alert_policy" in diagnostics:
++                from agent_framework.alert_evidence import public_alert_fields
++                result.update(public_alert_fields(result, trace["deliveries"][0], invocations[-1]))
+             valid = diagnostics.get("valid_pixels")
+             if type(valid) is int and valid > 0:
+                 result["valid_pixels"] = valid
+@@ -264,6 +267,12 @@
+         allowed = _allowed_tools(plan, operations, REQUIRE,
+                                  contracts=read_json(CONTRACTS)["models"], models=read_json(PUBLISHED / "models.json"))
+         services = _bound_services(config, target, allowed)
++        if priority == "speed":
++            # This only disables optional computation. Never enable it from a model argument.
++            for name in ("forest_change", "mci_road"):
++                env = services.get(name, {}).get("env")
++                if isinstance(env, dict) and env.get("RS_ALERT_EVIDENCE") == "1":
++                    services[name] = dict(services[name], env=dict(env, RS_ALERT_EVIDENCE="0"))
+         root = _absolute_path(config["work_root"])
+         if not root.is_dir():
+             raise _Refusal("unavailable", "work_directory_unavailable")
+--- a/mcp_services/common.py
++++ b/mcp_services/common.py
+@@ -69,7 +69,8 @@
+     return result
+
+
+-def validate_image(value: str, field: str, input_size: tuple[int, int] = (256, 256)) -> Path:
++def validate_image(value: str, field: str, input_size: tuple[int, int] = (256, 256), *,
++                   capture: list[np.ndarray] | None = None) -> Path:
+     path = absolute_path(value, field)
+     if not path.is_file():
+         raise ValueError(f"{field}: image file does not exist: {path}")
+@@ -80,6 +81,14 @@
+             image.load()
+             if any("nodata" in key.casefold() for key in image.info) or image.info.get("fully_valid") == "false":
+                 raise ValueError(f"{field}: image declares invalid coverage; use the grid/valid-mask tools before detection")
++            if capture is not None:
++                # Only the optional evidence pass requests these already validated pixels.
++                try:
++                    capture.append(np.asarray(image))
++                except Exception:
++                    # Diagnostics must never invalidate a successful decode. An incomplete
++                    # pair is handled as unavailable by the optional evidence pass.
++                    capture.clear()
+     except OSError as exc:
+         raise ValueError(f"{field}: cannot decode image: {path}") from exc
+     return path
+@@ -111,11 +120,18 @@
+         self.lock = threading.Lock()
+         self.weight_digest: str | None = None
+
++    capture_inputs = False
++
++    def predict_with_diagnostics(self, before: Path, after: Path, frames):
++        """One inference under the service lock, with optional per-call diagnostics."""
++        return self.backend.detect(before, after), {}
++
+     def run(self, image_before: str, image_after: str, output_dir: str) -> InferenceResult:
+         # Validation precedes torch/model imports, weight loading, and directory writes.
+         try:
+-            before = validate_image(image_before, "image_before", self.input_size)
+-            after = validate_image(image_after, "image_after", self.input_size)
++            frames = [] if self.capture_inputs else None
++            before = validate_image(image_before, "image_before", self.input_size, capture=frames)
++            after = validate_image(image_after, "image_after", self.input_size, capture=frames)
+             out = absolute_path(output_dir, "output_dir")
+             if out.exists() and not out.is_dir():
+                 raise ValueError("output_dir must be a directory, not a file")
+@@ -129,7 +145,7 @@
+                 loaded_now = self.backend is None
+                 if loaded_now:
+                     self.backend = self.backend_factory(self.weight_path, device)
+-                prediction = self.backend.detect(before, after)
++                prediction, extra_diagnostics = self.predict_with_diagnostics(before, after, frames)
+                 mask = prediction.get("mask") if isinstance(prediction, dict) else prediction
+                 width, height = self.input_size
+                 if not isinstance(mask, np.ndarray) or mask.shape != (height, width) or mask.dtype != np.uint8:
+@@ -181,7 +197,6 @@
+                               "labels": {"0": "unchanged_or_other", "1": self.task}, **spatial},
+                              {"kind": "mask_viz", "path": str(viz_path), "encoding": "RGB",
+                               "foreground_color": {"building_change": "red", "road_change": "yellow"}.get(self.task, list(foreground)), **spatial}]
+-                extra_diagnostics = {}
+                 if semantics:
+                     # A transition is reported only where binary change is predicted.
+                     assigned = (mask == 1) & (semantics["semantic_before"] > 0) & (semantics["semantic_after"] > 0)
+--- a/mcp_services/forest_change/server.py
++++ b/mcp_services/forest_change/server.py
+@@ -4,7 +4,8 @@
+
+ ROOT = Path(__file__).resolve().parents[2]
+ sys.path.insert(0, str(ROOT))
+-from mcp_services.common import InferenceService, build_server, resolve_weight
++from mcp_services.common import build_server, resolve_weight
++from mcp_services.cross_scene.alert_service import AlertService
+
+
+ def backend_factory(weight_path, device):
+@@ -12,7 +13,7 @@
+     return ForestChangeDetector(weight_path, device)
+
+
+-service = InferenceService(
++service = AlertService(
+     algorithm="ForestChat", task="forest_change", training_dataset="Forest-Change",
+     weight_path=resolve_weight("forest_change", "Forest-Change_model.pth", ROOT / "RS-Weight/forest_change/Forest-Change_model.pth"),
+     backend_factory=backend_factory,
+--- a/mcp_services/mci_road/server.py
++++ b/mcp_services/mci_road/server.py
+@@ -11,7 +11,8 @@
+ import numpy as np
+ from PIL import Image
+ from mcp.types import ToolAnnotations
+-from mcp_services.common import (InferenceResult, InferenceService, build_server, operation_directory,
++from mcp_services.cross_scene.alert_service import AlertService
++from mcp_services.common import (InferenceResult, build_server, operation_directory,
+                                  operation_result, resolve_weight, sha256, validate_image)
+
+
+@@ -20,7 +21,7 @@
+     return RoadDetector(weight_path, device)
+
+
+-service = InferenceService(
++service = AlertService(
+     algorithm="MCI", task="road_change",
+     weight_path=resolve_weight("mci", "MCI_model.pth", ROOT / "Multi_change/models_ckpt/MCI_model.pth"),
+     backend_factory=backend_factory)
