@@ -4,7 +4,9 @@
 
 ## 框架组接入入口
 
-新上传统一使用[上传和取件说明](UPLOADS.md)。宿主调用 [prepare_upload](../../mcp_services/cross_scene/uploads.py) 准备请求，RSPi 在日常会话中调用场景路由和获准动作，最后由 [collect_delivery](../../mcp_services/cross_scene/delivery.py) 复核交付文件。支持 T01 至 T12、T14 至 T18。T13 只保留意图识别。问题、文件、配置和回执都应由宿主保管。先前已有的建筑 Job 和五类双图接口继续可用。
+网页上传后从 [附件接入说明](ATTACHMENTS.md) 和 [服务端适配器](attachments.mjs) 开始。`runSceneC` 可直接执行，也可先准备、由 Pi 调用工具、再用 `finishSceneC` 核验。用户无需编写实验清单。
+
+已掌握文件角色的宿主可按[上传和取件说明](UPLOADS.md)直接调用 [prepare_upload](../../mcp_services/cross_scene/uploads.py) 准备请求，RSPi 在日常会话中调用场景路由和获准动作，最后由 [collect_delivery](../../mcp_services/cross_scene/delivery.py) 复核交付文件。支持 T01 至 T12、T14 至 T18。T13 只保留意图识别。问题、文件、配置和回执都应由宿主保管。先前已有的建筑 Job 和五类双图接口继续可用。
 
 ## 已在使用 bind_pair 的双图接入
 
