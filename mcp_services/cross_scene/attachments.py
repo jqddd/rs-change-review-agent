@@ -385,7 +385,7 @@ def _enrich(profile, slots, paths, headers, facts):
 
 def prepare_attachments(request, uploads, *, work_root, config, selector_python, checkpoint_root,
                         confirm_alignment=False, policy_by_profile=None, building_registration=None,
-                        building_backends=None, monitor_state=None, proposed_task_id=None):
+                        building_backends=None, building_references=None, monitor_state=None, proposed_task_id=None):
     """Bind a web request to host-authorized, immutable attachment pins. No execution."""
     task = private = None
     keep = False
@@ -444,7 +444,8 @@ def prepare_attachments(request, uploads, *, work_root, config, selector_python,
             checkpoint_root=checkpoint_root, confirm_alignment=confirm_alignment, facts=facts,
             products=products, policy_by_profile=policy_by_profile, profile=profile,
             operation=operation, building_registration=building_registration,
-            building_backends=building_backends, proposed_task_id=proposed_task_id)
+            building_backends=building_backends, building_references=building_references,
+            proposed_task_id=proposed_task_id)
         if result["status"] == "ready":
             result.update(roles=slots, priority=priority, request_root=str(private))
             keep = True

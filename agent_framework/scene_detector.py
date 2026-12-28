@@ -75,7 +75,8 @@ def _receipt_path(payload: dict, *, tinycd: bool, arguments: dict,
 
 
 async def detect_buildings(invoke, *, backend: str, before: Path, after: Path, work: Path,
-                           checkpoint: Path, checkpoint_sha256: str, output_root: Path | None = None) -> dict:
+                           checkpoint: Path, checkpoint_sha256: str, output_root: Path | None = None,
+                           scoped_output: bool = False) -> dict:
     """Invoke the chosen backend. The host owns the service/weight binding and its private output root."""
     if backend not in _TOOLS:
         raise ValueError(f"Unknown M5 backend {backend!r}")
@@ -92,6 +93,9 @@ async def detect_buildings(invoke, *, backend: str, before: Path, after: Path, w
     if hashes["checkpoint_sha256"] != checkpoint_sha256:
         raise ValueError("M5 checkpoint file does not match its registered SHA-256")
     standard = backend in REGISTERED_TOOLS
+    if scoped_output and (backend not in {"schanger", "fotbcd_hybridsiam"} or output_root is not None):
+        raise ValueError("Invalid per-tile building adapter")
+    expert_receipt = scoped_output or backend in EXPERT_TOOLS
     raw_root = (work / "raw") if standard or output_root is None else output_root.resolve()
     if raw_root == work:
         raise ValueError("M5 raw output must be separate from its working directory")
@@ -99,7 +103,7 @@ async def detect_buildings(invoke, *, backend: str, before: Path, after: Path, w
     if any(raw_root.iterdir()):
         raise ValueError("M5 requires an empty raw output directory for this session")
     arguments = {"image_before": str(before), "image_after": str(after)}
-    if standard:
+    if standard or scoped_output:
         arguments["output_dir"] = str(raw_root)
     payload = _payload(await invoke(backend, _TOOLS[backend], arguments))
     if backend == "ddpm_cd":
@@ -108,7 +112,7 @@ async def detect_buildings(invoke, *, backend: str, before: Path, after: Path, w
         details = payload.get("provenance", {}).get("algorithm_details", {})
         if details.get("diffusion_weight_sha256") != diffusion["sha256"]:
             raise ValueError("DDPM-CD diffusion receipt mismatch")
-    if backend in EXPERT_TOOLS and payload.get("weight_sha256") != checkpoint_sha256:
+    if expert_receipt and payload.get("weight_sha256") != checkpoint_sha256:
         raise ValueError("Expert receipt does not match the active checkpoint")
     if any(_sha256(path) != hashes[key] for key, path in paths.items()):
         raise ValueError("M5 input or checkpoint changed during inference")
@@ -136,6 +140,6 @@ async def detect_buildings(invoke, *, backend: str, before: Path, after: Path, w
     (work / "detector-receipt.json").write_text(json.dumps({
         "backend": backend, "tool": _TOOLS[backend], **hashes, "raw_mask": str(raw),
         "raw_mask_sha256": _sha256(raw), "changed_pixels": changed,
-        "checkpoint_binding": "tool_receipt" if standard or backend in EXPERT_TOOLS else "host_deployment",
+        "checkpoint_binding": "tool_receipt" if standard or expert_receipt else "host_deployment",
     }, indent=2) + "\n", encoding="utf-8")
     return {"mask": mask, "mask_sha256": _sha256(mask), "backend": backend, **hashes}

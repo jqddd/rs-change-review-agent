@@ -14,7 +14,7 @@ from shapely.errors import ShapelyError
 from agent_framework.domain_registry import load_registry
 from agent_framework.mcp_bridge import load_services
 from agent_framework.scene_intent import resolve_scene_intent
-from agent_framework.scene_spatial import InputNeeded, options_for, requested_metrics
+from agent_framework.scene_spatial import InputNeeded, check_pair, options_for, requested_metrics
 from agent_framework.tool_selection import CONTRACTS, manifest_checks, referenced_files
 from .assets import load_json, local_file, rebind_approved, snapshot
 from .bindings import RGB_SERVICES, _pin, bind_targets, rgb_services, with_selector
@@ -159,7 +159,7 @@ def _special(work, question, task, profile, operation, requirement, files, facts
 
 
 def _rgb(work, question, text, task, files, products, building_registration, building_backends,
-         config, selector_python, checkpoint_root):
+         config, selector_python, checkpoint_root, building_references=None):
     missing = {"before", "after"} - files.keys()
     if missing:
         raise InputNeeded("missing_uploaded_files", *sorted(missing))
@@ -175,11 +175,15 @@ def _rgb(work, question, text, task, files, products, building_registration, bui
         opts["zones"] = _pin(local_file(files["zones"]))
     if task == "T01" and building_registration and building_registration.get("source") == "s2looking" and (
             building_backends and "changer_s2looking" in building_backends):
-        opts.setdefault("tile_size", 1024)
+        # Keep the existing 1024 service for full-sized pairs. An explicitly
+        # installed SChanger can handle smaller pairs without resizing them.
+        if "schanger" not in building_backends or min(check_pair(
+                pair["before"]["path"], pair["after"]["path"])[:2]) >= 1024:
+            opts.setdefault("tile_size", 1024)
     opts = options_for(task, pair["before"]["path"], pair["after"]["path"], text, opts)
     if task == "T01":
         return bind_building(work, question, pair, building_registration, building_backends, opts,
-                             config=config, checkpoint_root=checkpoint_root)
+                             config=config, checkpoint_root=checkpoint_root, references=building_references)
     try:
         available = rgb_services(config, selector_python, checkpoint_root)
     except (OSError, ValueError, KeyError) as exc:
@@ -194,7 +198,7 @@ def _rgb(work, question, text, task, files, products, building_registration, bui
 
 def prepare_upload(question_file, files, *, work_root, config, selector_python, checkpoint_root,
                    confirm_alignment=False, facts=None, products=None, policy=None, policy_by_profile=None, profile=None,
-                   operation=None, building_registration=None, building_backends=None,
+                   operation=None, building_registration=None, building_backends=None, building_references=None,
                    approved_manifests=None, approved_assets=None, proposed_task_id=None):
     """Return private mcp_config only for a prepared request. The host owns paths, consent and deployment."""
     from mcp_services.scene_router.server import _MISALIGNED, _STRICT_REQUEST, _estimate_topic_conflicts
@@ -257,7 +261,7 @@ def prepare_upload(question_file, files, *, work_root, config, selector_python, 
             if approved_manifests is not None or approved_assets or policy is not None or facts:
                 raise InputNeeded("unexpected_rgb_metadata", "profile", "products")
             mcp_config = _rgb(work, question, text, task, files, products, building_registration,
-                              building_backends, config, selector_python, checkpoint_root)
+                              building_backends, config, selector_python, checkpoint_root, building_references)
         else:
             mcp_config = _special(work, question, task, profile, operation, requirement, files, facts, policy,
                                   approved_manifests, approved_assets, config, selector_python, checkpoint_root,

@@ -102,6 +102,7 @@ def _summary(prepared, status, code, fields=()):
 
 # Names are for display only. Selection always happens in the router and selector.
 _DISPLAY = {
+    "schanger": "SChanger-small", "fotbcd_hybridsiam": "HybridSiam-CD",
     "tinycd": "TinyCD", "tinycd_whu": "TinyCD-WHU", "bit": "BIT", "snunet": "SNUNet-CD C16",
     "changeformer_levir": "ChangeFormer-LEVIR", "ddpm_cd": "DDPM-CD", "changer_s2looking": "ChangerEx-R18",
     "rs_mci_detect_roads": "MCI-Road", "rs_forestchat_detect_forest_changes": "ForestChat",
@@ -275,6 +276,10 @@ async def analyze_attachments(request, uploads, *, prepare_only=False, building_
             or any(not isinstance(name, str) or not name for name in building_priority)
             or len(set(building_priority)) != len(building_priority)):
         return {"public": _summary({}, "unavailable", "invalid_host_request")}
+    if not prepare_only:
+        # Direct runs use the approved priority. Avoid computing evidence that
+        # only a live Pi session will inspect.
+        deployment.pop("building_references", None)
     prepared = await asyncio.to_thread(prepare_attachments, request, uploads, **deployment)
     public = _summary(prepared, prepared["status"], prepared["reason_code"], prepared.get("fields", []))
     if prepared["status"] != "ready":

@@ -123,6 +123,8 @@ registration = {
 
 T03 仍保留原来两候选的历史排序条件，不将建筑用 SNUNet 权重混入。T04 使用具备两期语义图和转移码的模型。MCI 道路或建筑掩膜不能补齐这三个产物。T10 继续使用 BBUnet，T11 继续使用 ChangeOS。R064 缺匹配的原版权重，R066 的公开结构和权重不匹配，都不在正式候选里。
 
+[建筑扩展说明](BUILDING_EXPERTS.md)列出 SChanger-small、HybridSiam-CD 和三项参考信息的部署条件。现有模型优先级保持不变。
+
 ## 专业输入
 
 `files` 是宿主授权的文件角色到绝对路径的映射。`facts` 只放观测信息。`facts.common` 可提供双期共享属性，分期属性写在对应角色下。日期用 `YYYY-MM-DD`，可从 GeoTIFF 的 `DATE_ACQUIRED`、`ACQUISITION_DATE`、`SENSING_TIME`、`DATE_OBS` 读取，冲突即停止。不得用文件修改时间猜摄像日期。

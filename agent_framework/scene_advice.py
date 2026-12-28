@@ -128,3 +128,28 @@ class ModelAdvice:
             output["history"] = {}
             output["unavailable"].append("history")
         return output
+
+
+def upload_advice(config, request, pair, source, backends):
+    """Optional local evidence for an already eligible, host-authorized pair."""
+    from hashlib import file_digest
+
+    def matches(path, expected):
+        if path.drive.startswith("\\\\") or not path.is_file():
+            return False
+        with path.open("rb") as stream:
+            return file_digest(stream, "sha256").hexdigest() == expected
+
+    try:
+        advisor = ModelAdvice(config)
+        index = advisor.root / "fingerprints.sqlite"
+        if (not matches(index, config["fingerprints_sha256"])
+                or not matches(advisor.python, config["python_sha256"])):
+            return None
+        result = advisor.describe(request, pair, source, backends)
+        if matches(index, config["fingerprints_sha256"]):
+            return public_advice(result, backends)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, OverflowError, sqlite3.Error):
+        # Bad or incomplete ancillary data must not block the original detector.
+        return None
+    return None

@@ -51,6 +51,8 @@ const files = result.public.status === "verified" && canDownloadForestMask
 - 普通调用使用本地任务解析与实际 MCP 服务，不主动请求外部大模型。T03 只有满足[历史排序条件](README.md#两种调用方式与历史成绩)才使用已核准先验。T01 有多个合法后端时，宿主可通过 `deployment.building_priority` 显式提供已批准的顺序，或选择下方的 Pi 路径。无法消除歧义时返回 `planner_required`。不按上传顺序、文件名或任意第一项选择模型。
 - `publishProducts` 只认当前进程中同项目的核验结果对象。宿主逐项检查下载权限，传入产物类型白名单，按 `step` 和 `kind` 区分连续操作。仅发布支持的数据文件，不发布 Markdown 报告、配置、原始日志、监测状态。返回 `outputs/scene-c-…/…` 相对路径，可经当前项目授权的 `GET /api/files/:pid/…?download` 获取。项目成员权限不相同时须使用单独授权的资产服务，不能用项目共享目录替代按人授权。
 
+T01 的可选模型、文件指纹和相似度依据按[建筑扩展说明](BUILDING_EXPERTS.md)单独启用。未配置时沿用原流程。
+
 ## 3. 已经由 Pi 驱动的会话
 
 一次请求只走一种方式。若需要 Pi 自己调用工具，将上例的执行部分替换为下面的过程。`runInPrivatePiSession` 代表框架组已有的会话实现，调用步骤紧接在代码下方。

@@ -505,6 +505,15 @@ class SceneSession:
             if not self._available:
                 return self._diagnosis("no_adaptive_backend")
             details.update(context)
+            if self._references is None and "building_references" in self._source:
+                from .scene_advice import upload_advice
+                self._check_inputs()
+                advice = await asyncio.to_thread(
+                    upload_advice, self._source["building_references"], self._request, self._pair,
+                    domain or None, {key: self._backends[key] for key in self._available})
+                self._check_inputs()
+                if advice is not None:
+                    details["model_advice"] = advice
         self._stage, self._reason = "eligible", "inputs_inspected"
         return self._response(self._reason, next_action="detect", quality=quality,
                               valid_pixels=pixels, coverage=pixels, delivery_kind="estimate",
@@ -530,7 +539,10 @@ class SceneSession:
             return await self._invoke(service, tool, arguments)
 
         options = {}
-        if backend in EXPERT_TOOLS or backend in {"schanger", "fotbcd_hybridsiam"}:
+        if backend in {"schanger", "fotbcd_hybridsiam"} and self._source.get("scoped_building_outputs") is True:
+            # The unified adapter returns a separate, checkpoint-bound mask for each tile.
+            options["scoped_output"] = True
+        elif backend in EXPERT_TOOLS or backend in {"schanger", "fotbcd_hybridsiam"}:
             options["output_root"] = self._work.parent / "artifacts" / backend
         found = await detect_buildings(
             invoke_detector, backend=backend, before=self._pair.before.path, after=self._pair.after.path,
