@@ -231,3 +231,41 @@ test("supplementary region counts never replace a receipt or run on an unrequest
   assert.match(result.message,/区域数量未能核验/);
   assert.equal(result.metrics,raw.metrics);
 });
+
+test("explain the direction of a verified optical water comparison only for the matching products", async () => {
+  const step = { tool:"rs_worldfloods_compare_optical_water",
+    products:["mask_label","water_mask_before","water_mask_after","valid_mask"] };
+  const water = { task_id:"T08", profile:"optical_water", status:"verified", operation:"detect",
+    message:"已核验。", steps:[step], metrics:{candidate_pixels:17,valid_pixels:100} };
+  const prepared = {task_id:"T08"};
+  const next = await explainResult(prepared,water);
+  assert.match(next.message,/前期非水、后期为水/);
+  assert.match(next.message,/不能据此确认洪灾/);
+  assert.deepEqual({...next,message:water.message},water);
+  assert.equal(water.message,"已核验。");
+  for (const patch of [{profile:"sar_triplet"},{status:"needs_review"},{steps:[]},
+    {steps:[{ ...step, tool:"rs_floodvit_detect_sar_floods" }]},{steps:[{ ...step, products:["mask_label"] }]}]) {
+    const input = {...water,...patch};
+    assert.equal(await explainResult(prepared,input),input);
+  }
+  assert.equal(await explainResult({task_id:"T12"},water),water);
+});
+
+test("flag uniform verified building estimates without changing status or pixel counts", async () => {
+  const task = {task_id:"T01"};
+  const receipt = { ...task, profile:"rgb", operation:"detect", message:"已核验。", status:"verified" };
+  for (const [n,label] of [[0,"全空"],[20,"全满"]]) {
+    const raw = {...receipt,metrics:{changed_pixels:n,valid_pixels:20,total_pixels:36}};
+    const result = await explainResult(task,raw);
+    assert.ok(result.message.includes(label));
+    assert.match(result.message,/人工复核/);
+    assert.deepEqual({...result,message:raw.message},raw);
+  }
+  for (const metrics of [{changed_pixels:0,valid_pixels:0},{changed_pixels:1,valid_pixels:20},
+    {changed_pixels:0},{valid_pixels:20}]) {
+    const input = {...receipt,metrics};
+    assert.equal(await explainResult(task,input),input);
+  }
+  const held={...receipt,status:"needs_review",metrics:{valid_pixels:20,changed_pixels:0}};
+  assert.equal(await explainResult(task,held),held);
+});

@@ -133,6 +133,23 @@ export async function prepareConversation({ request, deployment, prepare, monito
 
 export async function explainResult(prepared, summary) {
   if (summary.task_id !== prepared.task_id) return summary;
+  if (summary.status === "verified" && summary.operation === "detect") {
+    const m = summary.metrics;
+    if (summary.task_id === "T08" && summary.profile === "optical_water" &&
+        summary.steps?.some(s => s.tool === "rs_worldfloods_compare_optical_water" &&
+          ["mask_label","water_mask_before","water_mask_after","valid_mask"].every(k => s.products?.includes(k)))) {
+      return { ...summary, message:summary.message +
+        " 变化候选只统计两期共同有效范围内前期非水、后期为水的疑似新增水面。" +
+        " 两期水体掩膜可供对照。未统计退水或常年水体，不能据此确认洪灾。" };
+    }
+    if (summary.task_id === "T01" && summary.profile === "rgb" &&
+        Number.isSafeInteger(m?.valid_pixels) && m.valid_pixels > 0 &&
+        (m.changed_pixels === 0 || m.changed_pixels === m.valid_pixels)) {
+      const mode = m.changed_pixels === 0 ? "全空" : "全满";
+      return { ...summary, message:summary.message +
+        " 有效区建筑预测" + mode + "，请人工复核双期影像和掩膜。不能据此确认整个有效区均无变化或均有变化。" };
+    }
+  }
   if (summary.task_id === "T18") {
     if (summary.status === "needs_input" && summary.reason_code === "point_not_resolved")
       return { ...summary, message:summary.message + " 不能据此断定该位置没有变化。" };
