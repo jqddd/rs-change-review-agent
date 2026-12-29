@@ -155,6 +155,15 @@ def release_tools(tools):
     route = next(t for t in tools if t.name == "route")
     route.inputSchema["properties"]["task_id"]["enum"].remove("T13")
     route.description = route.description.replace(f"T13 {TASKS['T13']}, ", "")
+    # The upstream catalog names only the default products. Describe all
+    # supported spectral branches without revealing the proposed task.
+    for task, detail in (
+        ("T03", "含混合地物的多波段反射率光谱筛查"),
+        ("T06", "含耕地的多波段反射率光谱筛查"),
+        ("T15", "含独立的光谱向量变化分析"),
+    ):
+        title = f"{task} {TASKS[task]}"
+        route.description = route.description.replace(title, f"{title}（{detail}）", 1)
     return tools
 
 

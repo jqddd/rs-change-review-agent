@@ -16,6 +16,21 @@ from server import checked, local, source_root, with_pixel_units
 
 
 class BoundaryTests(unittest.TestCase):
+    def test_spectral_catalog_is_complete_and_task_neutral(self):
+        source_root()
+        from mcp_services.scene_router.server import _tools
+        from server import release_tools
+
+        tools = _tools()
+        route = next(t for t in tools if t.name == "route")
+        allowed = [v for v in route.inputSchema["properties"]["task_id"]["enum"] if v != "T13"]
+        released = next(t for t in release_tools(tools) if t.name == "route")
+        self.assertEqual(released.inputSchema["properties"]["task_id"]["enum"], allowed)
+        self.assertNotIn("T13", released.description)
+        self.assertRegex(released.description, r"T03 [^,]+混合地物的多波段反射率光谱筛查")
+        self.assertRegex(released.description, r"T06 [^,]+耕地的多波段反射率光谱筛查")
+        self.assertRegex(released.description, r"T15 [^,]+独立的光谱向量变化分析")
+
     def test_pixel_units_only_when_reported(self):
         source_root()
         from mcp_services.scene_c.server import _result

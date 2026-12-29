@@ -121,6 +121,7 @@ test("an authorized upload survives provider retries and closes tools on the fin
   // All eligible spectral tasks are described together, independent of the bound task.
   assert.match(instructions,/耕地[^。]+T06[^。]+混合地物[^。]+T03/);
   assert.match(instructions,/光谱向量变化[^。]+T15/);
+  assert.match(instructions,/收敛信息也不改变监测对象/);
   assert.match(instructions,/T14[^。]+多光谱城市变化/);
   assert.doesNotMatch(instructions,/task_id[=:]|已选任务|本轮任务编号/);
   const prefix = "mcp__"+active+"__";
