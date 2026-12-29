@@ -166,13 +166,44 @@ T03 仍保留原来两候选的历史排序条件，不将建筑用 SNUNet 权�
 | 产品 | 如何提供策略 |
 | --- | --- |
 | `online, historical, dnbr, landslide, urban, hyperspectral, sar_pair, significance, open, damage, crop_probabilities` | `bundled_policies()` 中的相应 JSON 路径。T07 的 `sccd_research_v1.json` 沿用原项目 S-CCD 配置。更新时使用原状态对应的文件和摘要。 |
-| `spectral` | 批准的策略对象，含 `calibration_status, change_tail_threshold, max_iterations, tolerance`。 |
+| `spectral` | 批准的策略对象或其 JSON 绝对路径。复测可用 [IR-MAD 研究参数](../../configs/policies/irmad_research_v1.json)，需由宿主显式绑定。 |
 | `optical_water` | 策略对象，含 `calibration_status, water_probability_threshold, cloud_probability_threshold`。 |
 | `distance` | 策略对象，含 `calibration_status, distance_threshold_m`。以上三项只支持 `experimental`。 |
 | `new_flood` | 由宿主提供[功率比策略](../../algorithms/sar_flood/inference.py) JSON 绝对路径。当前算法只接受 `unvalidated_research`。需要核定比值阈值、水面后向散射上限、坡度、平滑、连通区域及参照时效，不自动采用合成样例阈值。 |
 | `sar_triplet, hls_burn` | 无需额外策略文件。 |
 
 服务对应关系见 [profiles.py](../../mcp_services/cross_scene/profiles.py) 和[模型登记表](../../configs/registry/models.json)。专业任务还要满足[逐产品契约](../../configs/registry/selection-contracts.json)。已核验的服务与权重由部署方组包，路径和依赖不会从用户上传的 JSON 中加载。
+
+### IR-MAD 和 AnyChange 的复测配置
+
+两项均沿用研究参数。部署方核准后可单独指定相应条目，放在服务端的 `policy_by_profile`，不要作为用户附件发送。
+
+```python
+from pathlib import Path
+
+# 从交付仓库根目录运行。仅保留已核准的条目。
+policy_dir = Path("configs/policies").resolve()
+approved_policies = {
+    "spectral": str(policy_dir / "irmad_research_v1.json"),
+    "open": str(policy_dir / "anychange_research_v1.json"),
+}
+```
+
+IR-MAD 的四项数值与[原验证脚本](../../scripts/prepare_multidomain_fixtures.py)一致。请使用同传感器、同单位、相同波段顺序的光学反射率和真实有效区。核对尺度、偏移、云影和时相差异。算法逐像素判断 `unchanged_tail < 0.01`，不限制变化面积占比。输出为光谱变化候选，不能直接作为某类地物的变化标注。
+
+### T18 大图裁片
+
+已经满足 T18 输入要求时可直接上传。对已配准、同网格的光学 RGB 或 RGBA GeoTIFF，可在上传前用[裁片脚本](../../scripts/prepare_anychange_window.py)读取相同的原生窗口。以下参数为用法示例，请替换成实际文件、日期和位置。
+
+```sh
+python scripts/prepare_anychange_window.py \
+  --before pre.tif --after post.tif --dates 2023-07-01 2024-07-01 \
+  --valid-masks pre_qa.tif post_qa.tif --row-col 384 384 --output t18-window
+```
+
+- `--row-col` 按从零开始的左上角行、列取 256×256 像素。也可用 `--center-lonlat 经度 纬度`，使 WGS84 指定点落在窗口的第 `(128, 128)` 号像素。脚本不配准、不缩放，不为普通 PNG 补造坐标。
+- 输入须有明确的 uint8 RGB 顺序。有效区为同网格的单波段 uint8，1 有效、0 无效。仅在另有依据确认两期选区完整、无云且有效时，才可用 `--confirm-fully-observed` 代替两张质量图。脚本拒绝缺测、透明、半透明或全黑像素，不自动判断云影。已有采集日期必须与输入日期一致。
+- 核对真实日期后，上传输出目录中的 `before.tif`、`after.tif`、`before_valid.tif` 和 `after_valid.tif`，按同名角色绑定。部署端沿用 [AnyChange 研究参数](../../configs/policies/anychange_research_v1.json) 和 SAM ViT-B。自动模式候选为空只表示本次未检出候选。
 
 ### T18 两种问法
 
