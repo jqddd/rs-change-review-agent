@@ -116,7 +116,13 @@ test("an authorized upload survives provider retries and closes tools on the fin
     return hooks.before_agent_start({ messageType:"user", prompt, systemPrompt:"" },ctx);
   };
   const prompt = '检测混合地物变化\n"inputs/a.png" "inputs/b.png"';
-  assert.match((await start(prompt)).systemPrompt,/停止工具调用/);
+  const instructions = (await start(prompt)).systemPrompt;
+  assert.match(instructions,/停止工具调用/);
+  // All eligible spectral tasks are described together, independent of the bound task.
+  assert.match(instructions,/耕地[^。]+T06[^。]+混合地物[^。]+T03/);
+  assert.match(instructions,/光谱向量变化[^。]+T15/);
+  assert.match(instructions,/T14[^。]+多光谱城市变化/);
+  assert.doesNotMatch(instructions,/task_id[=:]|已选任务|本轮任务编号/);
   const prefix = "mcp__"+active+"__";
   const request = { tools:["bash",prefix+"route","mcp__scene_router_old__route"].map(
     name => ({ type:"function", "function":{ name } })), tool_choice:"auto", parallel_tool_calls:true };

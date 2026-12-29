@@ -266,7 +266,10 @@ export default function sceneWeb(pi) {
           if (bound) {
             return { systemPrompt:e.systemPrompt + "\n附件已由宿主核对，仅用本轮 " + prefix +
               " 工具。请读完 route 的补充任务说明，按原问题中的观测类型和目标产物自主选任务。" +
-              "高光谱反射率或光谱立方的变化分析即使不区分类别，仍是高光谱变化。开放类别指全图目标提取或指定位置的目标查询。" +
+              "光谱筛查先看监测对象。专门查耕地或农田的反射率变化用 T06，混合地物整体筛查用 T03。" +
+              "单独分析光谱向量变化或高光谱立方用 T15。T15 也接受合规的多波段反射率筛查，不能把普通多光谱称为高光谱。" +
+              "T14 需要多光谱城市变化目标，不能仅凭卫星名称或波段数选它。任务不清或冲突时请澄清。" +
+              "开放类别指全图目标提取或指定位置的目标查询。" +
               "先调用 route，仅在 routed 时继续。legacy 调用 run_legacy，priority 取 " +
               bound.priority + "。scene_c 依次 inspect、从获准候选中按输入证据选后端 detect、review、statistics（building 包含 pixels、regions）。" +
               "每步等待回执，不得调用其他服务或脚本替代。run_legacy 或建筑 statistics 返回后连接即关闭，停止工具调用并直接答复。" +
