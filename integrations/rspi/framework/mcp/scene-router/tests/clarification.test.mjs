@@ -6,6 +6,44 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { prepareConversation, explainResult } from "../intake.mjs";
 
+test("spectral delivery preserves convergence warnings only from the matching run", async t => {
+  const root = await realpath(await mkdtemp(join(tmpdir(),"scene-convergence-")));
+  t.after(()=>rm(root,{recursive:true,force:true}));
+  const dir = join(root,"legacy-test");
+  await mkdir(dir);
+  const prepared = {task_id:"T15", mcp_config:join(root,"mcp.json")};
+  const tool = "rs_irmad_detect_spectral_changes";
+  const summary = {status:"verified", task_id:"T15", profile:"spectral", message:"分析完成。",
+    steps:[{tool}], metrics:{candidate_pixels:27,valid_pixels:100}};
+  const check = () => explainResult(prepared,summary);
+  assert.match((await check()).message,/无法核实.*收敛/);
+  const hash = s=>createHash("sha256").update(s).digest("hex");
+  const intent = {task:"T15"};
+  await writeFile(join(root,"question.txt"),"question");
+  await writeFile(join(root,"request.json"),"{}");
+  await writeFile(join(dir,"handoff.json"),JSON.stringify({intent,config_sha256:hash("{}"),question_sha256:hash("question")}));
+  const mask = join(dir,"artifacts","run","mask.tif");
+  await writeFile(join(dir,"adaptive_result.json"),JSON.stringify({intent,status:"completed",deliveries:[{tool,artifacts:{mask_label:mask}}]}));
+  const diagnostics = {...summary.metrics,converged:false,iterations:50};
+  const call = {tool,ok:true,result:{diagnostics,artifacts:[{kind:"mask_label",path:mask}]}};
+  const save = () => writeFile(join(dir,"invocations.json"),JSON.stringify([call]));
+  await save();
+  const result = await check();
+  assert.equal(result.status,"verified");
+  assert.match(result.message,/50.*未收敛/);
+  assert.equal(result.metrics.converged,false);
+  assert.equal(summary.metrics.converged,undefined);
+  assert.ok(!result.message.includes(dir));
+  diagnostics.converged = true;
+  await save();
+  assert.equal((await check()).metrics.converged,true);
+  assert.doesNotMatch((await check()).message,/未收敛/);
+  call.result.artifacts[0].path += "-other";
+  await save();
+  assert.match((await check()).message,/无法核实.*收敛/);
+  assert.deepEqual(await explainResult(prepared,{...summary,profile:"rgb"}),{...summary,profile:"rgb"});
+});
+
 test("a history plus an update must not reuse an old monitor without clarification", async () => {
   const original = "使用历史建立在线监测状态，再用新观测更新。";
   for (const agree of [true, false]) {
@@ -91,9 +129,12 @@ test("explain only the exact failed IR-MAD stage from this request, without priv
 });
 
 test("a verified zero mask does not assert that the ground was unchanged", async () => {
-  const r=await explainResult({task_id:"T18"},{task_id:"T18",status:"verified",message:"已核验",metrics:{candidate_count:0}});
-  assert.match(r.message,/不能据此/);
-  assert.equal(r.status,"verified");
+  for (const operation of ["point", "automatic"]) {
+    const r=await explainResult({task_id:"T18"},{task_id:"T18",operation,status:"verified",message:"已核验",metrics:{candidate_count:0}});
+    assert.match(r.message,/不能据此/);
+    assert.equal(r.message.includes("点选位置"), operation === "point");
+    assert.equal(r.status,"verified");
+  }
 });
 test("unlabelled and partially labelled series cannot be interpreted as continuation", async () => {
   for (const implicitPair of [true,false]) {

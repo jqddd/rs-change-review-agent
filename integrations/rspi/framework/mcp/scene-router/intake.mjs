@@ -131,18 +131,25 @@ export async function prepareConversation({ request, deployment, prepare, monito
 
 export async function explainResult(prepared, summary) {
   if (summary.task_id !== prepared.task_id) return summary;
-  if (summary.status === "verified" && summary.task_id === "T18" && summary.metrics?.candidate_count === 0)
-    return { ...summary, message:summary.message + " 本次未找到候选目标，不能据此断定没有变化。请核对点选位置和时相。" };
-  if (summary.status !== "failed" || summary.profile !== "spectral" ||
-      summary.reason_code !== "legacy_execution_failed") return summary;
+  if (summary.status === "verified" && summary.task_id === "T18" && summary.metrics?.candidate_count === 0) {
+    const hint = summary.operation === "point" ? "请核对点选位置和时相。" : "请核对观测时相和分析范围。";
+    return { ...summary, message:summary.message + " 本次未找到候选目标，不能据此断定没有变化。" + hint };
+  }
+  if (summary.profile !== "spectral") return summary;
+  const tool = "rs_irmad_detect_spectral_changes";
+  const delivered = summary.status === "verified" && summary.steps?.some(step => step.tool === tool);
+  if (!delivered && !(summary.status === "failed" && summary.reason_code === "legacy_execution_failed")) return summary;
+  const fallback = delivered
+    ? { ...summary, message:summary.message + " 无法核实 IR-MAD 是否收敛，结果仅供初筛。" }
+    : summary;
 
   // The public receipt omits the detector error. Never forward private diagnostics.
   try {
     const root = dirname(prepared.mcp_config);
     const runs = (await readdir(root,{withFileTypes:true})).filter(d => d.name.startsWith("legacy-"));
-    if (runs.length !== 1 || !runs[0].isDirectory()) return summary;
+    if (runs.length !== 1 || !runs[0].isDirectory()) return fallback;
     const dir = join(root,runs[0].name);
-    if ((await readdir(dir)).some(name => ["handoff-error.log","handoff-stop.json"].includes(name))) return summary;
+    if ((await readdir(dir)).some(name => ["handoff-error.log","handoff-stop.json"].includes(name))) return fallback;
     async function readEvidence(file) {
       if (await realpath(file) !== file || (await stat(file)).size > 2_000_000) throw Error("回执不可核实");
       return readFile(file);
@@ -150,19 +157,36 @@ export async function explainResult(prepared, summary) {
     const handoff = JSON.parse(await readEvidence(join(dir,"handoff.json")));
     if (handoff.intent?.task !== summary.task_id ||
         handoff.config_sha256 !== sha(await readEvidence(join(root,"request.json"))) ||
-        handoff.question_sha256 !== sha(await readEvidence(join(root,"question.txt")))) return summary;
+        handoff.question_sha256 !== sha(await readEvidence(join(root,"question.txt")))) return fallback;
     const trace = JSON.parse(await readEvidence(join(dir,"adaptive_result.json")));
+    if (trace.intent?.task !== summary.task_id) return fallback;
+    if (delivered) {
+      if (trace.status !== "completed" || trace.deliveries?.length !== 1 || trace.deliveries[0].tool !== tool)
+        return fallback;
+      const mask = trace.deliveries[0].artifacts?.mask_label;
+      const calls = JSON.parse(await readEvidence(join(dir,"invocations.json")));
+      const matches = calls.filter(c => c.ok === true && c.tool === tool &&
+        c.result?.artifacts?.some(a => a.kind === "mask_label" && a.path === mask));
+      if (!mask || matches.length !== 1) return fallback;
+      const d = matches[0].result.diagnostics;
+      if (typeof d?.converged !== "boolean" || !Number.isSafeInteger(d.iterations) || d.iterations < 1 ||
+          d.valid_pixels !== summary.metrics.valid_pixels || d.candidate_pixels !== summary.metrics.candidate_pixels)
+        return fallback;
+      const metrics = { ...summary.metrics, converged:d.converged, iterations:d.iterations };
+      const warning = d.converged ? "" : " IR-MAD 迭代 " + d.iterations + " 次后仍未收敛，候选范围和统计仅供初筛，不能据此确认实际变化。";
+      return { ...summary, metrics, message:summary.message + warning };
+    }
     const failed = trace.stages?.at(-1);
-    if (trace.status === "failed" && trace.intent?.task === summary.task_id &&
+    if (trace.status === "failed" &&
         trace.deliveries?.length === 0 && failed?.ok === false &&
-        failed.tool === "rs_irmad_detect_spectral_changes" &&
+        failed.tool === tool &&
         failed.error?.endsWith("Too few effective unchanged samples for stable weighted CCA")) {
       return { ...summary, message:"IR-MAD 的有效不变样本不足，未生成变化结果。请核对两期影像的重叠范围和有效区掩膜，或指定可比的波段子集后重试。系统未更换波段或模型。" };
     }
   } catch {
     // A missing or unreadable trace cannot justify a more specific explanation.
   }
-  return summary;
+  return fallback;
 }
 
 export async function intake(c, projectRoot, parsed, ctx, monitor) {

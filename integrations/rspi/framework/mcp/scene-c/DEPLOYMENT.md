@@ -37,6 +37,8 @@ C 中七个文件为 mcp_services/schanger/server.py、mcp_services/fotbcd/serve
 
 BANDON 通过适配器加载 transforms()。不要单独运行辅助脚本的离线评测命令。部署前按下表用 Get-FileHash 复核。摘要不匹配时检查版本和换行符，保留源码原有校验。
 
+Windows 下请用文件复制方式将 `bandon/run_bandon.py` 原样放到上表的目标路径，再核对**目标文件**的 SHA-256。经编辑器另存或文本重定向可能把 LF 转成 CRLF，即使代码看起来相同也会被检测服务拒绝。请保留原有摘要检查。
+
 | 文件 | SHA-256 |
 | --- | --- |
 | run_bandon.py | 0e17a5222a624adcb78944fb48df800eb713f6df8f09e303104c93ec509289b3 |

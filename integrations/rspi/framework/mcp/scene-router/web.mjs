@@ -119,14 +119,16 @@ export default function sceneWeb(pi) {
   const file = process.env.RSPI_SCENE_HOST;
   if (!file) return;
   let pending, active, scoped = false, denied = false, bound, standard, monitor, strict = false;
+  let clarification;
   function disconnect() {
     const name = active;
-    active = bound = standard = undefined;
+    active = bound = standard = clarification = undefined;
     if (name) return pi.unregisterMcpServer(name);
   }
   pi.on("agent_end", disconnect);
   pi.on("session_shutdown", () => { monitor = undefined; return disconnect(); });
   pi.on("tool_call", e => {
+    if (clarification) return { block:true, reason:clarification };
     if (!scoped && !denied) return;
     if ((denied || bound || (strict && !standard)) && e.toolName.startsWith("mcp__scene_c__"))
       return { block:true, reason:"本轮未授权单独的建筑服务" };
@@ -213,8 +215,9 @@ export default function sceneWeb(pi) {
         const result = await intake(c, project, request, ctx, monitor?.key === key ? monitor.state : undefined);
         if (result.issue) {
           denied = true;
+          clarification = "本轮未执行。不要调用任何工具。只按检查结果说明原因和所缺信息，请用户连同原附件重新提交。";
           ctx.ui.notify(result.issue.message, "warning");
-          return { systemPrompt:e.systemPrompt + "\n本轮未执行。根据以下检查结果说明原因和所缺观测信息，请用户连同原附件重新提交。不可改用其他模型或脚本。\n" + JSON.stringify(result.issue) };
+          return { systemPrompt:e.systemPrompt + "\n" + clarification + "\n" + JSON.stringify(result.issue) };
         }
         if (result.standard) {
           if (!pi.getActiveTools().includes("mcp__scene_c__start")) throw Error("请先部署标准建筑服务");
@@ -236,9 +239,12 @@ export default function sceneWeb(pi) {
         if (pi.getActiveTools().includes(prefix + "route")) {
           if (bound) {
             return { systemPrompt:e.systemPrompt + "\n附件已由宿主核对，仅用本轮 " + prefix +
-              " 工具。按原问题自主选择任务并先调用 route；仅在 routed 时继续。legacy 调用 run_legacy，priority 取 " +
+              " 工具。请读完 route 的补充任务说明，按原问题中的观测类型和目标产物自主选任务。" +
+              "高光谱反射率或光谱立方的变化分析即使不区分类别，仍是高光谱变化。开放类别指全图目标提取或指定位置的目标查询。" +
+              "先调用 route，仅在 routed 时继续。legacy 调用 run_legacy，priority 取 " +
               bound.priority + "。scene_c 依次 inspect、从获准候选中按输入证据选后端 detect、review、statistics（building 包含 pixels、regions）。" +
-              "每步等待回执，不得调用其他服务或脚本替代。仅在最终 verified 时报告统计、局限和 files 中实际发布的相对路径，否则说明缺项或失败原因。" };
+              "每步等待回执，不得调用其他服务或脚本替代。仅在最终 verified 时报告统计、局限和 files 中实际发布的相对路径，否则说明缺项或失败原因。" +
+              "如提示未收敛或无法核实收敛情况，必须在结论中说明该限制。" };
           }
           return { systemPrompt: e.systemPrompt + "\n当前附件已绑定。建筑变化使用 scene_c。其他变化分析先调用 " + prefix + "route 自主判断任务，仅当 routed 且 legacy 时调用 " + prefix + "run_legacy。按回执返回结果、文件及限制，未交付时说明原因。不要用建筑结果替代其他任务，不用临时脚本重复分析。" };
         }

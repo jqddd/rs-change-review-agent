@@ -56,6 +56,7 @@ test("Pi envelope, lifecycle, missing receipt, expired job and refusal", async t
   process.env.RSPI_SCENE_HOST=join(dir,"host.json");
   await writeFile(join(dir,"intake.mjs"), `export async function intake(c,p,r,ctx) {
     if (!await ctx.ui.confirm()) throw Error("未授权");
+    if (r.question==="待澄清") return {issue:{message:"请明确一个检测目标"}};
     if (r.question==="建筑") return {standard:true,check: async files => files?.[0]==="inputs/a.png"};
     return {entry:{},priority:"recall",task:"T05",finish:async receipt=>{
       if (!ctx.closed || receipt?.status !== "delivered") throw Error();
@@ -76,7 +77,11 @@ test("Pi envelope, lifecycle, missing receipt, expired job and refusal", async t
   await begin('建筑\n"inputs/a.png"');
   assert.ok(hooks.tool_call(start).block);
   await writeFile(process.env.RSPI_SCENE_HOST,JSON.stringify({project:dir,router:dir,deployment:"host-only"}));
+  await begin('待澄清\n"inputs/a.png"');
+  for (const toolName of ["geo_inspect","bash",start.toolName]) assert.ok(hooks.tool_call({toolName}).block);
+  hooks.agent_end();
   await begin("普通消息");
+  assert.equal(hooks.tool_call({toolName:"geo_inspect"}),undefined);
   assert.ok(hooks.tool_call(start).block);
   await begin('建筑\n"inputs/a.png"');
   assert.equal(await hooks.tool_call(start),undefined);
