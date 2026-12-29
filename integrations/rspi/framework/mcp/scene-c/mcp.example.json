@@ -1,0 +1,19 @@
+{
+  "autoEnableCodemode": false,
+  "mcpServers": {
+    "scene-c": {
+      "command": "/abs/path/to/RSPi/mcp/scene-c/.venv/bin/python",
+      "args": ["-I", "-B", "-X", "utf8", "/abs/path/to/RSPi/mcp/scene-c/server.py"],
+      "cwd": "/abs/path/to/RSPi/mcp/scene-c",
+      "env": {
+        "SCENE_SOURCE_ROOT": "/abs/path/to/rs-change-review-agent",
+        "SCENE_WEB_CONFIG": "/abs/path/to/private/web.json",
+        "SCENE_WEB_SHA256": "<approved-web-json-sha256>",
+        "RSPI_MCP_WEIGHTS_DIR": "/abs/path/to/scene-c/weights"
+      },
+      "exposure": "deferred",
+      "timeout": 600,
+      "description": "双时相原生 256×256 RGB PNG 建筑变化检测、掩膜复核与像素统计 / building change detection"
+    }
+  }
+}

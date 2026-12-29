@@ -1,0 +1,13 @@
+diff --git a/mcp/README.md b/mcp/README.md
+index aea21dea77cdf2d07c9fcb5a663326164239a6a8..4a492f876943fd2450f80ffcfc65c9c4acff7f5c 100644
+--- a/mcp/README.md
++++ b/mcp/README.md
+@@ -154,6 +154,7 @@ pnpm rspi doctor
+
+ | 目录名 | 算法能力 | 传输方式 | 运行环境 | 权重与网盘指引 | 维护方 |
+ | --- | --- | --- | --- | --- | --- |
+-| *(待接入，请参考 [`_template/`](./_template/) 提交首个遥感算法 MCP)* | — | — | — | — | — |
++| [scene-c](./scene-c/README.md) | 双期建筑变化检测、掩膜复核与像素统计 | stdio | Python 3.11 及独立模型环境 | [建筑模型与特征提取](./scene-c/weights/README.md) | Scene C 组 |
++| [scene-router](./scene-router/README.md) | 绑定原始附件，按问题调度核准的变化检测与统计服务 | stdio | Python 3.11 及独立算法环境 | [跨场景模型](./scene-router/weights/README.md) | Scene C 组 |
+
+ > 如需查看对接外部独立仓库（含引导式任务绑定与证据归档）的完整示例，请参阅 [examples/local-inspection/README.md](../examples/local-inspection/README.md)。

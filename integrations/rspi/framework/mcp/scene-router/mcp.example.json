@@ -1,0 +1,31 @@
+{
+  "autoEnableCodemode": false,
+  "mcpServers": {
+    "scene-router": {
+      "command": "/abs/path/to/RSPi/mcp/scene-router/.venv/bin/python",
+      "args": [
+        "-I",
+        "-B",
+        "-X",
+        "utf8",
+        "/abs/path/to/RSPi/mcp/scene-router/server.py",
+        "--question-file",
+        "/abs/path/to/private/question.txt",
+        "--question-sha256",
+        "REPLACE_APPROVED_QUESTION_SHA256",
+        "--legacy-config",
+        "/abs/path/to/private/approved.json",
+        "--legacy-sha256",
+        "REPLACE_APPROVED_CONFIG_SHA256"
+      ],
+      "cwd": "/abs/path/to/RSPi/mcp/scene-router",
+      "env": {
+        "SCENE_SOURCE_ROOT": "/abs/path/to/rs-change-review-agent",
+        "RSPI_MCP_WEIGHTS_DIR": "/abs/path/to/RSPi/mcp/scene-router/weights"
+      },
+      "exposure": "deferred",
+      "timeout": 900,
+      "description": "非建筑变化检测，核对已批准的遥感任务并运行本地算法。"
+    }
+  }
+}

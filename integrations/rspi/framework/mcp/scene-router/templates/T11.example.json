@@ -1,0 +1,91 @@
+{
+  "work_root": "<private-work-directory>",
+  "targets": [
+    {
+      "task_id": "T11",
+      "operation": "detect",
+      "requirement": "standard",
+      "inputs": {
+        "manifest": {
+          "path": "<inputs>/manifest.json",
+          "sha256": "<manifest-sha256>"
+        }
+      },
+      "assets": [
+        {
+          "path": "<inputs>/01-after.tif",
+          "sha256": "<asset-0-sha256>"
+        },
+        {
+          "path": "<inputs>/02-after_valid.tif",
+          "sha256": "<asset-1-sha256>"
+        },
+        {
+          "path": "<inputs>/03-before.tif",
+          "sha256": "<asset-2-sha256>"
+        },
+        {
+          "path": "<inputs>/04-before_valid.tif",
+          "sha256": "<asset-3-sha256>"
+        },
+        {
+          "path": "<inputs>/05-policy.json",
+          "sha256": "<asset-4-sha256>"
+        }
+      ],
+      "services": [
+        "domain_review",
+        "changeos"
+      ],
+      "confirm_alignment": false
+    }
+  ],
+  "services": {
+    "domain_review": {
+      "command": "<domain_review-python>",
+      "args": [
+        "-I",
+        "-B",
+        "-X",
+        "utf8",
+        "<source>/mcp_services/domain_review/server.py"
+      ],
+      "cwd": "<source>",
+      "env": {
+        "RS_DEVICE": "cpu",
+        "RS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PROJ_NETWORK": "OFF",
+        "HF_HUB_OFFLINE": "1",
+        "GDAL_DISABLE_READDIR_ON_OPEN": "EMPTY_DIR",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      }
+    },
+    "changeos": {
+      "command": "<changeos-python>",
+      "args": [
+        "-I",
+        "-B",
+        "-X",
+        "utf8",
+        "<source>/mcp_services/changeos/server.py"
+      ],
+      "cwd": "<source>",
+      "env": {
+        "RS_DEVICE": "cpu",
+        "RS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PROJ_NETWORK": "OFF",
+        "HF_HUB_OFFLINE": "1",
+        "GDAL_DISABLE_READDIR_ON_OPEN": "EMPTY_DIR",
+        "RS_WEIGHT_PATH": "<weights>/RS-Weight/changeos/changeos_r18.pt",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      }
+    }
+  },
+  "question_sha256": "<question-sha256>"
+}

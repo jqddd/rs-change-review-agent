@@ -1,0 +1,93 @@
+{
+  "work_root": "<private-work-directory>",
+  "targets": [
+    {
+      "task_id": "T08",
+      "operation": "detect",
+      "requirement": "new_flood",
+      "services": [
+        "domain_review",
+        "sar_flood"
+      ],
+      "inputs": {
+        "manifest": {
+          "path": "<inputs>/manifest.json",
+          "sha256": "<manifest-sha256>"
+        }
+      },
+      "assets": [
+        {
+          "path": "<inputs>/01-after_db.tif",
+          "sha256": "<asset-0-sha256>"
+        },
+        {
+          "path": "<inputs>/02-before_db.tif",
+          "sha256": "<asset-1-sha256>"
+        },
+        {
+          "path": "<inputs>/03-permanent_water.tif",
+          "sha256": "<asset-2-sha256>"
+        },
+        {
+          "path": "<inputs>/04-pre_event_water.tif",
+          "sha256": "<asset-3-sha256>"
+        },
+        {
+          "path": "<inputs>/05-slope_degrees.tif",
+          "sha256": "<asset-4-sha256>"
+        },
+        {
+          "path": "<inputs>/06-valid_mask.tif",
+          "sha256": "<asset-5-sha256>"
+        }
+      ]
+    }
+  ],
+  "services": {
+    "domain_review": {
+      "command": "<domain_review-python>",
+      "args": [
+        "-I",
+        "-B",
+        "-X",
+        "utf8",
+        "<source>/mcp_services/domain_review/server.py"
+      ],
+      "cwd": "<source>",
+      "env": {
+        "RS_DEVICE": "cpu",
+        "RS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PROJ_NETWORK": "OFF",
+        "HF_HUB_OFFLINE": "1",
+        "GDAL_DISABLE_READDIR_ON_OPEN": "EMPTY_DIR",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      }
+    },
+    "sar_flood": {
+      "command": "<sar_flood-python>",
+      "args": [
+        "-I",
+        "-B",
+        "-X",
+        "utf8",
+        "<source>/mcp_services/sar_flood/server.py"
+      ],
+      "cwd": "<source>",
+      "env": {
+        "RS_DEVICE": "cpu",
+        "RS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PROJ_NETWORK": "OFF",
+        "HF_HUB_OFFLINE": "1",
+        "GDAL_DISABLE_READDIR_ON_OPEN": "EMPTY_DIR",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      }
+    }
+  },
+  "question_sha256": "<question-sha256>"
+}
