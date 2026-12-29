@@ -1,0 +1,99 @@
+{
+  "work_root": "<private-work-directory>",
+  "targets": [
+    {
+      "task_id": "T08",
+      "operation": "detect",
+      "requirement": "standard",
+      "inputs": {
+        "manifest": {
+          "path": "<inputs>/manifest.json",
+          "sha256": "<manifest-sha256>"
+        }
+      },
+      "assets": [
+        {
+          "path": "<inputs>/post_event.tif",
+          "sha256": "<asset-0-sha256>"
+        },
+        {
+          "path": "<inputs>/post_event_valid.tif",
+          "sha256": "<asset-1-sha256>"
+        },
+        {
+          "path": "<inputs>/pre_event_1.tif",
+          "sha256": "<asset-2-sha256>"
+        },
+        {
+          "path": "<inputs>/pre_event_1_valid.tif",
+          "sha256": "<asset-3-sha256>"
+        },
+        {
+          "path": "<inputs>/pre_event_2.tif",
+          "sha256": "<asset-4-sha256>"
+        },
+        {
+          "path": "<inputs>/pre_event_2_valid.tif",
+          "sha256": "<asset-5-sha256>"
+        }
+      ],
+      "services": [
+        "domain_review",
+        "multidomain"
+      ],
+      "confirm_alignment": false
+    }
+  ],
+  "services": {
+    "domain_review": {
+      "command": "<domain_review-python>",
+      "args": [
+        "-I",
+        "-B",
+        "-X",
+        "utf8",
+        "<source>/mcp_services/cross_scene/selector.py"
+      ],
+      "cwd": "<source>",
+      "env": {
+        "RS_DEVICE": "cpu",
+        "RS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PROJ_NETWORK": "OFF",
+        "HF_HUB_OFFLINE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "GDAL_DISABLE_READDIR_ON_OPEN": "EMPTY_DIR",
+        "RS_CHECKPOINT_ROOT": "<weights>"
+      },
+      "expected_tools": 2
+    },
+    "multidomain": {
+      "command": "<multidomain-python>",
+      "args": [
+        "-I",
+        "-B",
+        "-X",
+        "utf8",
+        "<scene-router>/special.py",
+        "<source>",
+        "<weights>",
+        "multidomain"
+      ],
+      "cwd": "<source>",
+      "env": {
+        "RS_DEVICE": "cpu",
+        "RS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PROJ_NETWORK": "OFF",
+        "HF_HUB_OFFLINE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "GDAL_DISABLE_READDIR_ON_OPEN": "EMPTY_DIR"
+      }
+    }
+  },
+  "question_sha256": "<question-sha256>"
+}

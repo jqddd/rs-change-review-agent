@@ -1,0 +1,125 @@
+{
+  "work_root": "<private-work-directory>",
+  "targets": [
+    {
+      "task_id": "T06",
+      "operation": "detect",
+      "requirement": "crop_transition",
+      "inputs": {
+        "manifest": {
+          "path": "<inputs>/manifest.json",
+          "sha256": "<manifest-sha256>"
+        }
+      },
+      "assets": [
+        {
+          "path": "<inputs>/01-after_2023-06-01_probabilities.tif",
+          "sha256": "<asset-0-sha256>"
+        },
+        {
+          "path": "<inputs>/02-after_2023-06-01_valid.tif",
+          "sha256": "<asset-1-sha256>"
+        },
+        {
+          "path": "<inputs>/03-after_2023-07-01_probabilities.tif",
+          "sha256": "<asset-2-sha256>"
+        },
+        {
+          "path": "<inputs>/04-after_2023-07-01_valid.tif",
+          "sha256": "<asset-3-sha256>"
+        },
+        {
+          "path": "<inputs>/05-after_2023-08-01_probabilities.tif",
+          "sha256": "<asset-4-sha256>"
+        },
+        {
+          "path": "<inputs>/06-after_2023-08-01_valid.tif",
+          "sha256": "<asset-5-sha256>"
+        },
+        {
+          "path": "<inputs>/07-before_2022-06-01_probabilities.tif",
+          "sha256": "<asset-6-sha256>"
+        },
+        {
+          "path": "<inputs>/08-before_2022-06-01_valid.tif",
+          "sha256": "<asset-7-sha256>"
+        },
+        {
+          "path": "<inputs>/09-before_2022-07-01_probabilities.tif",
+          "sha256": "<asset-8-sha256>"
+        },
+        {
+          "path": "<inputs>/10-before_2022-07-01_valid.tif",
+          "sha256": "<asset-9-sha256>"
+        },
+        {
+          "path": "<inputs>/11-before_2022-08-01_probabilities.tif",
+          "sha256": "<asset-10-sha256>"
+        },
+        {
+          "path": "<inputs>/12-before_2022-08-01_valid.tif",
+          "sha256": "<asset-11-sha256>"
+        },
+        {
+          "path": "<inputs>/13-policy.json",
+          "sha256": "<asset-12-sha256>"
+        }
+      ],
+      "services": [
+        "domain_review",
+        "dynamicworld_transition"
+      ],
+      "confirm_alignment": false
+    }
+  ],
+  "services": {
+    "domain_review": {
+      "command": "<domain_review-python>",
+      "args": [
+        "-I",
+        "-B",
+        "-X",
+        "utf8",
+        "<source>/mcp_services/domain_review/server.py"
+      ],
+      "cwd": "<source>",
+      "env": {
+        "RS_DEVICE": "cpu",
+        "RS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PROJ_NETWORK": "OFF",
+        "HF_HUB_OFFLINE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "GDAL_DISABLE_READDIR_ON_OPEN": "EMPTY_DIR"
+      }
+    },
+    "dynamicworld_transition": {
+      "command": "<dynamicworld_transition-python>",
+      "args": [
+        "-I",
+        "-B",
+        "-X",
+        "utf8",
+        "<scene-router>/special.py",
+        "<source>",
+        "<weights>",
+        "dynamicworld_transition"
+      ],
+      "cwd": "<source>",
+      "env": {
+        "RS_DEVICE": "cpu",
+        "RS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PROJ_NETWORK": "OFF",
+        "HF_HUB_OFFLINE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "GDAL_DISABLE_READDIR_ON_OPEN": "EMPTY_DIR"
+      }
+    }
+  },
+  "question_sha256": "<question-sha256>"
+}

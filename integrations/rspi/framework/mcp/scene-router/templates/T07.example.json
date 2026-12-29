@@ -1,0 +1,85 @@
+{
+  "work_root": "<private-work-directory>",
+  "targets": [
+    {
+      "task_id": "T07",
+      "operation": "chain",
+      "requirement": "standard",
+      "services": [
+        "domain_review",
+        "sccd_monitor"
+      ],
+      "inputs": {
+        "manifest": {
+          "path": "<inputs>/manifest.json",
+          "sha256": "<manifest-sha256>"
+        },
+        "update": {
+          "path": "<inputs>/update.json",
+          "sha256": "<update-sha256>"
+        }
+      },
+      "assets": [
+        {
+          "path": "<inputs>/02-manifest.npz",
+          "sha256": "<asset-0-sha256>"
+        },
+        {
+          "path": "<inputs>/03-policy.json",
+          "sha256": "<asset-1-sha256>"
+        },
+        {
+          "path": "<inputs>/04-update.npz",
+          "sha256": "<asset-2-sha256>"
+        }
+      ]
+    }
+  ],
+  "services": {
+    "domain_review": {
+      "command": "<domain_review-python>",
+      "args": [
+        "-I",
+        "-B",
+        "-X",
+        "utf8",
+        "<source>/mcp_services/domain_review/server.py"
+      ],
+      "cwd": "<source>",
+      "env": {
+        "RS_DEVICE": "cpu",
+        "RS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PROJ_NETWORK": "OFF",
+        "HF_HUB_OFFLINE": "1",
+        "GDAL_DISABLE_READDIR_ON_OPEN": "EMPTY_DIR",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      }
+    },
+    "sccd_monitor": {
+      "command": "<sccd_monitor-python>",
+      "args": [
+        "-I",
+        "-B",
+        "-X",
+        "utf8",
+        "<source>/mcp_services/sccd_monitor/server.py"
+      ],
+      "cwd": "<source>",
+      "env": {
+        "RS_DEVICE": "cpu",
+        "RS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PROJ_NETWORK": "OFF",
+        "HF_HUB_OFFLINE": "1",
+        "GDAL_DISABLE_READDIR_ON_OPEN": "EMPTY_DIR",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      }
+    }
+  },
+  "question_sha256": "<question-sha256>"
+}
