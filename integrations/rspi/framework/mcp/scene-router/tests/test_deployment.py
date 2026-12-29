@@ -139,3 +139,22 @@ class DeploymentTests(unittest.TestCase):
             settings["policy_by_profile"] = {"distance": str(invalid)}
             with self.assertRaisesRegex(ValueError, "JSON policy object"):
                 generate()
+
+    @patch("bind.checked_weight", side_effect=lambda root, record: root / record["path"])
+    def test_optional_mac_verification_is_scoped_to_m3c2(self, _check):
+        audit = self.root / "native.json"
+        self.settings.update(cloudcompare=sys.executable, m3c2_mac_verification=str(audit))
+        with patch("deployment.platform.system", return_value="Darwin"), \
+                patch("deployment.platform.machine", return_value="arm64"):
+            audit.write_text('{"native_smoke_passed":true,"platform":"Darwin-x86_64"}')
+            with self.assertRaisesRegex(ValueError, "smoke verification"):
+                write_deployment(self.settings, self.root, [])
+            audit.write_text('{"native_smoke_passed":true,"platform":"Darwin-arm64"}')
+            write_deployment(self.settings, self.root, [])
+            servers = json.loads((self.root / "services.json").read_bytes())["mcpServers"]
+            key = "RS_M3C2_MAC_VERIFICATION"
+            self.assertEqual(servers["m3c2"]["env"][key], str(audit))
+            self.assertTrue(all(key not in entry.get("env", {}) for name, entry in servers.items() if name != "m3c2"))
+            del self.settings["cloudcompare"]
+            with self.assertRaisesRegex(ValueError, "cloudcompare executable"):
+                write_deployment(self.settings, self.root, [])

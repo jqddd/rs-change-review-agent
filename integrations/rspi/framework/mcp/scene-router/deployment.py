@@ -5,6 +5,7 @@ from importlib import import_module
 import json
 import os
 from pathlib import Path
+import platform
 import sys
 from tempfile import TemporaryDirectory
 
@@ -143,6 +144,18 @@ def write_deployment(settings, out, extra_services):
 
     if "cloudcompare" in settings:
         services["m3c2"]["env"]["RS_CLOUDCOMPARE_BIN"] = str(executable(settings["cloudcompare"]))
+    if "m3c2_mac_verification" in settings:
+        if platform.system() != "Darwin" or "cloudcompare" not in settings:
+            raise ValueError("m3c2_mac_verification requires macOS and an explicit cloudcompare executable")
+        audit = local(settings["m3c2_mac_verification"])
+        if not audit.is_file() or audit.stat().st_size > 2_000_000:
+            raise ValueError("Expected a local M3C2 verification record")
+        record = json.loads(audit.read_bytes())
+        if (not isinstance(record, dict) or record.get("native_smoke_passed") is not True
+                or record.get("platform") != "Darwin-" + platform.machine()):
+            raise ValueError("Missing M3C2 smoke verification for this Mac architecture")
+        # The pinned runtime independently checks executable and plugin SHA-256.
+        services["m3c2"]["env"]["RS_M3C2_MAC_VERIFICATION"] = str(audit)
 
     policies = settings.get("policy_by_profile", {})
     if not isinstance(policies, dict) or policies.keys() - (SPECIALIST_MODELS.keys() - {"sar_triplet", "hls_burn", "new_flood"}):

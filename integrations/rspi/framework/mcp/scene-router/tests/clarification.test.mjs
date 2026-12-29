@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { mkdtemp, mkdir, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { prepareConversation, explainResult } from "../intake.mjs";
+import { prepareConversation, explainResult, withRequestedRegions } from "../intake.mjs";
 
 test("spectral delivery preserves convergence warnings only from the matching run", async t => {
   const root = await realpath(await mkdtemp(join(tmpdir(),"scene-convergence-")));
@@ -215,4 +215,19 @@ test("request each SAR observation date once", async () => {
   assert.match(prompts[1],/较早.*early\.tif/);
   assert.equal(result.public.status,"ready");
   assert.equal(request.facts.post_event.date,"2020-03-01");
+});
+
+test("supplementary region counts never replace a receipt or run on an unrequested product", async () => {
+  const raw = { task_id:"T03", profile:"rgb", status:"verified", metrics:{ valid_pixels:65536, candidate_pixels:12 } };
+  const pins = [{files:{mask_label:{path:"untrusted.png"}}}];
+  for (const prompt of ["请统计变化像素。","不用统计斑块数量。","请输出掩膜。"])
+    assert.equal(await withRequestedRegions({},prompt,raw,pins),raw);
+  for (const variant of [{status:"withheld"}, {profile:"spectral"}, {task_id:"T01"},
+    {metrics:{...raw.metrics,region_count:0}}]) {
+    const summary = {...raw,...variant};
+    assert.equal(await withRequestedRegions({},"统计变化区域数量",summary,pins),summary);
+  }
+  const result = await withRequestedRegions({},"统计变化区域数量",{...raw,message:"已核验像素。"},pins);
+  assert.match(result.message,/区域数量未能核验/);
+  assert.equal(result.metrics,raw.metrics);
 });

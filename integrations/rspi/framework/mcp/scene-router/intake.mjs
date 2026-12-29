@@ -1,5 +1,7 @@
 // Runs only in the trusted, single-project Web worker. Never merge client data into deployment.
 import { createHash } from "node:crypto";
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
 import { open, readFile, readdir, realpath, stat } from "node:fs/promises";
 import { isAbsolute, join, dirname, resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
@@ -200,6 +202,31 @@ export async function explainResult(prepared, summary) {
   return fallback;
 }
 
+// Single-tile PNG/JPEG requests normally return only a binary label and pixel
+// counts. Reuse the pinned statistics module only after the host verified both.
+export async function withRequestedRegions(c, question, summary, deliveries) {
+  const m = summary.metrics;
+  if (summary.status !== "verified" || summary.profile !== "rgb" || summary.task_id === "T01" ||
+      m?.region_count != null || !Number.isSafeInteger(m?.valid_pixels) || !Number.isSafeInteger(m?.candidate_pixels) ||
+      !/(?:区域|图斑|斑块|连通域)(?:的)?(?:数|个数|有多少)|(?:统计|多少|几个|几处)[^。！？\n]{0,18}(?:区域|图斑|斑块|连通域)|\b(?:count|number of)\s+(?:change\s+)?(?:regions|components)\b/iu.test(question) ||
+      /(?:不用|无需|不要|不必|不统计|不需要)[^。！？\n]{0,16}(?:区域|图斑|斑块|连通域)/u.test(question)) return summary;
+  const pin = deliveries?.length === 1 && deliveries[0].files?.mask_label;
+  if (!pin || !/\.png$/i.test(pin.path)) return summary;
+  try {
+    const { stdout } = await promisify(execFile)(c.python, [
+      "-I", "-B", "-X", "utf8", join(c.router, "rgb_regions.py"), c.source,
+      pin.path, pin.sha256, String(m.valid_pixels), String(m.candidate_pixels),
+    ], { timeout:60000, windowsHide:true, maxBuffer:65536 });
+    const count = Number(stdout.trim());
+    if (!/^\d+$/.test(stdout.trim()) || !Number.isSafeInteger(count) || count * 6 > m.candidate_pixels)
+      throw Error("Invalid region count");
+    return { ...summary, metrics:{ ...m, region_count:count, region_min_pixels:6 },
+      message:summary.message + " 宿主按已核验掩膜统计出 " + count + " 个变化区域（八邻域，至少 6 像素）。区域数不等于目标个数。" };
+  } catch {
+    return { ...summary, message:summary.message + " 区域数量未能核验，仅报告已有像素统计。" };
+  }
+}
+
 export async function intake(c, projectRoot, parsed, ctx, monitor) {
   if (![c.deployment,c.router,c.source,c.python].every(v => typeof v === "string" && isAbsolute(v)))
     throw Error("请核对宿主绝对路径");
@@ -264,7 +291,8 @@ export async function intake(c, projectRoot, parsed, ctx, monitor) {
   async function finish(receipt) {
     await waitForClose(prepared.mcp_config);
     const result = await bridge.finishSceneC({ projectRoot, session, receipt });
-    const summary = await explainResult(prepared, result.public);
+    const explained = await explainResult(prepared, result.public);
+    const summary = await withRequestedRegions(c, request.question, explained, result.private?.deliveries);
     if (summary.status !== "verified") return { summary };
     const kinds = [...new Set(summary.steps.flatMap(s => s.products))];
     // The T01 Markdown report is private. publishProducts accepts its JSON statistics only.

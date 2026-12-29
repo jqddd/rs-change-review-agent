@@ -121,17 +121,40 @@ export default function sceneWeb(pi) {
   const file = process.env.RSPI_SCENE_HOST;
   if (!file) return;
   let pending, active, scoped = false, denied = false, bound, standard, monitor, strict = false;
-  let clarification;
+  let clarification, attachmentTurn = false;
   function disconnect() {
     const name = active;
     active = bound = standard = clarification = undefined;
     if (name) return pi.unregisterMcpServer(name);
   }
-  pi.on("agent_end", disconnect);
-  pi.on("session_shutdown", () => { monitor = undefined; return disconnect(); });
+  function settle() {
+    attachmentTurn = false;
+    return disconnect();
+  }
+  // Pi can retry an interrupted provider stream after agent_end. Keep the same
+  // authorization until settlement, never reopen a completed connection.
+  pi.on("agent_end", () => attachmentTurn ? undefined : disconnect());
+  pi.on("agent_settled", settle);
+  pi.on("session_shutdown", () => { monitor = undefined; return settle(); });
+
+  // Chat Completions clients may keep the original tool list on a retry. Only
+  // advertise this upload's tools. Execution is independently checked below.
+  pi.on("before_provider_request", ({ payload }) => {
+    if (!attachmentTurn || standard || !Array.isArray(payload?.tools) ||
+        !payload.tools.every(t => t?.type === "function" && typeof t.function?.name === "string")) return;
+    const tools = active ? payload.tools.filter(t => t.function.name.startsWith("mcp__" + active + "__")) : [];
+    if (tools.length) return { ...payload, tools };
+    const final = { ...payload };
+    delete final.tools;
+    delete final.tool_choice;
+    delete final.parallel_tool_calls;
+    return final;
+  });
   pi.on("tool_call", e => {
     if (clarification) return { block:true, reason:clarification };
     if (!scoped && !denied) return;
+    if (attachmentTurn && !standard && (!active || !e.toolName.startsWith("mcp__" + active + "__")))
+      return { block:true, reason:active ? "本轮只允许使用已授权的变化分析连接" : "本轮没有可执行的连接，请依据已有回执作答" };
     if ((denied || bound || (strict && !standard)) && e.toolName.startsWith("mcp__scene_c__"))
       return { block:true, reason:"本轮未授权单独的建筑服务" };
     if (standard && e.toolName === "mcp__scene_c__start")
@@ -183,7 +206,7 @@ export default function sceneWeb(pi) {
   pi.on("before_agent_start", async (e, ctx) => {
     const raw = pending;
     pending = undefined;
-    await disconnect();
+    await settle();
     if (e.messageType !== "user" || !e.prompt || ctx.mode !== "rpc") return;
     // Inline images cannot bind file paths, but the request still needs the scope check.
     const parsed = parsePrompt(e.prompt);
@@ -202,6 +225,7 @@ export default function sceneWeb(pi) {
         denied = strict;
         return;
       }
+      attachmentTurn = strict && !!(request || unsupported);
       if (unsupported) {
         denied = true;
         const message = "当前版本暂不支持异构影像变化检测，请勿改用其他任务或模型。";
@@ -245,7 +269,9 @@ export default function sceneWeb(pi) {
               "高光谱反射率或光谱立方的变化分析即使不区分类别，仍是高光谱变化。开放类别指全图目标提取或指定位置的目标查询。" +
               "先调用 route，仅在 routed 时继续。legacy 调用 run_legacy，priority 取 " +
               bound.priority + "。scene_c 依次 inspect、从获准候选中按输入证据选后端 detect、review、statistics（building 包含 pixels、regions）。" +
-              "每步等待回执，不得调用其他服务或脚本替代。仅在最终 verified 时报告统计、局限和 files 中实际发布的相对路径，否则说明缺项或失败原因。" +
+              "每步等待回执，不得调用其他服务或脚本替代。run_legacy 或建筑 statistics 返回后连接即关闭，停止工具调用并直接答复。" +
+              "仅在最终 verified 时报告统计、局限和 files 中实际发布的相对路径，否则说明缺项或失败原因。" +
+              "回执没有区域数时请说明未提供，不要从变化像素数推算区域数量，也不要补调工具。" +
               "如提示未收敛或无法核实收敛情况，必须在结论中说明该限制。" +
               "若本次使用 IR-MAD，应说明仅作光谱辅助筛查，报告回执中的候选占比，不得当作实际变化比例。" +
               "若本次使用 AnyChange，需说明可能漏检，不能从无候选推断无变化，候选数量不代表实际目标数。" };

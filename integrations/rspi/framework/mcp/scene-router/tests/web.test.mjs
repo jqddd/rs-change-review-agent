@@ -84,3 +84,62 @@ test("approved manifests are snapshotted, scoped and disconnected", async t => {
   await start(true);
   assert.equal(current,undefined);
 });
+
+test("an authorized upload survives provider retries and closes tools on the final receipt", async t => {
+  const root = await realpath(await mkdtemp(join(tmpdir(), "scene-turn-")));
+  const old = process.env.RSPI_SCENE_HOST;
+  t.after(async () => {
+    if (old === undefined) delete process.env.RSPI_SCENE_HOST;
+    else process.env.RSPI_SCENE_HOST = old;
+    await rm(root, { recursive:true, force:true });
+  });
+  const file = join(root, "host.json");
+  process.env.RSPI_SCENE_HOST = file;
+  await writeFile(file, JSON.stringify({ project:root, router:root, deployment:join(root,"deployment.json") }));
+  await writeFile(join(root,"intake.mjs"), [
+    "export async function intake() {",
+    "  return { task:'T03', priority:'balanced', entry:{},",
+    "    async finish(summary) { return {summary}; } };",
+    "}",
+  ].join("\n"));
+  const hooks = {};
+  const ctx = { mode:"rpc", cwd:root, sessionManager:{ getSessionId:()=>"test" } };
+  let active, closed = 0;
+  sceneWeb({
+    on:(name,fn) => { hooks[name] = fn; },
+    registerMcpServer:name => { active = name; },
+    unregisterMcpServer:name => { assert.equal(name,active); closed++; active = undefined; },
+    getActiveTools:() => active ? ["mcp__"+active+"__route"] : [],
+  });
+  const start = prompt => {
+    hooks.input({ source:"rpc", text:prompt });
+    return hooks.before_agent_start({ messageType:"user", prompt, systemPrompt:"" },ctx);
+  };
+  const prompt = '检测混合地物变化\n"inputs/a.png" "inputs/b.png"';
+  assert.match((await start(prompt)).systemPrompt,/停止工具调用/);
+  const prefix = "mcp__"+active+"__";
+  const request = { tools:["bash",prefix+"route","mcp__scene_router_old__route"].map(
+    name => ({ type:"function", "function":{ name } })), tool_choice:"auto", parallel_tool_calls:true };
+  const outbound = () => hooks.before_provider_request({ payload:request });
+  assert.deepEqual(outbound().tools, [request.tools[1]]);
+  assert.equal(hooks.tool_call({ toolName:"bash" }).block,true);
+  await hooks.agent_end();
+  assert.equal(closed,0);
+  assert.equal(hooks.tool_call({ toolName:prefix+"route" }),undefined);
+  const summary = { status:"verified", metrics:{ candidate_pixels:5 }, files:[] };
+  const terminal = await hooks.tool_result({ toolName:prefix+"run_legacy", structuredContent:{ structuredContent:summary } });
+  assert.deepEqual(terminal.details,summary);
+  assert.equal(closed,1);
+  assert.deepEqual(outbound(),{});
+  assert.equal(request.tools.length,3);
+  assert.equal(hooks.tool_call({ toolName:prefix+"review" }).block,true);
+  assert.equal(hooks.tool_call({ toolName:"bash" }).block,true);
+  await hooks.agent_settled();
+  assert.equal(closed,1);
+  await start(prompt);
+  await hooks.agent_settled({ aborted:true });
+  assert.equal(closed,2);
+  await start("普通对话");
+  assert.equal(outbound(),undefined);
+  assert.equal(hooks.tool_call({ toolName:"read" }),undefined);
+});

@@ -2,7 +2,7 @@
 
 本次交付以队友 54 项表为基准，去掉原表第 18 项 R057，保留 26 项检测与分析、27 项配套处理，覆盖 T01–T12、T14–T18。内置处理方法由业务流程按需执行。网页统一加载 scene-router，包含建筑任务，禁用独立建筑入口。T13 不注册，无需 MATLAB、工具箱或 GraphCut。双期 SAR 新增洪水不开放，三期 FloodViT、光学 WorldFloods 和 T12 通用 SAR 变化保留。升级后开启新会话。
 
-[从零配置与复验](DEPLOYMENT.md) · [服务和策略](SERVICES.md) · [权重和校验](weights/README.md)
+[从零配置与复验](DEPLOYMENT.md) · [Apple 芯片 Mac 环境](MACOS.md) · [服务和策略](SERVICES.md) · [权重和校验](weights/README.md)
 
 本地 stdio 服务，使用 [rs-change-review-agent](https://github.com/jqddd/rs-change-review-agent/tree/06ef4b05eec1023a373424852a7c8086d009af0c) 的 Router、受信任务绑定、注册表及选模流程。需要该公开仓库指定版本的完整源码。此目录仅封装协议、权重定位与宿主绑定。
 
@@ -118,6 +118,10 @@ RGB 快捷入口只接收已对齐、同尺寸、按时间排序的原始 RGB PN
 仅独立调试时，将生成配置的 `mcpServers.scene-router` 合并至受信任项目的 `.pi/mcp.json`，或在 RSPi Web 设置 → 连接器与技能添加同名 stdio 连接器。默认 deferred，超时 900 秒。在 RSPi 根目录运行 `pnpm rspi mcp list --json`、`pnpm rspi doctor`。重试需新连接，换问题或输入须重新绑定。
 
 ## 结果边界
+
+在启用私有 deployment 的统一网页入口，一次上传只授权本轮的分析连接。语言模型流式响应中断时，框架可在本轮重试。收到最后一步回执后不能再调用已关闭的连接，也不能改用终端或其他工具补算。请在新的会话中复测更新后的扩展。
+
+用户明确询问变化区域数或斑块数时，单窗 RGB 快速路径会在宿主核验标签、摘要、全幅有效覆盖和像素数后，调用固定源码的 `algorithms.change_statistics.spatial.locate`。八邻域连通且至少 6 像素的区域计入区域数，更小的变化仍保留在像素数中。该统计只读取已交付的标签，原始掩膜、检测器、阈值和选模优先级不变。已有区域统计的回执直接沿用，无法核验时不补报数量。
 
 上游私有回执只返回状态、原因和计数等摘要。宿主可在工作目录的 `legacy-*/invocations.json` 查看实际选模和产物哈希，掩膜在 `legacy-*/artifacts/`。RGB 掩膜使用原始 `pixel` 坐标，变化量单位为像素，无地理面积或 CRS 推断。对齐未独立核验，`estimate_only=true` 表示候选估计。任务不可用或需补充输入时停止，禁止替换目标。权重、影像和产物均不由此封装上传。
 

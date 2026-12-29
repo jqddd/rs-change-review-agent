@@ -2,6 +2,8 @@
 
 交付范围为 53 项，覆盖 17 类任务。统一使用 scene-router 处理原始附件。T13 与 R057 均未开放，不安装 MATLAB，不设置 new_flood。无需登记独立建筑服务器。旧的 mcp.example.json 只用于独立 CLI 调试。
 
+使用 Apple 芯片 Mac 时请按 [Mac 部署补充](MACOS.md) 准备原生环境。Windows x64 仍按本文核对 CloudCompare 2.13.2 和 M3C2 插件。
+
 ## 1. 准备代码、权重和运行环境
 
 下例以 D:/Scene53 为根目录。RSPi 源码放在 RSPi，算法源码放在 source。project 是用户操作的项目，不能包含其他目录。private、work、agent 及程序目录只允许受信任的部署方维护。文件系统应支持中文路径和长路径。
@@ -52,6 +54,8 @@ Remove-Item Env:UV_PROJECT_ENVIRONMENT -ErrorAction SilentlyContinue
 ```powershell
 & $py -I -B -X utf8 mcp/scene-router/deployment.py --settings "$root/private/settings.json" --out "$root/private"
 if ($LASTEXITCODE -ne 0) { throw 'Scene C deployment failed' }
+# 在新的 PowerShell 中单独复测时也要设置源码路径。
+$env:SCENE_SOURCE_ROOT = "$root/source"
 Push-Location mcp/scene-router
 & $py -B -X utf8 -m unittest discover -s tests -v
 node --test tests/*.test.mjs
